@@ -81,6 +81,21 @@
 & "C:\ProgramData\DesktopAppGroups\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 ```
 
+## Производительность и занимаемое место
+
+Средние значения для типичной Windows 11 x64; точные цифры зависят от количества групп и ярлыков, открытых окон и версии Windhawk.
+
+| Что | В среднем |
+| --- | --- |
+| Фоновые процессы | отдельных процессов нет: мод — это DLL (~0,6 МБ) внутри уже работающего `explorer.exe`; помощник `DesktopAppGroupsCreate.exe` запускается только по клику на пункт меню «Создать» и сразу завершается |
+| Оперативная память | **≈ 1–3 МБ** (в среднем около 2 МБ) дополнительно к `explorer.exe`; открытое окно группы добавляет меньше 1 МБ и освобождает память при закрытии |
+| Процессор | **≈ 0%** в простое: фоновый поток ждёт событий, без опроса и постоянных таймеров; при открытии окна группы — короткий всплеск (меньше секунды процессорного времени), затем снова ~0% |
+| Диск | **≈ 5,3 МБ**: мод (DLL 0,6 МБ + исходник 0,5 МБ), помощник 38 КБ и деинсталлятор ~4,3 МБ. Загружаемый установщик — 13,1 МБ, из них ~11 МБ — официальный установщик Windhawk 1.7.3 |
+| Сеть и телеметрия | **0**: мод не обращается к сети и не собирает телеметрию |
+| Данные групп | ярлыки и сгенерированные значки лежат в `%LOCALAPPDATA%\DesktopAppGroups\Groups` и считаются пользовательскими файлами; в ~5,3 МБ не входят |
+
+Оценка памяти и процессора — усреднённая разница показателей `explorer.exe` с включённым и выключенным модом за несколько циклов (округлённо). Windhawk — общая платформа для модов, её файлы и другие моды в цифры не входят.
+
 ## Сборка из исходников
 
 Структура репозитория:
@@ -187,6 +202,21 @@ Silent uninstall from a command line (for scripts or automation):
 ```powershell
 & "C:\ProgramData\DesktopAppGroups\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 ```
+
+### Performance and footprint
+
+Average values for a typical Windows 11 x64 system; actual numbers depend on the number of groups and shortcuts, open windows and the Windhawk version.
+
+| Item | Average |
+| --- | --- |
+| Background processes | None: the mod is a DLL (~0.6 MB) loaded into the already running `explorer.exe`; the helper `DesktopAppGroupsCreate.exe` starts only when the "New" menu item is clicked and exits immediately |
+| Memory | **≈ 1–3 MB** (about 2 MB on average) added to `explorer.exe`; an open group window adds less than 1 MB temporarily and releases it on close |
+| CPU | **≈ 0%** at idle: the background thread waits for events, with no polling or idle timers; opening a group window causes a short burst (under a second of CPU time), then back to ~0% |
+| Disk | **≈ 5.3 MB**: mod (0.6 MB DLL + 0.5 MB source), 38 KB helper and ~4.3 MB uninstaller. The installer download is 13.1 MB, of which ~11 MB is the bundled official Windhawk 1.7.3 setup |
+| Network & telemetry | **None**: the mod makes no network requests and collects no telemetry |
+| Group data | Shortcuts and generated icons live in `%LOCALAPPDATA%\DesktopAppGroups\Groups` and are user files; not included in the ~5.3 MB |
+
+Memory and CPU figures are averaged from `explorer.exe` readings with the mod enabled vs disabled over several cycles (rounded). Windhawk itself is a shared modding platform; its files and other mods are not included.
 
 ### Building from source
 

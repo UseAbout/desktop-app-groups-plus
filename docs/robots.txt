@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://useabout.github.io/desktop-app-groups-plus/sitemap.xml

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desktop App Groups Plus — бесплатная альтернатива Fences для Windows 11</title>
+  <meta name="description" content="Бесплатная open-source альтернатива Fences для Windows 11: превращает иконки рабочего стола в настраиваемые плитки. Мод Windhawk, 15 языков, MIT, без телеметрии.">
+  <meta name="keywords" content="альтернатива Fences, бесплатная альтернатива Fences, Fences alternative, сгруппировать иконки рабочего стола, группы иконок Windows 11, плитки рабочего стола, Windhawk, кастомизация Windows 11, Desktop App Groups Plus">
+  <meta name="author" content="UseAbout">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="canonical" href="https://useabout.github.io/desktop-app-groups-plus/ru/">
+  <link rel="alternate" hreflang="en" href="https://useabout.github.io/desktop-app-groups-plus/">
+  <link rel="alternate" hreflang="ru" href="https://useabout.github.io/desktop-app-groups-plus/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://useabout.github.io/desktop-app-groups-plus/">
+  <link rel="icon" type="image/png" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Desktop App Groups Plus">
+  <meta property="og:title" content="Desktop App Groups Plus — бесплатная альтернатива Fences для Windows 11">
+  <meta property="og:description" content="Разбросанные иконки рабочего стола — в аккуратные настраиваемые плитки. Бесплатно, open source, 15 языков, MIT, без телеметрии.">
+  <meta property="og:url" content="https://useabout.github.io/desktop-app-groups-plus/ru/">
+  <meta property="og:image" content="https://useabout.github.io/desktop-app-groups-plus/og-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Desktop App Groups Plus — бесплатная альтернатива Fences для Windows 11">
+  <meta name="twitter:description" content="Разбросанные иконки рабочего стола — в аккуратные настраиваемые плитки. Бесплатно, open source, для Windows 11.">
+  <meta name="twitter:image" content="https://useabout.github.io/desktop-app-groups-plus/og-ru.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Desktop App Groups Plus",
+        "operatingSystem": "Windows 11 x64",
+        "applicationCategory": "UtilitiesApplication",
+        "softwareVersion": "1.0.0",
+        "description": "Бесплатная open-source альтернатива Fences для Windows 11: превращает иконки рабочего стола в настраиваемые плитки. Мод Windhawk, форк Desktop App Groups с формами и пропорциями плиток, стилями фона, подписями, счётчиком приложений, привязкой при перетаскивании и 15 языками интерфейса.",
+        "url": "https://useabout.github.io/desktop-app-groups-plus/ru/",
+        "downloadUrl": "https://github.com/UseAbout/desktop-app-groups-plus/releases/latest",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Organization", "name": "UseAbout" },
+        "screenshot": [
+          "https://useabout.github.io/desktop-app-groups-plus/screenshots/tiles.png",
+          "https://useabout.github.io/desktop-app-groups-plus/screenshots/popup.png",
+          "https://useabout.github.io/desktop-app-groups-plus/screenshots/settings-basic.png",
+          "https://useabout.github.io/desktop-app-groups-plus/screenshots/settings-advanced.png"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Desktop App Groups Plus — это бесплатная альтернатива Fences?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Да. Desktop App Groups Plus — бесплатная open-source альтернатива Stardock Fences для Windows 11. Мод превращает ярлыки и файлы рабочего стола в группы, которые живут на рабочем столе в виде настраиваемых плиток." }
+          },
+          {
+            "@type": "Question",
+            "name": "Нужно ли отдельно устанавливать Windhawk?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Нет. Установщик проверит наличие Windhawk и тихо установит приложенный официальный Windhawk 1.7.3, если его нет, а затем установит и включит мод. Другие ваши моды Windhawk продолжат работать." }
+          },
+          {
+            "@type": "Question",
+            "name": "Почему Windows SmartScreen ругается на неизвестного издателя?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Установщик и мод не подписаны цифровой подписью, поэтому Microsoft Defender SmartScreen может показать «Windows защитила ваш компьютер». Нажмите «Подробнее» и затем «Выполнить в любом случае». Исходный код открыт, мод не собирает телеметрию и не обращается к сети." }
+          },
+          {
+            "@type": "Question",
+            "name": "Как сгруппировать иконки рабочего стола в Windows 11?",
+            "acceptedAnswer": { "@type": "Answer", "text": "После установки нажмите правой кнопкой по рабочему столу и выберите «Создать», затем «Группа приложений» (или Shift+F10, затем «Создать группу»). Перетащите ярлыки и файлы на новую плитку. Можно также перетаскивать значки друг на друга, как в оригинальном моде." }
+          },
+          {
+            "@type": "Question",
+            "name": "Сколько памяти и процессора он потребляет?",
+            "acceptedAnswer": { "@type": "Answer", "text": "В среднем мод добавляет около 1–3 МБ памяти к explorer.exe и почти не нагружает процессор в простое (около 0%), фоновых процессов нет. На диске он занимает около 5,3 МБ без учёта Windhawk и не обращается к сети." }
+          },
+          {
+            "@type": "Question",
+            "name": "Как удалить Desktop App Groups Plus?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Откройте «Параметры», «Приложения», «Установленные приложения», выберите Desktop App Groups Plus и нажмите «Удалить». Мод, пункты меню и помощник удаляются. Папки групп остаются в %LOCALAPPDATA%\\DesktopAppGroups\\Groups — ярлыки можно забрать оттуда или удалить вручную." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img src="../icon.png" alt="Иконка Desktop App Groups Plus" width="32" height="32">
+        <span>Desktop App Groups Plus</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#features">Возможности</a>
+        <a href="#screenshots">Скриншоты</a>
+        <a href="#compare">Альтернатива Fences</a>
+        <a href="#install">Установка</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <div class="header-right">
+        <a class="lang-switch" href="../" hreflang="en" lang="en" title="English version">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker">Open source · MIT · Windows 11 x64</div>
+            <h1>Бесплатная альтернатива Fences для Windows 11</h1>
+            <p class="lead">Desktop App Groups Plus превращает разбросанные иконки рабочего стола в аккуратные настраиваемые плитки. Перетащите ярлыки в группу, оформите её под себя и держите рабочий стол в порядке — на базе платформы модов Windhawk.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://github.com/UseAbout/desktop-app-groups-plus/releases/download/v1.0.0/DesktopAppGroupsPlus-Setup-1.0.0.exe">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Скачать для Windows 11
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/UseAbout/desktop-app-groups-plus">
+                <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                Открыть на GitHub
+              </a>
+            </div>
+            <div class="meta-line">
+              <span>v1.0.0</span><span class="sep">·</span>
+              <span>13,1 МБ</span><span class="sep">·</span>
+              <span>Бесплатно и open source</span><span class="sep">·</span>
+              <a href="https://github.com/UseAbout/desktop-app-groups-plus/releases/latest">Все релизы</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="shot-frame">
+              <img src="../screenshots/tiles.png" width="740" height="306" alt="Плитки Desktop App Groups Plus на рабочем столе Windows 11: группы «Инструменты», «Система» и «Утилиты»">
+            </div>
+            <p class="caption">Группы «Инструменты», «Система» и «Утилиты» в виде настраиваемых плиток на рабочем столе Windows 11.</p>
+          </div>
+        </div>
+
+        <ul class="trust">
+          <li><span class="tick">✓</span><span>Без телеметрии и сетевых запросов</span></li>
+          <li><span class="tick">✓</span><span>15 языков интерфейса + «Как в Windows»</span></li>
+          <li><span class="tick">✓</span><span>≈1–3 МБ памяти, ≈0% CPU в простое</span></li>
+          <li><span class="tick">✓</span><span>Лицензия MIT — бесплатно навсегда</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Всё, чтобы приручить иконки рабочего стола</h2>
+          <p class="sub">Desktop App Groups Plus — форк Desktop App Groups от Markc719 (MIT). Все возможности оригинала сохранены, а плитки получили глубокую настройку — для одной группы или для всех сразу.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="6.5" rx="1.5"/><rect x="13" y="4" width="8" height="6.5" rx="1.5"/><rect x="8" y="13" width="8" height="7" rx="1.5"/></svg></div>
+            <h3>Форма и пропорции плиток</h3>
+            <p>Квадратная, горизонтальная или вертикальная плитка с пропорциями 4:3, 3:2, 2:1 или 16:9. Сетка иконок подстраивается автоматически, чтобы вместить больше приложений.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16M4 12h8"/></svg></div>
+            <h3>Стили фона</h3>
+            <p>Стекло, сплошной цвет или только контур; светлый, обычный или плотный фон; закругление углов от малых до полностью круглых.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h8"/><circle cx="18" cy="17" r="2"/></svg></div>
+            <h3>Подпись и счётчик приложений</h3>
+            <p>Показывать или скрыть подпись, три размера и режим «в одну строку» с многоточием. Счётчик приложений — бейдж в углу, число в подписи или выключен.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.4L19 10l-5.1 1.6L12 17l-1.9-5.4L5 10l5.1-1.6z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div>
+            <h3>Тень и подсветка при наведении</h3>
+            <p>Мягкая тень плитки, акцентное кольцо и деликатное свечение в цвет акцента Windows при наведении.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></div>
+            <h3>Привязка и выравнивание при перетаскивании</h3>
+            <p>Привязка к сетке значков и краям экрана, магнитное выравнивание по соседним плиткам с направляющими, поднимание плитки наверх при клике и закрепление на месте.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></div>
+            <h3>Две вкладки настроек, 15 языков</h3>
+            <p>Удобная панель «Основные» / «Дополнительные» со сбросом в один клик. Интерфейс на 15 языках + «Как в Windows»; новые настройки Plus полностью переведены на RU, EN, DE, FR, ZH, KO и JA.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <h2>Как это выглядит</h2>
+          <p class="sub">Окно группы, основные настройки плитки и тонкая настройка — скриншоты мода на русском языке.</p>
+        </div>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="../screenshots/popup.png" width="308" height="368" loading="lazy" alt="Окно группы с иконками приложений в Desktop App Groups Plus">
+            <figcaption>Окно группы</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../screenshots/settings-basic.png" width="417" height="598" loading="lazy" alt="Основные настройки плитки: вид, размер иконок, форма, пропорции, стиль, углы и цвет">
+            <figcaption>Основные настройки</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../screenshots/settings-advanced.png" width="427" height="1026" loading="lazy" alt="Дополнительные настройки плитки: сетка, плотность фона, подпись, счётчик приложений, тень, подсветка и привязка">
+            <figcaption>Дополнительные настройки</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <h2>Бесплатная open-source альтернатива Fences</h2>
+          <p class="sub">Если вы ищете бесплатный способ сгруппировать иконки рабочего стола в Windows 11, как в Fences, Desktop App Groups Plus делает именно это — и добавляет глубокое оформление плиток, привязку при перетаскивании и локализацию.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th scope="col"> </th>
+                <th scope="col" class="col-us">Desktop App Groups Plus</th>
+                <th scope="col">Stardock Fences</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Цена</td>
+                <td class="col-us"><span class="yes">Бесплатно</span> — без подписки и ограничений пробной версии</td>
+                <td>Платная коммерческая лицензия</td>
+              </tr>
+              <tr>
+                <td>Исходный код</td>
+                <td class="col-us"><span class="yes">Открытый (MIT)</span> — можно форкать и участвовать</td>
+                <td>Закрытый</td>
+              </tr>
+              <tr>
+                <td>Платформа</td>
+                <td class="col-us">Windows 11 x64 + Windhawk (ставится автоматически)</td>
+                <td>Windows</td>
+              </tr>
+              <tr>
+                <td>Оформление плиток</td>
+                <td class="col-us"><span class="yes">Формы, пропорции 4:3–16:9, стекло / сплошной цвет / контур, закругления, подписи, счётчик, подсветка</span></td>
+                <td>Группы на рабочем столе в стиле Fences</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote">Stardock Fences — товарный знак Stardock Systems, Inc. Проект независимый и не связан со Stardock Systems или Markc719.</p>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <h2>Установка меньше чем за минуту</h2>
+          <p class="sub">Один установщик сам поставит Windhawk, мод и пункты меню рабочего стола. Нужны Windows 11 x64 и права администратора.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">1</div>
+            <h3>Скачайте установщик</h3>
+            <p>Файл <code>DesktopAppGroupsPlus-Setup-1.0.0.exe</code> (13,1 МБ). Мастер установки работает на русском и английском.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">2</div>
+            <h3>Запустите мастер</h3>
+            <p>Он тихо установит официальный Windhawk 1.7.3, если его нет, установит и включит мод и зарегистрирует пункты меню рабочего стола. Если установлен оригинальный Desktop App Groups, его настройки и группы автоматически перенесутся.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">3</div>
+            <h3>Создайте первую группу</h3>
+            <p>Правый клик по рабочему столу → <strong>Создать → Группа приложений</strong> (или Shift+F10 → <strong>Создать группу</strong>), затем перетащите ярлыки и файлы на плитку. На нерусской Windows пункты меню называются New → App Group и Create group.</p>
+          </article>
+        </div>
+
+        <div class="notice">
+          <h3>Предупреждение SmartScreen? Вот что делать</h3>
+          <p>Установщик и мод <strong>не подписаны цифровой подписью</strong> (сертификата code signing пока нет), поэтому Microsoft Defender SmartScreen при первом запуске может показать «Windows защитила ваш компьютер». Нажмите <strong>«Подробнее» → «Выполнить в любом случае»</strong>.</p>
+          <p>Некоторые антивирусы могут ругаться и на сам Windhawk: как и любой мод Windhawk, мод загружается в <code>explorer.exe</code> и перехватывает часть его функций. Это нормальное поведение Windhawk, а не вирус. Мод <strong>не содержит телеметрии и не обращается к сети</strong>; полный исходный код открыт в репозитории на GitHub, а установщик собирается скриптом из папки <code>installer/</code>.</p>
+          <details>
+            <summary>Проверить скачанный файл (SHA-256)</summary>
+            <p class="sha">DesktopAppGroupsPlus-Setup-1.0.0.exe — 13 753 505 байт<br>SHA-256: dd5aa6c1f1c367db5c60af5378bd178dcc037e75f5aac0357ec956f987fc5ede</p>
+            <p style="margin-top:10px;"><a href="https://github.com/UseAbout/desktop-app-groups-plus/releases/tag/v1.0.0">Открыть страницу релиза →</a></p>
+          </details>
+        </div>
+
+        <div class="cta-panel">
+          <div>
+            <h3>Готовы навести порядок на рабочем столе?</h3>
+            <p>Бесплатно, с открытым кодом и меньше минуты на установку в Windows 11.</p>
+          </div>
+          <div class="cta-row" style="margin:0;">
+            <a class="btn btn-primary" href="https://github.com/UseAbout/desktop-app-groups-plus/releases/download/v1.0.0/DesktopAppGroupsPlus-Setup-1.0.0.exe">Скачать для Windows 11</a>
+            <a class="btn btn-secondary" href="https://github.com/UseAbout/desktop-app-groups-plus">Поставить звезду на GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Частые вопросы</h2>
+        </div>
+
+        <details class="faq">
+          <summary>Desktop App Groups Plus — это бесплатная альтернатива Fences?</summary>
+          <p>Да. Desktop App Groups Plus — бесплатная open-source альтернатива Stardock Fences для Windows 11. Мод превращает ярлыки и файлы рабочего стола в группы, которые живут на рабочем столе в виде настраиваемых плиток.</p>
+        </details>
+        <details class="faq">
+          <summary>Нужно ли отдельно устанавливать Windhawk?</summary>
+          <p>Нет. Установщик проверит наличие Windhawk и тихо установит приложенный официальный Windhawk 1.7.3, если его нет, а затем установит и включит мод. Другие ваши моды Windhawk продолжат работать.</p>
+        </details>
+        <details class="faq">
+          <summary>Почему Windows SmartScreen ругается на неизвестного издателя?</summary>
+          <p>Установщик и мод не подписаны цифровой подписью, поэтому Microsoft Defender SmartScreen может показать «Windows защитила ваш компьютер». Нажмите <strong>«Подробнее»</strong>, затем <strong>«Выполнить в любом случае»</strong>. Исходный код открыт, мод не собирает телеметрию и не обращается к сети.</p>
+        </details>
+        <details class="faq">
+          <summary>Как сгруппировать иконки рабочего стола в Windows 11?</summary>
+          <p>После установки нажмите правой кнопкой по рабочему столу и выберите <strong>«Создать»</strong>, затем <strong>«Группа приложений»</strong> (или Shift+F10, затем <strong>«Создать группу»</strong>). Перетащите ярлыки и файлы на новую плитку. Можно также перетаскивать значки друг на друга, как в оригинальном моде.</p>
+        </details>
+        <details class="faq">
+          <summary>Сколько памяти и процессора он потребляет?</summary>
+          <p>В среднем мод добавляет около 1–3 МБ памяти к <code>explorer.exe</code> и почти не нагружает процессор в простое (≈0%), фоновых процессов нет. На диске он занимает около 5,3 МБ без учёта Windhawk и не обращается к сети.</p>
+        </details>
+        <details class="faq">
+          <summary>Как удалить Desktop App Groups Plus?</summary>
+          <p>Откройте <strong>«Параметры» → «Приложения» → «Установленные приложения»</strong>, выберите <strong>Desktop App Groups Plus</strong> и нажмите <strong>«Удалить»</strong>. Мод, пункты меню и помощник удаляются. Папки групп остаются в <code>%LOCALAPPDATA%\DesktopAppGroups\Groups</code> — ярлыки можно забрать оттуда или удалить вручную.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>© 2026 UseAbout · Desktop App Groups Plus</div>
+        <nav class="footer-links" aria-label="Ссылки в подвале">
+          <a href="https://github.com/UseAbout/desktop-app-groups-plus">GitHub</a>
+          <a href="https://github.com/UseAbout/desktop-app-groups-plus/releases/latest">Релизы</a>
+          <a href="https://github.com/UseAbout/desktop-app-groups-plus#readme">README</a>
+          <a href="https://github.com/UseAbout/desktop-app-groups-plus/blob/main/LICENSE">Лицензия MIT</a>
+          <a href="https://github.com/UseAbout/desktop-app-groups-plus/issues">Ошибки</a>
+          <a href="../" hreflang="en" lang="en">English</a>
+        </nav>
+      </div>
+      <p class="footer-langs">README на других языках: <a href="https://github.com/UseAbout/desktop-app-groups-plus#english">English</a> · <a href="https://github.com/UseAbout/desktop-app-groups-plus#deutsch">Deutsch</a> · <a href="https://github.com/UseAbout/desktop-app-groups-plus#français">Français</a> · <a href="https://github.com/UseAbout/desktop-app-groups-plus#中文">中文</a> · <a href="https://github.com/UseAbout/desktop-app-groups-plus#한국어">한국어</a> · <a href="https://github.com/UseAbout/desktop-app-groups-plus#日本語">日本語</a></p>
+      <p class="disclaimer">Desktop App Groups Plus — независимый open-source форк <a href="https://github.com/Markc719/desktop-app-groups">Desktop App Groups</a> от Markc719 (лицензия MIT). Не связан с Markc719, Ramen Software (Windhawk), GitHub или Stardock Systems, Inc. Stardock Fences — товарный знак Stardock Systems, Inc. Код распространяется по лицензии MIT.</p>
+    </div>
+  </footer>
+</body>
+</html>

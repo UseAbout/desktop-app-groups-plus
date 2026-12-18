@@ -1,5 +1,7 @@
 # Desktop App Groups Plus
 
+[![release](https://img.shields.io/badge/release-v1.0.0-blue)](../../releases/latest) [![platform](https://img.shields.io/badge/platform-Windows%2011%20x64-brightgreen)](../../releases/latest) [![license](https://img.shields.io/badge/license-MIT-orange)](LICENSE)
+
 **Языки / Languages:** [Русский](#русский) · [English](#english) · [Deutsch](#deutsch) · [Français](#français) · [中文](#中文) · [한국어](#한국어) · [日本語](#日本語)
 
 ## Русский

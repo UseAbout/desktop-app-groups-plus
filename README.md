@@ -25,6 +25,10 @@
 - **Поведение при перетаскивании:** привязка к сетке значков рабочего стола, прилипание к краям экрана, магнитное выравнивание по краям и центрам соседних плиток с направляющими, поднимание плитки наверх при клике, закрепление на месте.
 - **Удобная панель настроек:** шестерёнка в окне группы разделена на две вкладки — **«Основные»** (вид, форма, пропорции, размер, стиль, углы, цвет) и **«Дополнительные»** (сетка, фон, подпись, счётчик, тень, подсветка, привязки). Всё работает для одной группы или для всех групп сразу, сбрасывается одной кнопкой.
 
+### Язык интерфейса
+
+Мод поддерживает 16 языков, включая **русский** и **английский**. Язык выбирается в настройках мода Windhawk: **Desktop App Groups Plus → Язык** (`Same as Windows` / `English` / `Русский` / …). По умолчанию стоит `Same as Windows` — интерфейс следует языку Windows. Названия групп и ярлыков показываются как есть и не переводятся. Скриншоты ниже — на русском; примеры на английском есть в [английском разделе](#english).
+
 ### Скриншоты
 
 | Основные настройки | Дополнительные настройки |
@@ -69,6 +73,12 @@
 
 Удаляются: мод из Windhawk, пункты меню «Создать», вспомогательный файл `DesktopAppGroupsCreate.exe`. **Папки групп не удаляются** — они остаются в `%LOCALAPPDATA%\DesktopAppGroups\Groups` (ярлыки и файлы можно забрать оттуда или удалить вручную). Сам Windhawk остаётся установленным; при желании его можно удалить отдельно.
 
+Тихое удаление из командной строки (например, для скрипта или автоматизации):
+
+```powershell
+& "C:\ProgramData\DesktopAppGroups\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+```
+
 ## Сборка из исходников
 
 Структура репозитория:
@@ -108,7 +118,7 @@ docs/screenshots/                    скриншоты для README
 
 A fork of [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) for Windows 11 and [Windhawk](https://windhawk.net): desktop icon groups become customizable tiles, with many new tile options on top of the original mod.
 
-![Group tiles on the desktop](docs/screenshots/tiles.png)
+![Group tiles on the desktop](docs/screenshots/en-tiles.png)
 
 ### What it is
 
@@ -127,13 +137,17 @@ The mod turns desktop shortcuts and files into **groups** that behave like Start
 - **Drag behaviour:** snap to the desktop icon grid, snap to screen edges, magnetic alignment to neighbouring tiles' edges/centres with guide lines, bring tile to front on click, lock in place.
 - **Two-page settings panel:** the gear panel is split into **Basic** (view, shape, proportions, size, style, corners, colour) and **Advanced** (grid, background, label, counter, shadow, highlight, snapping). Works for one group or all groups, with one-click reset.
 
+### Interface language
+
+The mod ships with 16 languages, including **English** and **Russian**. Pick the language in the Windhawk mod settings: **Desktop App Groups Plus → Language** (`Same as Windows` / `English` / `Русский` / …). By default it is `Same as Windows`, so the UI follows the Windows display language. Group names and shortcut names are shown as-is and are not translated. Screenshots below are in English; Russian examples are in the Russian section above.
+
 ### Screenshots
 
 | Basic settings | Advanced settings |
 | --- | --- |
-| ![Basic settings](docs/screenshots/settings-basic.png) | ![Advanced settings](docs/screenshots/settings-advanced.png) |
+| ![Basic settings](docs/screenshots/en-settings-basic.png) | ![Advanced settings](docs/screenshots/en-settings-advanced.png) |
 
-![Group popup](docs/screenshots/popup.png)
+![Group popup](docs/screenshots/en-popup.png)
 
 ### Installation
 
@@ -163,6 +177,12 @@ If you cannot accept these warnings, the only way to remove them is to sign the 
 **Settings → Apps → Installed apps → Desktop App Groups Plus → Uninstall.**
 
 This removes the Windhawk mod, the "New" menu entries and `DesktopAppGroupsCreate.exe`. **Group folders are kept** in `%LOCALAPPDATA%\DesktopAppGroups\Groups` (you can recover the shortcuts/files from there or delete them manually). Windhawk itself stays installed; uninstall it separately if desired.
+
+Silent uninstall from a command line (for scripts or automation):
+
+```powershell
+& "C:\ProgramData\DesktopAppGroups\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+```
 
 ### Building from source
 

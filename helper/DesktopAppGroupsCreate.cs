@@ -71,7 +71,7 @@ static class Program
         {
             return 1;
         }
-        uint msg = RegisterWindowMessage("DesktopAppGroups_CreateGroup");
+        uint msg = RegisterWindowMessage("DesktopAppGroupsPlus_CreateGroup");
         if (msg == 0)
         {
             return 2;

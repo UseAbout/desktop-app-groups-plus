@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desktop App Groups Plus — 适用于 Windows 11 的免费 Fences 替代方案（开源）</title>
+  <meta name="description" content="适用于 Windows 11 的免费开源 Fences 替代方案：把桌面图标变成可自定义的磁贴。Windhawk 模组，支持 15 种语言，MIT 许可，无遥测。">
+  <meta name="keywords" content="Fences 替代方案, 免费 Fences 替代, Fences alternative, Windows 11 桌面整理, 桌面图标分组, 桌面图标整理, 桌面磁贴, Windhawk 模组, Windows 11 美化, Desktop App Groups Plus">
+  <meta name="author" content="UseAbout">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="canonical" href="https://useabout.github.io/desktop-app-groups-plus/zh/">
+  <link rel="alternate" hreflang="en" href="https://useabout.github.io/desktop-app-groups-plus/">
+  <link rel="alternate" hreflang="ru" href="https://useabout.github.io/desktop-app-groups-plus/ru/">
+  <link rel="alternate" hreflang="de" href="https://useabout.github.io/desktop-app-groups-plus/de/">
+  <link rel="alternate" hreflang="fr" href="https://useabout.github.io/desktop-app-groups-plus/fr/">
+  <link rel="alternate" hreflang="zh" href="https://useabout.github.io/desktop-app-groups-plus/zh/">
+  <link rel="alternate" hreflang="ko" href="https://useabout.github.io/desktop-app-groups-plus/ko/">
+  <link rel="alternate" hreflang="ja" href="https://useabout.github.io/desktop-app-groups-plus/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://useabout.github.io/desktop-app-groups-plus/">
+  <link rel="icon" type="image/png" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Desktop App Groups Plus">
+  <meta property="og:title" content="Desktop App Groups Plus — Windows 11 免费 Fences 替代方案">
+  <meta property="og:description" content="把杂乱的桌面图标变成整洁、可自定义的磁贴。免费、开源、15 种语言、MIT 许可、无遥测。">
+  <meta property="og:url" content="https://useabout.github.io/desktop-app-groups-plus/zh/">
+  <meta property="og:image" content="https://useabout.github.io/desktop-app-groups-plus/og-zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Desktop App Groups Plus — Windows 11 免费 Fences 替代方案">
+  <meta name="twitter:description" content="把杂乱的桌面图标变成整洁、可自定义的磁贴。免费、开源、15 种语言、MIT 许可、无遥测。">
+  <meta name="twitter:image" content="https://useabout.github.io/desktop-app-groups-plus/og-zh.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Desktop App Groups Plus",
+      "operatingSystem": "Windows 11 x64",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "1.0.0",
+      "description": "适用于 Windows 11 的免费开源 Fences 替代方案：把桌面图标变成可自定义的磁贴。基于 Windhawk 的模组（Desktop App Groups 的分支），支持磁贴形状、背景样式、标签、应用计数、拖拽吸附和 15 种界面语言。",
+      "url": "https://useabout.github.io/desktop-app-groups-plus/zh/",
+      "downloadUrl": "https://github.com/UseAbout/desktop-app-groups-plus/releases/latest",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "UseAbout"
+      },
+      "screenshot": [
+        "https://useabout.github.io/desktop-app-groups-plus/screenshots/zh-tiles.png",
+        "https://useabout.github.io/desktop-app-groups-plus/screenshots/zh-popup.png",
+        "https://useabout.github.io/desktop-app-groups-plus/screenshots/zh-settings-basic.png",
+        "https://useabout.github.io/desktop-app-groups-plus/screenshots/zh-settings-advanced.png"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Desktop App Groups Plus 是免费的 Fences 替代方案吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "是的。Desktop App Groups Plus 是适用于 Windows 11 的免费开源 Stardock Fences 替代方案。模组把桌面快捷方式和文件整理成分组，以可自定义的磁贴显示在桌面上。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我需要单独安装 Windhawk 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。安装程序会检查是否已安装 Windhawk；如果没有，会静默安装随附的官方 Windhawk 1.7.3，然后安装并启用模组。已有的 Windhawk 模组不受影响。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么 Windows SmartScreen 会提示未知发布者？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "安装程序和模组没有数字签名，因此 Microsoft Defender SmartScreen 首次启动时可能显示「Windows 已保护你的电脑」。请单击更多信息，然后选择仍要运行。源代码公开，模组不收集遥测，也不访问网络。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何在 Windows 11 中把桌面图标分组？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "安装后，右键单击桌面，选择新建（New），再选择应用组（App Group）；也可以按 Shift+F10 后选择创建组（Create group）。然后把快捷方式和文件拖到新的分组磁贴上。也可以像原版那样把一个图标拖到另一个图标上。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "它会占用多少内存和处理器？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "平均而言，模组只给 explorer.exe 增加约 1–3 MB 内存，空闲时 CPU 占用约 0%，并且没有后台进程。不计 Windhawk，磁盘占用约 5.3 MB，也不会发起网络请求。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何卸载 Desktop App Groups Plus？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "打开设置 → 应用 → 已安装的应用，选择 Desktop App Groups Plus，然后单击卸载。模组、桌面菜单项和辅助程序会被移除。分组文件夹会保留在 %LOCALAPPDATA%\\DesktopAppGroups\\Groups，你可以从中取回快捷方式或手动删除。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img src="../icon.png" alt="Desktop App Groups Plus 图标" width="32" height="32">
+        <span>Desktop App Groups Plus</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#features">功能</a>
+        <a href="#screenshots">截图</a>
+        <a href="#compare">Fences 替代方案</a>
+        <a href="#install">安装</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="header-right">
+      <details class="lang-menu">
+        <summary aria-label="语言">🌐 ZH</summary>
+        <nav class="lang-list" aria-label="语言">
+        <a href="../" hreflang="en" lang="en">English <span class="code">EN</span></a>
+        <a href="../ru/" hreflang="ru" lang="ru">Русский <span class="code">RU</span></a>
+        <a href="../de/" hreflang="de" lang="de">Deutsch <span class="code">DE</span></a>
+        <a href="../fr/" hreflang="fr" lang="fr">Français <span class="code">FR</span></a>
+        <a href="./" hreflang="zh" lang="zh" aria-current="true">中文 <span class="code">ZH</span></a>
+        <a href="../ko/" hreflang="ko" lang="ko">한국어 <span class="code">KO</span></a>
+        <a href="../ja/" hreflang="ja" lang="ja">日本語 <span class="code">JA</span></a>
+        </nav>
+      </details>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker">开源 · MIT · Windows 11 x64</div>
+            <h1>适用于 Windows 11 的免费 Fences 替代方案</h1>
+            <p class="lead">Desktop App Groups Plus 把散落在桌面上的图标变成整洁、可自定义的磁贴。将快捷方式拖到分组上，按自己的喜好设置样式，让桌面保持清爽 —— 基于 Windhawk 模组平台。</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://github.com/UseAbout/desktop-app-groups-plus/releases/download/v1.0.0/DesktopAppGroupsPlus-Setup-1.0.0.exe">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                下载 Windows 11 版
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/UseAbout/desktop-app-groups-plus">
+                <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                在 GitHub 查看
+              </a>
+            </div>
+            <div class="meta-line">
+              <span>v1.0.0</span><span class="sep">·</span>
+              <span>13.1 MB</span><span class="sep">·</span>
+              <span>免费开源</span><span class="sep">·</span>
+              <a href="https://github.com/UseAbout/desktop-app-groups-plus/releases/latest">所有版本</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="shot-frame">
+              <img src="../screenshots/zh-tiles.png" width="740" height="306" alt="Windows 11 桌面上的 Desktop App Groups Plus 磁贴：工具、系统、实用工具分组">
+            </div>
+            <p class="caption">Windows 11 桌面上的「工具」「系统」「实用工具」分组磁贴。</p>
+          </div>
+        </div>
+
+        <ul class="trust">
+          <li><span class="tick">✓</span><span>无遥测，不发起网络请求</span></li>
+          <li><span class="tick">✓</span><span>15 种界面语言 + 与 Windows 相同</span></li>
+          <li><span class="tick">✓</span><span>仅增加约 1–3 MB 内存，空闲时 CPU ≈0%</span></li>
+          <li><span class="tick">✓</span><span>MIT 许可 —— 永久免费</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>整理桌面图标所需的一切</h2>
+          <p class="sub">Desktop App Groups Plus 是 Markc719 的 Desktop App Groups（MIT 许可）的分支。原版功能全部保留，并新增丰富的磁贴自定义选项 —— 可针对单个分组或所有分组统一设置。</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="6.5" rx="1.5"/><rect x="13" y="4" width="8" height="6.5" rx="1.5"/><rect x="8" y="13" width="8" height="7" rx="1.5"/></svg></div>
+            <h3>磁贴形状与比例</h3>
+            <p>支持正方形、横向或纵向矩形，比例为 4:3、3:2、2:1 或 16:9。图标网格会自动调整，容纳更多应用。</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16M4 12h8"/></svg></div>
+            <h3>背景样式</h3>
+            <p>玻璃、纯色或仅描边；背景密度可选淡、正常或浓；圆角从小到大，直至完全圆形。</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h8"/><circle cx="18" cy="17" r="2"/></svg></div>
+            <h3>标签与应用计数</h3>
+            <p>显示或隐藏标签，提供三种字号和带省略号的单行模式。应用计数可显示为角落角标、显示在标签中，或关闭。</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.4L19 10l-5.1 1.6L12 17l-1.9-5.4L5 10l5.1-1.6z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div>
+            <h3>阴影与悬停高亮</h3>
+            <p>鼠标悬停在磁贴上时，显示柔和阴影、强调环以及 Windows 主题色的柔和光晕。</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></div>
+            <h3>拖拽吸附与对齐</h3>
+            <p>磁贴可吸附到桌面图标网格和屏幕边缘，通过参考线磁性对齐相邻磁贴，点击时置顶，并可锁定位置。</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></div>
+            <h3>双页设置，15 种语言</h3>
+            <p>清晰的「基本 / 高级」设置面板，支持一键重置。界面支持 15 种语言以及「与 Windows 相同」；Plus 新增设置已完整翻译为 RU、EN、DE、FR、ZH、KO、JA。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <h2>实际效果</h2>
+          <p class="sub">分组窗口、磁贴基本设置与高级微调 —— 以下为中文界面截图。</p>
+        </div>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="../screenshots/zh-popup.png" width="308" height="368" loading="lazy" alt="Desktop App Groups Plus 的分组弹出窗口与应用图标">
+            <figcaption>分组窗口</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../screenshots/zh-settings-basic.png" width="320" height="598" loading="lazy" alt="磁贴基本设置：视图、图标大小、形状、比例、样式、圆角与颜色">
+            <figcaption>基本设置</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../screenshots/zh-settings-advanced.png" width="320" height="1026" loading="lazy" alt="磁贴高级设置：网格、背景密度、标签、应用计数、阴影、高亮与吸附">
+            <figcaption>高级设置</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <h2>免费开源的 Fences 替代方案</h2>
+          <p class="sub">如果你想在 Windows 11 上像 Fences 一样免费地把桌面图标分组，Desktop App Groups Plus 正是为此而生 —— 并提供丰富的磁贴外观、拖拽吸附与多语言支持。</p>
+        </div>
+        <div class="table-wrap">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th scope="col"> </th>
+                <th scope="col" class="col-us">Desktop App Groups Plus</th>
+                <th scope="col">Stardock Fences</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>价格</td>
+                <td class="col-us"><span class="yes">免费</span> —— 无订阅、无试用限制</td>
+                <td>付费商业许可</td>
+              </tr>
+              <tr>
+                <td>源代码</td>
+                <td class="col-us"><span class="yes">开源（MIT）</span> —— 可自由分支与贡献</td>
+                <td>闭源</td>
+              </tr>
+              <tr>
+                <td>平台</td>
+                <td class="col-us">Windows 11 x64 + Windhawk（自动安装）</td>
+                <td>Windows</td>
+              </tr>
+              <tr>
+                <td>磁贴外观</td>
+                <td class="col-us"><span class="yes">形状、4:3–16:9 比例、玻璃 / 纯色 / 描边、多样圆角、标签、应用计数、悬停光晕</span></td>
+                <td>Fences 风格桌面分组</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote">Stardock Fences 是 Stardock Systems, Inc. 的商标。本项目独立开发，与 Stardock Systems 或 Markc719 无关。</p>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <h2>不到一分钟即可安装</h2>
+          <p class="sub">一个安装程序即可处理 Windhawk、模组和桌面菜单项。需要 Windows 11 x64 和管理员权限。</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">1</div>
+            <h3>下载安装程序</h3>
+            <p>获取 <code>DesktopAppGroupsPlus-Setup-1.0.0.exe</code>（13.1 MB）。安装向导支持英语和俄语。</p>
+          </article>
+          <article class="step">
+            <div class="step-num">2</div>
+            <h3>运行安装向导</h3>
+            <p>如果缺少官方 Windhawk 1.7.3，它会静默安装；然后安装并启用模组，并注册桌面菜单项。如果已安装原版 Desktop App Groups，其设置和分组会自动迁移。</p>
+          </article>
+          <article class="step">
+            <div class="step-num">3</div>
+            <h3>创建第一个分组</h3>
+            <p>右键单击桌面 → <strong>New → App Group</strong>（或 Shift+F10 → <strong>Create group</strong>），然后把快捷方式和文件拖到磁贴上。在俄语 Windows 上菜单名为 «Создать → Группа приложений» / «Создать группу».</p>
+          </article>
+        </div>
+
+        <div class="notice">
+          <h3>遇到 Windows SmartScreen 警告？这样做</h3>
+          <p>安装程序和模组<strong>没有数字签名</strong>（目前没有代码签名证书），因此 Microsoft Defender SmartScreen 首次启动时可能显示「Windows 已保护你的电脑」。请单击 <strong>更多信息 → 仍要运行</strong>。</p>
+          <p>某些杀毒软件也可能对 Windhawk 本身报警：与所有 Windhawk 模组一样，本模组会加载到 <code>explorer.exe</code> 中并拦截部分函数。这是 Windhawk 的正常行为，不是病毒。模组<strong>不含遥测，也不会访问网络</strong>；完整源代码位于 GitHub 仓库，安装程序由 <code>installer/</code> 中的脚本构建。</p>
+          <details>
+            <summary>校验下载文件（SHA-256）</summary>
+            <p class="sha">DesktopAppGroupsPlus-Setup-1.0.0.exe — 13,753,505 字节<br>SHA-256: dd5aa6c1f1c367db5c60af5378bd178dcc037e75f5aac0357ec956f987fc5ede</p>
+            <p style="margin-top:10px;"><a href="https://github.com/UseAbout/desktop-app-groups-plus/releases/tag/v1.0.0">打开版本发布页 →</a></p>
+          </details>
+        </div>
+
+        <div class="cta-panel">
+          <div>
+            <h3>准备整理你的桌面了吗？</h3>
+            <p>免费、开源，在 Windows 11 上不到一分钟即可安装。</p>
+          </div>
+          <div class="cta-row" style="margin:0;">
+            <a class="btn btn-primary" href="https://github.com/UseAbout/desktop-app-groups-plus/releases/download/v1.0.0/DesktopAppGroupsPlus-Setup-1.0.0.exe">下载 Windows 11 版</a>
+            <a class="btn btn-secondary" href="https://github.com/UseAbout/desktop-app-groups-plus">在 GitHub 点个 Star</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>常见问题</h2>
+        </div>
+        <details class="faq">
+          <summary>Desktop App Groups Plus 是免费的 Fences 替代方案吗？</summary>
+          <p>是的。Desktop App Groups Plus 是适用于 Windows 11 的免费开源 Stardock Fences 替代方案。模组把桌面快捷方式和文件整理成分组，以可自定义的磁贴显示在桌面上。</p>
+        </details>
+        <details class="faq">
+          <summary>我需要单独安装 Windhawk 吗？</summary>
+          <p>不需要。安装程序会检查是否已安装 Windhawk；如果没有，会静默安装随附的官方 Windhawk 1.7.3，然后安装并启用模组。已有的 Windhawk 模组不受影响。</p>
+        </details>
+        <details class="faq">
+          <summary>为什么 Windows SmartScreen 会提示未知发布者？</summary>
+          <p>安装程序和模组没有数字签名，因此 Microsoft Defender SmartScreen 首次启动时可能显示「Windows 已保护你的电脑」。请单击<strong>更多信息</strong>，然后选择<strong>仍要运行</strong>。源代码公开，模组不收集遥测，也不访问网络。</p>
+        </details>
+        <details class="faq">
+          <summary>如何在 Windows 11 中把桌面图标分组？</summary>
+          <p>安装后，右键单击桌面，选择<strong>新建</strong>（New），再选择<strong>应用组</strong>（App Group）；也可以按 Shift+F10 后选择<strong>创建组</strong>（Create group）。然后把快捷方式和文件拖到新的分组磁贴上。也可以像原版那样把一个图标拖到另一个图标上。</p>
+        </details>
+        <details class="faq">
+          <summary>它会占用多少内存和处理器？</summary>
+          <p>平均而言，模组只给 <code>explorer.exe</code> 增加约 1–3 MB 内存，空闲时 CPU 占用约 0%，并且没有后台进程。不计 Windhawk，磁盘占用约 5.3 MB，也不会发起网络请求。</p>
+        </details>
+        <details class="faq">
+          <summary>如何卸载 Desktop App Groups Plus？</summary>
+          <p>打开<strong>设置 → 应用 → 已安装的应用</strong>，选择 <strong>Desktop App Groups Plus</strong>，然后单击<strong>卸载</strong>。模组、桌面菜单项和辅助程序会被移除。分组文件夹会保留在 <code>%LOCALAPPDATA%\DesktopAppGroups\Groups</code>，你可以从中取回快捷方式或手动删除。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>© 2026 UseAbout · Desktop App Groups Plus</div>
+        <nav class="footer-links" aria-label="页脚链接">
+          <a href="https://github.com/UseAbout/desktop-app-groups-plus">GitHub</a>
+          <a href="https://github.com/UseAbout/desktop-app-groups-plus/releases/latest">版本发布</a>
+          <a href="https://github.com/UseAbout/desktop-app-groups-plus#readme">README</a>
+          <a href="https://github.com/UseAbout/desktop-app-groups-plus/blob/main/LICENSE">MIT 许可证</a>
+          <a href="https://github.com/UseAbout/desktop-app-groups-plus/issues">问题反馈</a>
+        </nav>
+      </div>
+      <p class="footer-langs">站点语言： <a href="../" hreflang="en" lang="en">English</a> · <a href="../ru/" hreflang="ru" lang="ru">Русский</a> · <a href="../de/" hreflang="de" lang="de">Deutsch</a> · <a href="../fr/" hreflang="fr" lang="fr">Français</a> · <a href="./" hreflang="zh" lang="zh" aria-current="true">中文</a> · <a href="../ko/" hreflang="ko" lang="ko">한국어</a> · <a href="../ja/" hreflang="ja" lang="ja">日本語</a></p>
+      <p class="disclaimer">Desktop App Groups Plus 是 Markc719 的 <a href="https://github.com/Markc719/desktop-app-groups">Desktop App Groups</a> 的独立开源分支（MIT 许可证）。与 Markc719、Ramen Software（Windhawk）、GitHub 或 Stardock Systems, Inc. 无关。Stardock Fences 是 Stardock Systems, Inc. 的商标。代码以 MIT 许可证发布。</p>
+    </div>
+  </footer>
+  <script>document.addEventListener('click',function(e){document.querySelectorAll('details.lang-menu[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});</script>
+</body>
+</html>

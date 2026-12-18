@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desktop App Groups Plus — Windows 11용 무료 Fences 대체 프로그램 (오픈 소스)</title>
+  <meta name="description" content="Windows 11용 무료 오픈 소스 Fences 대체 프로그램: 바탕 화면 아이콘을 사용자 지정 가능한 타일로 바꿔 보세요. Windhawk 모드, 15개 언어, MIT 라이선스, 텔레메트리 없음.">
+  <meta name="keywords" content="Fences 대체, 무료 Fences 대체, Fences alternative, Windows 11 바탕 화면 정리, 바탕 화면 아이콘 그룹, 아이콘 정리, 바탕 화면 타일, Windhawk 모드, Windows 11 커스터마이징, Desktop App Groups Plus">
+  <meta name="author" content="UseAbout">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="canonical" href="https://useabout.github.io/desktop-app-groups-plus/ko/">
+  <link rel="alternate" hreflang="en" href="https://useabout.github.io/desktop-app-groups-plus/">
+  <link rel="alternate" hreflang="ru" href="https://useabout.github.io/desktop-app-groups-plus/ru/">
+  <link rel="alternate" hreflang="de" href="https://useabout.github.io/desktop-app-groups-plus/de/">
+  <link rel="alternate" hreflang="fr" href="https://useabout.github.io/desktop-app-groups-plus/fr/">
+  <link rel="alternate" hreflang="zh" href="https://useabout.github.io/desktop-app-groups-plus/zh/">
+  <link rel="alternate" hreflang="ko" href="https://useabout.github.io/desktop-app-groups-plus/ko/">
+  <link rel="alternate" hreflang="ja" href="https://useabout.github.io/desktop-app-groups-plus/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://useabout.github.io/desktop-app-groups-plus/">
+  <link rel="icon" type="image/png" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Desktop App Groups Plus">
+  <meta property="og:title" content="Desktop App Groups Plus — Windows 11용 무료 Fences 대체 프로그램">
+  <meta property="og:description" content="어지러운 바탕 화면 아이콘을 깔끔하고 사용자 지정 가능한 타일로. 무료, 오픈 소스, 15개 언어, MIT 라이선스, 텔레메트리 없음.">
+  <meta property="og:url" content="https://useabout.github.io/desktop-app-groups-plus/ko/">
+  <meta property="og:image" content="https://useabout.github.io/desktop-app-groups-plus/og-ko.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Desktop App Groups Plus — Windows 11용 무료 Fences 대체 프로그램">
+  <meta name="twitter:description" content="어지러운 바탕 화면 아이콘을 깔끔하고 사용자 지정 가능한 타일로. 무료, 오픈 소스, 15개 언어, MIT 라이선스, 텔레메트리 없음.">
+  <meta name="twitter:image" content="https://useabout.github.io/desktop-app-groups-plus/og-ko.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Desktop App Groups Plus",
+      "operatingSystem": "Windows 11 x64",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "1.0.0",
+      "description": "Windows 11용 무료 오픈 소스 Fences 대체 프로그램: 바탕 화면 아이콘을 사용자 지정 가능한 타일로 바꿔 줍니다. 타일 모양, 배경 스타일, 레이블, 앱 카운터, 드래그 맞추기, 15개 인터페이스 언어를 갖춘 Windhawk 모드(Desktop App Groups 포크)입니다.",
+      "url": "https://useabout.github.io/desktop-app-groups-plus/ko/",
+      "downloadUrl": "https://github.com/UseAbout/desktop-app-groups-plus/releases/latest",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "UseAbout"
+      },
+      "screenshot": [
+        "https://useabout.github.io/desktop-app-groups-plus/screenshots/ko-tiles.png",
+        "https://useabout.github.io/desktop-app-groups-plus/screenshots/ko-popup.png",
+        "https://useabout.github.io/desktop-app-groups-plus/screenshots/ko-settings-basic.png",
+        "https://useabout.github.io/desktop-app-groups-plus/screenshots/ko-settings-advanced.png"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Desktop App Groups Plus는 무료 Fences 대체 프로그램인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. Desktop App Groups Plus는 Windows 11용 무료 오픈 소스 Stardock Fences 대체 프로그램입니다. 바탕 화면 바로 가기와 파일을 그룹으로 묶어 사용자 지정 가능한 타일로 표시합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Windhawk를 따로 설치해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 설치 관리자가 Windhawk 설치 여부를 확인하고 없으면 함께 제공되는 공식 Windhawk 1.7.3 설치 프로그램을 자동으로 설치한 뒤 모드를 설치·활성화합니다. 기존 Windhawk 모드는 계속 작동합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Windows SmartScreen이 알 수 없는 게시자라고 경고하는 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "설치 관리자와 모드에 디지털 서명이 없기 때문입니다. Microsoft Defender SmartScreen이 첫 실행 시 ‘Windows가 PC를 보호했습니다’를 표시할 수 있습니다. 추가 정보를 클릭한 다음 실행을 선택하세요. 소스 코드는 공개되어 있으며 모드는 텔레메트리를 수집하거나 네트워크 요청을 하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Windows 11에서 바탕 화면 아이콘을 어떻게 그룹화하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "설치 후 바탕 화면을 마우스 오른쪽 버튼으로 클릭하고 새로 만들기(New) → 앱 그룹(App Group)을 선택하세요(또는 Shift+F10 → 그룹 만들기). 바로 가기와 파일을 새 그룹 타일로 끌어다 놓으면 됩니다. 원본 모드처럼 아이콘을 다른 아이콘 위로 끌어다 놓아도 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "메모리와 CPU를 얼마나 사용하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "평균적으로 모드는 explorer.exe에 약 1–3 MB의 메모리만 추가하며 유휴 시 CPU 사용량은 약 0%이고 백그라운드 프로세스가 없습니다. Windhawk를 제외한 디스크 사용량은 약 5.3 MB이며 네트워크 요청도 하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Desktop App Groups Plus는 어떻게 제거하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "설정 → 앱 → 설치된 앱을 열고 Desktop App Groups Plus를 선택한 뒤 제거를 클릭하세요. 모드, 바탕 화면 메뉴 항목, 도우미가 제거됩니다. 그룹 폴더는 %LOCALAPPDATA%\\DesktopAppGroups\\Groups에 유지되므로 바로 가기를 복구하거나 직접 삭제할 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img src="../icon.png" alt="Desktop App Groups Plus 아이콘" width="32" height="32">
+        <span>Desktop App Groups Plus</span>
+      </a>
+      <nav class="nav" aria-label="기본 탐색">
+        <a href="#features">기능</a>
+        <a href="#screenshots">스크린샷</a>
+        <a href="#compare">Fences 대체</a>
+        <a href="#install">설치</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+      <div class="header-right">
+      <details class="lang-menu">
+        <summary aria-label="언어">🌐 KO</summary>
+        <nav class="lang-list" aria-label="언어">
+        <a href="../" hreflang="en" lang="en">English <span class="code">EN</span></a>
+        <a href="../ru/" hreflang="ru" lang="ru">Русский <span class="code">RU</span></a>
+        <a href="../de/" hreflang="de" lang="de">Deutsch <span class="code">DE</span></a>
+        <a href="../fr/" hreflang="fr" lang="fr">Français <span class="code">FR</span></a>
+        <a href="../zh/" hreflang="zh" lang="zh">中文 <span class="code">ZH</span></a>
+        <a href="./" hreflang="ko" lang="ko" aria-current="true">한국어 <span class="code">KO</span></a>
+        <a href="../ja/" hreflang="ja" lang="ja">日本語 <span class="code">JA</span></a>
+        </nav>
+      </details>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker">오픈 소스 · MIT · Windows 11 x64</div>
+            <h1>Windows 11용 무료 Fences 대체 프로그램</h1>
+            <p class="lead">Desktop App Groups Plus는 바탕 화면에 흩어진 아이콘을 깔끔하고 사용자 지정 가능한 타일로 바꿔 줍니다. 바로 가기를 그룹으로 끌어다 놓고 원하는 대로 꾸며 보세요. Windhawk 모드 플랫폼을 기반으로 합니다.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://github.com/UseAbout/desktop-app-groups-plus/releases/download/v1.0.0/DesktopAppGroupsPlus-Setup-1.0.0.exe">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Windows 11용 다운로드
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/UseAbout/desktop-app-groups-plus">
+                <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                GitHub에서 보기
+              </a>
+            </div>
+            <div class="meta-line">
+              <span>v1.0.0</span><span class="sep">·</span>
+              <span>13.1 MB</span><span class="sep">·</span>
+              <span>무료 · 오픈 소스</span><span class="sep">·</span>
+              <a href="https://github.com/UseAbout/desktop-app-groups-plus/releases/latest">모든 릴리스</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="shot-frame">
+              <img src="../screenshots/ko-tiles.png" width="740" height="306" alt="Windows 11 바탕 화면의 Desktop App Groups Plus 타일: 도구, 시스템, 유틸리티 그룹">
+            </div>
+            <p class="caption">Windows 11 바탕 화면에 표시된 「도구」, 「시스템」, 「유틸리티」 그룹 타일.</p>
+          </div>
+        </div>
+
+        <ul class="trust">
+          <li><span class="tick">✓</span><span>텔레메트리 없음, 네트워크 요청 없음</span></li>
+          <li><span class="tick">✓</span><span>15개 인터페이스 언어 + Windows와 같게</span></li>
+          <li><span class="tick">✓</span><span>메모리 약 1–3 MB 추가, 유휴 시 CPU ≈0%</span></li>
+          <li><span class="tick">✓</span><span>MIT 라이선스 — 영구 무료</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>바탕 화면 아이콘을 정리하는 데 필요한 모든 것</h2>
+          <p class="sub">Desktop App Groups Plus는 Markc719의 Desktop App Groups(MIT)을 포크한 모드입니다. 원본의 모든 기능을 유지하면서 그룹별 또는 전체 그룹에 적용되는 세부 타일 설정을 추가했습니다.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="6.5" rx="1.5"/><rect x="13" y="4" width="8" height="6.5" rx="1.5"/><rect x="8" y="13" width="8" height="7" rx="1.5"/></svg></div>
+            <h3>타일 모양 및 비율</h3>
+            <p>정사각형, 가로형 또는 세로형 타일과 4:3, 3:2, 2:1, 16:9 비율. 아이콘 격자가 자동으로 조정되어 더 많은 앱을 담을 수 있습니다.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16M4 12h8"/></svg></div>
+            <h3>배경 스타일</h3>
+            <p>유리, 단색 또는 테두리만; 밝기·농도는 옅게, 보통, 진하게; 모서리는 작게부터 완전히 둥글게까지.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h8"/><circle cx="18" cy="17" r="2"/></svg></div>
+            <h3>레이블 및 앱 카운터</h3>
+            <p>레이블을 표시하거나 숨기고, 세 가지 크기와 말줄임표가 있는 한 줄 모드를 선택하세요. 앱 카운터는 모서리 배지, 레이블 안의 숫자, 또는 끔으로 설정할 수 있습니다.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.4L19 10l-5.1 1.6L12 17l-1.9-5.4L5 10l5.1-1.6z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div>
+            <h3>그림자 및 마우스 오버 강조</h3>
+            <p>마우스를 타일 위에 올리면 부드러운 그림자, 액센트 링, Windows 강조 색상의 은은한 빛이 표시됩니다.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></div>
+            <h3>드래그 맞추기 및 정렬</h3>
+            <p>타일을 바탕 화면 아이콘 격자와 화면 가장자리에 맞추고, 안내선과 함께 인접 타일에 자석처럼 정렬하며, 클릭 시 맨 앞으로 가져오고 위치를 고정할 수 있습니다.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></div>
+            <h3>두 페이지 설정, 15개 언어</h3>
+            <p>깔끔한 기본 / 고급 설정 패널과 한 번 클릭 재설정. 인터페이스는 15개 언어와 ‘Windows와 같게’를 지원하며, 새 Plus 설정은 RU, EN, DE, FR, ZH, KO, JA로 완전히 번역되었습니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <h2>실제 화면</h2>
+          <p class="sub">그룹 팝업, 타일 기본 설정, 세부 설정 — 한국어 인터페이스 스크린샷입니다.</p>
+        </div>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="../screenshots/ko-popup.png" width="308" height="368" loading="lazy" alt="Desktop App Groups Plus의 앱 아이콘이 표시된 그룹 팝업 창">
+            <figcaption>그룹 팝업</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../screenshots/ko-settings-basic.png" width="320" height="598" loading="lazy" alt="타일 기본 설정: 보기, 아이콘 크기, 모양, 비율, 스타일, 모서리 및 색상">
+            <figcaption>기본 설정</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../screenshots/ko-settings-advanced.png" width="372" height="1026" loading="lazy" alt="타일 고급 설정: 격자, 배경 농도, 레이블, 앱 카운터, 그림자, 강조 및 맞추기">
+            <figcaption>고급 설정</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <h2>무료 오픈 소스 Fences 대체 프로그램</h2>
+          <p class="sub">Windows 11에서 Fences처럼 바탕 화면 아이콘을 무료로 그룹화하고 싶다면 Desktop App Groups Plus가 바로 그 해답입니다. 세부 타일 스타일, 드래그 맞추기, 다국어 지원까지 더했습니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th scope="col"> </th>
+                <th scope="col" class="col-us">Desktop App Groups Plus</th>
+                <th scope="col">Stardock Fences</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>가격</td>
+                <td class="col-us"><span class="yes">무료</span> — 구독이나 체험 제한 없음</td>
+                <td>유료 상업용 라이선스</td>
+              </tr>
+              <tr>
+                <td>소스 코드</td>
+                <td class="col-us"><span class="yes">오픈 소스 (MIT)</span> — 포크 및 기여 가능</td>
+                <td>비공개 소스</td>
+              </tr>
+              <tr>
+                <td>플랫폼</td>
+                <td class="col-us">Windows 11 x64 + Windhawk(자동 설치)</td>
+                <td>Windows</td>
+              </tr>
+              <tr>
+                <td>타일 스타일</td>
+                <td class="col-us"><span class="yes">모양, 4:3–16:9 비율, 유리 / 단색 / 테두리, 모서리 프리셋, 레이블, 앱 카운터, 호버 빛</span></td>
+                <td>Fences 스타일 바탕 화면 그룹</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote">Stardock Fences는 Stardock Systems, Inc.의 상표입니다. 이 프로젝트는 독립적이며 Stardock Systems 또는 Markc719와 관련이 없습니다.</p>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <h2>1분 이내 설치</h2>
+          <p class="sub">설치 관리자 하나가 Windhawk, 모드, 바탕 화면 메뉴 항목을 모두 처리합니다. Windows 11 x64와 관리자 권한이 필요합니다.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">1</div>
+            <h3>설치 관리자 다운로드</h3>
+            <p><code>DesktopAppGroupsPlus-Setup-1.0.0.exe</code>(13.1 MB)를 다운로드하세요. 설치 마법사는 영어와 러시아어를 지원합니다.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">2</div>
+            <h3>마법사 실행</h3>
+            <p>Windhawk 1.7.3이 없으면 공식 설치 프로그램을 자동으로 설치하고, 모드를 설치·활성화하며 바탕 화면 메뉴 항목을 등록합니다. 원본 Desktop App Groups가 설치되어 있으면 설정과 그룹이 자동으로 이전됩니다.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">3</div>
+            <h3>첫 그룹 만들기</h3>
+            <p>바탕 화면을 마우스 오른쪽 버튼으로 클릭 → <strong>New → App Group</strong>(또는 Shift+F10 → <strong>Create group</strong>)을 선택한 다음 바로 가기와 파일을 타일로 끌어다 놓으세요. 러시아어 Windows에서는 메뉴 이름이 «Создать → Группа приложений» / «Создать группу»입니다.</p>
+          </article>
+        </div>
+
+        <div class="notice">
+          <h3>Windows SmartScreen 경고가 뜬다면?</h3>
+          <p>설치 관리자와 모드에는 <strong>디지털 서명이 없습니다</strong>(아직 코드 서명 인증서가 없음). 따라서 Microsoft Defender SmartScreen이 첫 실행 시 ‘Windows가 PC를 보호했습니다’를 표시할 수 있습니다. <strong>추가 정보 → 실행</strong>을 클릭하세요.</p>
+          <p>일부 백신이 Windhawk 자체를 경고할 수도 있습니다. 모든 Windhawk 모드처럼 이 모드도 <code>explorer.exe</code>에 로드되어 일부 함수를 후킹합니다. 이는 Windhawk의 정상적인 동작이며 악성코드가 아닙니다. 모드에는 <strong>텔레메트리가 없고 네트워크 요청도 하지 않습니다</strong>. 전체 소스 코드는 GitHub 저장소에 있으며 설치 관리자는 <code>installer/</code>의 스크립트로 빌드됩니다.</p>
+          <details>
+            <summary>다운로드 확인 (SHA-256)</summary>
+            <p class="sha">DesktopAppGroupsPlus-Setup-1.0.0.exe — 13,753,505바이트<br>SHA-256: dd5aa6c1f1c367db5c60af5378bd178dcc037e75f5aac0357ec956f987fc5ede</p>
+            <p style="margin-top:10px;"><a href="https://github.com/UseAbout/desktop-app-groups-plus/releases/tag/v1.0.0">릴리스 페이지 열기 →</a></p>
+          </details>
+        </div>
+
+        <div class="cta-panel">
+          <div>
+            <h3>바탕 화면을 정리할 준비 되셨나요?</h3>
+            <p>무료 오픈 소스이며 Windows 11에서 1분 이내에 설치됩니다.</p>
+          </div>
+          <div class="cta-row" style="margin:0;">
+            <a class="btn btn-primary" href="https://github.com/UseAbout/desktop-app-groups-plus/releases/download/v1.0.0/DesktopAppGroupsPlus-Setup-1.0.0.exe">Windows 11용 다운로드</a>
+            <a class="btn btn-secondary" href="https://github.com/UseAbout/desktop-app-groups-plus">GitHub에서 별 주기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>자주 묻는 질문</h2>
+        </div>
+        <details class="faq">
+          <summary>Desktop App Groups Plus는 무료 Fences 대체 프로그램인가요?</summary>
+          <p>네. Desktop App Groups Plus는 Windows 11용 무료 오픈 소스 Stardock Fences 대체 프로그램입니다. 바탕 화면 바로 가기와 파일을 그룹으로 묶어 사용자 지정 가능한 타일로 표시합니다.</p>
+        </details>
+        <details class="faq">
+          <summary>Windhawk를 따로 설치해야 하나요?</summary>
+          <p>아니요. 설치 관리자가 Windhawk 설치 여부를 확인하고 없으면 함께 제공되는 공식 Windhawk 1.7.3 설치 프로그램을 자동으로 설치한 뒤 모드를 설치·활성화합니다. 기존 Windhawk 모드는 계속 작동합니다.</p>
+        </details>
+        <details class="faq">
+          <summary>Windows SmartScreen이 알 수 없는 게시자라고 경고하는 이유는 무엇인가요?</summary>
+          <p>설치 관리자와 모드에 디지털 서명이 없기 때문입니다. Microsoft Defender SmartScreen이 첫 실행 시 ‘Windows가 PC를 보호했습니다’를 표시할 수 있습니다. <strong>추가 정보</strong>를 클릭한 다음 <strong>실행</strong>을 선택하세요. 소스 코드는 공개되어 있으며 모드는 텔레메트리를 수집하거나 네트워크 요청을 하지 않습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>Windows 11에서 바탕 화면 아이콘을 어떻게 그룹화하나요?</summary>
+          <p>설치 후 바탕 화면을 마우스 오른쪽 버튼으로 클릭하고 <strong>새로 만들기</strong>(New) → <strong>앱 그룹</strong>(App Group)을 선택하세요(또는 Shift+F10 → <strong>그룹 만들기</strong>). 바로 가기와 파일을 새 그룹 타일로 끌어다 놓으면 됩니다. 원본 모드처럼 아이콘을 다른 아이콘 위로 끌어다 놓아도 됩니다.</p>
+        </details>
+        <details class="faq">
+          <summary>메모리와 CPU를 얼마나 사용하나요?</summary>
+          <p>평균적으로 모드는 <code>explorer.exe</code>에 약 1–3 MB의 메모리만 추가하며 유휴 시 CPU 사용량은 약 0%이고 백그라운드 프로세스가 없습니다. Windhawk를 제외한 디스크 사용량은 약 5.3 MB이며 네트워크 요청도 하지 않습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>Desktop App Groups Plus는 어떻게 제거하나요?</summary>
+          <p><strong>설정 → 앱 → 설치된 앱</strong>을 열고 <strong>Desktop App Groups Plus</strong>를 선택한 뒤 <strong>제거</strong>를 클릭하세요. 모드, 바탕 화면 메뉴 항목, 도우미가 제거됩니다. 그룹 폴더는 <code>%LOCALAPPDATA%\DesktopAppGroups\Groups</code>에 유지되므로 바로 가기를 복구하거나 직접 삭제할 수 있습니다.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>© 2026 UseAbout · Desktop App Groups Plus</div>
+        <nav class="footer-links" aria-label="바닥글 링크">
+          <a href="https://github.com/UseAbout/desktop-app-groups-plus">GitHub</a>
+          <a href="https://github.com/UseAbout/desktop-app-groups-plus/releases/latest">릴리스</a>
+          <a href="https://github.com/UseAbout/desktop-app-groups-plus#readme">README</a>
+          <a href="https://github.com/UseAbout/desktop-app-groups-plus/blob/main/LICENSE">MIT 라이선스</a>
+          <a href="https://github.com/UseAbout/desktop-app-groups-plus/issues">이슈</a>
+        </nav>
+      </div>
+      <p class="footer-langs">사이트 언어: <a href="../" hreflang="en" lang="en">English</a> · <a href="../ru/" hreflang="ru" lang="ru">Русский</a> · <a href="../de/" hreflang="de" lang="de">Deutsch</a> · <a href="../fr/" hreflang="fr" lang="fr">Français</a> · <a href="../zh/" hreflang="zh" lang="zh">中文</a> · <a href="./" hreflang="ko" lang="ko" aria-current="true">한국어</a> · <a href="../ja/" hreflang="ja" lang="ja">日本語</a></p>
+      <p class="disclaimer">Desktop App Groups Plus는 Markc719의 <a href="https://github.com/Markc719/desktop-app-groups">Desktop App Groups</a>를 기반으로 한 독립 오픈 소스 포크(MIT 라이선스)입니다. Markc719, Ramen Software(Windhawk), GitHub 또는 Stardock Systems, Inc.와 제휴 관계가 없습니다. Stardock Fences는 Stardock Systems, Inc.의 상표입니다. 코드는 MIT 라이선스로 제공됩니다.</p>
+    </div>
+  </footer>
+  <script>document.addEventListener('click',function(e){document.querySelectorAll('details.lang-menu[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});</script>
+</body>
+</html>

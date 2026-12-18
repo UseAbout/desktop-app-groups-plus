@@ -12,6 +12,11 @@
   <link rel="canonical" href="https://useabout.github.io/desktop-app-groups-plus/">
   <link rel="alternate" hreflang="en" href="https://useabout.github.io/desktop-app-groups-plus/">
   <link rel="alternate" hreflang="ru" href="https://useabout.github.io/desktop-app-groups-plus/ru/">
+  <link rel="alternate" hreflang="de" href="https://useabout.github.io/desktop-app-groups-plus/de/">
+  <link rel="alternate" hreflang="fr" href="https://useabout.github.io/desktop-app-groups-plus/fr/">
+  <link rel="alternate" hreflang="zh" href="https://useabout.github.io/desktop-app-groups-plus/zh/">
+  <link rel="alternate" hreflang="ko" href="https://useabout.github.io/desktop-app-groups-plus/ko/">
+  <link rel="alternate" hreflang="ja" href="https://useabout.github.io/desktop-app-groups-plus/ja/">
   <link rel="alternate" hreflang="x-default" href="https://useabout.github.io/desktop-app-groups-plus/">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="stylesheet" href="style.css">
@@ -109,7 +114,18 @@
         <a href="#faq">FAQ</a>
       </nav>
       <div class="header-right">
-        <a class="lang-switch" href="ru/" hreflang="ru" lang="ru" title="Русская версия">RU</a>
+      <details class="lang-menu">
+        <summary aria-label="Language">🌐 EN</summary>
+        <nav class="lang-list" aria-label="Language">
+        <a href="./" hreflang="en" lang="en" aria-current="true">English <span class="code">EN</span></a>
+        <a href="ru/" hreflang="ru" lang="ru">Русский <span class="code">RU</span></a>
+        <a href="de/" hreflang="de" lang="de">Deutsch <span class="code">DE</span></a>
+        <a href="fr/" hreflang="fr" lang="fr">Français <span class="code">FR</span></a>
+        <a href="zh/" hreflang="zh" lang="zh">中文 <span class="code">ZH</span></a>
+        <a href="ko/" hreflang="ko" lang="ko">한국어 <span class="code">KO</span></a>
+        <a href="ja/" hreflang="ja" lang="ja">日本語 <span class="code">JA</span></a>
+        </nav>
+      </details>
       </div>
     </div>
   </header>
@@ -358,9 +374,10 @@
           <a href="ru/" hreflang="ru" lang="ru">Русский</a>
         </nav>
       </div>
-      <p class="footer-langs">README translations: <a href="https://github.com/UseAbout/desktop-app-groups-plus#deutsch">Deutsch</a> · <a href="https://github.com/UseAbout/desktop-app-groups-plus#français">Français</a> · <a href="https://github.com/UseAbout/desktop-app-groups-plus#中文">中文</a> · <a href="https://github.com/UseAbout/desktop-app-groups-plus#한국어">한국어</a> · <a href="https://github.com/UseAbout/desktop-app-groups-plus#日本語">日本語</a> · <a href="https://github.com/UseAbout/desktop-app-groups-plus#русский">Русский</a></p>
+      <p class="footer-langs">Site languages: <a href="./" hreflang="en" lang="en" aria-current="true">English</a> · <a href="ru/" hreflang="ru" lang="ru">Русский</a> · <a href="de/" hreflang="de" lang="de">Deutsch</a> · <a href="fr/" hreflang="fr" lang="fr">Français</a> · <a href="zh/" hreflang="zh" lang="zh">中文</a> · <a href="ko/" hreflang="ko" lang="ko">한국어</a> · <a href="ja/" hreflang="ja" lang="ja">日本語</a></p>
       <p class="disclaimer">Desktop App Groups Plus is an independent open-source fork of <a href="https://github.com/Markc719/desktop-app-groups">Desktop App Groups</a> by Markc719 (MIT License). Not affiliated with Markc719, Ramen Software (Windhawk), GitHub or Stardock Systems, Inc. Stardock Fences is a trademark of Stardock Systems, Inc. Code is available under the MIT License.</p>
     </div>
   </footer>
+  <script>document.addEventListener('click',function(e){document.querySelectorAll('details.lang-menu[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});</script>
 </body>
 </html>

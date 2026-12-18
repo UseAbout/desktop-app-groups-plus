@@ -1,0 +1,6 @@
+# Local build helpers and artifacts
+/build/
+/installer/vendor/windhawk_setup.exe
+/installer/vendor/*.exe
+*.log
+*.tmp

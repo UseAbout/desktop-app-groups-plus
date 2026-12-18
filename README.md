@@ -29,6 +29,8 @@
 
 Мод поддерживает 16 языков, включая **русский** и **английский**. Язык выбирается в настройках мода Windhawk: **Desktop App Groups Plus → Язык** (`Same as Windows` / `English` / `Русский` / …). По умолчанию стоит `Same as Windows` — интерфейс следует языку Windows. Названия групп и ярлыков показываются как есть и не переводятся. Скриншоты ниже — на русском; примеры на английском есть в [английском разделе](#english).
 
+Подписи пунктов меню в проводнике тоже выбираются по языку интерфейса Windows: на русской Windows это **«Создать → Группа приложений»** и **«Создать группу»**, на остальных — **New → App Group** и **Create group**.
+
 ### Скриншоты
 
 | Основные настройки | Дополнительные настройки |
@@ -44,7 +46,7 @@
 3. Что делает установщик:
    - проверяет наличие **Windhawk**; если его нет, тихо устанавливает приложенный официальный установщик Windhawk 1.7.3 (может занять несколько минут и требует интернет на первом запуске Windhawk);
    - устанавливает и включает мод **Desktop App Groups Plus** (локальный мод Windhawk `local@desktop-app-groups-plus`);
-   - регистрирует пункт **«Создать → Группа приложений»** в современном меню рабочего стола и **«Создать группу»** в классическом контекстном меню рабочего стола;
+   - регистрирует пункт **«Создать → Группа приложений»** в современном меню рабочего стола и **«Создать группу»** в классическом контекстном меню. Подписи выбираются по языку интерфейса Windows: на русской Windows — по-русски, на остальных — **New → App Group** и **Create group**;
    - если ранее был установлен оригинальный **Desktop App Groups**, переносит его настройки и данные групп в Plus и удаляет старую версию, чтобы плитки не дублировались.
 4. После установки ваши группы появятся на рабочем столе как плитки. Если групп ещё нет: правый клик по рабочему столу → **Создать → Группа приложений** (или Shift+F10 → «Создать группу»).
 
@@ -141,6 +143,8 @@ The mod turns desktop shortcuts and files into **groups** that behave like Start
 
 The mod ships with 16 languages, including **English** and **Russian**. Pick the language in the Windhawk mod settings: **Desktop App Groups Plus → Language** (`Same as Windows` / `English` / `Русский` / …). By default it is `Same as Windows`, so the UI follows the Windows display language. Group names and shortcut names are shown as-is and are not translated. Screenshots below are in English; Russian examples are in the Russian section above.
 
+Explorer menu captions also follow the Windows display language: on non-Russian Windows they are **New → App Group** and **Create group**; on Russian Windows they are **«Создать → Группа приложений»** and **«Создать группу»**.
+
 ### Screenshots
 
 | Basic settings | Advanced settings |
@@ -156,9 +160,9 @@ The mod ships with 16 languages, including **English** and **Russian**. Pick the
 3. What the installer does:
    - checks for **Windhawk**; if it is missing, silently installs the bundled official Windhawk 1.7.3 setup (this may take a few minutes and needs internet on the first Windhawk run);
    - installs and enables the **Desktop App Groups Plus** mod (local Windhawk mod `local@desktop-app-groups-plus`);
-   - registers **"New → App Group"** (localized as «Группа приложений» in the registry) and the classic desktop menu entry «Создать группу»;
+   - registers **New → App Group** in the modern desktop menu and **Create group** in the classic desktop context menu. Captions follow the Windows display language: English on non-Russian Windows, Russian («Группа приложений» / «Создать группу») on Russian Windows;
    - if the original **Desktop App Groups** was installed before, migrates its settings and group data to Plus and removes the old version so tiles are not duplicated.
-4. After installation your groups appear on the desktop as tiles. To create a new one: right-click the desktop → **New → App Group** (or Shift+F10 → «Создать группу»; the menu item captions are Russian in this preview).
+4. After installation your groups appear on the desktop as tiles. To create a new one: right-click the desktop → **New → App Group** (or Shift+F10 → **Create group**).
 
 **Requirements:** Windows 11 x64, administrator rights. Windhawk is installed automatically if missing; existing Windhawk mods keep working.
 

@@ -62,6 +62,10 @@ russian.ErrModInstall=Не удалось установить мод через
 english.ErrModInstall=Failed to install the mod via Windhawk CLI.%nError code:
 russian.ErrModEnable=Мод установлен, но не включился.%nКод ошибки:
 english.ErrModEnable=The mod was installed but could not be enabled.%nError code:
+russian.ShellAppGroup=Группа приложений
+english.ShellAppGroup=App Group
+russian.ShellCreateGroup=Создать группу
+english.ShellCreateGroup=Create group
 
 [Files]
 Source: "..\build\staging\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
@@ -73,15 +77,17 @@ Source: "vendor\windhawk_setup.exe"; DestDir: "{tmp}"; DestName: "windhawk_setup
 Root: HKLM; Subkey: "SOFTWARE\Classes\.dapgroup"; ValueType: string; ValueName: ""; ValueData: "DesktopAppGroupsPlus.Group"; Flags: uninsdeletekey
 Root: HKLM; Subkey: "SOFTWARE\Classes\.dapgroup"; ValueType: string; ValueName: "Content Type"; ValueData: "application/x-dapgroup"
 Root: HKLM; Subkey: "SOFTWARE\Classes\.dapgroup\ShellNew"; ValueType: string; ValueName: "Command"; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Flags: uninsdeletekey
-Root: HKLM; Subkey: "SOFTWARE\Classes\.dapgroup\ShellNew"; ValueType: string; ValueName: "MenuText"; ValueData: "Группа приложений"
-Root: HKLM; Subkey: "SOFTWARE\Classes\.dapgroup\ShellNew"; ValueType: string; ValueName: "ItemName"; ValueData: "Группа приложений"
+; Captions below use the installer language as a fallback; ApplyShellMenuLanguage
+; in [Code] rewrites them according to the Windows display language.
+Root: HKLM; Subkey: "SOFTWARE\Classes\.dapgroup\ShellNew"; ValueType: string; ValueName: "MenuText"; ValueData: "{cm:ShellAppGroup}"
+Root: HKLM; Subkey: "SOFTWARE\Classes\.dapgroup\ShellNew"; ValueType: string; ValueName: "ItemName"; ValueData: "{cm:ShellAppGroup}"
 Root: HKLM; Subkey: "SOFTWARE\Classes\.dapgroup\ShellNew"; ValueType: string; ValueName: "iconpath"; ValueData: "{sys}\shell32.dll,3"
-Root: HKLM; Subkey: "SOFTWARE\Classes\DesktopAppGroupsPlus.Group"; ValueType: string; ValueName: ""; ValueData: "Группа приложений"; Flags: uninsdeletekey
-Root: HKLM; Subkey: "SOFTWARE\Classes\DesktopAppGroupsPlus.Group"; ValueType: string; ValueName: "FriendlyTypeName"; ValueData: "Группа приложений"
+Root: HKLM; Subkey: "SOFTWARE\Classes\DesktopAppGroupsPlus.Group"; ValueType: string; ValueName: ""; ValueData: "{cm:ShellAppGroup}"; Flags: uninsdeletekey
+Root: HKLM; Subkey: "SOFTWARE\Classes\DesktopAppGroupsPlus.Group"; ValueType: string; ValueName: "FriendlyTypeName"; ValueData: "{cm:ShellAppGroup}"
 Root: HKLM; Subkey: "SOFTWARE\Classes\DesktopAppGroupsPlus.Group\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Flags: uninsdeletekey
 ; Classic desktop background context menu entry
-Root: HKCU; Subkey: "Software\Classes\DesktopBackground\Shell\DesktopAppGroupsCreate"; ValueType: string; ValueName: ""; ValueData: "Создать группу"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\DesktopBackground\Shell\DesktopAppGroupsCreate"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Создать группу"
+Root: HKCU; Subkey: "Software\Classes\DesktopBackground\Shell\DesktopAppGroupsCreate"; ValueType: string; ValueName: ""; ValueData: "{cm:ShellCreateGroup}"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\DesktopBackground\Shell\DesktopAppGroupsCreate"; ValueType: string; ValueName: "MUIVerb"; ValueData: "{cm:ShellCreateGroup}"
 Root: HKCU; Subkey: "Software\Classes\DesktopBackground\Shell\DesktopAppGroupsCreate"; ValueType: string; ValueName: "Position"; ValueData: "Top"
 Root: HKCU; Subkey: "Software\Classes\DesktopBackground\Shell\DesktopAppGroupsCreate\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"""; Flags: uninsdeletekey
 
@@ -93,9 +99,45 @@ const
   NewModKey = 'SOFTWARE\Windhawk\Engine\Mods\local@desktop-app-groups-plus';
   OldStorageKey = 'SOFTWARE\Windhawk\Engine\ModsWritable\desktop-app-groups\LocalStorage';
   NewStorageKey = 'SOFTWARE\Windhawk\Engine\ModsWritable\local@desktop-app-groups-plus\LocalStorage';
+  PRIMARY_LANG_RUSSIAN = $19;
 
 procedure SHChangeNotify(wEventId: Integer; uFlags: UINT; dwItem1, dwItem2: Integer);
   external 'SHChangeNotify@shell32.dll stdcall';
+
+function WinGetUserDefaultUILanguage(): Word;
+  external 'GetUserDefaultUILanguage@kernel32.dll stdcall';
+
+function IsRussianWindows(): Boolean;
+var
+  LangId: Integer;
+begin
+  LangId := Integer(WinGetUserDefaultUILanguage());
+  Result := (LangId and $03FF) = PRIMARY_LANG_RUSSIAN;
+end;
+
+procedure ApplyShellMenuLanguage();
+var
+  AppGroup, CreateGroup: String;
+begin
+  { Shell menu captions follow the Windows display language, not the
+    installer language picked in the wizard. }
+  if IsRussianWindows() then
+  begin
+    AppGroup := 'Группа приложений';
+    CreateGroup := 'Создать группу';
+  end
+  else
+  begin
+    AppGroup := 'App Group';
+    CreateGroup := 'Create group';
+  end;
+  RegWriteStringValue(HKLM, 'SOFTWARE\Classes\.dapgroup\ShellNew', 'MenuText', AppGroup);
+  RegWriteStringValue(HKLM, 'SOFTWARE\Classes\.dapgroup\ShellNew', 'ItemName', AppGroup);
+  RegWriteStringValue(HKLM, 'SOFTWARE\Classes\DesktopAppGroupsPlus.Group', '', AppGroup);
+  RegWriteStringValue(HKLM, 'SOFTWARE\Classes\DesktopAppGroupsPlus.Group', 'FriendlyTypeName', AppGroup);
+  RegWriteStringValue(HKCU, 'Software\Classes\DesktopBackground\Shell\DesktopAppGroupsCreate', '', CreateGroup);
+  RegWriteStringValue(HKCU, 'Software\Classes\DesktopBackground\Shell\DesktopAppGroupsCreate', 'MUIVerb', CreateGroup);
+end;
 
 function FindCli(): String;
 var
@@ -145,6 +187,8 @@ var
   I, ResultCode: Integer;
 begin
   if CurStep <> ssPostInstall then Exit;
+
+  ApplyShellMenuLanguage();
 
   WizardForm.StatusLabel.Caption := CustomMessage('CheckingWindhawk');
   Cli := FindCli();

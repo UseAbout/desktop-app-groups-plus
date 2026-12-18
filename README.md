@@ -1,6 +1,6 @@
 # Desktop App Groups Plus
 
-[![release](https://img.shields.io/badge/release-v1.0.0-blue)](../../releases/latest) [![platform](https://img.shields.io/badge/platform-Windows%2011%20x64-brightgreen)](../../releases/latest) [![license](https://img.shields.io/badge/license-MIT-orange)](LICENSE)
+[![release](https://img.shields.io/github/v/release/UseAbout/desktop-app-groups-plus?label=release)](../../releases/latest) [![downloads](https://img.shields.io/github/downloads/UseAbout/desktop-app-groups-plus/total?label=downloads)](../../releases) [![platform](https://img.shields.io/badge/platform-Windows%2011%20x64-brightgreen)](../../releases/latest) [![license](https://img.shields.io/github/license/UseAbout/desktop-app-groups-plus?label=license&color=orange)](LICENSE)
 
 **Языки / Languages:** [Русский](#русский) · [English](#english) · [Deutsch](#deutsch) · [Français](#français) · [中文](#中文) · [한국어](#한국어) · [日本語](#日本語)
 

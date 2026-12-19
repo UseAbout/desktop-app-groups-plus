@@ -1,0 +1,376 @@
+# Changelog · История изменений · Änderungsprotokoll · Journal des modifications · 更新日志 · 변경 내역 · 変更履歴
+
+🌐 [Website / Сайт](https://useabout.github.io/desktop-app-groups-plus/) — English · Русский · Deutsch · Français · 中文 · 한국어 · 日本語
+
+**Languages / Языки:** [English](#english) · [Русский](#русский) · [Deutsch](#deutsch) · [Français](#français) · [中文](#中文) · [한국어](#한국어) · [日本語](#日本語)
+
+---
+
+## English
+
+Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
+
+### v1.0.5 — 2026-12-19
+
+- **Keyboard navigation of tiles from the desktop:** Tab / Shift+Tab, arrow keys, Home/End, type-ahead by name, Enter to open, F2 to rename, Shift+F10 / Menu for the tile menu, Esc to return to the desktop icons; the selected tile is highlighted with an accent ring.
+- **Search across all groups:** Ctrl+F on the desktop (or "Search all groups…" in the tile menu) opens a search window; pick a result with the arrow keys and press Enter to launch it.
+- **Tile menu additions:** Duplicate group, Custom tile icon (PNG, JPG, GIF, BMP or ICO), Remove custom icon, Search all groups, Export / Import groups and settings.
+- **Backup and restore:** export to a folder (`DesktopAppGroupsPlus-Backup.ini` plus copies of the group folders) and import back on the same or another PC.
+- **More tile styling:** label colour (presets, custom or automatic), tile icon size (small / normal / large) and "Reset appearance"; the settings panel is more compact and fits a 1080p screen.
+- **Reliability:** changing the tile size no longer rewrites the group folder's `.ico`; `WindhawkUtils::StringSetting` / `SetFunctionHook`; shared helper for new group folders; `tools/check_release.py` consistency checks.
+- **Docs and screenshots:** Windhawk mod README, README and website in 7 languages, localized tile-menu and search screenshots on every language page, new demo GIF and this changelog.
+
+### v1.0.4 — 2026-12-19
+
+- **Custom tile menu (right-click):** Open, Rename, Open folder, Dissolve group (returns items to the Desktop), Arrange all tiles in a row or a grid, and Delete group… with confirmation (moves the folder to the Recycle Bin).
+- **Keyboard control in the group popup:** arrow keys, Home/End, Enter to launch the selected app, type-ahead search; F2 renames the group, Esc closes.
+- **Per-monitor layout memory:** up to 8 monitor configurations per group; tile positions are restored when the display layout comes back.
+- **Tiles follow "Show desktop icons":** they hide together with the desktop icons and reappear when the icons are shown.
+- **All 15 UI languages fully translated:** remaining Plus settings and tile-menu strings added.
+- **Alignment guides without the 4000×3000 limit:** drawn as two thin layered strips, so they work on large multi-monitor layouts.
+- **Groups kept across uninstall/reinstall:** the uninstaller saves group data and settings to `group-data-backup.reg` / `group-settings-backup.reg`; a fresh install restores them automatically.
+
+### v1.0.3 — 2026-12-19
+
+- **Stale tile icons fixed:** the tile cache takes the shortcut target and custom icon timestamps and sizes into account.
+- **Tiles follow "Show desktop icons" and monitor DPI changes.**
+- **Dissolve placement:** the last remaining shortcut returns to where the tile was.
+- **Cleanup of deleted groups** now also works when the Desktop is redirected to another drive.
+- Polish: the groups root path is resolved once per process; `LVM_GETITEMSPACING` comes from `commctrl.h`.
+
+### v1.0.2 — 2026-12-18
+
+- **The original mod's data is no longer touched:** `MoveGroupData` skips folders that are not groups of this mod, and `desktop.ini` is read only for folders inside this mod's groups root.
+- **`groupDataInFolder` description rewritten** in all 15 languages to match the groups-root storage.
+- Review follow-up fixes.
+
+### v1.0.1 — 2026-12-18
+
+- **Coexistence with the original Desktop App Groups:** own window-message names and DefView timer ID; no automatic migration of desktop folders.
+- **Unload safety:** `g_stopping` flag, balanced `OleInitialize`, the tile drop target is detached on destroy.
+- **Rename crash fixed**, static tile picture cached, metadata and documentation restored (`@author UseAbout`, usage, storage and uninstall sections).
+- Storage access in desktop icon preset changes is locked.
+
+### v1.0.0 — 2026-12-18
+
+- **First public release:** MIT fork of [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) by Markc719 for Windows 11 and Windhawk.
+- Customizable tile shapes and proportions, background styles, corners, labels, app counter, tile shadow, hover highlight, drag snapping and magnetic alignment, per-group or all-groups settings, 15 UI languages.
+- Standalone installer with the bundled official Windhawk 1.7.3 setup, desktop "New → App Group" helper, migration of settings and groups from the original mod; README and landing pages in 7 languages.
+
+---
+
+## Русский
+
+История выпусков Desktop App Groups Plus. Полные описания и установщики — на [странице релизов](https://github.com/UseAbout/desktop-app-groups-plus/releases).
+
+### v1.0.5 — 2026-12-19
+
+- **Клавиатурная навигация по плиткам с рабочего стола:** Tab / Shift+Tab, стрелки, Home/End, поиск по первым буквам названия, Enter — открыть, F2 — переименовать, Shift+F10 / клавиша меню — меню плитки, Esc — вернуться к значкам рабочего стола; выбранная плитка подсвечивается акцентным кольцом.
+- **Поиск по всем группам:** Ctrl+F на рабочем столе (или «Поиск по всем группам…» в меню плитки) открывает окно поиска; выберите результат стрелками и нажмите Enter, чтобы запустить приложение.
+- **Новое в меню плитки:** «Дублировать группу», «Свой значок плитки» (PNG, JPG, GIF, BMP или ICO), «Убрать свой значок», «Поиск по всем группам», «Экспорт/Импорт групп и настроек».
+- **Резервные копии:** экспорт в выбранную папку (`DesktopAppGroupsPlus-Backup.ini` + копии папок групп) и импорт обратно на этом же или другом ПК.
+- **Больше оформления:** цвет подписи (пресеты, свой цвет или авто), размер значков в плитке (маленький / средний / большой) и «Сбросить оформление»; панель настроек стала компактнее и помещается на экране 1080p.
+- **Надёжность:** смена размера плитки больше не перерисовывает `.ico`-файл папки группы; `WindhawkUtils::StringSetting` / `SetFunctionHook`; общий помощник создания папок новых групп; скрипт проверок `tools/check_release.py`.
+- **Документация и скриншоты:** описание мода для Windhawk, README и сайт на 7 языках, локализованные скриншоты меню плитки и поиска на каждой языковой странице, новое демо-GIF и этот changelog.
+
+### v1.0.4 — 2026-12-19
+
+- **Собственное меню плитки (правый клик):** «Открыть», «Переименовать», «Открыть папку», «Растворить группу» (элементы возвращаются на рабочий стол), «Выровнять все плитки в ряд/сеткой» и «Удалить группу…» с подтверждением (папка перемещается в Корзину).
+- **Управление с клавиатуры в окне группы:** стрелки, Home/End, Enter для запуска выбранного приложения, быстрый поиск по первым буквам; F2 переименовывает группу, Esc закрывает окно.
+- **Память раскладки по мониторам:** до 8 конфигураций дисплеев на группу; позиции плиток восстанавливаются при возврате к прежней раскладке.
+- **Плитки следуют настройке «Показать значки рабочего стола»:** скрываются вместе со значками и возвращаются при их показе.
+- **Полностью переведены все 15 языков интерфейса:** добавлены оставшиеся строки настроек Plus и меню плитки.
+- **Направляющие без ограничения 4000×3000:** две тонкие слоистые полосы, работают на больших multi-monitor раскладках.
+- **Сохранение групп при удалении/переустановке:** установщик сохраняет данные групп и настройки в `group-data-backup.reg` / `group-settings-backup.reg`, а новая установка автоматически их восстанавливает.
+
+### v1.0.3 — 2026-12-19
+
+- **Иконки на плитках больше не залипают:** кэш плитки учитывает время и размер цели ярлыка и файла пользовательской иконки.
+- **Плитки следуют настройке «Показать значки рабочего стола» и изменениям DPI мониторов.**
+- **Растворение группы:** последний оставшийся ярлык возвращается на место плитки.
+- **Очистка данных удалённых групп** работает и при перенесённом на другой диск рабочем столе.
+- Мелочи: путь к папке групп вычисляется один раз за процесс; `LVM_GETITEMSPACING` берётся из `commctrl.h`.
+
+### v1.0.2 — 2026-12-18
+
+- **Данные оригинального мода больше не затрагиваются:** `MoveGroupData` пропускает папки, не являющиеся группами этого мода, а `desktop.ini` читается только для папок внутри его groups root.
+- **Описание настройки `groupDataInFolder` переписано** на всех 15 языках под хранение в папке групп.
+- Исправления по итогам второго раунда ревью.
+
+### v1.0.1 — 2026-12-18
+
+- **Совместимость с оригинальным Desktop App Groups:** собственные имена оконных сообщений и свой ID таймера DefView; автоматической миграции папок рабочего стола нет.
+- **Безопасность выгрузки:** флаг `g_stopping`, сбалансированный `OleInitialize`, отвязка drop-target плитки при уничтожении.
+- **Исправлен краш при переименовании**, кэшируется статичная картинка плитки, восстановлены метаданные и документация (`@author UseAbout`, разделы об использовании, хранении и удалении).
+- Доступ к хранилищу при смене пресета значка рабочего стола — под блокировкой.
+
+### v1.0.0 — 2026-12-18
+
+- **Первый публичный релиз:** MIT-форк [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) от Markc719 для Windows 11 и Windhawk.
+- Настраиваемые формы и пропорции плиток, стили фона, углы, подписи, счётчик приложений, тень плитки, подсветка при наведении, привязка и магнитное выравнивание при перетаскивании, настройки для группы или всех групп, 15 языков интерфейса.
+- Отдельный установщик с официальным Windhawk 1.7.3, помощник «Создать → Группа приложений», миграция настроек и групп из оригинального мода; README и лендинг на 7 языках.
+
+---
+
+## Deutsch
+
+Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Installer stehen auf der [Releases-Seite](https://github.com/UseAbout/desktop-app-groups-plus/releases).
+
+### v1.0.5 — 2026-12-19
+
+- **Tastaturbedienung der Kacheln vom Desktop:** Tab / Umschalt+Tab, Pfeiltasten, Pos1/Ende, Tippen zum Suchen, Enter zum Öffnen, F2 zum Umbenennen, Umschalt+F10 / Menütaste für das Kachelmenü, Esc zurück zu den Desktopsymbolen; die gewählte Kachel erhält einen Akzentring.
+- **Suche in allen Gruppen:** Strg+F auf dem Desktop (oder „Alle Gruppen durchsuchen…“ im Kachelmenü) öffnet ein Suchfenster; Ergebnis mit den Pfeiltasten wählen und mit Enter starten.
+- **Neues im Kachelmenü:** Gruppe duplizieren, Eigenes Kachelsymbol (PNG, JPG, GIF, BMP oder ICO), Eigenes Symbol entfernen, Alle Gruppen durchsuchen, Gruppen und Einstellungen exportieren/importieren.
+- **Sicherung und Wiederherstellung:** Export in einen Ordner (`DesktopAppGroupsPlus-Backup.ini` plus Kopien der Gruppenordner) und Import auf demselben oder einem anderen PC.
+- **Mehr Kachelgestaltung:** Farbe der Beschriftung (Presets, benutzerdefiniert oder automatisch), Symbolgröße in der Kachel (klein / normal / groß) und „Darstellung auf Standard zurücksetzen“; das Einstellungs-Panel ist kompakter und passt auf einen 1080p-Bildschirm.
+- **Zuverlässigkeit:** Größenänderungen der Kachel schreiben die `.ico`-Datei des Gruppenordners nicht mehr neu; `WindhawkUtils::StringSetting` / `SetFunctionHook`; gemeinsamer Helfer für neue Gruppenordner; Konsistenzprüfung `tools/check_release.py`.
+- **Doku und Screenshots:** Windhawk-Mod-README, README und Website in 7 Sprachen, lokalisierte Screenshots für Kachelmenü und Suche auf jeder Sprachseite, neues Demo-GIF und dieses Änderungsprotokoll.
+
+### v1.0.4 — 2026-12-19
+
+- **Eigenes Kachelmenü (Rechtsklick):** Öffnen, Umbenennen, Ordner öffnen, Gruppe auflösen (Elemente zurück auf den Desktop), Alle Kacheln in einer Reihe/im Raster anordnen und Gruppe löschen… mit Bestätigung (Ordner kommt in den Papierkorb).
+- **Tastaturbedienung im Gruppen-Popup:** Pfeiltasten, Pos1/Ende, Enter zum Starten, Tippsuche; F2 benennt um, Esc schließt.
+- **Speicher für Monitoranordnungen:** bis zu 8 Display-Konfigurationen pro Gruppe; Kachelpositionen werden beim Zurückkehren wiederhergestellt.
+- **Kacheln folgen „Desktopsymbole anzeigen“:** sie werden mit den Desktopsymbolen ausgeblendet und wieder eingeblendet.
+- **Alle 15 UI-Sprachen vollständig übersetzt:** fehlende Plus-Einstellungen und Kachelmenü-Texte ergänzt.
+- **Hilfslinien ohne 4000×3000-Grenze:** zwei dünne geschichtete Leisten funktionieren auch auf großen Multi-Monitor-Layouts.
+- **Gruppen bleiben bei Deinstallation/Neuinstallation erhalten:** der Deinstaller sichert Gruppendaten und Einstellungen in `group-data-backup.reg` / `group-settings-backup.reg`; eine Neuinstallation stellt sie automatisch wieder her.
+
+### v1.0.3 — 2026-12-19
+
+- **Veraltete Kachelsymbole behoben:** Der Kachel-Cache berücksichtigt Zeitstempel und Größen des Verknüpfungsziels und eigener Symboldateien.
+- **Kacheln folgen „Desktopsymbole anzeigen“ und DPI-Änderungen von Monitoren.**
+- **Auflösen:** Die letzte verbleibende Verknüpfung kehrt an den Platz der Kachel zurück.
+- **Bereinigung gelöschter Gruppen** funktioniert auch bei einem auf ein anderes Laufwerk umgeleiteten Desktop.
+- Feinschliff: Der Gruppenstammpfad wird einmal pro Prozess ermittelt; `LVM_GETITEMSPACING` stammt aus `commctrl.h`.
+
+### v1.0.2 — 2026-12-18
+
+- **Daten des Original-Mods bleiben unberührt:** `MoveGroupData` überspringt Ordner, die keine Gruppen dieses Mods sind, und `desktop.ini` wird nur in seinem Gruppenstamm gelesen.
+- **Beschreibung von `groupDataInFolder` neu geschrieben** in allen 15 Sprachen passend zur Speicherung im Gruppenstamm.
+- Korrekturen aus der zweiten Review-Runde.
+
+### v1.0.1 — 2026-12-18
+
+- **Koexistenz mit dem ursprünglichen Desktop App Groups:** eigene Fensternachrichten-Namen und eigene DefView-Timer-ID; keine automatische Migration von Desktop-Ordnern.
+- **Sicheres Entladen:** `g_stopping`-Flag, ausbalanciertes `OleInitialize`, Drop-Target der Kachel wird beim Zerstören gelöst.
+- **Absturz beim Umbenennen behoben**, statisches Kachelbild gecacht, Metadaten und Doku wiederhergestellt (`@author UseAbout`, Abschnitte zu Nutzung, Speicherung und Deinstallation).
+- Speicherzugriff beim Ändern des Desktop-Symbol-Presets ist gesperrt.
+
+### v1.0.0 — 2026-12-18
+
+- **Erste öffentliche Version:** MIT-Fork von [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) von Markc719 für Windows 11 und Windhawk.
+- Anpassbare Kachelformen und -proportionen, Hintergrundstile, Ecken, Beschriftungen, App-Zähler, Kachelschatten, Hover-Hervorhebung, Einrasten und magnetisches Ausrichten beim Ziehen, Einstellungen pro Gruppe oder für alle Gruppen, 15 UI-Sprachen.
+- Eigenständiger Installer mit mitgeliefertem offiziellen Windhawk 1.7.3, Desktop-Helfer „New → App Group“, Übernahme von Einstellungen und Gruppen des Original-Mods; README und Landingpages in 7 Sprachen.
+
+---
+
+## Français
+
+Historique des versions de Desktop App Groups Plus. Les notes complètes et les installateurs sont sur la [page des releases](https://github.com/UseAbout/desktop-app-groups-plus/releases).
+
+### v1.0.5 — 2026-12-19
+
+- **Navigation au clavier des tuiles depuis le bureau :** Tab / Maj+Tab, flèches, Début/Fin, saisie pour rechercher, Entrée pour ouvrir, F2 pour renommer, Maj+F10 / touche Menu pour le menu des tuiles, Échap pour revenir aux icônes du bureau ; la tuile sélectionnée est entourée d’un anneau d’accent.
+- **Recherche dans tous les groupes :** Ctrl+F sur le bureau (ou « Rechercher dans tous les groupes… » dans le menu des tuiles) ouvre une fenêtre de recherche ; choisissez un résultat avec les flèches et appuyez sur Entrée pour le lancer.
+- **Nouveautés du menu des tuiles :** Dupliquer le groupe, Icône de tuile personnalisée (PNG, JPG, GIF, BMP ou ICO), Supprimer l’icône personnalisée, Rechercher dans tous les groupes, Exporter/Importer les groupes et les paramètres.
+- **Sauvegarde et restauration :** export dans un dossier (`DesktopAppGroupsPlus-Backup.ini` et copies des dossiers de groupes) puis import sur le même PC ou un autre.
+- **Plus de personnalisation :** couleur du libellé (préréglages, personnalisée ou auto), taille des icônes dans la tuile (petite / normale / grande) et « Rétablir l’apparence par défaut » ; le panneau est plus compact et tient sur un écran 1080p.
+- **Fiabilité :** changer la taille de la tuile ne réécrit plus le fichier `.ico` du dossier ; `WindhawkUtils::StringSetting` / `SetFunctionHook` ; assistant commun pour les nouveaux dossiers de groupes ; vérifications `tools/check_release.py`.
+- **Docs et captures :** README du mod Windhawk, README et site en 7 langues, captures localisées du menu des tuiles et de la recherche sur chaque page de langue, nouveau GIF de démo et ce journal des modifications.
+
+### v1.0.4 — 2026-12-19
+
+- **Menu contextuel des tuiles (clic droit) :** Ouvrir, Renommer, Ouvrir le dossier, Dissoudre le groupe (les éléments retournent sur le bureau), Aligner toutes les tuiles sur une ligne/grille et Supprimer le groupe… avec confirmation (le dossier va dans la Corbeille).
+- **Navigation clavier dans la fenêtre de groupe :** flèches, Début/Fin, Entrée pour lancer l’application sélectionnée, recherche par saisie ; F2 renomme, Échap ferme.
+- **Mémorisation de la disposition par écran :** jusqu’à 8 configurations d’écrans par groupe ; les positions sont restaurées au retour de la configuration.
+- **Les tuiles suivent « Afficher les icônes du bureau » :** elles se masquent et réapparaissent avec les icônes du bureau.
+- **Les 15 langues de l’interface entièrement traduites :** chaînes restantes des paramètres Plus et du menu des tuiles ajoutées.
+- **Guides d’alignement sans limite 4000×3000 :** deux fines bandes en couches, adaptées aux grands agencements multi-écrans.
+- **Groupes conservés après désinstallation/réinstallation :** le désinstalleur sauvegarde les données et paramètres dans `group-data-backup.reg` / `group-settings-backup.reg` ; une nouvelle installation les restaure automatiquement.
+
+### v1.0.3 — 2026-12-19
+
+- **Icônes de tuiles obsolètes corrigées :** le cache tient compte des dates et tailles de la cible du raccourci et du fichier d’icône personnalisée.
+- **Les tuiles suivent « Afficher les icônes du bureau » et les changements de DPI des écrans.**
+- **Dissolution :** le dernier raccourci restant revient à l’emplacement de la tuile.
+- **Nettoyage des groupes supprimés** fonctionne aussi avec un bureau redirigé vers un autre lecteur.
+- Finitions : le chemin racine des groupes est résolu une fois par processus ; `LVM_GETITEMSPACING` vient de `commctrl.h`.
+
+### v1.0.2 — 2026-12-18
+
+- **Les données du mod d’origine ne sont plus touchées :** `MoveGroupData` ignore les dossiers qui ne sont pas des groupes de ce mod, et `desktop.ini` n’est lu que dans sa racine de groupes.
+- **Description de `groupDataInFolder` réécrite** dans les 15 langues pour correspondre au stockage dans la racine des groupes.
+- Correctifs du deuxième tour de revue.
+
+### v1.0.1 — 2026-12-18
+
+- **Coexistence avec le Desktop App Groups d’origine :** noms de messages de fenêtre et ID de minuteur DefView propres ; pas de migration automatique des dossiers du bureau.
+- **Déchargement sûr :** drapeau `g_stopping`, `OleInitialize` équilibré, cible de dépôt de la tuile détachée à sa destruction.
+- **Plantage au renommage corrigé**, image statique de la tuile mise en cache, métadonnées et documentation restaurées (`@author UseAbout`, sections utilisation, stockage et désinstallation).
+- Accès au stockage verrouillé lors des changements de préréglage d’icône du bureau.
+
+### v1.0.0 — 2026-12-18
+
+- **Première version publique :** fork MIT de [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) par Markc719 pour Windows 11 et Windhawk.
+- Formes et proportions de tuiles personnalisables, styles de fond, coins, libellés, compteur d’applis, ombre, surlignage au survol, aimantation et alignement magnétique au glisser, réglages par groupe ou pour tous les groupes, 15 langues d’interface.
+- Installateur autonome avec Windhawk 1.7.3 officiel inclus, assistant « New → App Group », migration des paramètres et groupes du mod d’origine ; README et pages d’accueil en 7 langues.
+
+---
+
+## 中文
+
+Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releases 页面](https://github.com/UseAbout/desktop-app-groups-plus/releases)。
+
+### v1.0.5 — 2026-12-19
+
+- **在桌面上用键盘操作磁贴：** Tab / Shift+Tab、方向键、Home/End、按名称输入查找、Enter 打开、F2 重命名、Shift+F10 / 菜单键打开磁贴菜单、Esc 返回桌面图标；选中的磁贴会显示强调色圆环。
+- **在所有组中搜索：** 在桌面上按 Ctrl+F（或磁贴菜单中的“搜索所有组…”）打开搜索窗口，用方向键选择结果并按 Enter 启动。
+- **磁贴菜单新增：** 复制组、自定义磁贴图标（PNG、JPG、GIF、BMP 或 ICO）、移除自定义图标、搜索所有组、导出/导入组和设置。
+- **备份与恢复：** 导出到文件夹（`DesktopAppGroupsPlus-Backup.ini` 加组文件夹副本），并可在同一台或另一台电脑上导入。
+- **更多磁贴外观：** 标签颜色（预设、自定义或自动）、磁贴内图标大小（小/普通/大）和“将外观重置为默认值”；设置面板更紧凑，适配 1080p 屏幕。
+- **可靠性：** 更改磁贴大小不再重写组文件夹的 `.ico`；使用 `WindhawkUtils::StringSetting` / `SetFunctionHook`；新组文件夹共用辅助函数；新增 `tools/check_release.py` 一致性检查。
+- **文档与截图：** 更新 Windhawk 模组说明、7 种语言的 README 和网站，所有语言页面加入本地化的磁贴菜单和搜索截图，新增演示 GIF 和本更新日志。
+
+### v1.0.4 — 2026-12-19
+
+- **自定义磁贴菜单（右键）：** 打开、重命名、打开文件夹、解散组（将项目移回桌面）、将所有磁贴排成一行/网格，以及带确认的删除组…（文件夹移入回收站）。
+- **分组弹窗键盘操作：** 方向键、Home/End、Enter 启动所选应用、输入字母快速查找；F2 重命名，Esc 关闭。
+- **按显示器记忆布局：** 每组最多保存 8 种显示器配置，显示布局恢复时还原磁贴位置。
+- **磁贴跟随“显示桌面图标”：** 与桌面图标一起隐藏或显示。
+- **15 种界面语言全部翻译完成：** 补齐 Plus 设置和磁贴菜单的剩余字符串。
+- **对齐参考线不再受 4000×3000 限制：** 改为两条细长的分层条带，适用于大型多显示器布局。
+- **卸载/重装保留分组：** 卸载程序将分组数据和设置保存到 `group-data-backup.reg` / `group-settings-backup.reg`，全新安装时自动恢复。
+
+### v1.0.3 — 2026-12-19
+
+- **修复磁贴图标不更新：** 磁贴缓存现在考虑快捷方式目标及自定义图标文件的时间和大小。
+- **磁贴跟随“显示桌面图标”和显示器 DPI 变化。**
+- **解散分组：** 最后一个快捷方式回到磁贴原来的位置。
+- **清理已删除分组** 在桌面重定向到其他磁盘时也能正常工作。
+- 细节优化：组根路径每个进程只解析一次；`LVM_GETITEMSPACING` 取自 `commctrl.h`。
+
+### v1.0.2 — 2026-12-18
+
+- **不再改动原版模组的数据：** `MoveGroupData` 跳过非本模组分组的文件夹，`desktop.ini` 只对本模组的组根目录读取。
+- **重写 `groupDataInFolder` 说明**（15 种语言），以匹配组根目录存储方式。
+- 第二轮审查后的修正。
+
+### v1.0.1 — 2026-12-18
+
+- **与原版 Desktop App Groups 共存：** 使用自己的窗口消息名和 DefView 定时器 ID；不再自动迁移桌面文件夹。
+- **安全卸载：** `g_stopping` 标志、平衡的 `OleInitialize`、销毁磁贴时解除拖放目标。
+- **修复重命名崩溃**，缓存磁贴静态图片，恢复元数据和文档（`@author UseAbout`、用法、存储和卸载章节）。
+- 更改桌面图标预设时对存储访问加锁。
+
+### v1.0.0 — 2026-12-18
+
+- **首个公开版本：** 基于 Markc719 的 [Desktop App Groups](https://github.com/Markc719/desktop-app-groups)（MIT）的 Windows 11 + Windhawk 分支。
+- 可自定义的磁贴形状与比例、背景样式、圆角、标签、应用计数、阴影、悬停高亮、拖动吸附与磁吸对齐，支持单个组或所有组设置，15 种界面语言。
+- 独立安装程序（内置官方 Windhawk 1.7.3）、桌面“新建 → 应用组”助手、从原版模组迁移设置和分组；7 种语言的 README 和着陆页。
+
+---
+
+## 한국어
+
+Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 설치 프로그램은 [Releases 페이지](https://github.com/UseAbout/desktop-app-groups-plus/releases)에서 확인할 수 있습니다.
+
+### v1.0.5 — 2026-12-19
+
+- **바탕 화면에서 타일 키보드 탐색:** Tab / Shift+Tab, 화살표 키, Home/End, 이름 입력 검색, Enter로 열기, F2로 이름 바꾸기, Shift+F10 / 메뉴 키로 타일 메뉴, Esc로 바탕 화면 아이콘으로 복귀; 선택한 타일에 강조 색 링 표시.
+- **모든 그룹에서 검색:** 바탕 화면에서 Ctrl+F(또는 타일 메뉴의 "모든 그룹 검색…")로 검색 창을 열고, 화살표 키로 결과를 고른 뒤 Enter로 실행합니다.
+- **타일 메뉴 추가:** 그룹 복제, 사용자 지정 타일 아이콘(PNG, JPG, GIF, BMP, ICO), 사용자 지정 아이콘 제거, 모든 그룹 검색, 그룹 및 설정 내보내기/가져오기.
+- **백업 및 복원:** 폴더로 내보내기(`DesktopAppGroupsPlus-Backup.ini` + 그룹 폴더 복사본) 후 같은 PC 또는 다른 PC에서 가져오기.
+- **타일 꾸미기 확장:** 레이블 색(프리셋/사용자 지정/자동), 타일 아이콘 크기(작게/보통/크게), 모양을 기본값으로 재설정; 설정 패널이 더 간결해져 1080p 화면에 맞습니다.
+- **안정성:** 타일 크기를 바꿔도 그룹 폴더의 `.ico`를 다시 쓰지 않음; `WindhawkUtils::StringSetting` / `SetFunctionHook`; 새 그룹 폴더 공용 도우미; `tools/check_release.py` 일관성 검사.
+- **문서 및 스크린샷:** Windhawk 모드 README, 7개 언어 README와 웹사이트, 모든 언어 페이지에 현지화된 타일 메뉴·검색 스크린샷, 새 데모 GIF, 이 변경 내역.
+
+### v1.0.4 — 2026-12-19
+
+- **사용자 지정 타일 메뉴(오른쪽 클릭):** 열기, 이름 바꾸기, 폴더 열기, 그룹 해제(항목을 바탕 화면으로), 모든 타일을 한 줄/그리드로 정렬, 확인 후 그룹 삭제…(폴더를 휴지통으로 이동).
+- **그룹 팝업 키보드 조작:** 화살표 키, Home/End, Enter로 선택한 앱 실행, 문자 입력 검색; F2로 이름 바꾸기, Esc로 닫기.
+- **모니터별 레이아웃 기억:** 그룹당 최대 8개 디스플레이 구성; 레이아웃이 돌아오면 타일 위치 복원.
+- **"바탕 화면 아이콘 표시" 설정을 따름:** 아이콘과 함께 숨겨지고 다시 표시됩니다.
+- **15개 UI 언어 번역 완료:** Plus 설정과 타일 메뉴의 남은 문자열 추가.
+- **4000×3000 제한 없는 정렬 안내선:** 얇은 레이어드 스트립 두 개로 큰 멀티 모니터에서도 동작.
+- **제거/재설치 후 그룹 유지:** 제거 프로그램이 그룹 데이터와 설정을 `group-data-backup.reg` / `group-settings-backup.reg`에 백업하고 새 설치 시 자동 복원.
+
+### v1.0.3 — 2026-12-19
+
+- **오래된 타일 아이콘 수정:** 타일 캐시가 바로 가기 대상과 사용자 지정 아이콘 파일의 시각·크기를 반영합니다.
+- **타일이 "바탕 화면 아이콘 표시"와 모니터 DPI 변경을 따릅니다.**
+- **그룹 해제:** 마지막 바로 가기가 타일이 있던 자리로 돌아갑니다.
+- **삭제된 그룹 정리**가 바탕 화면이 다른 드라이브로 리디렉션된 경우에도 동작합니다.
+- 다듬기: 그룹 루트 경로를 프로세스당 한 번만 확인; `LVM_GETITEMSPACING`은 `commctrl.h`에서 사용.
+
+### v1.0.2 — 2026-12-18
+
+- **원본 모드의 데이터를 더 이상 건드리지 않음:** `MoveGroupData`가 이 모드의 그룹이 아닌 폴더를 건너뛰고, `desktop.ini`는 이 모드의 그룹 루트 안에서만 읽습니다.
+- **`groupDataInFolder` 설명을 15개 언어로 다시 작성**하여 그룹 루트 저장 방식에 맞춤.
+- 두 번째 리뷰 라운드 수정 사항.
+
+### v1.0.1 — 2026-12-18
+
+- **원본 Desktop App Groups와 공존:** 자체 창 메시지 이름과 DefView 타이머 ID 사용; 바탕 화면 폴더 자동 이전 없음.
+- **안전한 언로드:** `g_stopping` 플래그, 균형 잡힌 `OleInitialize`, 타일 파괴 시 드롭 대상 분리.
+- **이름 바꾸기 충돌 수정**, 정적 타일 그림 캐시, 메타데이터와 문서 복원(`@author UseAbout`, 사용·저장·제거 섹션).
+- 바탕 화면 아이콘 프리셋 변경 시 저장소 접근 잠금.
+
+### v1.0.0 — 2026-12-18
+
+- **첫 공개 릴리스:** Windows 11과 Windhawk용 Markc719의 [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) MIT 포크.
+- 사용자 지정 타일 모양·비율, 배경 스타일, 모서리, 레이블, 앱 카운터, 그림자, 호버 강조, 드래그 스냅 및 자석 정렬, 그룹별/전체 설정, 15개 UI 언어.
+- 공식 Windhawk 1.7.3이 포함된 독립 설치 프로그램, 바탕 화면 "새로 만들기 → 앱 그룹" 도우미, 원본 모드에서 설정·그룹 이전; 7개 언어 README와 랜딩 페이지.
+
+---
+
+## 日本語
+
+Desktop App Groups Plus のリリース履歴です。詳細なリリース ノートとインストーラーは [Releases ページ](https://github.com/UseAbout/desktop-app-groups-plus/releases)にあります。
+
+### v1.0.5 — 2026-12-19
+
+- **デスクトップからのタイルのキーボード操作：** Tab / Shift+Tab、矢印キー、Home/End、名前の先頭文字入力による検索、Enter で開く、F2 で名前変更、Shift+F10 / メニュー キーでタイル メニュー、Esc でデスクトップ アイコンに戻る。選択中のタイルにはアクセント リングが表示されます。
+- **すべてのグループを検索：** デスクトップで Ctrl+F（またはタイル メニューの「すべてのグループを検索…」）を押すと検索ウィンドウが開き、矢印キーで結果を選んで Enter で起動できます。
+- **タイル メニューの追加項目：** グループを複製、タイルのカスタム アイコン (PNG、JPG、GIF、BMP、ICO)、カスタム アイコンの削除、すべてのグループを検索、グループと設定のエクスポート/インポート。
+- **バックアップと復元：** フォルダーへエクスポート (`DesktopAppGroupsPlus-Backup.ini` とグループ フォルダーのコピー) し、同じ PC または別の PC へインポートできます。
+- **タイルの見た目の拡張：** ラベルの色 (プリセット / カスタム / 自動)、タイル内のアイコンサイズ (小 / 標準 / 大)、「外観を既定に戻す」を追加。設定パネルはよりコンパクトになり、1080p 画面に収まります。
+- **信頼性：** タイルのサイズを変えてもグループ フォルダーの `.ico` を書き直さなくなりました。`WindhawkUtils::StringSetting` / `SetFunctionHook`、新しいグループ フォルダー用の共通ヘルパー、`tools/check_release.py` による整合性チェック。
+- **ドキュメントとスクリーンショット：** Windhawk MOD の README、7 言語の README とウェブサイト、全言語ページにローカライズされたタイル メニューと検索のスクリーンショット、新しいデモ GIF、この変更履歴。
+
+### v1.0.4 — 2026-12-19
+
+- **独自のタイル メニュー (右クリック)：** 開く、名前の変更、フォルダーを開く、グループを解散 (項目をデスクトップに戻す)、すべてのタイルを 1 行/グリッドに整列、確認付きのグループを削除… (フォルダーはごみ箱へ移動)。
+- **グループ ウィンドウのキーボード操作：** 矢印キー、Home/End、Enter で選択したアプリを起動、文字入力による検索。F2 で名前変更、Esc で閉じます。
+- **モニター構成ごとのレイアウト記憶：** グループごとに最大 8 つのディスプレイ構成を保存し、元の構成に戻るとタイル位置を復元します。
+- **「デスクトップ アイコンを表示」に追従：** デスクトップ アイコンと一緒に非表示/表示されます。
+- **15 言語すべての UI 翻訳を完了：** Plus 設定とタイル メニューの残りの文字列を追加。
+- **4000×3000 の制限がない整列ガイド：** 細いレイヤード ストリップ 2 本で、大きなマルチモニター構成でも動作します。
+- **アンインストール/再インストール後もグループを保持：** アンインストーラーがグループ データと設定を `group-data-backup.reg` / `group-settings-backup.reg` に保存し、新規インストール時に自動復元します。
+
+### v1.0.3 — 2026-12-19
+
+- **タイル アイコンの更新漏れを修正：** タイル キャッシュがショートカットのリンク先とカスタム アイコン ファイルの日時・サイズを考慮するように。
+- **タイルが「デスクトップ アイコンを表示」とモニターの DPI 変更に追従。**
+- **グループの解散：** 最後に残ったショートカットがタイルの元の位置に戻ります。
+- **削除されたグループのクリーンアップ** が、デスクトップが別ドライブにリダイレクトされている場合でも動作します。
+- 微調整：グループ ルート パスはプロセスごとに 1 回だけ解決。`LVM_GETITEMSPACING` は `commctrl.h` から取得。
+
+### v1.0.2 — 2026-12-18
+
+- **オリジナル MOD のデータに触れなくなりました：** `MoveGroupData` はこの MOD のグループではないフォルダーをスキップし、`desktop.ini` はこの MOD のグループ ルート内でのみ読み取ります。
+- **`groupDataInFolder` の説明を 15 言語で書き直し**、グループ ルート保存に合わせました。
+- 2 回目のレビュー ラウンドの修正。
+
+### v1.0.1 — 2026-12-18
+
+- **オリジナルの Desktop App Groups との共存：** 独自のウィンドウ メッセージ名と DefView タイマー ID を使用。デスクトップ フォルダーの自動移行は行いません。
+- **安全なアンロード：** `g_stopping` フラグ、釣り合いの取れた `OleInitialize`、タイル破棄時のドロップ ターゲット解除。
+- **名前変更時のクラッシュを修正**、タイル画像の静的キャッシュ、メタデータとドキュメントを復元 (`@author UseAbout`、使い方・保存・アンインストールの各セクション)。
+- デスクトップ アイコン プリセット変更時のストレージ アクセスをロック。
+
+### v1.0.0 — 2026-12-18
+
+- **最初の公開リリース：** Windows 11 と Windhawk 向け、Markc719 の [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) の MIT フォーク。
+- カスタマイズ可能なタイルの形と縦横比、背景スタイル、角丸、ラベル、アプリ数、タイルの影、ホバー強調、ドラッグ時のスナップと磁石のような整列、グループ別/全体設定、15 言語の UI。
+- 公式 Windhawk 1.7.3 セットアップ同梱の単体インストーラー、デスクトップの「新規作成 → アプリ グループ」ヘルパー、オリジナル MOD からの設定とグループの移行、7 言語の README とランディング ページ。

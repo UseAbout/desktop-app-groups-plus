@@ -6,9 +6,11 @@
 
 **Languages / Языки:** [English](#english) · [Русский](#русский) · [Deutsch](#deutsch) · [Français](#français) · [中文](#中文) · [한국어](#한국어) · [日本語](#日本語)
 
-![Demo: group popup, tile settings and dragging a tile](docs/screenshots/demo.gif)
+![Demo: group popup, tile styling, tile menu, search across groups and dragging a tile](docs/screenshots/demo.gif)
 
 ## English
+
+**Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 A fork of [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) for Windows 11 and [Windhawk](https://windhawk.net): desktop icon groups become customizable tiles, with many new tile options on top of the original mod.
 
@@ -146,6 +148,8 @@ You can also install the mod manually: `windhawk-cli.exe mod install --file src\
 ---
 
 ## Русский
+
+**История изменений:** [CHANGELOG.md](CHANGELOG.md)
 
 Форк мода [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) для Windows 11 и [Windhawk](https://windhawk.net): группы значков на рабочем столе превращаются в настраиваемые плитки, а поверх оригинала добавлены формы, пропорции, стили фона, закругления, сетка иконок, подписи, счётчик, подсветка, привязка к сетке и выравнивание при перетаскивании.
 
@@ -288,6 +292,8 @@ docs/screenshots/                    скриншоты для README
 
 ## Deutsch
 
+**Änderungsprotokoll:** [CHANGELOG.md](CHANGELOG.md)
+
 Ein Fork von [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) für Windows 11 und [Windhawk](https://windhawk.net): Desktop-Symbolgruppen werden zu anpassbaren Kacheln, mit vielen zusätzlichen Kacheloptionen gegenüber dem Original-Mod.
 
 ![Gruppenkacheln auf dem Desktop](docs/screenshots/de-tiles.png)
@@ -424,6 +430,8 @@ Du kannst den Mod auch manuell installieren: `windhawk-cli.exe mod install --fil
 ---
 
 ## Français
+
+**Journal des modifications :** [CHANGELOG.md](CHANGELOG.md)
 
 Un fork de [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) pour Windows 11 et [Windhawk](https://windhawk.net) : les groupes d’icônes du bureau deviennent des tuiles personnalisables, avec de nombreuses nouvelles options de tuile par rapport au mod d’origine.
 
@@ -562,6 +570,8 @@ Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install 
 
 ## 中文
 
+**更新日志：** [CHANGELOG.md](CHANGELOG.md)
+
 适用于 Windows 11 和 [Windhawk](https://windhawk.net) 的 [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) 分支：把桌面图标组变成可自定义的磁贴，并在原版模组的基础上增加了许多新的磁贴选项。
 
 ![桌面上的分组磁贴](docs/screenshots/zh-tiles.png)
@@ -699,6 +709,8 @@ docs/screenshots/                       README 截图
 
 ## 한국어
 
+**변경 내역:** [CHANGELOG.md](CHANGELOG.md)
+
 Windows 11 및 [Windhawk](https://windhawk.net)용 [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) 포크: 바탕 화면 아이콘 그룹이 사용자 지정 가능한 타일로 바뀌며, 원본 모드에 다양한 타일 옵션이 추가되었습니다.
 
 ![바탕 화면의 그룹 타일](docs/screenshots/ko-tiles.png)
@@ -835,6 +847,8 @@ docs/screenshots/                       README 스크린샷
 ---
 
 ## 日本語
+
+**変更履歴:** [CHANGELOG.md](CHANGELOG.md)
 
 Windows 11 と [Windhawk](https://windhawk.net) 向けの [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) のフォークです。デスクトップのアイコン グループがカスタマイズ可能なタイルになり、オリジナルの MOD に多くのタイル オプションが追加されています。
 

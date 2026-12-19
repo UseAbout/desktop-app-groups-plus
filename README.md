@@ -31,6 +31,9 @@ The mod turns desktop shortcuts and files into **groups** that behave like Start
 - **Drag behaviour:** snap to the desktop icon grid, snap to screen edges, magnetic alignment to neighbouring tiles' edges/centres with guide lines, bring tile to front on click, lock in place.
 - **Two-page settings panel:** the gear panel is split into **Basic** (view, shape, proportions, size, style, corners, colour) and **Advanced** (grid, background, label, counter, shadow, highlight, snapping). Works for one group or all groups, with one-click reset.
 
+- **Tile menu & keyboard:** right-click a tile for Open, Rename, Open folder, Dissolve group (returns items to Desktop), Arrange all tiles in a row or grid, and Delete group (asks for confirmation first). In the popup, use the arrow keys, Home/End and Enter, or type letters to jump to an app; F2 renames a group and Esc closes the popup.
+- **Layout memory & desktop icons:** tile positions are remembered separately for each monitor arrangement (resolution, scaling, connected monitors) and restored when you switch back or the display changes. Tiles hide and reappear with the "Show desktop icons" option.
+
 ### Interface language
 
 The mod supports **15 languages** plus **Same as Windows** (16 choices in the Windhawk mod settings: **Desktop App Groups Plus → Language**). The default is `Same as Windows`, so the UI follows the Windows display language. The new Plus settings are fully translated into Russian, English, German, French, Chinese (Simplified and Traditional), Korean and Japanese; the remaining original languages cover the basic settings. Group names and shortcut names are shown as-is. The demo above and the screenshots below are in English; other languages have their own sections below.
@@ -47,7 +50,7 @@ Explorer menu captions also follow the Windows display language: on non-Russian 
 
 ### Installation
 
-1. Download **`DesktopAppGroupsPlus-Setup-1.0.3.exe`** from the [Releases](../../releases/latest) page.
+1. Download **`DesktopAppGroupsPlus-Setup-1.0.4.exe`** from the [Releases](../../releases/latest) page.
 2. Run the installer (administrator rights required) and follow the wizard. The installer UI is available in English and Russian.
 3. What the installer does:
    - checks for **Windhawk**; if it is missing, silently installs the bundled official Windhawk 1.7.3 setup (this may take a few minutes and needs internet on the first Windhawk run);
@@ -79,7 +82,7 @@ If you cannot accept these warnings, the only way to remove them is to sign the 
 
 **Settings → Apps → Installed apps → Desktop App Groups Plus → Uninstall.**
 
-This removes the Windhawk mod, the "New" menu entries and `DesktopAppGroupsCreate.exe`. **Group folders are kept** in `%LOCALAPPDATA%\DesktopAppGroups\Groups` (you can recover the shortcuts/files from there or delete them manually). Windhawk itself stays installed; uninstall it separately if desired.
+This removes the Windhawk mod, the "New" menu entries and `DesktopAppGroupsCreate.exe`. **Group folders are kept** in `%LOCALAPPDATA%\DesktopAppGroups\Groups`, and the mod's saved group list, tile positions/layouts and settings are backed up to `group-data-backup.reg` / `group-settings-backup.reg` in `%LOCALAPPDATA%\DesktopAppGroups`, so reinstalling Desktop App Groups Plus restores your groups and tile layout automatically. To remove all data, delete the `%LOCALAPPDATA%\DesktopAppGroups` folder after uninstalling. Windhawk itself stays installed; uninstall it separately if desired.
 
 Silent uninstall from a command line (for scripts or automation):
 
@@ -122,7 +125,7 @@ Build (Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.php) an
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. Build the installer (ISCC.exe from Inno Setup 6):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Output: build\dist\DesktopAppGroupsPlus-Setup-1.0.3.exe
+# Output: build\dist\DesktopAppGroupsPlus-Setup-1.0.4.exe
 ```
 
 You can also install the mod manually: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` and enable it in Windhawk (local mod ID: `local@desktop-app-groups-plus`). The "New → App Group" integration needs `DesktopAppGroupsCreate.exe` and the registry entries from the `[Registry]` section of the `.iss` script.
@@ -160,6 +163,9 @@ You can also install the mod manually: `windhawk-cli.exe mod install --file src\
 - **Поведение при перетаскивании:** привязка к сетке значков рабочего стола, прилипание к краям экрана, магнитное выравнивание по краям и центрам соседних плиток с направляющими, поднимание плитки наверх при клике, закрепление на месте.
 - **Удобная панель настроек:** шестерёнка в окне группы разделена на две вкладки — **«Основные»** (вид, форма, пропорции, размер, стиль, углы, цвет) и **«Дополнительные»** (сетка, фон, подпись, счётчик, тень, подсветка, привязки). Всё работает для одной группы или для всех групп сразу, сбрасывается одной кнопкой.
 
+- **Меню плитки и клавиатура:** правый клик по плитке открывает «Открыть», «Переименовать», «Открыть папку», «Растворить группу» (элементы возвращаются на рабочий стол), «Выровнять все плитки в ряд/сеткой» и «Удалить группу…» (с подтверждением). В открытой группе работают стрелки, Home/End, Enter и быстрый поиск по первым буквам; F2 переименовывает группу, Esc закрывает окно.
+- **Память раскладки и значки рабочего стола:** позиции плиток запоминаются отдельно для каждого расположения мониторов (разрешение, масштаб, набор экранов) и восстанавливаются при возврате к нему или изменении дисплея. Плитки скрываются и показываются вместе с параметром «Показать значки рабочего стола».
+
 ### Язык интерфейса
 
 Мод поддерживает **15 языков** и режим **«Как в Windows»** — всего 16 пунктов в настройках мода Windhawk: **Desktop App Groups Plus → Язык** (`Same as Windows` / `English` / `Русский` / …). По умолчанию стоит `Same as Windows` — интерфейс следует языку Windows. Новые настройки Plus полностью переведены на русский, английский, немецкий, французский, китайский (упрощённый и традиционный), корейский и японский; остальные языки оригинала доступны для базовых настроек. Названия групп и ярлыков показываются как есть. Скриншоты ниже — на русском; примеры на других языках — в языковых разделах ниже.
@@ -176,7 +182,7 @@ You can also install the mod manually: `windhawk-cli.exe mod install --file src\
 
 ### Установка
 
-1. Скачайте **`DesktopAppGroupsPlus-Setup-1.0.3.exe`** со страницы [Releases](../../releases/latest).
+1. Скачайте **`DesktopAppGroupsPlus-Setup-1.0.4.exe`** со страницы [Releases](../../releases/latest).
 2. Запустите установщик (потребуются права администратора) и следуйте шагам мастера. Язык установщика — русский или английский.
 3. Что делает установщик:
    - проверяет наличие **Windhawk**; если его нет, тихо устанавливает приложенный официальный установщик Windhawk 1.7.3 (может занять несколько минут и требует интернет на первом запуске Windhawk);
@@ -208,7 +214,7 @@ You can also install the mod manually: `windhawk-cli.exe mod install --file src\
 
 **Параметры → Приложения → Установленные приложения → Desktop App Groups Plus → Удалить.**
 
-Удаляются: мод из Windhawk, пункты меню «Создать», вспомогательный файл `DesktopAppGroupsCreate.exe`. **Папки групп не удаляются** — они остаются в `%LOCALAPPDATA%\DesktopAppGroups\Groups` (ярлыки и файлы можно забрать оттуда или удалить вручную). Сам Windhawk остаётся установленным; при желании его можно удалить отдельно.
+Удаляются: мод из Windhawk, пункты меню «Создать», вспомогательный файл `DesktopAppGroupsCreate.exe`. **Папки групп не удаляются** — они остаются в `%LOCALAPPDATA%\DesktopAppGroups\Groups`, а список групп, позиции плиток и настройки сохраняются в файлах `group-data-backup.reg` и `group-settings-backup.reg` в `%LOCALAPPDATA%\DesktopAppGroups`: после повторной установки Desktop App Groups Plus группы и раскладка плиток восстановятся автоматически. Чтобы удалить все данные, после удаления удалите папку `%LOCALAPPDATA%\DesktopAppGroups`. Сам Windhawk остаётся установленным; при желании его можно удалить отдельно.
 
 Тихое удаление из командной строки (например, для скрипта или автоматизации):
 
@@ -253,7 +259,7 @@ docs/screenshots/                    скриншоты для README
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. Собрать установщик (ISCC.exe из папки Inno Setup 6):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Результат: build\dist\DesktopAppGroupsPlus-Setup-1.0.3.exe
+# Результат: build\dist\DesktopAppGroupsPlus-Setup-1.0.4.exe
 ```
 
 Мод также можно установить вручную в Windhawk: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled`, затем включить в Windhawk (ID локального мода — `local@desktop-app-groups-plus`). Для пункта «Создать → Группа приложений» потребуется вручную зарегистрировать `DesktopAppGroupsCreate.exe` (см. секцию `[Registry]` в `.iss`).
@@ -289,6 +295,9 @@ Der Mod verwandelt Desktop-Verknüpfungen und Dateien in **Gruppen**, die sich w
 - **Zieh-Verhalten:** Einrasten am Desktop-Symbolraster, an Bildschirmrändern und magnetisches Ausrichten an Kanten/Mitten benachbarter Kacheln mit Hilfslinien, Kachel beim Klicken in den Vordergrund holen, an Ort und Stelle fixieren.
 - **Zweiteilige Einstellungen:** Das Zahnrad-Panel ist in **Allgemein** (Ansicht, Form, Seitenverhältnis, Größe, Stil, Ecken, Farbe) und **Erweitert** (Raster, Hintergrund, Beschriftung, Zähler, Schatten, Hervorhebung, Einrasten) aufgeteilt. Funktioniert für eine Gruppe oder alle Gruppen, mit Ein-Klick-Zurücksetzen.
 
+- **Kachelmenü & Tastatur:** Rechtsklick auf eine Kachel bietet Öffnen, Umbenennen, Ordner öffnen, Gruppe auflösen (Elemente zurück auf den Desktop), Alle Kacheln in einer Reihe/im Raster anordnen und Gruppe löschen (mit Bestätigung). Im Popup navigieren Pfeiltasten, Pos1/Ende, Enter und Tippen von Buchstaben; F2 benennt um, Esc schließt.
+- **Layout-Speicher & Desktopsymbole:** Kachelpositionen werden pro Monitoranordnung (Auflösung, Skalierung, angeschlossene Monitore) gespeichert und beim Zurückwechseln oder einer Displayänderung wiederhergestellt. Kacheln folgen der Option „Desktopsymbole anzeigen“.
+
 ### Sprache der Oberfläche
 
 Der Mod unterstützt **15 Sprachen** plus **Wie Windows** (16 Einträge in den Windhawk-Mod-Einstellungen: **Desktop App Groups Plus → Sprache**). Standard ist `Wie Windows` – die Oberfläche folgt der Windows-Anzeigesprache. Die neuen Plus-Einstellungen sind vollständig auf Russisch, Englisch, Deutsch, Französisch, Chinesisch (vereinfacht und traditionell), Koreanisch und Japanisch übersetzt; die übrigen Sprachen des Originals decken die Basiseinstellungen ab. Gruppen- und Verknüpfungsnamen werden unverändert angezeigt. Die Screenshots unten sind auf Deutsch; weitere Sprachen findest du in den Abschnitten weiter unten.
@@ -305,7 +314,7 @@ Die Beschriftungen der Explorer-Menüs folgen ebenfalls der Windows-Anzeigesprac
 
 ### Installation
 
-1. Lade **`DesktopAppGroupsPlus-Setup-1.0.3.exe`** von der Seite [Releases](../../releases/latest) herunter.
+1. Lade **`DesktopAppGroupsPlus-Setup-1.0.4.exe`** von der Seite [Releases](../../releases/latest) herunter.
 2. Starte den Installer (Administratorrechte erforderlich) und folge dem Assistenten. Die Installer-Oberfläche ist auf Englisch und Russisch verfügbar.
 3. Was der Installer macht:
    - prüft, ob **Windhawk** vorhanden ist; falls nicht, installiert er still das mitgelieferte offizielle Windhawk-1.7.3-Setup (kann einige Minuten dauern und benötigt beim ersten Windhawk-Start Internet);
@@ -337,7 +346,7 @@ Falls du diese Warnungen nicht akzeptieren möchtest, lassen sie sich nur durch 
 
 **Einstellungen → Apps → Installierte Apps → Desktop App Groups Plus → Deinstallieren.**
 
-Entfernt werden: der Windhawk-Mod, die „Neu“-Menüeinträge und `DesktopAppGroupsCreate.exe`. **Gruppenordner bleiben erhalten** in `%LOCALAPPDATA%\DesktopAppGroups\Groups` (Verknüpfungen/Dateien können von dort gesichert oder manuell gelöscht werden). Windhawk selbst bleibt installiert; es kann bei Bedarf separat deinstalliert werden.
+Entfernt werden: der Windhawk-Mod, die „Neu“-Menüeinträge und `DesktopAppGroupsCreate.exe`. **Gruppenordner bleiben erhalten** in `%LOCALAPPDATA%\DesktopAppGroups\Groups`; die gespeicherte Gruppenliste, Kachelpositionen und Einstellungen werden zusätzlich in `group-data-backup.reg` / `group-settings-backup.reg` unter `%LOCALAPPDATA%\DesktopAppGroups` gesichert, sodass eine Neuinstallation von Desktop App Groups Plus Gruppen und Kachel-Layout automatisch wiederherstellt. Um alle Daten zu entfernen, lösche nach der Deinstallation den Ordner `%LOCALAPPDATA%\DesktopAppGroups`. Windhawk selbst bleibt installiert; es kann bei Bedarf separat deinstalliert werden.
 
 Stille Deinstallation über die Kommandozeile (z. B. für Skripte oder Automatisierung):
 
@@ -380,7 +389,7 @@ Build (Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.php) un
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. Installer bauen (ISCC.exe aus dem Inno-Setup-6-Ordner):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Ergebnis: build\dist\DesktopAppGroupsPlus-Setup-1.0.3.exe
+# Ergebnis: build\dist\DesktopAppGroupsPlus-Setup-1.0.4.exe
 ```
 
 Du kannst den Mod auch manuell installieren: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` und ihn anschließend in Windhawk aktivieren (lokale Mod-ID: `local@desktop-app-groups-plus`). Für die Integration „New → App Group“ werden `DesktopAppGroupsCreate.exe` und die Registry-Einträge aus dem Abschnitt `[Registry]` der `.iss`-Datei benötigt.
@@ -416,6 +425,9 @@ Le mod transforme les raccourcis et fichiers du bureau en **groupes** qui se com
 - **Glisser-déposer :** alignement sur la grille d’icônes du bureau, sur les bords de l’écran et magnétique sur les bords/centres des tuiles voisines avec repères, mise au premier plan au clic, verrouillage en place.
 - **Panneau de paramètres en deux pages :** le panneau de la roue dentée est divisé en **Général** (affichage, forme, proportions, taille, style, coins, couleur) et **Avancé** (grille, fond, étiquette, compteur, ombre, surlignage, alignement). Fonctionne pour un groupe ou tous les groupes, avec réinitialisation en un clic.
 
+- **Menu des tuiles et clavier :** un clic droit sur une tuile propose Ouvrir, Renommer, Ouvrir le dossier, Dissoudre le groupe (les éléments retournent sur le bureau), Aligner toutes les tuiles sur une ligne/grille et Supprimer le groupe (avec confirmation). Dans la fenêtre, utilisez les flèches, Début/Fin, Entrée ou tapez des lettres pour sauter à une app ; F2 renomme le groupe et Échap ferme la fenêtre.
+- **Mémorisation de la disposition et icônes du bureau :** la position des tuiles est mémorisée séparément pour chaque configuration d’écrans (résolution, mise à l’échelle, moniteurs connectés) et restaurée au retour ou lors d’un changement d’affichage. Les tuiles suivent l’option « Afficher les icônes du bureau ».
+
 ### Langue de l’interface
 
 Le mod prend en charge **15 langues** plus **Comme Windows** (16 choix dans les paramètres du mod Windhawk : **Desktop App Groups Plus → Langue**). Par défaut, `Comme Windows` est sélectionné : l’interface suit la langue d’affichage de Windows. Les nouveaux paramètres Plus sont entièrement traduits en russe, anglais, allemand, français, chinois (simplifié et traditionnel), coréen et japonais ; les autres langues d’origine couvrent les paramètres de base. Les noms de groupes et de raccourcis s’affichent tels quels. Les captures ci-dessous sont en français ; les autres langues ont leur propre section plus bas.
@@ -432,7 +444,7 @@ Les libellés des menus de l’Explorateur suivent aussi la langue d’affichage
 
 ### Installation
 
-1. Téléchargez **`DesktopAppGroupsPlus-Setup-1.0.3.exe`** depuis la page [Releases](../../releases/latest).
+1. Téléchargez **`DesktopAppGroupsPlus-Setup-1.0.4.exe`** depuis la page [Releases](../../releases/latest).
 2. Lancez l’installateur (droits administrateur requis) et suivez l’assistant. L’interface de l’installateur est disponible en anglais et en russe.
 3. Ce que fait l’installateur :
    - vérifie la présence de **Windhawk** ; s’il est absent, installe silencieusement l’installateur officiel Windhawk 1.7.3 fourni (cela peut prendre quelques minutes et nécessite Internet au premier lancement de Windhawk) ;
@@ -464,7 +476,7 @@ Si vous ne pouvez pas accepter ces avertissements, le seul moyen de les supprime
 
 **Paramètres → Applications → Applications installées → Desktop App Groups Plus → Désinstaller.**
 
-Sont supprimés : le mod Windhawk, les entrées de menu « Nouveau » et `DesktopAppGroupsCreate.exe`. **Les dossiers de groupes sont conservés** dans `%LOCALAPPDATA%\DesktopAppGroups\Groups` (vous pouvez récupérer les raccourcis/fichiers depuis cet emplacement ou les supprimer manuellement). Windhawk reste installé ; désinstallez-le séparément si vous le souhaitez.
+Sont supprimés : le mod Windhawk, les entrées de menu « Nouveau » et `DesktopAppGroupsCreate.exe`. **Les dossiers de groupes sont conservés** dans `%LOCALAPPDATA%\DesktopAppGroups\Groups`, et la liste des groupes, les positions de tuiles et les paramètres sont sauvegardés dans `group-data-backup.reg` / `group-settings-backup.reg` sous `%LOCALAPPDATA%\DesktopAppGroups` : réinstaller Desktop App Groups Plus restaure automatiquement vos groupes et la disposition des tuiles. Pour supprimer toutes les données, supprimez le dossier `%LOCALAPPDATA%\DesktopAppGroups` après la désinstallation. Windhawk reste installé ; désinstallez-le séparément si vous le souhaitez.
 
 Désinstallation silencieuse en ligne de commande (pour les scripts ou l’automatisation) :
 
@@ -507,7 +519,7 @@ Compilation (Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.p
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. Générer l’installateur (ISCC.exe du dossier Inno Setup 6) :
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Résultat : build\dist\DesktopAppGroupsPlus-Setup-1.0.3.exe
+# Résultat : build\dist\DesktopAppGroupsPlus-Setup-1.0.4.exe
 ```
 
 Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled`, puis l’activer dans Windhawk (ID du mod local : `local@desktop-app-groups-plus`). L’intégration « New → App Group » nécessite `DesktopAppGroupsCreate.exe` et les entrées de registre de la section `[Registry]` du fichier `.iss`.
@@ -543,6 +555,9 @@ Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install 
 - **拖拽行为：** 对齐到桌面图标网格、吸附到屏幕边缘、与相邻磁贴边缘/中心磁性对齐并显示参考线、点击时置顶、锁定位置。
 - **双页设置面板：** 齿轮面板分为**基本**（视图、形状、比例、大小、样式、圆角、颜色）和**高级**（网格、背景、标签、计数、阴影、高亮、对齐吸附）。可作用于单个组或所有组，一键重置。
 
+- **菜单与键盘操作：**右键单击磁贴可选择“打开”“重命名”“打开文件夹”“解散分组（将项目移回桌面）”“将所有磁贴排成一行/网格”以及“删除分组”（先确认）。在分组弹窗中可用方向键、Home/End、Enter 或直接输入字母快速定位应用；按 F2 重命名分组，按 Esc 关闭。
+- **布局记忆与桌面图标：**每个显示器组合（分辨率、缩放、已连接显示器）的磁贴位置会分别保存，并在切回或显示设置变化时恢复。磁贴会跟随“显示桌面图标”选项一起隐藏或显示。
+
 ### 界面语言
 
 模组支持 **15 种语言**以及**与 Windows 相同**模式（Windhawk 模组设置 **Desktop App Groups Plus → 语言** 中共有 16 个选项）。默认选择 `与 Windows 相同`，界面会跟随 Windows 显示语言。Plus 新增的设置已完整翻译为俄语、英语、德语、法语、中文（简体和繁体）、韩语和日语；原版其余语言覆盖基础设置。组名和快捷方式名称按原样显示。下方截图为中文；其他语言见下文各自的章节。
@@ -559,7 +574,7 @@ Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install 
 
 ### 安装
 
-1. 从 [Releases](../../releases/latest) 页面下载 **`DesktopAppGroupsPlus-Setup-1.0.3.exe`**。
+1. 从 [Releases](../../releases/latest) 页面下载 **`DesktopAppGroupsPlus-Setup-1.0.4.exe`**。
 2. 运行安装程序（需要管理员权限）并按向导操作。安装程序界面提供英语和俄语。
 3. 安装程序会：
    - 检查是否已安装 **Windhawk**；若没有，则静默安装随附的官方 Windhawk 1.7.3 安装包（可能需要几分钟，首次启动 Windhawk 需要联网）；
@@ -591,7 +606,7 @@ Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install 
 
 **设置 → 应用 → 已安装的应用 → Desktop App Groups Plus → 卸载。**
 
-将移除：Windhawk 模组、“新建”菜单项和 `DesktopAppGroupsCreate.exe`。**组文件夹会保留**在 `%LOCALAPPDATA%\DesktopAppGroups\Groups`（你可以从中取回快捷方式/文件，或手动删除）。Windhawk 本身会保留安装；如需要可单独卸载。
+将移除：Windhawk 模组、“新建”菜单项和 `DesktopAppGroupsCreate.exe`。**组文件夹会保留**在 `%LOCALAPPDATA%\DesktopAppGroups\Groups`，同时分组列表、磁贴位置和设置会备份到 `%LOCALAPPDATA%\DesktopAppGroups` 下的 `group-data-backup.reg` / `group-settings-backup.reg`，因此重新安装 Desktop App Groups Plus 后会自动恢复分组和磁贴布局。若要删除所有数据，请在卸载后删除 `%LOCALAPPDATA%\DesktopAppGroups` 文件夹。Windhawk 本身会保留安装；如需要可单独卸载。
 
 命令行静默卸载（适用于脚本或自动化）：
 
@@ -634,7 +649,7 @@ docs/screenshots/                       README 截图
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. 构建安装程序（Inno Setup 6 目录中的 ISCC.exe）：
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# 输出：build\dist\DesktopAppGroupsPlus-Setup-1.0.3.exe
+# 输出：build\dist\DesktopAppGroupsPlus-Setup-1.0.4.exe
 ```
 
 也可以手动安装模组：`windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled`，然后在 Windhawk 中启用（本地模组 ID：`local@desktop-app-groups-plus`）。“New → App Group”集成需要 `DesktopAppGroupsCreate.exe` 以及 `.iss` 脚本 `[Registry]` 部分中的注册表项。
@@ -670,6 +685,9 @@ Windows 11 및 [Windhawk](https://windhawk.net)용 [Desktop App Groups](https://
 - **드래그 동작:** 바탕 화면 아이콘 눈금에 맞추기, 화면 가장자리에 맞추기, 안내선과 함께 인접 타일의 가장자리/중앙에 자석처럼 맞추기, 클릭 시 맨 앞으로 가져오기, 위치 고정.
 - **두 페이지 설정 패널:** 톱니바퀴 패널이 **기본**(보기, 모양, 비율, 크기, 스타일, 모서리, 색)과 **고급**(격자, 배경, 레이블, 카운터, 그림자, 강조, 맞추기)으로 나뉩니다. 한 그룹 또는 모든 그룹에 적용되며 한 번의 클릭으로 재설정할 수 있습니다.
 
+- **타일 메뉴 및 키보드:** 타일을 오른쪽 클릭하면 열기, 이름 바꾸기, 폴더 열기, 그룹 해제(항목을 바탕 화면으로 되돌리기), 모든 타일을 한 줄/그리드로 정렬, 그룹 삭제(확인 후)를 선택할 수 있습니다. 팝업에서는 화살표 키, Home/End, Enter 또는 문자 입력으로 앱을 찾을 수 있고 F2로 이름을 바꾸고 Esc로 닫습니다.
+- **레이아웃 기억 및 바탕 화면 아이콘:** 타일 위치는 모니터 구성(해상도, 배율, 연결된 모니터)별로 따로 기억되며, 원래 구성으로 돌아가거나 디스플레이가 바뀌면 복원됩니다. 타일은 "바탕 화면 아이콘 표시" 옵션에 따라 숨겨지고 다시 표시됩니다.
+
 ### 인터페이스 언어
 
 이 모드는 **15개 언어**와 **Windows와 같게** 모드(총 16개 선택 항목, Windhawk 모드 설정 **Desktop App Groups Plus → 언어**)를 지원합니다. 기본값은 `Windows와 같게`이며 UI가 Windows 표시 언어를 따릅니다. Plus의 새 설정은 러시아어, 영어, 독일어, 프랑스어, 중국어(간체 및 번체), 한국어, 일본어로 완전히 번역되었습니다. 원본의 나머지 언어는 기본 설정을 지원합니다. 그룹 이름과 바로 가기 이름은 입력된 그대로 표시됩니다. 아래 스크린샷은 한국어이며, 다른 언어는 아래의 각 섹션에 있습니다.
@@ -686,7 +704,7 @@ Windows 11 및 [Windhawk](https://windhawk.net)용 [Desktop App Groups](https://
 
 ### 설치
 
-1. [Releases](../../releases/latest) 페이지에서 **`DesktopAppGroupsPlus-Setup-1.0.3.exe`**를 다운로드합니다.
+1. [Releases](../../releases/latest) 페이지에서 **`DesktopAppGroupsPlus-Setup-1.0.4.exe`**를 다운로드합니다.
 2. 설치 관리자를 실행하고(관리자 권한 필요) 마법사를 따릅니다. 설치 관리자 UI는 영어와 러시아어로 제공됩니다.
 3. 설치 관리자가 하는 일:
    - **Windhawk** 설치 여부를 확인하고, 없으면 함께 제공되는 공식 Windhawk 1.7.3 설치 프로그램을 자동으로 설치합니다(몇 분 정도 걸릴 수 있으며 첫 Windhawk 실행 시 인터넷이 필요합니다).
@@ -718,7 +736,7 @@ Windows 11 및 [Windhawk](https://windhawk.net)용 [Desktop App Groups](https://
 
 **설정 → 앱 → 설치된 앱 → Desktop App Groups Plus → 제거.**
 
-제거되는 항목: Windhawk 모드, "새로 만들기" 메뉴 항목, `DesktopAppGroupsCreate.exe`. **그룹 폴더는 유지됩니다** — `%LOCALAPPDATA%\DesktopAppGroups\Groups`에 남아 있으므로 바로 가기/파일을 직접 복구하거나 수동으로 삭제할 수 있습니다. Windhawk 자체는 설치된 상태로 남으며 필요하면 별도로 제거할 수 있습니다.
+제거되는 항목: Windhawk 모드, "새로 만들기" 메뉴 항목, `DesktopAppGroupsCreate.exe`. **그룹 폴더는 유지됩니다** — `%LOCALAPPDATA%\DesktopAppGroups\Groups`에 남아 있으며, 그룹 목록·타일 위치·설정은 `%LOCALAPPDATA%\DesktopAppGroups`의 `group-data-backup.reg` / `group-settings-backup.reg`에 함께 백업되므로 Desktop App Groups Plus를 다시 설치하면 그룹과 타일 레이아웃이 자동으로 복원됩니다. 모든 데이터를 삭제하려면 제거 후 `%LOCALAPPDATA%\DesktopAppGroups` 폴더를 삭제하세요. Windhawk 자체는 설치된 상태로 남으며 필요하면 별도로 제거할 수 있습니다.
 
 명령줄에서 자동 제거(스크립트/자동화용):
 
@@ -761,7 +779,7 @@ docs/screenshots/                       README 스크린샷
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. 설치 관리자 빌드(Inno Setup 6 폴더의 ISCC.exe):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# 결과: build\dist\DesktopAppGroupsPlus-Setup-1.0.3.exe
+# 결과: build\dist\DesktopAppGroupsPlus-Setup-1.0.4.exe
 ```
 
 모드를 수동으로 설치할 수도 있습니다: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` 후 Windhawk에서 활성화(로컬 모드 ID: `local@desktop-app-groups-plus`). "New → App Group" 통합에는 `DesktopAppGroupsCreate.exe`와 `.iss` 스크립트의 `[Registry]` 섹션에 있는 레지스트리 항목이 필요합니다.
@@ -797,6 +815,9 @@ Windows 11 と [Windhawk](https://windhawk.net) 向けの [Desktop App Groups](h
 - **ドラッグ動作:** デスクトップのアイコン グリッドへのスナップ、画面の端へのスナップ、ガイド線付きで隣接タイルの端/中央に吸着、クリック時に最前面へ移動、位置を固定。
 - **2 ページの設定パネル:** 歯車パネルは **基本**（表示、形状、縦横比、サイズ、スタイル、角丸、色）と **詳細**（グリッド、背景、ラベル、アプリ数、影、強調表示、スナップ）に分かれています。1 つのグループにも全グループにも適用でき、ワンクリックでリセットできます。
 
+- **タイル メニューとキーボード：**タイルを右クリックすると、開く、名前の変更、フォルダーを開く、グループを解散 (項目をデスクトップに戻す)、すべてのタイルを 1 行/グリッドに整列、グループを削除 (確認あり) を選べます。グループのウィンドウでは矢印キー、Home/End、Enter、文字入力でアプリへ移動でき、F2 で名前変更、Esc で閉じます。
+- **レイアウトの記憶とデスクトップ アイコン：**タイルの位置はモニター構成 (解像度、拡大率、接続中のモニター) ごとに別々に記憶され、元の構成に戻るか表示設定が変わると復元されます。タイルは「デスクトップ アイコンを表示」の設定に合わせて非表示/表示されます。
+
 ### 表示言語
 
 この MOD は **15 言語**と **Windows と同じ**モード（Windhawk の MOD 設定 **Desktop App Groups Plus → 言語** で計 16 項目）に対応しています。既定では `Windows と同じ` が選択され、Windows の表示言語に従います。Plus の新しい設定はロシア語、英語、ドイツ語、フランス語、中国語（簡体字・繁体字）、韓国語、日本語に完全翻訳されています。オリジナルのその他の言語は基本設定に対応しています。グループ名とショートカット名はそのまま表示されます。下のスクリーンショットは日本語です。他の言語は下の各セクションをご覧ください。
@@ -813,7 +834,7 @@ Windows 11 と [Windhawk](https://windhawk.net) 向けの [Desktop App Groups](h
 
 ### インストール
 
-1. [Releases](../../releases/latest) ページから **`DesktopAppGroupsPlus-Setup-1.0.3.exe`** をダウンロードします。
+1. [Releases](../../releases/latest) ページから **`DesktopAppGroupsPlus-Setup-1.0.4.exe`** をダウンロードします。
 2. インストーラーを実行し（管理者権限が必要）、ウィザードに従います。インストーラーの UI は英語とロシア語に対応しています。
 3. インストーラーの動作:
    - **Windhawk** がインストールされているか確認し、ない場合は同梱の公式 Windhawk 1.7.3 セットアップをサイレント インストールします（数分かかることがあり、初回の Windhawk 起動にはインターネット接続が必要です）。
@@ -845,7 +866,7 @@ Windows 11 と [Windhawk](https://windhawk.net) 向けの [Desktop App Groups](h
 
 **設定 → アプリ → インストールされているアプリ → Desktop App Groups Plus → アンインストール。**
 
-削除されるもの: Windhawk の MOD、「新規」メニュー項目、`DesktopAppGroupsCreate.exe`。**グループ フォルダーは保持されます** — `%LOCALAPPDATA%\DesktopAppGroups\Groups` に残るので、ショートカットやファイルをそこから取り出したり手動で削除したりできます。Windhawk 自体はインストールされたままで、必要に応じて個別にアンインストールできます。
+削除されるもの: Windhawk の MOD、「新規」メニュー項目、`DesktopAppGroupsCreate.exe`。**グループ フォルダーは保持されます** — `%LOCALAPPDATA%\DesktopAppGroups\Groups` に残り、グループ一覧・タイルの位置・設定は `%LOCALAPPDATA%\DesktopAppGroups` の `group-data-backup.reg` / `group-settings-backup.reg` にバックアップされるため、Desktop App Groups Plus を再インストールするとグループとタイルのレイアウトが自動的に復元されます。すべてのデータを削除するには、アンインストール後に `%LOCALAPPDATA%\DesktopAppGroups` フォルダーを削除してください。Windhawk 自体はインストールされたままで、必要に応じて個別にアンインストールできます。
 
 コマンド ラインからのサイレント アンインストール（スクリプトや自動化向け）:
 
@@ -888,7 +909,7 @@ docs/screenshots/                       README 用スクリーンショット
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. インストーラーをビルド（Inno Setup 6 フォルダーの ISCC.exe）:
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# 出力: build\dist\DesktopAppGroupsPlus-Setup-1.0.3.exe
+# 出力: build\dist\DesktopAppGroupsPlus-Setup-1.0.4.exe
 ```
 
 MOD を手動でインストールすることもできます: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` を実行し、Windhawk で有効にします（ローカル MOD ID: `local@desktop-app-groups-plus`）。「New → App Group」の統合には `DesktopAppGroupsCreate.exe` と `.iss` スクリプトの `[Registry]` セクションのレジストリ エントリが必要です。

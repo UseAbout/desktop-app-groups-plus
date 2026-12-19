@@ -1,8 +1,8 @@
 ﻿; Inno Setup 6 script for Desktop App Groups Plus
-; Builds DesktopAppGroupsPlus-Setup-1.0.3.exe
+; Builds DesktopAppGroupsPlus-Setup-1.0.4.exe
 
 #define MyAppName "Desktop App Groups Plus"
-#define MyAppVersion "1.0.3"
+#define MyAppVersion "1.0.4"
 #define MyAppPublisher "UseAbout"
 #define MyAppURL "https://github.com/UseAbout/desktop-app-groups-plus"
 #define MyAppExeName "DesktopAppGroupsCreate.exe"
@@ -16,7 +16,7 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}/releases
-VersionInfoVersion=1.0.3.0
+VersionInfoVersion=1.0.4.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription={#MyAppName} Setup
 VersionInfoProductName={#MyAppName}
@@ -183,8 +183,9 @@ end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
 var
-  Cli, WhSetup, ModFile, Msg: String;
+  Cli, WhSetup, ModFile, Msg, BackupData, BackupSettings: String;
   I, ResultCode: Integer;
+  WasEmpty: Boolean;
 begin
   if CurStep <> ssPostInstall then Exit;
 
@@ -222,6 +223,26 @@ begin
     Exit;
   end;
 
+  { Restore the group data and settings saved by a previous uninstall, if any,
+    so reinstalling brings every group and tile position back automatically. }
+  BackupData := ExpandConstant('{localappdata}\DesktopAppGroups\group-data-backup.reg');
+  BackupSettings := ExpandConstant('{localappdata}\DesktopAppGroups\group-settings-backup.reg');
+  WasEmpty := not RegKeyHasValues(HKLM, NewStorageKey);
+  if WasEmpty and FileExists(BackupData) then
+  begin
+    ResultCode := -1;
+    Exec(ExpandConstant('{sys}\reg.exe'), 'import "' + BackupData + '"', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+    if ResultCode = 0 then DeleteFile(BackupData);
+  end;
+  { Windhawk may fill the Settings key with defaults when installing the mod,
+    so use the storage check above to tell a fresh install from an upgrade. }
+  if WasEmpty and FileExists(BackupSettings) then
+  begin
+    ResultCode := -1;
+    Exec(ExpandConstant('{sys}\reg.exe'), 'import "' + BackupSettings + '"', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+    if ResultCode = 0 then DeleteFile(BackupSettings);
+  end;
+
   if RegKeyExists(HKLM, OldModKey) then
   begin
     { Fresh migration from the original official mod: copy its settings and
@@ -252,16 +273,29 @@ end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
-  Cli: String;
+  Cli, BackupDir, BackupData, BackupSettings: String;
   ResultCode: Integer;
 begin
   if CurUninstallStep = usUninstall then
   begin
+    { Windhawk's mod remove deletes the mod's stored group data and settings.
+      Export them first, next to the group folders, so the installer can
+      restore them on a later reinstall. The group folders themselves stay in
+      %LOCALAPPDATA%\DesktopAppGroups\Groups either way. }
+    BackupDir := ExpandConstant('{localappdata}\DesktopAppGroups');
+    BackupData := BackupDir + '\group-data-backup.reg';
+    BackupSettings := BackupDir + '\group-settings-backup.reg';
+    if RegKeyExists(HKLM, 'SOFTWARE\Windhawk\Engine\ModsWritable\local@desktop-app-groups-plus') or
+       RegKeyExists(HKLM, 'SOFTWARE\Windhawk\Engine\Mods\local@desktop-app-groups-plus\Settings') then
+      ForceDirectories(BackupDir);
+    if RegKeyExists(HKLM, 'SOFTWARE\Windhawk\Engine\ModsWritable\local@desktop-app-groups-plus') then
+      Exec(ExpandConstant('{sys}\reg.exe'), 'export "HKLM\SOFTWARE\Windhawk\Engine\ModsWritable\local@desktop-app-groups-plus" "' + BackupData + '" /y', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+    if RegKeyExists(HKLM, 'SOFTWARE\Windhawk\Engine\Mods\local@desktop-app-groups-plus\Settings') then
+      Exec(ExpandConstant('{sys}\reg.exe'), 'export "HKLM\SOFTWARE\Windhawk\Engine\Mods\local@desktop-app-groups-plus\Settings" "' + BackupSettings + '" /y', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+
     Cli := FindCli();
     if Cli <> '' then
       Exec(Cli, 'mod remove ' + ModId + ' --yes', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-    if RegKeyExists(HKLM, 'SOFTWARE\Windhawk\Engine\ModsWritable\local@desktop-app-groups-plus') then
-      RegDeleteKeyIncludingSubkeys(HKLM, 'SOFTWARE\Windhawk\Engine\ModsWritable\local@desktop-app-groups-plus');
   end
   else if CurUninstallStep = usPostUninstall then
     SHChangeNotify($08000000, 0, 0, 0);

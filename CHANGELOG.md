@@ -18,6 +18,7 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 - **Backup and restore:** export to a folder (`DesktopAppGroupsPlus-Backup.ini` plus copies of the group folders) and import back on the same or another PC.
 - **More tile styling:** label colour (presets, custom or automatic), tile icon size (small / normal / large) and "Reset appearance"; the settings panel is more compact and fits a 1080p screen.
 - **Reliability:** changing the tile size no longer rewrites the group folder's `.ico`; `WindhawkUtils::StringSetting` / `SetFunctionHook`; shared helper for new group folders; `tools/check_release.py` consistency checks.
+- **Review hardening:** each export now goes into its own timestamped subfolder and never deletes anything in the chosen folder; import validates group names, paths and saved values. Tile-menu commands (including Shift+F10 menus) re-check the tile after dialogs; Tab past the last tile returns to Explorer, entering tile mode clears the desktop icon selection, Delete opens the group delete confirmation, focus loss leaves tile mode, and shortcut targets on remote/offline drives are skipped when checking icon freshness. A missing custom tile picture falls back to app icons, dissolving keeps group data when files remain, and the desktop message hook uses `hMod = nullptr`.
 - **Docs and screenshots:** Windhawk mod README, README and website in 7 languages, localized tile-menu and search screenshots on every language page, new demo GIF and this changelog.
 
 ### v1.0.4 — 2026-12-19
@@ -71,6 +72,7 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 - **Резервные копии:** экспорт в выбранную папку (`DesktopAppGroupsPlus-Backup.ini` + копии папок групп) и импорт обратно на этом же или другом ПК.
 - **Больше оформления:** цвет подписи (пресеты, свой цвет или авто), размер значков в плитке (маленький / средний / большой) и «Сбросить оформление»; панель настроек стала компактнее и помещается на экране 1080p.
 - **Надёжность:** смена размера плитки больше не перерисовывает `.ico`-файл папки группы; `WindhawkUtils::StringSetting` / `SetFunctionHook`; общий помощник создания папок новых групп; скрипт проверок `tools/check_release.py`.
+- **Усиление по итогам ревью:** каждый экспорт сохраняется в отдельную папку с меткой времени и ничего не удаляет в выбранной папке; импорт проверяет имена групп, пути и сохранённые значения. Команды меню плитки (включая меню по Shift+F10) заново находят плитку после диалогов; Tab после последней плитки возвращает управление Проводнику, вход в режим плиток снимает выделение значков рабочего стола, Delete открывает подтверждение удаления группы, потеря фокуса выходит из режима плиток, а ярлыки на сетевых/отключённых дисках пропускаются при проверке свежести значков. Пропавшая своя картинка плитки заменяется сеткой значков приложений, растворение сохраняет данные группы, если в папке остались файлы, а хук очереди сообщений рабочего стола использует `hMod = nullptr`.
 - **Документация и скриншоты:** описание мода для Windhawk, README и сайт на 7 языках, локализованные скриншоты меню плитки и поиска на каждой языковой странице, новое демо-GIF и этот changelog.
 
 ### v1.0.4 — 2026-12-19
@@ -124,6 +126,7 @@ Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Insta
 - **Sicherung und Wiederherstellung:** Export in einen Ordner (`DesktopAppGroupsPlus-Backup.ini` plus Kopien der Gruppenordner) und Import auf demselben oder einem anderen PC.
 - **Mehr Kachelgestaltung:** Farbe der Beschriftung (Presets, benutzerdefiniert oder automatisch), Symbolgröße in der Kachel (klein / normal / groß) und „Darstellung auf Standard zurücksetzen“; das Einstellungs-Panel ist kompakter und passt auf einen 1080p-Bildschirm.
 - **Zuverlässigkeit:** Größenänderungen der Kachel schreiben die `.ico`-Datei des Gruppenordners nicht mehr neu; `WindhawkUtils::StringSetting` / `SetFunctionHook`; gemeinsamer Helfer für neue Gruppenordner; Konsistenzprüfung `tools/check_release.py`.
+- **Härtung aus dem Review:** Jeder Export landet in einem eigenen Zeitstempel-Unterordner und löscht nichts im gewählten Ordner; der Import prüft Gruppennamen, Pfade und gespeicherte Werte. Kachelmenü-Befehle (auch per Umschalt+F10) suchen die Kachel nach Dialogen neu; Tab nach der letzten Kachel gibt die Steuerung an Explorer zurück, der Eintritt in den Kachelmodus hebt die Auswahl der Desktopsymbole auf, Entf öffnet die Löschbestätigung der Gruppe, Fokusverlust verlässt den Kachelmodus, und Verknüpfungsziele auf Remote-/Offline-Laufwerken werden bei der Symbol-Aktualisierung übersprungen. Ein fehlendes eigenes Kachelbild fällt auf das App-Symbolraster zurück, Auflösen behält die Gruppendaten, wenn Dateien zurückbleiben, und der Desktop-Nachrichten-Hook nutzt `hMod = nullptr`.
 - **Doku und Screenshots:** Windhawk-Mod-README, README und Website in 7 Sprachen, lokalisierte Screenshots für Kachelmenü und Suche auf jeder Sprachseite, neues Demo-GIF und dieses Änderungsprotokoll.
 
 ### v1.0.4 — 2026-12-19
@@ -177,6 +180,7 @@ Historique des versions de Desktop App Groups Plus. Les notes complètes et les 
 - **Sauvegarde et restauration :** export dans un dossier (`DesktopAppGroupsPlus-Backup.ini` et copies des dossiers de groupes) puis import sur le même PC ou un autre.
 - **Plus de personnalisation :** couleur du libellé (préréglages, personnalisée ou auto), taille des icônes dans la tuile (petite / normale / grande) et « Rétablir l’apparence par défaut » ; le panneau est plus compact et tient sur un écran 1080p.
 - **Fiabilité :** changer la taille de la tuile ne réécrit plus le fichier `.ico` du dossier ; `WindhawkUtils::StringSetting` / `SetFunctionHook` ; assistant commun pour les nouveaux dossiers de groupes ; vérifications `tools/check_release.py`.
+- **Durcissement après revue :** chaque export est placé dans son propre sous-dossier horodaté et ne supprime rien dans le dossier choisi ; l’import vérifie les noms de groupes, les chemins et les valeurs enregistrées. Les commandes du menu des tuiles (y compris via Maj+F10) recherchent à nouveau la tuile après chaque boîte de dialogue ; Tab après la dernière tuile rend la main à l’Explorateur, l’entrée dans le mode tuile efface la sélection des icônes du bureau, Suppr ouvre la confirmation de suppression du groupe, la perte de focus quitte le mode tuile, et les cibles de raccourcis sur des lecteurs distants/hors ligne sont ignorées lors de la vérification de la fraîcheur des icônes. Une image de tuile personnalisée manquante laisse revenir la grille d’icônes, la dissolution conserve les données du groupe s’il reste des fichiers, et le hook de messages du bureau utilise `hMod = nullptr`.
 - **Docs et captures :** README du mod Windhawk, README et site en 7 langues, captures localisées du menu des tuiles et de la recherche sur chaque page de langue, nouveau GIF de démo et ce journal des modifications.
 
 ### v1.0.4 — 2026-12-19
@@ -230,6 +234,7 @@ Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releas
 - **备份与恢复：** 导出到文件夹（`DesktopAppGroupsPlus-Backup.ini` 加组文件夹副本），并可在同一台或另一台电脑上导入。
 - **更多磁贴外观：** 标签颜色（预设、自定义或自动）、磁贴内图标大小（小/普通/大）和“将外观重置为默认值”；设置面板更紧凑，适配 1080p 屏幕。
 - **可靠性：** 更改磁贴大小不再重写组文件夹的 `.ico`；使用 `WindhawkUtils::StringSetting` / `SetFunctionHook`；新组文件夹共用辅助函数；新增 `tools/check_release.py` 一致性检查。
+- **审查加固：** 每次导出现在都写入各自带时间戳的子文件夹，不会删除所选文件夹中的任何内容；导入会校验组名、路径和保存的值。磁贴菜单命令（包括 Shift+F10 打开的菜单）在对话框结束后会重新查找磁贴；在最后一个磁贴后按 Tab 会把控制权交还给资源管理器，进入磁贴模式会清除桌面图标的选择，Delete 打开删除组确认，失去焦点会退出磁贴模式，检查图标更新时会跳过远程/离线驱动器上的快捷方式目标。自定义磁贴图片丢失时回退到应用图标网格，解散组时若仍有文件残留则保留组数据，桌面消息钩子使用 `hMod = nullptr`。
 - **文档与截图：** 更新 Windhawk 模组说明、7 种语言的 README 和网站，所有语言页面加入本地化的磁贴菜单和搜索截图，新增演示 GIF 和本更新日志。
 
 ### v1.0.4 — 2026-12-19
@@ -283,6 +288,7 @@ Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 �
 - **백업 및 복원:** 폴더로 내보내기(`DesktopAppGroupsPlus-Backup.ini` + 그룹 폴더 복사본) 후 같은 PC 또는 다른 PC에서 가져오기.
 - **타일 꾸미기 확장:** 레이블 색(프리셋/사용자 지정/자동), 타일 아이콘 크기(작게/보통/크게), 모양을 기본값으로 재설정; 설정 패널이 더 간결해져 1080p 화면에 맞습니다.
 - **안정성:** 타일 크기를 바꿔도 그룹 폴더의 `.ico`를 다시 쓰지 않음; `WindhawkUtils::StringSetting` / `SetFunctionHook`; 새 그룹 폴더 공용 도우미; `tools/check_release.py` 일관성 검사.
+- **리뷰 보강:** 내보내기는 이제 선택한 폴더에 아무것도 삭제하지 않고 각각 타임스탬프가 붙은 하위 폴더에 저장하며, 가져오기는 그룹 이름·경로·저장된 값을 검증합니다. 타일 메뉴 명령(Shift+F10 메뉴 포함)은 대화상자 후 타일을 다시 확인하고, 마지막 타일 다음의 Tab은 탐색기로 제어를 돌려주며, 타일 모드에 들어가면 바탕 화면 아이콘 선택이 해제되고, Delete는 그룹 삭제 확인을 열고, 포커스를 잃으면 타일 모드를 종료하며, 원격/오프라인 드라이브의 바로 가기 대상은 아이콘 최신성 검사에서 건너뜁니다. 사용자 지정 타일 그림이 없으면 앱 아이콘 격자로 대체되고, 그룹 해체 시 파일이 남아 있으면 그룹 데이터를 유지하며, 데스크톱 메시지 훅은 `hMod = nullptr`을 사용합니다.
 - **문서 및 스크린샷:** Windhawk 모드 README, 7개 언어 README와 웹사이트, 모든 언어 페이지에 현지화된 타일 메뉴·검색 스크린샷, 새 데모 GIF, 이 변경 내역.
 
 ### v1.0.4 — 2026-12-19
@@ -336,6 +342,7 @@ Desktop App Groups Plus のリリース履歴です。詳細なリリース ノ�
 - **バックアップと復元：** フォルダーへエクスポート (`DesktopAppGroupsPlus-Backup.ini` とグループ フォルダーのコピー) し、同じ PC または別の PC へインポートできます。
 - **タイルの見た目の拡張：** ラベルの色 (プリセット / カスタム / 自動)、タイル内のアイコンサイズ (小 / 標準 / 大)、「外観を既定に戻す」を追加。設定パネルはよりコンパクトになり、1080p 画面に収まります。
 - **信頼性：** タイルのサイズを変えてもグループ フォルダーの `.ico` を書き直さなくなりました。`WindhawkUtils::StringSetting` / `SetFunctionHook`、新しいグループ フォルダー用の共通ヘルパー、`tools/check_release.py` による整合性チェック。
+- **レビュー指摘への強化：** エクスポートは選択したフォルダー内の何も削除せず、タイムスタンプ付きの専用サブフォルダーへ保存するようになり、インポートはグループ名・パス・保存値を検証します。タイル メニューのコマンド（Shift+F10 のメニューを含む）はダイアログ後にタイルを再確認し、最後のタイルの後の Tab はエクスプローラーへ制御を戻し、タイル モードに入るとデスクトップ アイコンの選択を解除し、Delete はグループ削除の確認を開き、フォーカスを失うとタイル モードを終了します。また、リモート/オフライン ドライブのショートカット ターゲットはアイコンの更新確認でスキップされ、カスタム タイル画像が欠けた場合はアプリ アイコンのグリッドに戻り、グループ解散時にファイルが残っている場合はグループ データを保持し、デスクトップのメッセージ フックは `hMod = nullptr` を使用します。
 - **ドキュメントとスクリーンショット：** Windhawk MOD の README、7 言語の README とウェブサイト、全言語ページにローカライズされたタイル メニューと検索のスクリーンショット、新しいデモ GIF、この変更履歴。
 
 ### v1.0.4 — 2026-12-19

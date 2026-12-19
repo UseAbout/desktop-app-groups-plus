@@ -64,7 +64,9 @@
         "https://useabout.github.io/desktop-app-groups-plus/screenshots/fr-tiles.png",
         "https://useabout.github.io/desktop-app-groups-plus/screenshots/fr-popup.png",
         "https://useabout.github.io/desktop-app-groups-plus/screenshots/fr-settings-basic.png",
-        "https://useabout.github.io/desktop-app-groups-plus/screenshots/fr-settings-advanced.png"
+        "https://useabout.github.io/desktop-app-groups-plus/screenshots/fr-settings-advanced.png",
+        "https://useabout.github.io/desktop-app-groups-plus/screenshots/fr-menu.png",
+        "https://useabout.github.io/desktop-app-groups-plus/screenshots/fr-search.png"
       ]
     },
     {
@@ -115,7 +117,7 @@
           "name": "Comment désinstaller Desktop App Groups Plus ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ouvrez Paramètres → Applications → Applications installées, sélectionnez Desktop App Groups Plus et cliquez sur Désinstaller. Le mod, les entrées du menu du bureau et l’assistant sont supprimés. Les dossiers de groupes sont conservés dans %LOCALAPPDATA%\\DesktopAppGroups\\Groups afin que vous puissiez récupérer vos raccourcis ou les supprimer manuellement."
+            "text": "Ouvrez Paramètres → Applications → Applications installées, sélectionnez Desktop App Groups Plus et cliquez sur Désinstaller. Le mod, les entrées du menu du bureau et l’assistant sont supprimés. Les dossiers de groupes sont conservés dans %LOCALAPPDATA%\\DesktopAppGroups\\Groups, et la liste des groupes, les positions des tuiles et les paramètres sont sauvegardés dans group-data-backup.reg / group-settings-backup.reg sous %LOCALAPPDATA%\\DesktopAppGroups : une réinstallation les restaure automatiquement. Pour supprimer toutes les données, supprimez le dossier %LOCALAPPDATA%\\DesktopAppGroups après la désinstallation."
           }
         }
       ]
@@ -258,8 +260,16 @@
             <figcaption>Réglages de base</figcaption>
           </figure>
           <figure class="shot">
-            <img src="../screenshots/fr-settings-advanced.png" width="490" height="1018" loading="lazy" alt="Réglages avancés de la tuile : grille, densité du fond, étiquette, compteur d’applis, ombre, surlignage et alignement">
+            <img src="../screenshots/fr-settings-advanced.png" width="490" height="1018" loading="lazy" alt="Réglages avancés de la tuile : grille, densité du fond, taille des icônes dans la tuile, étiquette, couleur du libellé, compteur d’applis, ombre, surlignage et alignement">
             <figcaption>Réglages avancés</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../screenshots/fr-menu.png" width="542" height="463" loading="lazy" alt="Menu contextuel de la tuile : Ouvrir, Renommer, Ouvrir le dossier, Dupliquer le groupe, Icône de tuile personnalisée, Dissoudre le groupe, Aligner les tuiles, Rechercher dans tous les groupes, Exporter/Importer et Supprimer le groupe">
+            <figcaption>Menu des tuiles</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../screenshots/fr-search.png" width="460" height="112" loading="lazy" alt="Fenêtre de recherche montrant Calculatrice du groupe Outils">
+            <figcaption>Recherche dans tous les groupes</figcaption>
           </figure>
         </div>
       </div>
@@ -383,7 +393,7 @@
         </details>
         <details class="faq">
           <summary>Comment désinstaller Desktop App Groups Plus ?</summary>
-          <p>Ouvrez <strong>Paramètres → Applications → Applications installées</strong>, sélectionnez <strong>Desktop App Groups Plus</strong> et cliquez sur <strong>Désinstaller</strong>. Le mod, les entrées du menu du bureau et l’assistant sont supprimés. Les dossiers de groupes sont conservés dans <code>%LOCALAPPDATA%\DesktopAppGroups\Groups</code> afin que vous puissiez récupérer vos raccourcis ou les supprimer manuellement.</p>
+          <p>Ouvrez <strong>Paramètres → Applications → Applications installées</strong>, sélectionnez <strong>Desktop App Groups Plus</strong> et cliquez sur <strong>Désinstaller</strong>. Le mod, les entrées du menu du bureau et l’assistant sont supprimés. Les dossiers de groupes sont conservés dans <code>%LOCALAPPDATA%\DesktopAppGroups\Groups</code>, et la liste des groupes, les positions des tuiles et les paramètres sont sauvegardés dans <code>group-data-backup.reg</code> / <code>group-settings-backup.reg</code> sous <code>%LOCALAPPDATA%\DesktopAppGroups</code> : une réinstallation les restaure automatiquement. Pour supprimer toutes les données, supprimez le dossier <code>%LOCALAPPDATA%\DesktopAppGroups</code> après la désinstallation.</p>
         </details>
       </div>
     </section>

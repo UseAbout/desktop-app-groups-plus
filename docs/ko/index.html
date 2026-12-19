@@ -64,7 +64,9 @@
         "https://useabout.github.io/desktop-app-groups-plus/screenshots/ko-tiles.png",
         "https://useabout.github.io/desktop-app-groups-plus/screenshots/ko-popup.png",
         "https://useabout.github.io/desktop-app-groups-plus/screenshots/ko-settings-basic.png",
-        "https://useabout.github.io/desktop-app-groups-plus/screenshots/ko-settings-advanced.png"
+        "https://useabout.github.io/desktop-app-groups-plus/screenshots/ko-settings-advanced.png",
+        "https://useabout.github.io/desktop-app-groups-plus/screenshots/ko-menu.png",
+        "https://useabout.github.io/desktop-app-groups-plus/screenshots/ko-search.png"
       ]
     },
     {
@@ -115,7 +117,7 @@
           "name": "Desktop App Groups Plus는 어떻게 제거하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "설정 → 앱 → 설치된 앱을 열고 Desktop App Groups Plus를 선택한 뒤 제거를 클릭하세요. 모드, 바탕 화면 메뉴 항목, 도우미가 제거됩니다. 그룹 폴더는 %LOCALAPPDATA%\\DesktopAppGroups\\Groups에 유지되므로 바로 가기를 복구하거나 직접 삭제할 수 있습니다."
+            "text": "설정 → 앱 → 설치된 앱을 열고 Desktop App Groups Plus를 선택한 뒤 제거를 클릭하세요. 모드, 바탕 화면 메뉴 항목, 도우미가 제거됩니다. 그룹 폴더는 %LOCALAPPDATA%\\DesktopAppGroups\\Groups에 유지되며, 그룹 목록·타일 위치·설정은 %LOCALAPPDATA%\\DesktopAppGroups의 group-data-backup.reg / group-settings-backup.reg에 백업되어 다시 설치하면 자동으로 복원됩니다. 모든 데이터를 삭제하려면 제거 후 %LOCALAPPDATA%\\DesktopAppGroups 폴더를 삭제하세요."
           }
         }
       ]
@@ -258,8 +260,16 @@
             <figcaption>기본 설정</figcaption>
           </figure>
           <figure class="shot">
-            <img src="../screenshots/ko-settings-advanced.png" width="372" height="1018" loading="lazy" alt="타일 고급 설정: 격자, 배경 농도, 레이블, 앱 카운터, 그림자, 강조 및 맞추기">
+            <img src="../screenshots/ko-settings-advanced.png" width="372" height="1018" loading="lazy" alt="타일 고급 설정: 격자, 배경 농도, 타일 아이콘 크기, 레이블, 레이블 색, 앱 카운터, 그림자, 강조 및 맞추기">
             <figcaption>고급 설정</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../screenshots/ko-menu.png" width="466" height="463" loading="lazy" alt="타일 상황에 맞는 메뉴: 열기, 이름 바꾸기, 폴더 열기, 그룹 복제, 사용자 지정 타일 아이콘, 그룹 해제, 타일 정렬, 모든 그룹 검색, 내보내기/가져오기, 그룹 삭제">
+            <figcaption>타일 메뉴</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../screenshots/ko-search.png" width="460" height="112" loading="lazy" alt="검색 창에 도구 그룹의 계산기가 표시된 모습">
+            <figcaption>모든 그룹 검색</figcaption>
           </figure>
         </div>
       </div>
@@ -383,7 +393,7 @@
         </details>
         <details class="faq">
           <summary>Desktop App Groups Plus는 어떻게 제거하나요?</summary>
-          <p><strong>설정 → 앱 → 설치된 앱</strong>을 열고 <strong>Desktop App Groups Plus</strong>를 선택한 뒤 <strong>제거</strong>를 클릭하세요. 모드, 바탕 화면 메뉴 항목, 도우미가 제거됩니다. 그룹 폴더는 <code>%LOCALAPPDATA%\DesktopAppGroups\Groups</code>에 유지되므로 바로 가기를 복구하거나 직접 삭제할 수 있습니다.</p>
+          <p><strong>설정 → 앱 → 설치된 앱</strong>을 열고 <strong>Desktop App Groups Plus</strong>를 선택한 뒤 <strong>제거</strong>를 클릭하세요. 모드, 바탕 화면 메뉴 항목, 도우미가 제거됩니다. 그룹 폴더는 <code>%LOCALAPPDATA%\DesktopAppGroups\Groups</code>에 유지되며, 그룹 목록·타일 위치·설정은 <code>%LOCALAPPDATA%\DesktopAppGroups</code>의 <code>group-data-backup.reg</code> / <code>group-settings-backup.reg</code>에 백업되어 다시 설치하면 자동으로 복원됩니다. 모든 데이터를 삭제하려면 제거 후 <code>%LOCALAPPDATA%\DesktopAppGroups</code> 폴더를 삭제하세요.</p>
         </details>
       </div>
     </section>

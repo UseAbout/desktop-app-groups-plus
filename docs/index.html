@@ -57,7 +57,9 @@
           "https://useabout.github.io/desktop-app-groups-plus/screenshots/en-tiles.png",
           "https://useabout.github.io/desktop-app-groups-plus/screenshots/en-popup.png",
           "https://useabout.github.io/desktop-app-groups-plus/screenshots/en-settings-basic.png",
-          "https://useabout.github.io/desktop-app-groups-plus/screenshots/en-settings-advanced.png"
+          "https://useabout.github.io/desktop-app-groups-plus/screenshots/en-settings-advanced.png",
+"https://useabout.github.io/desktop-app-groups-plus/screenshots/en-menu.png",
+"https://useabout.github.io/desktop-app-groups-plus/screenshots/en-search.png"
         ]
       },
       {
@@ -217,7 +219,7 @@
       <div class="container">
         <div class="section-head">
           <h2>See it in action</h2>
-          <p class="sub">Watch the demo, then explore group popups, tile settings and fine-tuning — captured from the mod running in English.</p>
+          <p class="sub">Watch the demo, then explore the group popup, tile settings, the tile menu and search across all groups — captured from the mod running in English.</p>
         </div>
         <figure class="demo">
           <img src="screenshots/demo.gif" width="600" height="420" loading="lazy" alt="Demo: opening a group popup, changing tile shape, background, colour and corners in the settings panel, then dragging a tile">
@@ -235,6 +237,14 @@
           <figure class="shot">
             <img src="screenshots/en-settings-advanced.png" width="410" height="1018" loading="lazy" alt="Advanced tile settings: grid, background density, tile icon size, label, label colour, app counter, shadow, highlight and snapping">
             <figcaption>Advanced settings</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="screenshots/en-menu.png" width="455" height="463" loading="lazy" alt="Tile context menu with Open, Rename, Open folder, Duplicate group, Custom tile icon, Dissolve group, Arrange tiles, Search all groups, Export/Import and Delete group">
+            <figcaption>Tile menu</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="screenshots/en-search.png" width="460" height="112" loading="lazy" alt="Search window listing Calculator from the Tools group">
+            <figcaption>Search across all groups</figcaption>
           </figure>
         </div>
       </div>
@@ -359,7 +369,7 @@
         </details>
         <details class="faq">
           <summary>How do I uninstall Desktop App Groups Plus?</summary>
-          <p>Open <strong>Settings → Apps → Installed apps</strong>, select <strong>Desktop App Groups Plus</strong> and click <strong>Uninstall</strong>. The mod, desktop menu entries and helper are removed. Group folders are kept in <code>%LOCALAPPDATA%\DesktopAppGroups\Groups</code> so you can recover your shortcuts or delete them manually.</p>
+          <p>Open <strong>Settings → Apps → Installed apps</strong>, select <strong>Desktop App Groups Plus</strong> and click <strong>Uninstall</strong>. The mod, desktop menu entries and helper are removed. Group folders are kept in <code>%LOCALAPPDATA%\DesktopAppGroups\Groups</code>, and the group list, tile positions and settings are backed up to <code>group-data-backup.reg</code> / <code>group-settings-backup.reg</code> there, so reinstalling restores them automatically. To remove all data, delete the <code>%LOCALAPPDATA%\DesktopAppGroups</code> folder after uninstalling.</p>
         </details>
       </div>
     </section>

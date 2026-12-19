@@ -64,7 +64,9 @@
         "https://useabout.github.io/desktop-app-groups-plus/screenshots/zh-tiles.png",
         "https://useabout.github.io/desktop-app-groups-plus/screenshots/zh-popup.png",
         "https://useabout.github.io/desktop-app-groups-plus/screenshots/zh-settings-basic.png",
-        "https://useabout.github.io/desktop-app-groups-plus/screenshots/zh-settings-advanced.png"
+        "https://useabout.github.io/desktop-app-groups-plus/screenshots/zh-settings-advanced.png",
+        "https://useabout.github.io/desktop-app-groups-plus/screenshots/zh-menu.png",
+        "https://useabout.github.io/desktop-app-groups-plus/screenshots/zh-search.png"
       ]
     },
     {
@@ -115,7 +117,7 @@
           "name": "如何卸载 Desktop App Groups Plus？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "打开设置 → 应用 → 已安装的应用，选择 Desktop App Groups Plus，然后单击卸载。模组、桌面菜单项和辅助程序会被移除。分组文件夹会保留在 %LOCALAPPDATA%\\DesktopAppGroups\\Groups，你可以从中取回快捷方式或手动删除。"
+            "text": "打开设置 → 应用 → 已安装的应用，选择 Desktop App Groups Plus，然后单击卸载。模组、桌面菜单项和辅助程序会被移除。分组文件夹会保留在 %LOCALAPPDATA%\\DesktopAppGroups\\Groups，分组列表、磁贴位置和设置还会备份到该目录下的 group-data-backup.reg / group-settings-backup.reg，重新安装后会自动恢复。若要删除所有数据，请在卸载后删除 %LOCALAPPDATA%\\DesktopAppGroups 文件夹。"
           }
         }
       ]
@@ -258,8 +260,16 @@
             <figcaption>基本设置</figcaption>
           </figure>
           <figure class="shot">
-            <img src="../screenshots/zh-settings-advanced.png" width="320" height="1018" loading="lazy" alt="磁贴高级设置：网格、背景密度、标签、应用计数、阴影、高亮与吸附">
+            <img src="../screenshots/zh-settings-advanced.png" width="320" height="1018" loading="lazy" alt="磁贴高级设置：网格、背景密度、磁贴内图标大小、标签、标签颜色、应用计数、阴影、高亮与吸附">
             <figcaption>高级设置</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../screenshots/zh-menu.png" width="388" height="463" loading="lazy" alt="磁贴右键菜单：打开、重命名、打开文件夹、复制组、自定义磁贴图标、解散组、排列磁贴、搜索所有组、导出/导入和删除组">
+            <figcaption>磁贴菜单</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../screenshots/zh-search.png" width="460" height="112" loading="lazy" alt="搜索窗口显示“工具”组中的“计算器”">
+            <figcaption>在所有组中搜索</figcaption>
           </figure>
         </div>
       </div>
@@ -383,7 +393,7 @@
         </details>
         <details class="faq">
           <summary>如何卸载 Desktop App Groups Plus？</summary>
-          <p>打开<strong>设置 → 应用 → 已安装的应用</strong>，选择 <strong>Desktop App Groups Plus</strong>，然后单击<strong>卸载</strong>。模组、桌面菜单项和辅助程序会被移除。分组文件夹会保留在 <code>%LOCALAPPDATA%\DesktopAppGroups\Groups</code>，你可以从中取回快捷方式或手动删除。</p>
+          <p>打开<strong>设置 → 应用 → 已安装的应用</strong>，选择 <strong>Desktop App Groups Plus</strong>，然后单击<strong>卸载</strong>。模组、桌面菜单项和辅助程序会被移除。分组文件夹会保留在 <code>%LOCALAPPDATA%\DesktopAppGroups\Groups</code>，分组列表、磁贴位置和设置还会备份到该目录下的 <code>group-data-backup.reg</code> / <code>group-settings-backup.reg</code>，重新安装后会自动恢复。若要删除所有数据，请在卸载后删除 <code>%LOCALAPPDATA%\DesktopAppGroups</code> 文件夹。</p>
         </details>
       </div>
     </section>

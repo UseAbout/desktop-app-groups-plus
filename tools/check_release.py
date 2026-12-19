@@ -111,6 +111,13 @@ def main() -> int:
 
     # 5. Landing pages -------------------------------------------------------
     pages = [DOCS / "index.html"] + [DOCS / lang / "index.html" for lang in ["ru", "de", "fr", "zh", "ko", "ja"]]
+    shot_prefixes = {
+        "index.html": "en-", "ru/index.html": "", "de/index.html": "de-",
+        "fr/index.html": "fr-", "zh/index.html": "zh-", "ko/index.html": "ko-",
+        "ja/index.html": "ja-",
+    }
+    required_shots = ["tiles.png", "popup.png", "settings-basic.png",
+                      "settings-advanced.png", "menu.png", "search.png"]
     for page in pages:
         if not page.exists():
             errors.append(f"landing page missing: {page.relative_to(ROOT)}")
@@ -121,6 +128,21 @@ def main() -> int:
         check(page_versions == {version}, f"{rel}: uses only the current installer", str(page_versions))
         check(f'"softwareVersion": "{version}"' in html,
               f"{rel}: structured data version is {version}")
+        rel_key = str(rel).replace("\\", "/")
+        if rel_key.startswith("docs/"):
+            rel_key = rel_key[len("docs/"):]
+        prefix = shot_prefixes[rel_key]
+        missing = [name for name in required_shots
+                   if f"screenshots/{prefix}{name}" not in html]
+        check(not missing, f"{rel}: gallery shows all localized screenshots", f"missing={missing}")
+        check("group-data-backup.reg" in html,
+              f"{rel}: uninstall FAQ mentions the settings backup")
+
+    # README must show the localized menu and search screenshots in all 7 sections.
+    for prefix in ["en-", "", "de-", "fr-", "zh-", "ko-", "ja-"]:
+        for shot in ("menu.png", "search.png"):
+            ref = f"docs/screenshots/{prefix}{shot}"
+            check(ref in readme, f"README includes {ref}")
 
     # 6. Built installer (if present) ---------------------------------------
     asset = ROOT / "build" / "dist" / setup_name

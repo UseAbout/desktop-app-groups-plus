@@ -57,7 +57,9 @@
           "https://useabout.github.io/desktop-app-groups-plus/screenshots/tiles.png",
           "https://useabout.github.io/desktop-app-groups-plus/screenshots/popup.png",
           "https://useabout.github.io/desktop-app-groups-plus/screenshots/settings-basic.png",
-          "https://useabout.github.io/desktop-app-groups-plus/screenshots/settings-advanced.png"
+          "https://useabout.github.io/desktop-app-groups-plus/screenshots/settings-advanced.png",
+"https://useabout.github.io/desktop-app-groups-plus/screenshots/menu.png",
+"https://useabout.github.io/desktop-app-groups-plus/screenshots/search.png"
         ]
       },
       {
@@ -217,7 +219,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Как это выглядит</h2>
-          <p class="sub">Посмотрите демо, а затем — окно группы, основные настройки плитки и тонкую настройку: скриншоты мода на русском языке.</p>
+          <p class="sub">Посмотрите демо, а затем — окно группы, настройки плитки, меню плитки и поиск по всем группам: скриншоты мода на русском языке.</p>
         </div>
         <figure class="demo">
           <img src="../screenshots/demo.gif" width="600" height="420" loading="lazy" alt="Демо: открытие окна группы, смена формы, фона, цвета и закругления плитки в настройках и перетаскивание плитки">
@@ -235,6 +237,14 @@
           <figure class="shot">
             <img src="../screenshots/settings-advanced.png" width="427" height="1018" loading="lazy" alt="Дополнительные настройки плитки: сетка, плотность фона, размер значков в плитке, подпись, её цвет, счётчик приложений, тень, подсветка и привязка">
             <figcaption>Дополнительные настройки</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../screenshots/menu.png" width="552" height="463" loading="lazy" alt="Контекстное меню плитки: Открыть, Переименовать, Открыть папку, Дублировать группу, Свой значок плитки, Растворить группу, Выровнять плитки, Поиск по всем группам, Экспорт/Импорт и Удалить группу">
+            <figcaption>Меню плитки</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../screenshots/search.png" width="460" height="112" loading="lazy" alt="Окно поиска: Калькулятор из группы «Инструменты»">
+            <figcaption>Поиск по всем группам</figcaption>
           </figure>
         </div>
       </div>
@@ -359,7 +369,7 @@
         </details>
         <details class="faq">
           <summary>Как удалить Desktop App Groups Plus?</summary>
-          <p>Откройте <strong>«Параметры» → «Приложения» → «Установленные приложения»</strong>, выберите <strong>Desktop App Groups Plus</strong> и нажмите <strong>«Удалить»</strong>. Мод, пункты меню и помощник удаляются. Папки групп остаются в <code>%LOCALAPPDATA%\DesktopAppGroups\Groups</code> — ярлыки можно забрать оттуда или удалить вручную.</p>
+          <p>Откройте <strong>«Параметры» → «Приложения» → «Установленные приложения»</strong>, выберите <strong>Desktop App Groups Plus</strong> и нажмите <strong>«Удалить»</strong>. Мод, пункты меню и помощник удаляются. Папки групп остаются в <code>%LOCALAPPDATA%\DesktopAppGroups\Groups</code>, а список групп, позиции плиток и настройки сохраняются в <code>group-data-backup.reg</code> / <code>group-settings-backup.reg</code> в <code>%LOCALAPPDATA%\DesktopAppGroups</code> — повторная установка восстановит их автоматически. Чтобы удалить все данные, удалите папку <code>%LOCALAPPDATA%\DesktopAppGroups</code> после удаления.</p>
         </details>
       </div>
     </section>

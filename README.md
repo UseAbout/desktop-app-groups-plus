@@ -190,6 +190,10 @@ You can also install the mod manually: `windhawk-cli.exe mod install --file src\
 
 ![Всплывающее окно группы](docs/screenshots/popup.png)
 
+| Меню плитки | Поиск по всем группам |
+| --- | --- |
+| ![Меню плитки](docs/screenshots/menu.png) | ![Поиск по всем группам](docs/screenshots/search.png) |
+
 ### Установка
 
 1. Скачайте **`DesktopAppGroupsPlus-Setup-1.0.5.exe`** со страницы [Releases](../../releases/latest).
@@ -325,6 +329,10 @@ Die Beschriftungen der Explorer-Menüs folgen ebenfalls der Windows-Anzeigesprac
 
 ![Gruppen-Popup](docs/screenshots/de-popup.png)
 
+| Kachelmenü | Suche in allen Gruppen |
+| --- | --- |
+| ![Kachelmenü](docs/screenshots/de-menu.png) | ![Suche in allen Gruppen](docs/screenshots/de-search.png) |
+
 ### Installation
 
 1. Lade **`DesktopAppGroupsPlus-Setup-1.0.5.exe`** von der Seite [Releases](../../releases/latest) herunter.
@@ -457,6 +465,10 @@ Les libellés des menus de l’Explorateur suivent aussi la langue d’affichage
 | ![Paramètres généraux](docs/screenshots/fr-settings-basic.png) | ![Paramètres avancés](docs/screenshots/fr-settings-advanced.png) |
 
 ![Fenêtre contextuelle du groupe](docs/screenshots/fr-popup.png)
+
+| Menu des tuiles | Recherche dans tous les groupes |
+| --- | --- |
+| ![Menu des tuiles](docs/screenshots/fr-menu.png) | ![Recherche dans tous les groupes](docs/screenshots/fr-search.png) |
 
 ### Installation
 
@@ -591,6 +603,10 @@ Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install 
 
 ![分组弹出窗口](docs/screenshots/zh-popup.png)
 
+| 磁贴菜单 | 在所有组中搜索 |
+| --- | --- |
+| ![磁贴菜单](docs/screenshots/zh-menu.png) | ![在所有组中搜索](docs/screenshots/zh-search.png) |
+
 ### 安装
 
 1. 从 [Releases](../../releases/latest) 页面下载 **`DesktopAppGroupsPlus-Setup-1.0.5.exe`**。
@@ -724,6 +740,10 @@ Windows 11 및 [Windhawk](https://windhawk.net)용 [Desktop App Groups](https://
 
 ![그룹 팝업](docs/screenshots/ko-popup.png)
 
+| 타일 메뉴 | 모든 그룹 검색 |
+| --- | --- |
+| ![타일 메뉴](docs/screenshots/ko-menu.png) | ![모든 그룹 검색](docs/screenshots/ko-search.png) |
+
 ### 설치
 
 1. [Releases](../../releases/latest) 페이지에서 **`DesktopAppGroupsPlus-Setup-1.0.5.exe`**를 다운로드합니다.
@@ -856,6 +876,10 @@ Windows 11 と [Windhawk](https://windhawk.net) 向けの [Desktop App Groups](h
 | ![基本設定](docs/screenshots/ja-settings-basic.png) | ![詳細設定](docs/screenshots/ja-settings-advanced.png) |
 
 ![グループのポップアップ](docs/screenshots/ja-popup.png)
+
+| タイル メニュー | すべてのグループを検索 |
+| --- | --- |
+| ![タイル メニュー](docs/screenshots/ja-menu.png) | ![すべてのグループを検索](docs/screenshots/ja-search.png) |
 
 ### インストール
 

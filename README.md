@@ -2,9 +2,138 @@
 
 [![release](https://img.shields.io/github/v/release/UseAbout/desktop-app-groups-plus?label=release)](../../releases/latest) [![downloads](https://img.shields.io/github/downloads/UseAbout/desktop-app-groups-plus/total?label=downloads)](../../releases) [![platform](https://img.shields.io/badge/platform-Windows%2011%20x64-brightgreen)](../../releases/latest) [![license](https://img.shields.io/github/license/UseAbout/desktop-app-groups-plus?label=license&color=orange)](LICENSE)
 
-🌐 [Сайт / Website (RU/EN)](https://useabout.github.io/desktop-app-groups-plus/)
+🌐 [Website / Сайт](https://useabout.github.io/desktop-app-groups-plus/) — English · Русский · Deutsch · Français · 中文 · 한국어 · 日本語
 
-**Языки / Languages:** [Русский](#русский) · [English](#english) · [Deutsch](#deutsch) · [Français](#français) · [中文](#中文) · [한국어](#한국어) · [日本語](#日本語)
+**Languages / Языки:** [English](#english) · [Русский](#русский) · [Deutsch](#deutsch) · [Français](#français) · [中文](#中文) · [한국어](#한국어) · [日本語](#日本語)
+
+![Demo: group popup, tile settings and dragging a tile](docs/screenshots/demo.gif)
+
+## English
+
+A fork of [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) for Windows 11 and [Windhawk](https://windhawk.net): desktop icon groups become customizable tiles, with many new tile options on top of the original mod.
+
+![Group tiles on the desktop](docs/screenshots/en-tiles.png)
+
+### What it is
+
+The mod turns desktop shortcuts and files into **groups** that behave like Start menu folders: each group is drawn on the desktop as its own tile, and clicking (or hovering over) it opens a neat popup. **Plus** adds flexible tile styling and drag behaviour, configurable per group or for all groups at once. It is based on [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) by Markc719 (MIT); all original features are kept.
+
+### Added in Plus
+
+- **Tile shape and proportions:** horizontal rectangle, square (default) or vertical rectangle; proportions `4:3`, `3:2`, `2:1`, `16:9`. The icon grid adapts automatically (2×2 in a square, 4×2, 2×4 and more in rectangles).
+- **Background style:** `Glass` (original), `Solid` (opaque card in the group's colour, or dark slate when no colour is set) and `Outline` (border only).
+- **Corner roundness:** `Small`, `Medium`, `Large`, `Round` (a circle in a square tile, rounded ends in a rectangle).
+- **Background density:** `Light`, `Normal`, `Dense`.
+- **Icon grid:** `Larger` (original) and `Denser` — more icons per tile.
+- **Tile shadow** and **hover highlight** (accent ring and soft glow in the Windows accent colour).
+- **Label:** show/hide, size `Small / Medium / Large`, single-line mode with ellipsis.
+- **App counter:** corner badge, number in the label (`Programs (9)`), or off.
+- **Drag behaviour:** snap to the desktop icon grid, snap to screen edges, magnetic alignment to neighbouring tiles' edges/centres with guide lines, bring tile to front on click, lock in place.
+- **Two-page settings panel:** the gear panel is split into **Basic** (view, shape, proportions, size, style, corners, colour) and **Advanced** (grid, background, label, counter, shadow, highlight, snapping). Works for one group or all groups, with one-click reset.
+
+### Interface language
+
+The mod supports **15 languages** plus **Same as Windows** (16 choices in the Windhawk mod settings: **Desktop App Groups Plus → Language**). The default is `Same as Windows`, so the UI follows the Windows display language. The new Plus settings are fully translated into Russian, English, German, French, Chinese (Simplified and Traditional), Korean and Japanese; the remaining original languages cover the basic settings. Group names and shortcut names are shown as-is. The demo above and the screenshots below are in English; other languages have their own sections below.
+
+Explorer menu captions also follow the Windows display language: on non-Russian Windows they are **New → App Group** and **Create group**; on Russian Windows they are **«Создать → Группа приложений»** and **«Создать группу»**.
+
+### Screenshots
+
+| Basic settings | Advanced settings |
+| --- | --- |
+| ![Basic settings](docs/screenshots/en-settings-basic.png) | ![Advanced settings](docs/screenshots/en-settings-advanced.png) |
+
+![Group popup](docs/screenshots/en-popup.png)
+
+### Installation
+
+1. Download **`DesktopAppGroupsPlus-Setup-1.0.2.exe`** from the [Releases](../../releases/latest) page.
+2. Run the installer (administrator rights required) and follow the wizard. The installer UI is available in English and Russian.
+3. What the installer does:
+   - checks for **Windhawk**; if it is missing, silently installs the bundled official Windhawk 1.7.3 setup (this may take a few minutes and needs internet on the first Windhawk run);
+   - installs and enables the **Desktop App Groups Plus** mod (local Windhawk mod `local@desktop-app-groups-plus`);
+   - registers **New → App Group** in the modern desktop menu and **Create group** in the classic desktop context menu. Captions follow the Windows display language: English on non-Russian Windows, Russian («Группа приложений» / «Создать группу») on Russian Windows;
+   - if the original **Desktop App Groups** was installed before, migrates its settings and group data to Plus and removes the old version so tiles are not duplicated.
+4. After installation your groups appear on the desktop as tiles. To create a new one: right-click the desktop → **New → App Group** (or Shift+F10 → **Create group**).
+
+**Requirements:** Windows 11 x64, administrator rights. Windhawk is installed automatically if missing; existing Windhawk mods keep working.
+
+### Using groups
+
+- **Add apps:** drag a shortcut or file onto the group tile (or into the open group window). You can also drag icons onto each other, as in the original mod.
+- **Open a group:** click the tile (the original mod also supports opening on hover — configured in Windhawk settings → Desktop App Groups Plus).
+- **Settings:** click the gear in the top-right corner of the open group window.
+- **Move a tile:** drag it with the mouse (if "Lock in place" is enabled, turn it off first).
+
+### ⚠️ Antivirus, SmartScreen and code signing
+
+The installer and mod are **not digitally signed** (no code-signing certificate is used). Therefore:
+
+- **Microsoft Defender SmartScreen** may show "Windows protected your PC" on first launch. Click **More info → Run anyway**.
+- Some antivirus tools may flag the installer or Windhawk: like any Windhawk mod, the mod is loaded into `explorer.exe` and hooks some of its functions. This is normal Windhawk behaviour, not malware.
+- The mod has **no telemetry and makes no network requests**. The full source is in this repository (`src/`, `helper/`, `installer/`), and you can build the installer yourself (see "Building from source").
+
+If you cannot accept these warnings, the only way to remove them is to sign the installer and the mod DLL with a code-signing certificate (EV/OV), which the project does not currently have.
+
+### Uninstallation
+
+**Settings → Apps → Installed apps → Desktop App Groups Plus → Uninstall.**
+
+This removes the Windhawk mod, the "New" menu entries and `DesktopAppGroupsCreate.exe`. **Group folders are kept** in `%LOCALAPPDATA%\DesktopAppGroups\Groups` (you can recover the shortcuts/files from there or delete them manually). Windhawk itself stays installed; uninstall it separately if desired.
+
+Silent uninstall from a command line (for scripts or automation):
+
+```powershell
+& "C:\ProgramData\DesktopAppGroups\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+```
+
+### Performance and footprint
+
+Average values for a typical Windows 11 x64 system; actual numbers depend on the number of groups and shortcuts, open windows and the Windhawk version.
+
+| Item | Average |
+| --- | --- |
+| Background processes | None: the mod is a DLL (~0.6 MB) loaded into the already running `explorer.exe`; the helper `DesktopAppGroupsCreate.exe` starts only when the "New" menu item is clicked and exits immediately |
+| Memory | **≈ 1–3 MB** (about 2 MB on average) added to `explorer.exe`; an open group window adds less than 1 MB temporarily and releases it on close |
+| CPU | **≈ 0%** at idle: the background thread waits for events, with no polling or idle timers; opening a group window causes a short burst (under a second of CPU time), then back to ~0% |
+| Disk | **≈ 5.3 MB**: mod (0.6 MB DLL + 0.5 MB source), 38 KB helper and ~4.3 MB uninstaller. The installer download is 13.1 MB, of which ~11 MB is the bundled official Windhawk 1.7.3 setup |
+| Network & telemetry | **None**: the mod makes no network requests and collects no telemetry |
+| Group data | Shortcuts and generated icons live in `%LOCALAPPDATA%\DesktopAppGroups\Groups` and are user files; not included in the ~5.3 MB |
+
+Memory and CPU figures are averaged from `explorer.exe` readings with the mod enabled vs disabled over several cycles (rounded). Windhawk itself is a shared modding platform; its files and other mods are not included.
+
+### Building from source
+
+```
+src/desktop-app-groups-plus.wh.cpp      Windhawk mod source
+helper/DesktopAppGroupsCreate.cs        helper for the "New → App Group" menu item
+installer/desktop-app-groups-plus.iss   Inno Setup 6 script
+installer/app.ico                       application icon
+installer/vendor/windhawk_setup.exe     official Windhawk 1.7.3 setup (not tracked in git; downloaded for the build)
+docs/screenshots/                       README screenshots
+```
+
+Build (Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.php) and .NET Framework `csc.exe`):
+
+```powershell
+# 1. Download the official Windhawk 1.7.3 setup to installer\vendor\windhawk_setup.exe
+# 2. Compile the helper:
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ `
+  "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
+# 3. Build the installer (ISCC.exe from Inno Setup 6):
+& "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
+# Output: build\dist\DesktopAppGroupsPlus-Setup-1.0.2.exe
+```
+
+You can also install the mod manually: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` and enable it in Windhawk (local mod ID: `local@desktop-app-groups-plus`). The "New → App Group" integration needs `DesktopAppGroupsCreate.exe` and the registry entries from the `[Registry]` section of the `.iss` script.
+
+### License and credits
+
+- **MIT License** — see [LICENSE](LICENSE). Original: Copyright © 2026 Markc719 ([Desktop App Groups](https://github.com/Markc719/desktop-app-groups)); modifications and fork: Copyright © 2026 UseAbout.
+- Runs inside [Windhawk](https://github.com/ramensoftware/windhawk) by Ramen Software. The Windhawk setup is redistributed unmodified under its own license.
+- Not affiliated with Markc719, Ramen Software or GitHub.
+
+---
 
 ## Русский
 
@@ -134,133 +263,6 @@ docs/screenshots/                    скриншоты для README
 - **MIT License** — см. [LICENSE](LICENSE). Оригинал: Copyright © 2026 Markc719 ([Desktop App Groups](https://github.com/Markc719/desktop-app-groups)); изменения и форк: Copyright © 2026 UseAbout.
 - Мод работает внутри [Windhawk](https://github.com/ramensoftware/windhawk) от Ramen Software. Установщик Windhawk распространяется по своей лицензии и входит в установщик в неизменном виде.
 - Проект не связан с Markc719, Ramen Software и GitHub.
-
----
-
-## English
-
-A fork of [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) for Windows 11 and [Windhawk](https://windhawk.net): desktop icon groups become customizable tiles, with many new tile options on top of the original mod.
-
-![Group tiles on the desktop](docs/screenshots/en-tiles.png)
-
-### What it is
-
-The mod turns desktop shortcuts and files into **groups** that behave like Start menu folders: each group is drawn on the desktop as its own tile, and clicking (or hovering over) it opens a neat popup. **Plus** adds flexible tile styling and drag behaviour, configurable per group or for all groups at once. It is based on [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) by Markc719 (MIT); all original features are kept.
-
-### Added in Plus
-
-- **Tile shape and proportions:** horizontal rectangle, square (default) or vertical rectangle; proportions `4:3`, `3:2`, `2:1`, `16:9`. The icon grid adapts automatically (2×2 in a square, 4×2, 2×4 and more in rectangles).
-- **Background style:** `Glass` (original), `Solid` (opaque card in the group's colour, or dark slate when no colour is set) and `Outline` (border only).
-- **Corner roundness:** `Small`, `Medium`, `Large`, `Round` (a circle in a square tile, rounded ends in a rectangle).
-- **Background density:** `Light`, `Normal`, `Dense`.
-- **Icon grid:** `Larger` (original) and `Denser` — more icons per tile.
-- **Tile shadow** and **hover highlight** (accent ring and soft glow in the Windows accent colour).
-- **Label:** show/hide, size `Small / Medium / Large`, single-line mode with ellipsis.
-- **App counter:** corner badge, number in the label (`Programs (9)`), or off.
-- **Drag behaviour:** snap to the desktop icon grid, snap to screen edges, magnetic alignment to neighbouring tiles' edges/centres with guide lines, bring tile to front on click, lock in place.
-- **Two-page settings panel:** the gear panel is split into **Basic** (view, shape, proportions, size, style, corners, colour) and **Advanced** (grid, background, label, counter, shadow, highlight, snapping). Works for one group or all groups, with one-click reset.
-
-### Interface language
-
-The mod supports **15 languages** plus **Same as Windows** (16 choices in the Windhawk mod settings: **Desktop App Groups Plus → Language**). The default is `Same as Windows`, so the UI follows the Windows display language. The new Plus settings are fully translated into Russian, English, German, French, Chinese (Simplified and Traditional), Korean and Japanese; the remaining original languages cover the basic settings. Group names and shortcut names are shown as-is. Screenshots below are in English; other languages have their own sections below.
-
-Explorer menu captions also follow the Windows display language: on non-Russian Windows they are **New → App Group** and **Create group**; on Russian Windows they are **«Создать → Группа приложений»** and **«Создать группу»**.
-
-### Screenshots
-
-| Basic settings | Advanced settings |
-| --- | --- |
-| ![Basic settings](docs/screenshots/en-settings-basic.png) | ![Advanced settings](docs/screenshots/en-settings-advanced.png) |
-
-![Group popup](docs/screenshots/en-popup.png)
-
-### Installation
-
-1. Download **`DesktopAppGroupsPlus-Setup-1.0.2.exe`** from the [Releases](../../releases/latest) page.
-2. Run the installer (administrator rights required) and follow the wizard. The installer UI is available in English and Russian.
-3. What the installer does:
-   - checks for **Windhawk**; if it is missing, silently installs the bundled official Windhawk 1.7.3 setup (this may take a few minutes and needs internet on the first Windhawk run);
-   - installs and enables the **Desktop App Groups Plus** mod (local Windhawk mod `local@desktop-app-groups-plus`);
-   - registers **New → App Group** in the modern desktop menu and **Create group** in the classic desktop context menu. Captions follow the Windows display language: English on non-Russian Windows, Russian («Группа приложений» / «Создать группу») on Russian Windows;
-   - if the original **Desktop App Groups** was installed before, migrates its settings and group data to Plus and removes the old version so tiles are not duplicated.
-4. After installation your groups appear on the desktop as tiles. To create a new one: right-click the desktop → **New → App Group** (or Shift+F10 → **Create group**).
-
-**Requirements:** Windows 11 x64, administrator rights. Windhawk is installed automatically if missing; existing Windhawk mods keep working.
-
-### Using groups
-
-- **Add apps:** drag a shortcut or file onto the group tile (or into the open group window). You can also drag icons onto each other, as in the original mod.
-- **Open a group:** click the tile (the original mod also supports opening on hover — configured in Windhawk settings → Desktop App Groups Plus).
-- **Settings:** click the gear in the top-right corner of the open group window.
-- **Move a tile:** drag it with the mouse (if "Lock in place" is enabled, turn it off first).
-
-### ⚠️ Antivirus, SmartScreen and code signing
-
-The installer and mod are **not digitally signed** (no code-signing certificate is used). Therefore:
-
-- **Microsoft Defender SmartScreen** may show "Windows protected your PC" on first launch. Click **More info → Run anyway**.
-- Some antivirus tools may flag the installer or Windhawk: like any Windhawk mod, the mod is loaded into `explorer.exe` and hooks some of its functions. This is normal Windhawk behaviour, not malware.
-- The mod has **no telemetry and makes no network requests**. The full source is in this repository (`src/`, `helper/`, `installer/`), and you can build the installer yourself (see "Building from source").
-
-If you cannot accept these warnings, the only way to remove them is to sign the installer and the mod DLL with a code-signing certificate (EV/OV), which the project does not currently have.
-
-### Uninstallation
-
-**Settings → Apps → Installed apps → Desktop App Groups Plus → Uninstall.**
-
-This removes the Windhawk mod, the "New" menu entries and `DesktopAppGroupsCreate.exe`. **Group folders are kept** in `%LOCALAPPDATA%\DesktopAppGroups\Groups` (you can recover the shortcuts/files from there or delete them manually). Windhawk itself stays installed; uninstall it separately if desired.
-
-Silent uninstall from a command line (for scripts or automation):
-
-```powershell
-& "C:\ProgramData\DesktopAppGroups\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
-```
-
-### Performance and footprint
-
-Average values for a typical Windows 11 x64 system; actual numbers depend on the number of groups and shortcuts, open windows and the Windhawk version.
-
-| Item | Average |
-| --- | --- |
-| Background processes | None: the mod is a DLL (~0.6 MB) loaded into the already running `explorer.exe`; the helper `DesktopAppGroupsCreate.exe` starts only when the "New" menu item is clicked and exits immediately |
-| Memory | **≈ 1–3 MB** (about 2 MB on average) added to `explorer.exe`; an open group window adds less than 1 MB temporarily and releases it on close |
-| CPU | **≈ 0%** at idle: the background thread waits for events, with no polling or idle timers; opening a group window causes a short burst (under a second of CPU time), then back to ~0% |
-| Disk | **≈ 5.3 MB**: mod (0.6 MB DLL + 0.5 MB source), 38 KB helper and ~4.3 MB uninstaller. The installer download is 13.1 MB, of which ~11 MB is the bundled official Windhawk 1.7.3 setup |
-| Network & telemetry | **None**: the mod makes no network requests and collects no telemetry |
-| Group data | Shortcuts and generated icons live in `%LOCALAPPDATA%\DesktopAppGroups\Groups` and are user files; not included in the ~5.3 MB |
-
-Memory and CPU figures are averaged from `explorer.exe` readings with the mod enabled vs disabled over several cycles (rounded). Windhawk itself is a shared modding platform; its files and other mods are not included.
-
-### Building from source
-
-```
-src/desktop-app-groups-plus.wh.cpp      Windhawk mod source
-helper/DesktopAppGroupsCreate.cs        helper for the "New → App Group" menu item
-installer/desktop-app-groups-plus.iss   Inno Setup 6 script
-installer/app.ico                       application icon
-installer/vendor/windhawk_setup.exe     official Windhawk 1.7.3 setup (not tracked in git; downloaded for the build)
-docs/screenshots/                       README screenshots
-```
-
-Build (Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.php) and .NET Framework `csc.exe`):
-
-```powershell
-# 1. Download the official Windhawk 1.7.3 setup to installer\vendor\windhawk_setup.exe
-# 2. Compile the helper:
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ `
-  "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
-# 3. Build the installer (ISCC.exe from Inno Setup 6):
-& "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Output: build\dist\DesktopAppGroupsPlus-Setup-1.0.2.exe
-```
-
-You can also install the mod manually: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` and enable it in Windhawk (local mod ID: `local@desktop-app-groups-plus`). The "New → App Group" integration needs `DesktopAppGroupsCreate.exe` and the registry entries from the `[Registry]` section of the `.iss` script.
-
-### License and credits
-
-- **MIT License** — see [LICENSE](LICENSE). Original: Copyright © 2026 Markc719 ([Desktop App Groups](https://github.com/Markc719/desktop-app-groups)); modifications and fork: Copyright © 2026 UseAbout.
-- Runs inside [Windhawk](https://github.com/ramensoftware/windhawk) by Ramen Software. The Windhawk setup is redistributed unmodified under its own license.
-- Not affiliated with Markc719, Ramen Software or GitHub.
 
 ---
 

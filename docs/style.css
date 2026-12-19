@@ -292,3 +292,12 @@ details.faq p a { white-space: normal; }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+
+/* Demo GIF */
+.demo {
+  margin: 0 auto 22px; padding: 10px; border-radius: var(--radius);
+  background: var(--panel); border: 1px solid var(--border); text-align: center;
+  max-width: 640px;
+}
+.demo img { display: block; margin: 0 auto; width: 100%; max-width: 600px; height: auto; border-radius: 10px; }
+.demo figcaption { margin-top: 9px; color: var(--muted); font-size: 0.84rem; }

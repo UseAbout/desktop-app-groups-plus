@@ -19,6 +19,7 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 - **Quick backups:** one-click backups are stored in `Documents\DesktopAppGroupsPlus Backups` and keep the five newest copies; full export/import is still available.
 - **Windows accent colour swatch:** tile colour can follow the Windows accent colour and updates when the theme changes.
 - **Background work on the watcher thread:** local shortcut icon stamps are computed on the background group watcher and the search index is built in the background, so the desktop stays responsive; tile-mode Delete no longer runs its confirmation inside the message hook.
+- **Review hardening:** the search refresh keeps the selected item and skips re-indexing while the right-click menu is open (menu commands act on the item that was clicked); quick backups use their own folder prefix and old copies go to the Recycle Bin, so manual exports in the same folder are never removed.
 
 ### v1.0.5 — 2026-12-19
 
@@ -83,6 +84,7 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 - **Быстрые резервные копии:** бэкапы в один клик сохраняются в `Документы\DesktopAppGroupsPlus Backups`, хранятся 5 последних копий; полный экспорт/импорт по-прежнему доступен.
 - **Свато́ч цвета «Акцент Windows»:** цвет плитки может следовать системному акценту Windows и обновляется при смене темы.
 - **Фоновая работа в потоке наблюдателя:** штампы иконок локальных ярлыков считаются в фоне, индекс поиска строится в фоне, поэтому рабочий стол остаётся отзывчивым; удаление в режиме плиток больше не показывает подтверждение внутри хука сообщений.
+- **Усиление по итогам ревью:** обновление индекса поиска сохраняет выбранный элемент и не перестраивает список при открытом контекстном меню (команды меню действуют на элемент, по которому щёлкнули); быстрые резервные копии используют собственный префикс папок, а старые копии отправляются в Корзину, поэтому ручной экспорт в той же папке никогда не удаляется.
 
 ### v1.0.5 — 2026-12-19
 
@@ -147,6 +149,7 @@ Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Insta
 - **Schnelle Sicherungen:** Ein-Klick-Sicherungen werden in `Dokumente\DesktopAppGroupsPlus Backups` gespeichert und die fünf neuesten Kopien behalten; vollständiger Export/Import bleibt verfügbar.
 - **Farbfeld „Windows-Akzentfarbe“:** Die Kachelfarbe kann der Windows-Akzentfarbe folgen und aktualisiert sich bei einem Themenwechsel.
 - **Hintergrundarbeit im Watcher-Thread:** Symbolstempel lokaler Verknüpfungen werden im Hintergrund berechnet und der Suchindex im Hintergrund aufgebaut, damit der Desktop flüssig bleibt; Löschen im Kachelmodus führt seine Bestätigung nicht mehr innerhalb des Nachrichten-Hooks aus.
+- **Härtung nach dem Review:** eine Suchindex-Aktualisierung behält das ausgewählte Element bei und überspringt die Neuberechnung, solange das Rechtsklick-Menü geöffnet ist (Menübefehle wirken auf das angeklickte Element); schnelle Sicherungen nutzen ein eigenes Ordnerpräfix und alte Kopien wandern in den Papierkorb, sodass manuelle Exporte im selben Ordner nie gelöscht werden.
 
 ### v1.0.5 — 2026-12-19
 
@@ -211,6 +214,7 @@ Historique des versions de Desktop App Groups Plus. Les notes complètes et les 
 - **Sauvegardes rapides :** les sauvegardes en un clic sont stockées dans `Documents\DesktopAppGroupsPlus Backups` et conservent les cinq copies les plus récentes ; l’export/import complet reste disponible.
 - **Pastille « couleur d’accent Windows » :** la couleur de la tuile peut suivre la couleur d’accent de Windows et se met à jour quand le thème change.
 - **Traitement en arrière-plan sur le thread surveillant :** les empreintes d’icônes des raccourcis locaux sont calculées en arrière-plan et l’index de recherche est construit en arrière-plan, pour que le bureau reste réactif ; la suppression en mode tuile n’exécute plus sa confirmation dans le hook de messages.
+- **Durcissement après revue :** le rafraîchissement de l’index de recherche conserve l’élément sélectionné et évite de recalculer la liste pendant que le menu contextuel est ouvert (les commandes du menu agissent sur l’élément cliqué) ; les sauvegardes rapides utilisent leur propre préfixe de dossier et les anciennes copies partent à la Corbeille, de sorte que les exports manuels dans le même dossier ne sont jamais supprimés.
 
 ### v1.0.5 — 2026-12-19
 
@@ -275,6 +279,7 @@ Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releas
 - **快速备份：** 一键备份保存在 `Documents\DesktopAppGroupsPlus Backups` 中，并保留最近五份；完整导出/导入仍然可用。
 - **“Windows 强调色”色块：** 磁贴颜色可跟随 Windows 强调色，并在主题更改时更新。
 - **监视线程后台处理：** 本地快捷方式的图标指纹在后台计算，搜索索引也在后台构建，让桌面保持流畅；磁贴模式下的删除确认不再在消息钩子内运行。
+- **审查加固：** 搜索索引刷新会保持当前选中项，并在右键菜单打开时跳过重新计算（菜单命令作用于所点击的条目）；快速备份使用独立的文件夹前缀，旧副本会移入回收站，因此同一文件夹中的手动导出永远不会被删除。
 
 ### v1.0.5 — 2026-12-19
 
@@ -339,6 +344,7 @@ Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 �
 - **빠른 백업:** 한 번 클릭 백업은 `Documents\DesktopAppGroupsPlus Backups`에 저장되며 최신 5개 복사본을 유지합니다. 전체 내보내기/가져오기는 그대로 사용할 수 있습니다.
 - **"Windows 강조 색" 색상표:** 타일 색상이 Windows 강조 색을 따를 수 있으며 테마가 바뀌면 업데이트됩니다.
 - **감시 스레드 백그라운드 처리:** 로컬 바로 가기 아이콘 지문은 백그라운드에서 계산되고 검색 인덱스는 백그라운드에서 구축되어 바탕 화면이 매끄럽게 유지됩니다. 타일 모드의 삭제 확인은 더 이상 메시지 후크 안에서 실행되지 않습니다.
+- **검토 후 보강:** 검색 인덱스 새로 고침 시 선택한 항목을 유지하며 오른쪽 클릭 메뉴가 열려 있는 동안에는 목록을 다시 계산하지 않습니다(메뉴 명령은 클릭한 항목에 적용). 빠른 백업은 자체 폴더 접두사를 사용하고 이전 복사본은 휴지통으로 보내므로 같은 폴더의 수동 내보내기는 삭제되지 않습니다.
 
 ### v1.0.5 — 2026-12-19
 
@@ -403,6 +409,7 @@ Desktop App Groups Plus のリリース履歴です。詳細なリリース ノ�
 - **クイック バックアップ：** ワンクリック バックアップは `Documents\DesktopAppGroupsPlus Backups` に保存され、最新 5 件を保持します。従来のエクスポート/インポートも利用できます。
 - **「Windows アクセントカラー」の色見本：** タイルの色を Windows のアクセントカラーに追従させ、テーマ変更時に更新できます。
 - **監視スレッドでのバックグラウンド処理：** ローカル ショートカットのアイコン スタンプはバックグラウンドで計算され、検索インデックスもバックグラウンドで構築されるため、デスクトップの応答性が保たれます。タイル モードの削除確認はメッセージ フック内で実行されなくなりました。
+- **レビュー後の強化：** 検索インデックスの更新時に選択項目を保持し、右クリック メニューが開いている間は再計算をスキップします（メニュー コマンドはクリックした項目に作用）。クイック バックアップは専用のフォルダー接頭辞を使い、古いコピーはごみ箱へ移動するため、同じフォルダー内の手動エクスポートが削除されることはありません。
 
 ### v1.0.5 — 2026-12-19
 

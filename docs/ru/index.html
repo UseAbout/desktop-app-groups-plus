@@ -216,6 +216,51 @@
       </div>
     </section>
 
+    <!-- extra:try-search:start -->
+    <section class="section" id="try-search">
+      <div class="container">
+        <div class="search-demo-grid">
+          <div class="search-demo-copy">
+            <div class="section-head">
+              <h2>Попробуйте Поиск 2.0 прямо здесь</h2>
+              <p class="sub">Поиск 2.0 ищет по названиям приложений и групп, понимает несколько слов в любом порядке и помнит недавно запущенные приложения. Демо работает как окно поиска в приложении — только ничего не запускает.</p>
+            </div>
+            <ul class="sd-points">
+              <li>
+                <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+                <div><h3>Слова в любом порядке</h3><p>Введите «char map», чтобы найти Character Map, или «win hawk» — чтобы найти Windhawk: достаточно частей слов.</p></div>
+              </li>
+              <li>
+                <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span>
+                <div><h3>Группы в результатах</h3><p>Название группы, например «Инструменты», показывается отдельной строкой рядом с приложениями из неё.</p></div>
+              </li>
+              <li>
+                <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></span>
+                <div><h3>Недавние приложения и расположение файла</h3><p>При пустом поле видны недавно запущенные приложения; в настоящем окне поиска Ctrl+Enter открывает папку с файлом в Проводнике.</p></div>
+              </li>
+            </ul>
+          </div>
+          <div class="sd" id="search-demo" data-group-tools="Инструменты" data-group-system="Система" data-group-utilities="Утилиты" data-group-badge="Группа" data-recent="Недавние" data-empty="Ничего не найдено — попробуйте другое слово." data-launched="Демо: открылось бы приложение «{name}» — на самом деле ничего не запускается." data-group-open="Демо: открылась бы группа «{name}» — на самом деле ничего не открывается.">
+            <div class="sd-top">
+              <span class="sd-name"><span class="sd-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg></span>Search 2.0</span>
+              <span class="sd-live"><i></i>Живое демо</span>
+            </div>
+            <div class="sd-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg>
+              <input id="sd-input" class="sd-input" type="text" role="combobox" aria-expanded="true" aria-controls="sd-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Поиск приложений и групп…" aria-label="Поиск приложений и групп…">
+            </div>
+            <div class="sd-meta" id="sd-meta">Недавние</div>
+            <ul class="sd-results" id="sd-results" role="listbox" aria-label="Поиск приложений и групп…"></ul>
+            <div class="sd-foot">
+              <div class="sd-chips"><span>Попробуйте:</span><button type="button" class="sd-chip" data-query="char map">char map</button><button type="button" class="sd-chip" data-query="calc">calc</button><button type="button" class="sd-chip" data-query="Инструменты">Инструменты</button></div>
+              <div class="sd-hint">↑ ↓ — выбрать · Enter — открыть · Esc — очистить</div>
+            </div>
+            <div class="sd-status" id="sd-status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- extra:try-search:end -->
     <section class="section" id="screenshots">
       <div class="container">
         <div class="section-head">
@@ -251,6 +296,53 @@
       </div>
     </section>
 
+    <!-- extra:shortcuts:start -->
+    <section class="section" id="shortcuts">
+      <div class="container">
+        <div class="section-head">
+          <h2>Всё делается с клавиатуры</h2>
+          <p class="sub">От поиска до переименования и выравнивания — у большинства действий есть горячие клавиши. Глобальную клавишу поиска можно изменить или отключить в настройках Windhawk.</p>
+        </div>
+        <div class="shortcut-grid">
+          <article class="shortcut-card">
+            <div class="sc-head"><span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="6.5" rx="1.5"/><rect x="13" y="4" width="8" height="6.5" rx="1.5"/><rect x="8" y="13" width="8" height="7" rx="1.5"/></svg></span><h3>Рабочий стол и плитки</h3></div>
+            <dl class="sc-list">
+              <div class="sc-row"><dt><kbd>Tab</kbd><span class="ks">/</span><kbd>Shift+Tab</kbd></dt><dd>Выбрать первую / последнюю плитку</dd></div>
+              <div class="sc-row"><dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>Переход между плитками; Home / End — к первой или последней</dd></div>
+              <div class="sc-row"><dt><kbd>a–z</kbd></dt><dd>Начните вводить имя, чтобы перейти к подходящей плитке</dd></div>
+              <div class="sc-row"><dt><kbd>Enter</kbd></dt><dd>Открыть выбранную группу</dd></div>
+              <div class="sc-row"><dt><kbd>F2</kbd></dt><dd>Переименовать выбранную группу</dd></div>
+              <div class="sc-row"><dt><kbd>Shift+F10</kbd></dt><dd>Открыть меню плитки</dd></div>
+            </dl>
+          </article>
+          <article class="shortcut-card">
+            <div class="sc-head"><span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg></span><h3>Поиск</h3></div>
+            <dl class="sc-list">
+              <div class="sc-row"><dt><kbd>Ctrl+F</kbd></dt><dd>Открыть поиск по всем группам с рабочего стола</dd></div>
+              <div class="sc-row"><dt><kbd>Ctrl+Alt+Space</kbd></dt><dd>Открыть поиск из любого приложения — необязательная глобальная клавиша</dd></div>
+              <div class="sc-row"><dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Выбрать результат</dd></div>
+              <div class="sc-row"><dt><kbd>Enter</kbd></dt><dd>Запустить выбранное приложение или открыть его группу</dd></div>
+              <div class="sc-row"><dt><kbd>Ctrl</kbd><span class="ks">+</span><kbd>Enter</kbd></dt><dd>Открыть расположение файла в Проводнике</dd></div>
+            </dl>
+          </article>
+          <article class="shortcut-card">
+            <div class="sc-head"><span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></span><h3>Окно группы</h3></div>
+            <dl class="sc-list">
+              <div class="sc-row"><dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>Переход между приложениями; Home / End — к первому или последнему</dd></div>
+              <div class="sc-row"><dt><kbd>a–z</kbd></dt><dd>Введите буквы, чтобы перейти к приложению по имени</dd></div>
+              <div class="sc-row"><dt><kbd>Enter</kbd></dt><dd>Запустить выбранное приложение</dd></div>
+              <div class="sc-row"><dt><kbd>F2</kbd></dt><dd>Переименовать группу</dd></div>
+              <div class="sc-row"><dt><kbd>Esc</kbd></dt><dd>Закрыть окно группы</dd></div>
+            </dl>
+          </article>
+        </div>
+        <div class="shortcut-callout">
+          <span class="drag-badge">Ctrl + перетаскивание</span>
+          <p>Удерживайте Ctrl, перетаскивая файлы на плитку или в окно группы, — они скопируются, а не переместятся, как в Проводнике.</p>
+        </div>
+      </div>
+    </section>
+    <!-- extra:shortcuts:end -->
     <section class="section" id="compare">
       <div class="container">
         <div class="section-head">
@@ -294,6 +386,52 @@
       </div>
     </section>
 
+    <!-- extra:light:start -->
+    <section class="section" id="light">
+      <div class="container">
+        <div class="section-head">
+          <h2>Лёгкий по дизайну и прозрачный внутри</h2>
+          <p class="sub">Ни фоновых служб, ни телеметрии, ни скрытого облака — только один мод Windhawk и обычные папки, которые можно открыть в Проводнике.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">≈1–3 MB</div><div class="stat-label">ОЗУ добавляется к explorer.exe</div></div>
+          <div class="stat"><div class="stat-num">≈0%</div><div class="stat-label">ЦП в простое</div></div>
+          <div class="stat"><div class="stat-num" data-count="5.9" data-decimals="1" data-suffix=" MB">5.9 MB</div><div class="stat-label">на диске, без учёта Windhawk</div></div>
+          <div class="stat"><div class="stat-num" data-count="15" data-decimals="0" data-suffix="">15</div><div class="stat-label">языков интерфейса + «Как в Windows»</div></div>
+        </div>
+        <div class="under-grid">
+          <figure class="code-card">
+            <figcaption>Где хранятся группы и быстрые резервные копии</figcaption>
+            <pre><code><span class="c-dim">%LOCALAPPDATA%</span>\DesktopAppGroups\<span class="c-path">Groups</span>\
+├─ <span class="c-grp">Tools</span>\
+├─ <span class="c-grp">System</span>\
+└─ <span class="c-grp">Utilities</span>\
+
+<span class="c-dim">Documents</span>\DesktopAppGroupsPlus Backups\
+└─ <span class="c-path">DesktopAppGroupsPlus-QuickBackup-&lt;date&gt;</span>\
+   ├─ <span class="c-grp">Groups</span>\
+   │  ├─ Tools\
+   │  └─ …
+   └─ <span class="c-file">DesktopAppGroupsPlus-Backup.ini</span></code></pre>
+          </figure>
+          <div class="under-points">
+            <div class="under-point">
+              <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span>
+              <div><h3>Один небольшой мод Windhawk</h3><p>Работает внутри explorer.exe — без фоновых служб, планировщика задач и лишних процессов. Отключить можно в Windhawk в любой момент.</p></div>
+            </div>
+            <div class="under-point">
+              <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+              <div><h3>Ваши файлы остаются вашими</h3><p>Группы — это обычные папки с вашими ярлыками и файлами. При отключении мода ничего не удаляется: содержимое в любой момент можно скопировать обратно на рабочий стол.</p></div>
+            </div>
+            <div class="under-point">
+              <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-2.8 8.3-7 10-4.2-1.7-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <div><h3>Приватность по умолчанию</h3><p>Без телеметрии, аккаунтов и сетевых запросов. Резервные копии — это локальные папки, а экспорт / импорт переносит их между ПК в пару кликов.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- extra:light:end -->
     <section class="section" id="install">
       <div class="container">
         <div class="section-head">
@@ -395,5 +533,6 @@
     </div>
   </footer>
   <script>document.addEventListener('click',function(e){document.querySelectorAll('details.lang-menu[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});</script>
+  <script src="../site.js" defer></script>
 </body>
 </html>

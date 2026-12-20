@@ -241,6 +241,51 @@
       </div>
     </section>
 
+    <!-- extra:try-search:start -->
+    <section class="section" id="try-search">
+      <div class="container">
+        <div class="search-demo-grid">
+          <div class="search-demo-copy">
+            <div class="section-head">
+              <h2>여기서 Search 2.0을 직접 사용해 보세요</h2>
+              <p class="sub">Search 2.0은 앱 이름과 그룹 이름을 검색하고, 여러 단어를 순서와 관계없이 받아들이며, 최근에 실행한 앱을 기억합니다. 아래 데모는 앱의 검색 창과 똑같이 동작하지만 아무것도 실행하지 않습니다.</p>
+            </div>
+            <ul class="sd-points">
+              <li>
+                <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+                <div><h3>순서에 상관없는 여러 단어</h3><p>‘char map’을 입력하면 Character Map, ‘win hawk’를 입력하면 Windhawk을 찾습니다. 단어 일부만 입력해도 됩니다.</p></div>
+              </li>
+              <li>
+                <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span>
+                <div><h3>결과에 그룹 표시</h3><p>‘도구’ 같은 그룹 이름은 해당 그룹의 앱과 함께 별도의 결과로 표시됩니다.</p></div>
+              </li>
+              <li>
+                <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></span>
+                <div><h3>최근 앱과 파일 위치</h3><p>입력란이 비어 있으면 최근 실행한 앱이 표시되며, 실제 검색 창에서는 Ctrl+Enter로 파일이 있는 폴더를 파일 탐색기에서 엽니다.</p></div>
+              </li>
+            </ul>
+          </div>
+          <div class="sd" id="search-demo" data-group-tools="도구" data-group-system="시스템" data-group-utilities="유틸리티" data-group-badge="그룹" data-recent="최근 항목" data-empty="일치하는 항목이 없습니다. 다른 단어를 입력해 보세요." data-launched="데모: ‘{name}’을(를) 실행합니다 — 실제로는 아무것도 열리지 않습니다." data-group-open="데모: ‘{name}’ 그룹을 엽니다 — 실제로는 아무것도 열리지 않습니다.">
+            <div class="sd-top">
+              <span class="sd-name"><span class="sd-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg></span>Search 2.0</span>
+              <span class="sd-live"><i></i>라이브 데모</span>
+            </div>
+            <div class="sd-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg>
+              <input id="sd-input" class="sd-input" type="text" role="combobox" aria-expanded="true" aria-controls="sd-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="앱 및 그룹 검색…" aria-label="앱 및 그룹 검색…">
+            </div>
+            <div class="sd-meta" id="sd-meta">최근 항목</div>
+            <ul class="sd-results" id="sd-results" role="listbox" aria-label="앱 및 그룹 검색…"></ul>
+            <div class="sd-foot">
+              <div class="sd-chips"><span>예:</span><button type="button" class="sd-chip" data-query="char map">char map</button><button type="button" class="sd-chip" data-query="calc">calc</button><button type="button" class="sd-chip" data-query="도구">도구</button></div>
+              <div class="sd-hint">↑ ↓ 선택 · Enter 실행 · Esc 지우기</div>
+            </div>
+            <div class="sd-status" id="sd-status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- extra:try-search:end -->
     <section class="section" id="screenshots">
       <div class="container">
         <div class="section-head">
@@ -276,6 +321,53 @@
       </div>
     </section>
 
+    <!-- extra:shortcuts:start -->
+    <section class="section" id="shortcuts">
+      <div class="container">
+        <div class="section-head">
+          <h2>모든 것을 키보드로</h2>
+          <p class="sub">검색부터 이름 변경과 정렬까지 대부분의 작업에 단축키가 있습니다. 전역 검색 단축키는 선택 사항이며 Windhawk 설정에서 변경하거나 지울 수 있습니다.</p>
+        </div>
+        <div class="shortcut-grid">
+          <article class="shortcut-card">
+            <div class="sc-head"><span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="6.5" rx="1.5"/><rect x="13" y="4" width="8" height="6.5" rx="1.5"/><rect x="8" y="13" width="8" height="7" rx="1.5"/></svg></span><h3>바탕 화면과 타일</h3></div>
+            <dl class="sc-list">
+              <div class="sc-row"><dt><kbd>Tab</kbd><span class="ks">/</span><kbd>Shift+Tab</kbd></dt><dd>첫 번째 / 마지막 타일 선택</dd></div>
+              <div class="sc-row"><dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>타일 사이 이동, Home / End는 처음 또는 마지막으로 이동</dd></div>
+              <div class="sc-row"><dt><kbd>a–z</kbd></dt><dd>이름을 입력해 일치하는 타일로 이동</dd></div>
+              <div class="sc-row"><dt><kbd>Enter</kbd></dt><dd>선택한 그룹 열기</dd></div>
+              <div class="sc-row"><dt><kbd>F2</kbd></dt><dd>선택한 그룹 이름 바꾸기</dd></div>
+              <div class="sc-row"><dt><kbd>Shift+F10</kbd></dt><dd>타일 메뉴 열기</dd></div>
+            </dl>
+          </article>
+          <article class="shortcut-card">
+            <div class="sc-head"><span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg></span><h3>검색</h3></div>
+            <dl class="sc-list">
+              <div class="sc-row"><dt><kbd>Ctrl+F</kbd></dt><dd>바탕 화면에서 모든 그룹 검색 열기</dd></div>
+              <div class="sc-row"><dt><kbd>Ctrl+Alt+Space</kbd></dt><dd>모든 앱에서 검색 열기 — 선택적 전역 단축키</dd></div>
+              <div class="sc-row"><dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd>결과 선택</dd></div>
+              <div class="sc-row"><dt><kbd>Enter</kbd></dt><dd>선택한 앱 실행 또는 해당 그룹 열기</dd></div>
+              <div class="sc-row"><dt><kbd>Ctrl</kbd><span class="ks">+</span><kbd>Enter</kbd></dt><dd>파일 탐색기에서 파일 위치 열기</dd></div>
+            </dl>
+          </article>
+          <article class="shortcut-card">
+            <div class="sc-head"><span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></span><h3>그룹 창</h3></div>
+            <dl class="sc-list">
+              <div class="sc-row"><dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>앱 사이 이동, Home / End는 처음 또는 마지막으로 이동</dd></div>
+              <div class="sc-row"><dt><kbd>a–z</kbd></dt><dd>글자를 입력해 이름으로 앱으로 이동</dd></div>
+              <div class="sc-row"><dt><kbd>Enter</kbd></dt><dd>선택한 앱 실행</dd></div>
+              <div class="sc-row"><dt><kbd>F2</kbd></dt><dd>그룹 이름 바꾸기</dd></div>
+              <div class="sc-row"><dt><kbd>Esc</kbd></dt><dd>그룹 창 닫기</dd></div>
+            </dl>
+          </article>
+        </div>
+        <div class="shortcut-callout">
+          <span class="drag-badge">Ctrl + 끌어 놓기</span>
+          <p>파일을 타일이나 그룹 창에 끌어 놓을 때 Ctrl을 누르고 있으면 이동 대신 복사됩니다 — 파일 탐색기와 같습니다.</p>
+        </div>
+      </div>
+    </section>
+    <!-- extra:shortcuts:end -->
     <section class="section" id="compare">
       <div class="container">
         <div class="section-head">
@@ -319,6 +411,52 @@
       </div>
     </section>
 
+    <!-- extra:light:start -->
+    <section class="section" id="light">
+      <div class="container">
+        <div class="section-head">
+          <h2>가볍게 설계하고, 속은 투명하게</h2>
+          <p class="sub">백그라운드 서비스도, 원격 측정도, 숨은 클라우드도 없습니다 — Windhawk 모드 하나와 파일 탐색기에서 열 수 있는 평범한 폴더뿐입니다.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">≈1–3 MB</div><div class="stat-label">explorer.exe에 추가되는 RAM</div></div>
+          <div class="stat"><div class="stat-num">≈0%</div><div class="stat-label">유휴 시 CPU</div></div>
+          <div class="stat"><div class="stat-num" data-count="5.9" data-decimals="1" data-suffix=" MB">5.9 MB</div><div class="stat-label">디스크 사용량(Windhawk 제외)</div></div>
+          <div class="stat"><div class="stat-num" data-count="15" data-decimals="0" data-suffix="">15</div><div class="stat-label">UI 언어 + ‘Windows와 동일’</div></div>
+        </div>
+        <div class="under-grid">
+          <figure class="code-card">
+            <figcaption>그룹과 빠른 백업이 저장되는 위치</figcaption>
+            <pre><code><span class="c-dim">%LOCALAPPDATA%</span>\DesktopAppGroups\<span class="c-path">Groups</span>\
+├─ <span class="c-grp">Tools</span>\
+├─ <span class="c-grp">System</span>\
+└─ <span class="c-grp">Utilities</span>\
+
+<span class="c-dim">Documents</span>\DesktopAppGroupsPlus Backups\
+└─ <span class="c-path">DesktopAppGroupsPlus-QuickBackup-&lt;date&gt;</span>\
+   ├─ <span class="c-grp">Groups</span>\
+   │  ├─ Tools\
+   │  └─ …
+   └─ <span class="c-file">DesktopAppGroupsPlus-Backup.ini</span></code></pre>
+          </figure>
+          <div class="under-points">
+            <div class="under-point">
+              <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span>
+              <div><h3>작은 Windhawk 모드 하나</h3><p>explorer.exe 안에서 실행되며 백그라운드 서비스, 예약 작업, 추가 프로세스가 없습니다. Windhawk에서 언제든지 비활성화할 수 있습니다.</p></div>
+            </div>
+            <div class="under-point">
+              <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+              <div><h3>파일은 그대로 당신의 것</h3><p>그룹은 바로 가기와 파일이 담긴 평범한 폴더입니다. 모드를 꺼도 아무것도 삭제되지 않으며, 언제든 바탕 화면으로 다시 복사할 수 있습니다.</p></div>
+            </div>
+            <div class="under-point">
+              <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-2.8 8.3-7 10-4.2-1.7-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <div><h3>기본부터 개인정보 보호</h3><p>원격 측정, 계정, 네트워크 요청이 없습니다. 백업은 로컬 폴더이며, 내보내기 / 가져오기로 몇 번의 클릭 만에 다른 PC로 옮길 수 있습니다.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- extra:light:end -->
     <section class="section" id="install">
       <div class="container">
         <div class="section-head">
@@ -418,5 +556,6 @@
     </div>
   </footer>
   <script>document.addEventListener('click',function(e){document.querySelectorAll('details.lang-menu[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});</script>
+  <script src="../site.js" defer></script>
 </body>
 </html>

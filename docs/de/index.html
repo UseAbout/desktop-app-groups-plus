@@ -241,6 +241,51 @@
       </div>
     </section>
 
+    <!-- extra:try-search:start -->
+    <section class="section" id="try-search">
+      <div class="container">
+        <div class="search-demo-grid">
+          <div class="search-demo-copy">
+            <div class="section-head">
+              <h2>Testen Sie Suche 2.0 direkt hier</h2>
+              <p class="sub">Suche 2.0 durchsucht App- und Gruppennamen, akzeptiert mehrere Wörter in beliebiger Reihenfolge und merkt sich zuletzt gestartete Apps. Die Demo funktioniert wie das Suchfenster in der App – startet aber nichts.</p>
+            </div>
+            <ul class="sd-points">
+              <li>
+                <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+                <div><h3>Wörter in beliebiger Reihenfolge</h3><p>Geben Sie „char map“ ein, um Character Map zu finden, oder „win hawk“ für Windhawk – Teile der Wörter genügen.</p></div>
+              </li>
+              <li>
+                <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span>
+                <div><h3>Gruppen in den Ergebnissen</h3><p>Ein Gruppenname wie „Tools“ erscheint als eigener Treffer, zusammen mit den Apps aus dieser Gruppe.</p></div>
+              </li>
+              <li>
+                <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></span>
+                <div><h3>Zuletzt verwendete Apps &amp; Dateipfad</h3><p>Bei leerem Feld erscheinen zuletzt gestartete Apps; im echten Suchfenster öffnet Ctrl+Enter den Dateiordner im Explorer.</p></div>
+              </li>
+            </ul>
+          </div>
+          <div class="sd" id="search-demo" data-group-tools="Tools" data-group-system="System" data-group-utilities="Dienstprogramme" data-group-badge="Gruppe" data-recent="Zuletzt verwendet" data-empty="Keine Treffer – versuchen Sie ein anderes Wort." data-launched="Demo: würde „{name}“ starten – nichts wird geöffnet." data-group-open="Demo: würde die Gruppe „{name}“ öffnen – nichts wird geöffnet.">
+            <div class="sd-top">
+              <span class="sd-name"><span class="sd-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg></span>Search 2.0</span>
+              <span class="sd-live"><i></i>Live-Demo</span>
+            </div>
+            <div class="sd-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg>
+              <input id="sd-input" class="sd-input" type="text" role="combobox" aria-expanded="true" aria-controls="sd-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Apps und Gruppen suchen…" aria-label="Apps und Gruppen suchen…">
+            </div>
+            <div class="sd-meta" id="sd-meta">Zuletzt verwendet</div>
+            <ul class="sd-results" id="sd-results" role="listbox" aria-label="Apps und Gruppen suchen…"></ul>
+            <div class="sd-foot">
+              <div class="sd-chips"><span>Probieren Sie:</span><button type="button" class="sd-chip" data-query="char map">char map</button><button type="button" class="sd-chip" data-query="calc">calc</button><button type="button" class="sd-chip" data-query="Tools">Tools</button></div>
+              <div class="sd-hint">↑ ↓ wählen · Enter starten · Esc leeren</div>
+            </div>
+            <div class="sd-status" id="sd-status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- extra:try-search:end -->
     <section class="section" id="screenshots">
       <div class="container">
         <div class="section-head">
@@ -276,6 +321,53 @@
       </div>
     </section>
 
+    <!-- extra:shortcuts:start -->
+    <section class="section" id="shortcuts">
+      <div class="container">
+        <div class="section-head">
+          <h2>Alles per Tastatur erledigen</h2>
+          <p class="sub">Vom Suchen bis zum Umbenennen und Anordnen – die meisten Aktionen haben eine Tastenkombination. Die globale Suchtaste ist optional und lässt sich in den Windhawk-Einstellungen ändern oder leeren.</p>
+        </div>
+        <div class="shortcut-grid">
+          <article class="shortcut-card">
+            <div class="sc-head"><span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="6.5" rx="1.5"/><rect x="13" y="4" width="8" height="6.5" rx="1.5"/><rect x="8" y="13" width="8" height="7" rx="1.5"/></svg></span><h3>Desktop &amp; Kacheln</h3></div>
+            <dl class="sc-list">
+              <div class="sc-row"><dt><kbd>Tab</kbd><span class="ks">/</span><kbd>Shift+Tab</kbd></dt><dd>Erste / letzte Kachel auswählen</dd></div>
+              <div class="sc-row"><dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>Zwischen Kacheln wechseln; Pos1 / Ende springen zur ersten oder letzten</dd></div>
+              <div class="sc-row"><dt><kbd>a–z</kbd></dt><dd>Namen tippen, um zur passenden Kachel zu springen</dd></div>
+              <div class="sc-row"><dt><kbd>Enter</kbd></dt><dd>Ausgewählte Gruppe öffnen</dd></div>
+              <div class="sc-row"><dt><kbd>F2</kbd></dt><dd>Ausgewählte Gruppe umbenennen</dd></div>
+              <div class="sc-row"><dt><kbd>Shift+F10</kbd></dt><dd>Kachelmenü öffnen</dd></div>
+            </dl>
+          </article>
+          <article class="shortcut-card">
+            <div class="sc-head"><span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg></span><h3>Suche</h3></div>
+            <dl class="sc-list">
+              <div class="sc-row"><dt><kbd>Ctrl+F</kbd></dt><dd>Suche über alle Gruppen vom Desktop öffnen</dd></div>
+              <div class="sc-row"><dt><kbd>Ctrl+Alt+Space</kbd></dt><dd>Suche aus jeder App öffnen – optionale globale Taste</dd></div>
+              <div class="sc-row"><dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Ergebnis auswählen</dd></div>
+              <div class="sc-row"><dt><kbd>Enter</kbd></dt><dd>Ausgewählte App starten oder ihre Gruppe öffnen</dd></div>
+              <div class="sc-row"><dt><kbd>Ctrl</kbd><span class="ks">+</span><kbd>Enter</kbd></dt><dd>Dateipfad im Explorer öffnen</dd></div>
+            </dl>
+          </article>
+          <article class="shortcut-card">
+            <div class="sc-head"><span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></span><h3>Gruppenfenster</h3></div>
+            <dl class="sc-list">
+              <div class="sc-row"><dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>Zwischen Apps wechseln; Pos1 / Ende springen zur ersten oder letzten</dd></div>
+              <div class="sc-row"><dt><kbd>a–z</kbd></dt><dd>Buchstaben tippen, um per Namen zur App zu springen</dd></div>
+              <div class="sc-row"><dt><kbd>Enter</kbd></dt><dd>Ausgewählte App starten</dd></div>
+              <div class="sc-row"><dt><kbd>F2</kbd></dt><dd>Gruppe umbenennen</dd></div>
+              <div class="sc-row"><dt><kbd>Esc</kbd></dt><dd>Gruppenfenster schließen</dd></div>
+            </dl>
+          </article>
+        </div>
+        <div class="shortcut-callout">
+          <span class="drag-badge">Ctrl + Ziehen</span>
+          <p>Halten Sie Ctrl gedrückt, während Sie Dateien auf eine Kachel oder in ein Gruppenfenster ziehen, um sie zu kopieren statt zu verschieben – wie im Explorer.</p>
+        </div>
+      </div>
+    </section>
+    <!-- extra:shortcuts:end -->
     <section class="section" id="compare">
       <div class="container">
         <div class="section-head">
@@ -319,6 +411,52 @@
       </div>
     </section>
 
+    <!-- extra:light:start -->
+    <section class="section" id="light">
+      <div class="container">
+        <div class="section-head">
+          <h2>Leicht konzipiert, transparent unter der Haube</h2>
+          <p class="sub">Kein Hintergrunddienst, keine Telemetrie und keine versteckte Cloud – nur ein Windhawk-Mod und gewöhnliche Ordner, die Sie im Explorer öffnen können.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">≈1–3 MB</div><div class="stat-label">RAM zusätzlich zu explorer.exe</div></div>
+          <div class="stat"><div class="stat-num">≈0%</div><div class="stat-label">CPU im Leerlauf</div></div>
+          <div class="stat"><div class="stat-num" data-count="5.9" data-decimals="1" data-suffix=" MB">5.9 MB</div><div class="stat-label">auf der Festplatte, ohne Windhawk</div></div>
+          <div class="stat"><div class="stat-num" data-count="15" data-decimals="0" data-suffix="">15</div><div class="stat-label">UI-Sprachen + „Wie in Windows“</div></div>
+        </div>
+        <div class="under-grid">
+          <figure class="code-card">
+            <figcaption>Wo Ihre Gruppen und Schnell-Backups liegen</figcaption>
+            <pre><code><span class="c-dim">%LOCALAPPDATA%</span>\DesktopAppGroups\<span class="c-path">Groups</span>\
+├─ <span class="c-grp">Tools</span>\
+├─ <span class="c-grp">System</span>\
+└─ <span class="c-grp">Utilities</span>\
+
+<span class="c-dim">Documents</span>\DesktopAppGroupsPlus Backups\
+└─ <span class="c-path">DesktopAppGroupsPlus-QuickBackup-&lt;date&gt;</span>\
+   ├─ <span class="c-grp">Groups</span>\
+   │  ├─ Tools\
+   │  └─ …
+   └─ <span class="c-file">DesktopAppGroupsPlus-Backup.ini</span></code></pre>
+          </figure>
+          <div class="under-points">
+            <div class="under-point">
+              <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span>
+              <div><h3>Ein kleiner Windhawk-Mod</h3><p>Läuft in explorer.exe – ohne Hintergrunddienst, geplante Aufgaben oder zusätzliche Prozesse. In Windhawk jederzeit deaktivierbar.</p></div>
+            </div>
+            <div class="under-point">
+              <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+              <div><h3>Ihre Dateien bleiben Ihre</h3><p>Gruppen sind gewöhnliche Ordner mit Ihren Verknüpfungen und Dateien. Beim Deaktivieren des Mods wird nichts gelöscht – Sie können jederzeit alles zurück auf den Desktop kopieren.</p></div>
+            </div>
+            <div class="under-point">
+              <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-2.8 8.3-7 10-4.2-1.7-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <div><h3>Standardmäßig privat</h3><p>Keine Telemetrie, keine Konten und keine Netzwerkanfragen. Backups sind lokale Ordner, und Export / Import überträgt sie in wenigen Klicks zwischen PCs.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- extra:light:end -->
     <section class="section" id="install">
       <div class="container">
         <div class="section-head">
@@ -418,5 +556,6 @@
     </div>
   </footer>
   <script>document.addEventListener('click',function(e){document.querySelectorAll('details.lang-menu[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});</script>
+  <script src="../site.js" defer></script>
 </body>
 </html>

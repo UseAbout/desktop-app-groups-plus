@@ -216,6 +216,51 @@
       </div>
     </section>
 
+    <!-- extra:try-search:start -->
+    <section class="section" id="try-search">
+      <div class="container">
+        <div class="search-demo-grid">
+          <div class="search-demo-copy">
+            <div class="section-head">
+              <h2>Try Search 2.0 right here</h2>
+              <p class="sub">Search 2.0 looks through app names and group names, accepts several words in any order and remembers recently launched apps. The demo works like the search window in the app — without launching anything.</p>
+            </div>
+            <ul class="sd-points">
+              <li>
+                <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+                <div><h3>Words in any order</h3><p>Type «char map» to find Character Map or «win hawk» to find Windhawk — partial words are enough.</p></div>
+              </li>
+              <li>
+                <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span>
+                <div><h3>Groups in the results</h3><p>A group name such as «Tools» appears as its own result, alongside the apps inside that group.</p></div>
+              </li>
+              <li>
+                <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></span>
+                <div><h3>Recent apps &amp; file location</h3><p>An empty box shows recently launched apps; in the real search window Ctrl+Enter opens the file’s folder in Explorer.</p></div>
+              </li>
+            </ul>
+          </div>
+          <div class="sd" id="search-demo" data-group-tools="Tools" data-group-system="System" data-group-utilities="Utilities" data-group-badge="Group" data-recent="Recent" data-empty="No matches — try another word." data-launched="Demo: would launch “{name}” — nothing is opened." data-group-open="Demo: would open the “{name}” group — nothing is opened.">
+            <div class="sd-top">
+              <span class="sd-name"><span class="sd-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg></span>Search 2.0</span>
+              <span class="sd-live"><i></i>Live demo</span>
+            </div>
+            <div class="sd-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg>
+              <input id="sd-input" class="sd-input" type="text" role="combobox" aria-expanded="true" aria-controls="sd-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search apps and groups…" aria-label="Search apps and groups…">
+            </div>
+            <div class="sd-meta" id="sd-meta">Recent</div>
+            <ul class="sd-results" id="sd-results" role="listbox" aria-label="Search apps and groups…"></ul>
+            <div class="sd-foot">
+              <div class="sd-chips"><span>Try:</span><button type="button" class="sd-chip" data-query="char map">char map</button><button type="button" class="sd-chip" data-query="calc">calc</button><button type="button" class="sd-chip" data-query="Tools">Tools</button></div>
+              <div class="sd-hint">↑ ↓ choose · Enter launch · Esc clear</div>
+            </div>
+            <div class="sd-status" id="sd-status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- extra:try-search:end -->
     <section class="section" id="screenshots">
       <div class="container">
         <div class="section-head">
@@ -251,6 +296,53 @@
       </div>
     </section>
 
+    <!-- extra:shortcuts:start -->
+    <section class="section" id="shortcuts">
+      <div class="container">
+        <div class="section-head">
+          <h2>Do it all from the keyboard</h2>
+          <p class="sub">From searching to renaming and arranging — most actions have a shortcut. The global search hotkey is optional and can be changed or cleared in Windhawk settings.</p>
+        </div>
+        <div class="shortcut-grid">
+          <article class="shortcut-card">
+            <div class="sc-head"><span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="6.5" rx="1.5"/><rect x="13" y="4" width="8" height="6.5" rx="1.5"/><rect x="8" y="13" width="8" height="7" rx="1.5"/></svg></span><h3>Desktop &amp; tiles</h3></div>
+            <dl class="sc-list">
+              <div class="sc-row"><dt><kbd>Tab</kbd><span class="ks">/</span><kbd>Shift+Tab</kbd></dt><dd>Select the first / last tile</dd></div>
+              <div class="sc-row"><dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>Move between tiles; Home / End jump to the first or last</dd></div>
+              <div class="sc-row"><dt><kbd>a–z</kbd></dt><dd>Type a name to jump to a matching tile</dd></div>
+              <div class="sc-row"><dt><kbd>Enter</kbd></dt><dd>Open the selected group</dd></div>
+              <div class="sc-row"><dt><kbd>F2</kbd></dt><dd>Rename the selected group</dd></div>
+              <div class="sc-row"><dt><kbd>Shift+F10</kbd></dt><dd>Open the tile menu</dd></div>
+            </dl>
+          </article>
+          <article class="shortcut-card">
+            <div class="sc-head"><span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg></span><h3>Search</h3></div>
+            <dl class="sc-list">
+              <div class="sc-row"><dt><kbd>Ctrl+F</kbd></dt><dd>Open search across all groups from the desktop</dd></div>
+              <div class="sc-row"><dt><kbd>Ctrl+Alt+Space</kbd></dt><dd>Open search from any app — optional global hotkey</dd></div>
+              <div class="sc-row"><dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Choose a result</dd></div>
+              <div class="sc-row"><dt><kbd>Enter</kbd></dt><dd>Launch the selected app or open its group</dd></div>
+              <div class="sc-row"><dt><kbd>Ctrl</kbd><span class="ks">+</span><kbd>Enter</kbd></dt><dd>Open the file’s location in File Explorer</dd></div>
+            </dl>
+          </article>
+          <article class="shortcut-card">
+            <div class="sc-head"><span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></span><h3>Group window</h3></div>
+            <dl class="sc-list">
+              <div class="sc-row"><dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>Move between apps; Home / End jump to the first or last</dd></div>
+              <div class="sc-row"><dt><kbd>a–z</kbd></dt><dd>Type letters to jump to an app by name</dd></div>
+              <div class="sc-row"><dt><kbd>Enter</kbd></dt><dd>Launch the selected app</dd></div>
+              <div class="sc-row"><dt><kbd>F2</kbd></dt><dd>Rename the group</dd></div>
+              <div class="sc-row"><dt><kbd>Esc</kbd></dt><dd>Close the group window</dd></div>
+            </dl>
+          </article>
+        </div>
+        <div class="shortcut-callout">
+          <span class="drag-badge">Ctrl + drop</span>
+          <p>Hold Ctrl while dropping files onto a tile or into a group window to copy them instead of moving — just like in File Explorer.</p>
+        </div>
+      </div>
+    </section>
+    <!-- extra:shortcuts:end -->
     <section class="section" id="compare">
       <div class="container">
         <div class="section-head">
@@ -294,6 +386,52 @@
       </div>
     </section>
 
+    <!-- extra:light:start -->
+    <section class="section" id="light">
+      <div class="container">
+        <div class="section-head">
+          <h2>Light by design, transparent under the hood</h2>
+          <p class="sub">No background service, no telemetry and no hidden cloud — just one Windhawk mod and ordinary folders you can open in Explorer.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">≈1–3 MB</div><div class="stat-label">RAM added to explorer.exe</div></div>
+          <div class="stat"><div class="stat-num">≈0%</div><div class="stat-label">CPU while idle</div></div>
+          <div class="stat"><div class="stat-num" data-count="5.9" data-decimals="1" data-suffix=" MB">5.9 MB</div><div class="stat-label">disk footprint, excluding Windhawk</div></div>
+          <div class="stat"><div class="stat-num" data-count="15" data-decimals="0" data-suffix="">15</div><div class="stat-label">UI languages + “Same as Windows”</div></div>
+        </div>
+        <div class="under-grid">
+          <figure class="code-card">
+            <figcaption>Where your groups and quick backups live</figcaption>
+            <pre><code><span class="c-dim">%LOCALAPPDATA%</span>\DesktopAppGroups\<span class="c-path">Groups</span>\
+├─ <span class="c-grp">Tools</span>\
+├─ <span class="c-grp">System</span>\
+└─ <span class="c-grp">Utilities</span>\
+
+<span class="c-dim">Documents</span>\DesktopAppGroupsPlus Backups\
+└─ <span class="c-path">DesktopAppGroupsPlus-QuickBackup-&lt;date&gt;</span>\
+   ├─ <span class="c-grp">Groups</span>\
+   │  ├─ Tools\
+   │  └─ …
+   └─ <span class="c-file">DesktopAppGroupsPlus-Backup.ini</span></code></pre>
+          </figure>
+          <div class="under-points">
+            <div class="under-point">
+              <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span>
+              <div><h3>One small Windhawk mod</h3><p>Runs inside explorer.exe with no background service, scheduled tasks or extra processes. Disable it in Windhawk whenever you like.</p></div>
+            </div>
+            <div class="under-point">
+              <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+              <div><h3>Your files stay yours</h3><p>Groups are plain folders with your shortcuts and files. Nothing is deleted when the mod is off — copy anything back to the Desktop at any time.</p></div>
+            </div>
+            <div class="under-point">
+              <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-2.8 8.3-7 10-4.2-1.7-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <div><h3>Private by default</h3><p>No telemetry, no accounts and no network requests. Backups are local folders, and export / import moves them between PCs in a few clicks.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- extra:light:end -->
     <section class="section" id="install">
       <div class="container">
         <div class="section-head">
@@ -395,5 +533,6 @@
     </div>
   </footer>
   <script>document.addEventListener('click',function(e){document.querySelectorAll('details.lang-menu[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});</script>
+  <script src="site.js" defer></script>
 </body>
 </html>

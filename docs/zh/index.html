@@ -241,6 +241,51 @@
       </div>
     </section>
 
+    <!-- extra:try-search:start -->
+    <section class="section" id="try-search">
+      <div class="container">
+        <div class="search-demo-grid">
+          <div class="search-demo-copy">
+            <div class="section-head">
+              <h2>在这里直接体验搜索 2.0</h2>
+              <p class="sub">搜索 2.0 会查找应用名称和分组名称，支持以任意顺序输入多个词，并记住最近启动的应用。下面的演示与真实搜索窗口用法一致——只是不会启动任何程序。</p>
+            </div>
+            <ul class="sd-points">
+              <li>
+                <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+                <div><h3>任意顺序的多个词</h3><p>输入“char map”即可找到 Character Map，输入“win hawk”即可找到 Windhawk——不必输入完整单词。</p></div>
+              </li>
+              <li>
+                <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span>
+                <div><h3>结果中包含分组</h3><p>像“工具”这样的分组名称会单独显示为一条结果，同时列出该分组中的应用。</p></div>
+              </li>
+              <li>
+                <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></span>
+                <div><h3>最近应用与文件位置</h3><p>输入框为空时会显示最近启动的应用；在真实搜索窗口中，Ctrl+Enter 可在资源管理器中打开文件所在文件夹。</p></div>
+              </li>
+            </ul>
+          </div>
+          <div class="sd" id="search-demo" data-group-tools="工具" data-group-system="系统" data-group-utilities="实用工具" data-group-badge="分组" data-recent="最近使用" data-empty="没有匹配项——换个词试试。" data-launched="演示：将启动“{name}”——实际上不会打开任何内容。" data-group-open="演示：将打开分组“{name}”——实际上不会打开任何内容。">
+            <div class="sd-top">
+              <span class="sd-name"><span class="sd-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg></span>Search 2.0</span>
+              <span class="sd-live"><i></i>实时演示</span>
+            </div>
+            <div class="sd-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg>
+              <input id="sd-input" class="sd-input" type="text" role="combobox" aria-expanded="true" aria-controls="sd-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="搜索应用和分组…" aria-label="搜索应用和分组…">
+            </div>
+            <div class="sd-meta" id="sd-meta">最近使用</div>
+            <ul class="sd-results" id="sd-results" role="listbox" aria-label="搜索应用和分组…"></ul>
+            <div class="sd-foot">
+              <div class="sd-chips"><span>试试：</span><button type="button" class="sd-chip" data-query="char map">char map</button><button type="button" class="sd-chip" data-query="calc">calc</button><button type="button" class="sd-chip" data-query="工具">工具</button></div>
+              <div class="sd-hint">↑ ↓ 选择 · Enter 启动 · Esc 清空</div>
+            </div>
+            <div class="sd-status" id="sd-status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- extra:try-search:end -->
     <section class="section" id="screenshots">
       <div class="container">
         <div class="section-head">
@@ -276,6 +321,53 @@
       </div>
     </section>
 
+    <!-- extra:shortcuts:start -->
+    <section class="section" id="shortcuts">
+      <div class="container">
+        <div class="section-head">
+          <h2>全程用键盘完成</h2>
+          <p class="sub">从搜索到重命名和排列，大多数操作都有快捷键。全局搜索热键为可选项，可在 Windhawk 设置中修改或清空。</p>
+        </div>
+        <div class="shortcut-grid">
+          <article class="shortcut-card">
+            <div class="sc-head"><span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="6.5" rx="1.5"/><rect x="13" y="4" width="8" height="6.5" rx="1.5"/><rect x="8" y="13" width="8" height="7" rx="1.5"/></svg></span><h3>桌面与磁贴</h3></div>
+            <dl class="sc-list">
+              <div class="sc-row"><dt><kbd>Tab</kbd><span class="ks">/</span><kbd>Shift+Tab</kbd></dt><dd>选中第一个 / 最后一个磁贴</dd></div>
+              <div class="sc-row"><dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>在磁贴间移动；Home / End 跳到第一个或最后一个</dd></div>
+              <div class="sc-row"><dt><kbd>a–z</kbd></dt><dd>输入名称即可跳到匹配的磁贴</dd></div>
+              <div class="sc-row"><dt><kbd>Enter</kbd></dt><dd>打开选中的分组</dd></div>
+              <div class="sc-row"><dt><kbd>F2</kbd></dt><dd>重命名选中的分组</dd></div>
+              <div class="sc-row"><dt><kbd>Shift+F10</kbd></dt><dd>打开磁贴菜单</dd></div>
+            </dl>
+          </article>
+          <article class="shortcut-card">
+            <div class="sc-head"><span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg></span><h3>搜索</h3></div>
+            <dl class="sc-list">
+              <div class="sc-row"><dt><kbd>Ctrl+F</kbd></dt><dd>在桌面上打开跨所有分组的搜索</dd></div>
+              <div class="sc-row"><dt><kbd>Ctrl+Alt+Space</kbd></dt><dd>从任意应用打开搜索——可选的全局热键</dd></div>
+              <div class="sc-row"><dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd>选择结果</dd></div>
+              <div class="sc-row"><dt><kbd>Enter</kbd></dt><dd>启动选中的应用或打开其分组</dd></div>
+              <div class="sc-row"><dt><kbd>Ctrl</kbd><span class="ks">+</span><kbd>Enter</kbd></dt><dd>在资源管理器中打开文件所在位置</dd></div>
+            </dl>
+          </article>
+          <article class="shortcut-card">
+            <div class="sc-head"><span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></span><h3>分组窗口</h3></div>
+            <dl class="sc-list">
+              <div class="sc-row"><dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>在应用间移动；Home / End 跳到第一个或最后一个</dd></div>
+              <div class="sc-row"><dt><kbd>a–z</kbd></dt><dd>输入字母按名称跳到应用</dd></div>
+              <div class="sc-row"><dt><kbd>Enter</kbd></dt><dd>启动选中的应用</dd></div>
+              <div class="sc-row"><dt><kbd>F2</kbd></dt><dd>重命名分组</dd></div>
+              <div class="sc-row"><dt><kbd>Esc</kbd></dt><dd>关闭分组窗口</dd></div>
+            </dl>
+          </article>
+        </div>
+        <div class="shortcut-callout">
+          <span class="drag-badge">Ctrl + 拖放</span>
+          <p>将文件拖到磁贴或分组窗口时按住 Ctrl，即可复制而不是移动——就像在资源管理器中一样。</p>
+        </div>
+      </div>
+    </section>
+    <!-- extra:shortcuts:end -->
     <section class="section" id="compare">
       <div class="container">
         <div class="section-head">
@@ -319,6 +411,52 @@
       </div>
     </section>
 
+    <!-- extra:light:start -->
+    <section class="section" id="light">
+      <div class="container">
+        <div class="section-head">
+          <h2>设计轻巧，底层透明</h2>
+          <p class="sub">没有后台服务、没有遥测，也没有隐藏的云端——只有一个 Windhawk 模组和一些可在资源管理器中打开的普通文件夹。</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">≈1–3 MB</div><div class="stat-label">为 explorer.exe 增加的内存</div></div>
+          <div class="stat"><div class="stat-num">≈0%</div><div class="stat-label">空闲时的 CPU 占用</div></div>
+          <div class="stat"><div class="stat-num" data-count="5.9" data-decimals="1" data-suffix=" MB">5.9 MB</div><div class="stat-label">磁盘占用（不含 Windhawk）</div></div>
+          <div class="stat"><div class="stat-num" data-count="15" data-decimals="0" data-suffix="">15</div><div class="stat-label">界面语言 + “与 Windows 相同”</div></div>
+        </div>
+        <div class="under-grid">
+          <figure class="code-card">
+            <figcaption>分组和快速备份的存放位置</figcaption>
+            <pre><code><span class="c-dim">%LOCALAPPDATA%</span>\DesktopAppGroups\<span class="c-path">Groups</span>\
+├─ <span class="c-grp">Tools</span>\
+├─ <span class="c-grp">System</span>\
+└─ <span class="c-grp">Utilities</span>\
+
+<span class="c-dim">Documents</span>\DesktopAppGroupsPlus Backups\
+└─ <span class="c-path">DesktopAppGroupsPlus-QuickBackup-&lt;date&gt;</span>\
+   ├─ <span class="c-grp">Groups</span>\
+   │  ├─ Tools\
+   │  └─ …
+   └─ <span class="c-file">DesktopAppGroupsPlus-Backup.ini</span></code></pre>
+          </figure>
+          <div class="under-points">
+            <div class="under-point">
+              <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span>
+              <div><h3>一个小巧的 Windhawk 模组</h3><p>运行在 explorer.exe 内部，没有后台服务、计划任务或额外进程。随时可在 Windhawk 中禁用。</p></div>
+            </div>
+            <div class="under-point">
+              <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+              <div><h3>文件始终属于你</h3><p>分组就是装着快捷方式和文件的普通文件夹。停用模组不会删除任何内容——随时可以把它们复制回桌面。</p></div>
+            </div>
+            <div class="under-point">
+              <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-2.8 8.3-7 10-4.2-1.7-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <div><h3>默认保护隐私</h3><p>没有遥测、账号或网络请求。备份就是本地文件夹，导出 / 导入只需点击几下即可在电脑之间迁移。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- extra:light:end -->
     <section class="section" id="install">
       <div class="container">
         <div class="section-head">
@@ -418,5 +556,6 @@
     </div>
   </footer>
   <script>document.addEventListener('click',function(e){document.querySelectorAll('details.lang-menu[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});</script>
+  <script src="../site.js" defer></script>
 </body>
 </html>

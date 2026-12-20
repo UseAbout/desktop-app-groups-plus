@@ -106,7 +106,8 @@ def main() -> int:
     if m:
         mod_readme = m.group(1)
         for needle in ["Tile menu", "Keyboard navigation", "Custom tile icon",
-                       "Search across all groups", "Export, import and duplicate"]:
+                       "Search across all groups", "Export, import, duplicate and quick backup",
+                       "Add files to group", "Create backup", "Windows accent colour"]:
             check(needle in mod_readme, f"WindhawkModReadme mentions {needle!r}")
 
     # 5. Landing pages -------------------------------------------------------

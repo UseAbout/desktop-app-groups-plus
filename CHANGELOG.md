@@ -10,6 +10,16 @@
 
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+### v1.0.6 — 2026-12-20
+
+- **Search 2.0:** multi-word queries in any order, group names in the results, recently launched apps shown when the box is empty, and Ctrl+Enter / right-click → "Open file location" to reveal the file in Explorer.
+- **Global search hotkey:** a configurable shortcut (Ctrl+Alt+Space by default; change or clear it in Windhawk settings → Global search hotkey) opens search from any application.
+- **Tile menu additions:** "Add files to group…" copies chosen files or shortcuts into the group without dragging, and "Create backup" saves a quick backup in one click.
+- **Smarter drag and drop:** holding Ctrl while dropping files onto a tile or into a popup copies them instead of moving them.
+- **Quick backups:** one-click backups are stored in `Documents\DesktopAppGroupsPlus Backups` and keep the five newest copies; full export/import is still available.
+- **Windows accent colour swatch:** tile colour can follow the Windows accent colour and updates when the theme changes.
+- **Background work on the watcher thread:** local shortcut icon stamps are computed on the background group watcher and the search index is built in the background, so the desktop stays responsive; tile-mode Delete no longer runs its confirmation inside the message hook.
+
 ### v1.0.5 — 2026-12-19
 
 - **Keyboard navigation of tiles from the desktop:** Tab / Shift+Tab, arrow keys, Home/End, type-ahead by name, Enter to open, F2 to rename, Shift+F10 / Menu for the tile menu, Esc to return to the desktop icons; the selected tile is highlighted with an accent ring.
@@ -63,6 +73,16 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 ## Русский
 
 История выпусков Desktop App Groups Plus. Полные описания и установщики — на [странице релизов](https://github.com/UseAbout/desktop-app-groups-plus/releases).
+
+### v1.0.6 — 2026-12-20
+
+- **Поиск 2.0:** многословные запросы в любом порядке, названия групп в результатах, недавние приложения при пустом запросе, а Ctrl+Enter или ПКМ → «Открыть расположение файла» показывают файл в Проводнике.
+- **Глобальная горячая клавиша поиска:** настраиваемое сочетание (по умолчанию Ctrl+Alt+Space; изменить или очистить можно в настройках Windhawk → «Глобальная горячая клавиша поиска») открывает поиск из любого приложения.
+- **Новое в меню плитки:** «Добавить файлы в группу…» копирует выбранные файлы или ярлыки в группу без перетаскивания, а «Создать резервную копию» сохраняет быстрый бэкап в один клик.
+- **Умное перетаскивание:** удержание Ctrl при броске файлов на плитку или в окно группы копирует их вместо перемещения.
+- **Быстрые резервные копии:** бэкапы в один клик сохраняются в `Документы\DesktopAppGroupsPlus Backups`, хранятся 5 последних копий; полный экспорт/импорт по-прежнему доступен.
+- **Свато́ч цвета «Акцент Windows»:** цвет плитки может следовать системному акценту Windows и обновляется при смене темы.
+- **Фоновая работа в потоке наблюдателя:** штампы иконок локальных ярлыков считаются в фоне, индекс поиска строится в фоне, поэтому рабочий стол остаётся отзывчивым; удаление в режиме плиток больше не показывает подтверждение внутри хука сообщений.
 
 ### v1.0.5 — 2026-12-19
 
@@ -118,6 +138,16 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 
 Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Installer stehen auf der [Releases-Seite](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+### v1.0.6 — 2026-12-20
+
+- **Suche 2.0:** mehrere Suchwörter in beliebiger Reihenfolge, Gruppennamen in den Ergebnissen, zuletzt gestartete Apps bei leerem Feld sowie Strg+Enter / Rechtsklick → „Dateispeicherort öffnen“, um die Datei im Explorer anzuzeigen.
+- **Globaler Such-Hotkey:** ein konfigurierbares Tastenkürzel (standardmäßig Ctrl+Alt+Space; änderbar oder leerbar in den Windhawk-Einstellungen → Globaler Such-Hotkey) öffnet die Suche aus jeder Anwendung.
+- **Neues im Kachelmenü:** „Dateien zur Gruppe hinzufügen…“ kopiert ausgewählte Dateien oder Verknüpfungen ohne Ziehen in die Gruppe, und „Sicherung erstellen“ speichert eine schnelle Sicherung mit einem Klick.
+- **Intelligenteres Ziehen und Ablegen:** Beim Ablegen von Dateien auf einer Kachel oder in einem Popup mit gedrückter Strg-Taste werden sie kopiert statt verschoben.
+- **Schnelle Sicherungen:** Ein-Klick-Sicherungen werden in `Dokumente\DesktopAppGroupsPlus Backups` gespeichert und die fünf neuesten Kopien behalten; vollständiger Export/Import bleibt verfügbar.
+- **Farbfeld „Windows-Akzentfarbe“:** Die Kachelfarbe kann der Windows-Akzentfarbe folgen und aktualisiert sich bei einem Themenwechsel.
+- **Hintergrundarbeit im Watcher-Thread:** Symbolstempel lokaler Verknüpfungen werden im Hintergrund berechnet und der Suchindex im Hintergrund aufgebaut, damit der Desktop flüssig bleibt; Löschen im Kachelmodus führt seine Bestätigung nicht mehr innerhalb des Nachrichten-Hooks aus.
+
 ### v1.0.5 — 2026-12-19
 
 - **Tastaturbedienung der Kacheln vom Desktop:** Tab / Umschalt+Tab, Pfeiltasten, Pos1/Ende, Tippen zum Suchen, Enter zum Öffnen, F2 zum Umbenennen, Umschalt+F10 / Menütaste für das Kachelmenü, Esc zurück zu den Desktopsymbolen; die gewählte Kachel erhält einen Akzentring.
@@ -171,6 +201,16 @@ Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Insta
 ## Français
 
 Historique des versions de Desktop App Groups Plus. Les notes complètes et les installateurs sont sur la [page des releases](https://github.com/UseAbout/desktop-app-groups-plus/releases).
+
+### v1.0.6 — 2026-12-20
+
+- **Recherche 2.0 :** requêtes à plusieurs mots dans n'importe quel ordre, noms des groupes dans les résultats, applications récemment lancées affichées quand le champ est vide, et Ctrl+Entrée / clic droit → « Ouvrir l’emplacement du fichier » pour révéler le fichier dans l’Explorateur.
+- **Raccourci global de recherche :** un raccourci configurable (Ctrl+Alt+Space par défaut ; à modifier ou vider dans les paramètres Windhawk → Raccourci global de recherche) ouvre la recherche depuis n'importe quelle application.
+- **Nouveautés du menu des tuiles :** « Ajouter des fichiers au groupe… » copie les fichiers ou raccourcis choisis dans le groupe sans glisser-déposer, et « Créer une sauvegarde » enregistre une sauvegarde rapide en un clic.
+- **Glisser-déposer plus intelligent :** maintenir Ctrl en déposant des fichiers sur une tuile ou dans une fenêtre de groupe les copie au lieu de les déplacer.
+- **Sauvegardes rapides :** les sauvegardes en un clic sont stockées dans `Documents\DesktopAppGroupsPlus Backups` et conservent les cinq copies les plus récentes ; l’export/import complet reste disponible.
+- **Pastille « couleur d’accent Windows » :** la couleur de la tuile peut suivre la couleur d’accent de Windows et se met à jour quand le thème change.
+- **Traitement en arrière-plan sur le thread surveillant :** les empreintes d’icônes des raccourcis locaux sont calculées en arrière-plan et l’index de recherche est construit en arrière-plan, pour que le bureau reste réactif ; la suppression en mode tuile n’exécute plus sa confirmation dans le hook de messages.
 
 ### v1.0.5 — 2026-12-19
 
@@ -226,6 +266,16 @@ Historique des versions de Desktop App Groups Plus. Les notes complètes et les 
 
 Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releases 页面](https://github.com/UseAbout/desktop-app-groups-plus/releases)。
 
+### v1.0.6 — 2026-12-20
+
+- **搜索 2.0：** 支持任意顺序的多词查询，结果中显示组名，空输入时显示最近启动的应用，并可用 Ctrl+Enter 或右键 →“打开文件位置”在资源管理器中定位文件。
+- **全局搜索快捷键：** 可配置的快捷键（默认为 Ctrl+Alt+Space；可在 Windhawk 设置 → 全局搜索快捷键 中修改或清空）可从任意应用打开搜索。
+- **磁贴菜单新增：** “将文件添加到组…”无需拖拽即可把所选文件或快捷方式复制到组中；“创建备份”可一键保存快速备份。
+- **更智能的拖放：** 将文件拖到磁贴或分组窗口时按住 Ctrl 可复制而不是移动。
+- **快速备份：** 一键备份保存在 `Documents\DesktopAppGroupsPlus Backups` 中，并保留最近五份；完整导出/导入仍然可用。
+- **“Windows 强调色”色块：** 磁贴颜色可跟随 Windows 强调色，并在主题更改时更新。
+- **监视线程后台处理：** 本地快捷方式的图标指纹在后台计算，搜索索引也在后台构建，让桌面保持流畅；磁贴模式下的删除确认不再在消息钩子内运行。
+
 ### v1.0.5 — 2026-12-19
 
 - **在桌面上用键盘操作磁贴：** Tab / Shift+Tab、方向键、Home/End、按名称输入查找、Enter 打开、F2 重命名、Shift+F10 / 菜单键打开磁贴菜单、Esc 返回桌面图标；选中的磁贴会显示强调色圆环。
@@ -280,6 +330,16 @@ Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releas
 
 Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 설치 프로그램은 [Releases 페이지](https://github.com/UseAbout/desktop-app-groups-plus/releases)에서 확인할 수 있습니다.
 
+### v1.0.6 — 2026-12-20
+
+- **검색 2.0:** 순서와 관계없는 다중 단어 검색, 결과에 그룹 이름 표시, 빈 입력 시 최근 실행한 앱 표시, Ctrl+Enter 또는 마우스 오른쪽 클릭 → "파일 위치 열기"로 탐색기에서 파일 위치 표시.
+- **전체 검색 단축키:** 설정 가능한 단축키(기본값 Ctrl+Alt+Space, Windhawk 설정 → 전체 검색 단축키에서 변경하거나 비울 수 있음)로 어떤 앱에서든 검색을 엽니다.
+- **타일 메뉴 추가:** "그룹에 파일 추가…"로 선택한 파일이나 바로 가기를 끌지 않고 그룹에 복사하고, "백업 만들기"로 한 번에 빠른 백업을 저장합니다.
+- **더 스마트한 끌어 놓기:** 파일을 타일이나 그룹 창에 놓을 때 Ctrl을 누르면 이동 대신 복사합니다.
+- **빠른 백업:** 한 번 클릭 백업은 `Documents\DesktopAppGroupsPlus Backups`에 저장되며 최신 5개 복사본을 유지합니다. 전체 내보내기/가져오기는 그대로 사용할 수 있습니다.
+- **"Windows 강조 색" 색상표:** 타일 색상이 Windows 강조 색을 따를 수 있으며 테마가 바뀌면 업데이트됩니다.
+- **감시 스레드 백그라운드 처리:** 로컬 바로 가기 아이콘 지문은 백그라운드에서 계산되고 검색 인덱스는 백그라운드에서 구축되어 바탕 화면이 매끄럽게 유지됩니다. 타일 모드의 삭제 확인은 더 이상 메시지 후크 안에서 실행되지 않습니다.
+
 ### v1.0.5 — 2026-12-19
 
 - **바탕 화면에서 타일 키보드 탐색:** Tab / Shift+Tab, 화살표 키, Home/End, 이름 입력 검색, Enter로 열기, F2로 이름 바꾸기, Shift+F10 / 메뉴 키로 타일 메뉴, Esc로 바탕 화면 아이콘으로 복귀; 선택한 타일에 강조 색 링 표시.
@@ -333,6 +393,16 @@ Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 �
 ## 日本語
 
 Desktop App Groups Plus のリリース履歴です。詳細なリリース ノートとインストーラーは [Releases ページ](https://github.com/UseAbout/desktop-app-groups-plus/releases)にあります。
+
+### v1.0.6 — 2026-12-20
+
+- **検索 2.0：** 任意の順序の複数語検索、結果にグループ名を表示、空欄時の最近起動したアプリの表示、Ctrl+Enter または右クリック →「ファイルの場所を開く」でエクスプローラー上のファイルを表示。
+- **グローバル検索ホットキー：** 設定可能なショートカット (既定は Ctrl+Alt+Space、Windhawk 設定 → グローバル検索ホットキーで変更または空にできます) で、どのアプリからでも検索を開けます。
+- **タイル メニューの追加：** 「グループにファイルを追加…」で選択したファイルやショートカットをドラッグせずにグループへコピーし、「バックアップを作成」でワンクリックのクイック バックアップを保存します。
+- **より賢いドラッグ アンド ドロップ：** ファイルをタイルやグループ ウィンドウへドロップするときに Ctrl を押していると、移動ではなくコピーします。
+- **クイック バックアップ：** ワンクリック バックアップは `Documents\DesktopAppGroupsPlus Backups` に保存され、最新 5 件を保持します。従来のエクスポート/インポートも利用できます。
+- **「Windows アクセントカラー」の色見本：** タイルの色を Windows のアクセントカラーに追従させ、テーマ変更時に更新できます。
+- **監視スレッドでのバックグラウンド処理：** ローカル ショートカットのアイコン スタンプはバックグラウンドで計算され、検索インデックスもバックグラウンドで構築されるため、デスクトップの応答性が保たれます。タイル モードの削除確認はメッセージ フック内で実行されなくなりました。
 
 ### v1.0.5 — 2026-12-19
 

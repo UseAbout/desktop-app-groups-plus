@@ -10,6 +10,34 @@
 
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+### v1.0.8 — 2026-12-22
+
+- **Windows 11 26H2 fix:** group entries in File Explorer no longer appear as extra small icons on the desktop, so deleting a small icon can no longer delete a group. Windows 11 26H2 hides namespace items through the per-item `System.HideOnDesktop` property and reads `HideDesktopIcons` through the `SHRegGet*` helpers; the mod now sets that property on its private CLSID entries and answers those helper reads for its own GUIDs. Groups still appear in File Explorer’s Desktop folder and navigation pane, and nothing is written to the registry.
+
+### v1.0.8 — 2026-12-22
+
+- **Исправление для Windows 11 26H2:** записи групп в Проводнике больше не появляются как лишние маленькие значки на рабочем столе, поэтому удаление такого значка больше не удаляет группу. Windows 11 26H2 скрывает элементы пространства имён через свойство `System.HideOnDesktop` и читает `HideDesktopIcons` через функции `SHRegGet*`; теперь мод задаёт это свойство для своих CLSID в приватном кусте и сам отвечает на такие чтения для своих GUID. Группы по-прежнему отображаются в «Рабочем столе» Проводника и его панели навигации, а в системный реестр ничего не записывается.
+
+### v1.0.8 — 2026-12-22
+
+- **Fix für Windows 11 26H2:** Die Gruppeneinträge im Datei-Explorer erscheinen nicht mehr als zusätzliche kleine Symbole auf dem Desktop, sodass das Löschen eines kleinen Symbols keine Gruppe mehr entfernen kann. Windows 11 26H2 blendet Namespace-Elemente über die Eigenschaft `System.HideOnDesktop` aus und liest `HideDesktopIcons` über die `SHRegGet*`-Helfer; der Mod setzt diese Eigenschaft jetzt für seine CLSID-Einträge im privaten Hive und beantwortet diese Lesezugriffe für seine eigenen GUIDs. Die Gruppen erscheinen weiterhin im Desktop-Ordner des Datei-Explorers und in der Navigationsleiste, und es wird nichts in die Registry geschrieben.
+
+### v1.0.8 — 2026-12-22
+
+- **Correctif pour Windows 11 26H2 :** les entrées de groupe dans l’Explorateur de fichiers n’apparaissent plus comme de petites icônes supplémentaires sur le bureau, et supprimer une telle icône ne peut plus supprimer un groupe. Windows 11 26H2 masque les éléments d’espace de noms via la propriété `System.HideOnDesktop` et lit `HideDesktopIcons` via les fonctions `SHRegGet*` ; le mod définit désormais cette propriété sur ses entrées CLSID dans la ruche privée et répond à ces lectures pour ses propres GUID. Les groupes restent visibles dans le dossier Bureau de l’Explorateur de fichiers et son volet de navigation, et rien n’est écrit dans le registre.
+
+### v1.0.8 — 2026-12-22
+
+- **Windows 11 26H2 修复：** 文件资源管理器中的分组条目不再在桌面上显示为多余的小图标，删除这样的小图标也不会再删除整个分组。Windows 11 26H2 通过每个项目的 `System.HideOnDesktop` 属性隐藏命名空间项目，并通过 `SHRegGet*` 辅助函数读取 `HideDesktopIcons`；模组现在会在私有配置单元的 CLSID 条目中设置该属性，并为自己的 GUID 应答这些读取。分组仍会显示在文件资源管理器的“桌面”和导航窗格中，且不会向注册表写入任何内容。
+
+### v1.0.8 — 2026-12-22
+
+- **Windows 11 26H2 수정:** 파일 탐색기의 그룹 항목이 바탕 화면에 불필요한 작은 아이콘으로 더 이상 표시되지 않으며, 이런 작은 아이콘을 삭제해도 그룹 전체가 삭제되지 않습니다. Windows 11 26H2는 네임스페이스 항목을 항목별 `System.HideOnDesktop` 속성으로 숨기고 `HideDesktopIcons`를 `SHRegGet*` 도우미로 읽습니다. 이제 모드는 비공개 하이브의 CLSID 항목에 이 속성을 설정하고 자체 GUID에 대한 해당 읽기에 응답합니다. 그룹은 파일 탐색기의 ‘바탕 화면’ 폴더와 탐색 창에 계속 표시되며 레지스트리에는 아무것도 기록되지 않습니다.
+
+### v1.0.8 — 2026-12-22
+
+- **Windows 11 26H2 対応の修正:** ファイル エクスプローラー内のグループ エントリがデスクトップに余分な小さいアイコンとして表示されなくなり、そのアイコンを削除してもグループ全体が削除されなくなりました。Windows 11 26H2 は名前空間項目を項目ごとの `System.HideOnDesktop` プロパティで非表示にし、`HideDesktopIcons` を `SHRegGet*` ヘルパー経由で読み取ります。MOD はプライベート ハイブの CLSID エントリにこのプロパティを設定し、独自の GUID に対するこれらの読み取りに応答するようになりました。グループは引き続きファイル エクスプローラーの [デスクトップ] フォルダーとナビゲーション ウィンドウに表示され、レジストリには何も書き込まれません。
+
 ### v1.0.7 — 2026-12-21
 
 - **Groups in File Explorer:** while the mod runs, every group also appears as a folder in File Explorer’s Desktop folder and is pinned in the navigation pane with the group’s own icon; opening it browses the group’s shortcuts in Explorer. The entries are hidden from the desktop icon grid so only the mod’s tile is shown there, and are added, renamed and removed automatically as groups change. They are served only inside Explorer by the mod (nothing is written to the registry), so they disappear when the mod is disabled or removed.

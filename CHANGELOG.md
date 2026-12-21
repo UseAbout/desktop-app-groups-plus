@@ -12,31 +12,7 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 
 ### v1.0.7 — 2026-12-21
 
-- **Groups in File Explorer:** every group now appears as a folder in File Explorer’s Desktop folder and is pinned in the navigation pane with the group’s own icon; opening it browses the group’s shortcuts in Explorer. Entries are hidden from the desktop icon grid so only the mod’s tile is shown there, stay in place when the mod is disabled or removed so the files remain reachable, and are added, renamed or removed automatically as groups change.
-
-### v1.0.7 — 2026-12-21
-
-- **Группы в Проводнике:** каждая группа теперь отображается как папка в «Рабочем столе» Проводника и закреплена в его панели навигации со своей иконкой; открытие папки показывает ярлыки группы в Проводнике. Значки групп скрыты с сетки значков рабочего стола, поэтому там показывается только плитка мода; записи остаются на месте при отключении или удалении мода, чтобы файлы оставались доступными, и автоматически добавляются, переименовываются или удаляются при изменении групп.
-
-### v1.0.7 — 2026-12-21
-
-- **Gruppen im Datei-Explorer:** Jede Gruppe erscheint jetzt als Ordner im Desktop-Ordner des Datei-Explorers und ist mit ihrem eigenen Symbol in der Navigationsleiste angeheftet; beim Öffnen werden die Verknüpfungen der Gruppe im Explorer angezeigt. Die Einträge sind im Desktop-Symbolraster ausgeblendet, sodass dort nur die Kachel des Mods zu sehen ist, bleiben beim Deaktivieren oder Entfernen des Mods erhalten, damit die Dateien erreichbar bleiben, und werden beim Ändern von Gruppen automatisch hinzugefügt, umbenannt oder entfernt.
-
-### v1.0.7 — 2026-12-21
-
-- **Groupes dans l’Explorateur de fichiers :** chaque groupe apparaît désormais comme un dossier dans le dossier Bureau de l’Explorateur de fichiers et est épinglé dans son volet de navigation avec sa propre icône ; l’ouvrir parcourt les raccourcis du groupe dans l’Explorateur. Les entrées sont masquées de la grille d’icônes du bureau pour n’y laisser que la tuile du mod, restent en place quand le mod est désactivé ou supprimé afin que les fichiers restent accessibles, et sont ajoutées, renommées ou supprimées automatiquement lorsque les groupes changent.
-
-### v1.0.7 — 2026-12-21
-
-- **文件资源管理器中的分组：** 每个分组现在会作为文件夹显示在文件资源管理器的“桌面”中，并带有各自的分组图标固定在其导航窗格中；打开即可在资源管理器中浏览该分组的快捷方式。这些条目在桌面图标网格中隐藏，因此桌面上只显示模组的磁贴；停用或移除模组后条目仍会保留，方便继续访问文件；分组发生变化时，条目会自动添加、重命名或移除。
-
-### v1.0.7 — 2026-12-21
-
-- **파일 탐색기의 그룹:** 이제 모든 그룹이 파일 탐색기의 ‘바탕 화면’ 폴더에 폴더로 표시되고 고유한 그룹 아이콘과 함께 탐색 창에 고정됩니다. 폴더를 열면 탐색기에서 그룹의 바로 가기를 둘러볼 수 있습니다. 항목은 바탕 화면 아이콘 격자에서 숨겨져 모드의 타일만 표시되며, 모드를 비활성화하거나 제거해도 파일에 계속 접근할 수 있도록 그대로 유지되고, 그룹이 변경되면 자동으로 추가·이름 변경·제거됩니다.
-
-### v1.0.7 — 2026-12-21
-
-- **ファイル エクスプローラー内のグループ:** 各グループがファイル エクスプローラーの [デスクトップ] フォルダーにフォルダーとして表示され、グループ独自のアイコン付きでナビゲーション ウィンドウに固定されるようになりました。開くとエクスプローラーでグループのショートカットを閲覧できます。デスクトップのアイコン グリッドからは非表示になり、MOD のタイルだけが表示されます。MOD を無効化または削除してもエントリは残るためファイルに引き続きアクセスでき、グループの変更に合わせてエントリの追加・名前変更・削除が自動で行われます。
+- **Groups in File Explorer:** while the mod runs, every group also appears as a folder in File Explorer’s Desktop folder and is pinned in the navigation pane with the group’s own icon; opening it browses the group’s shortcuts in Explorer. The entries are hidden from the desktop icon grid so only the mod’s tile is shown there, and are added, renamed and removed automatically as groups change. They are served only inside Explorer by the mod (nothing is written to the registry), so they disappear when the mod is disabled or removed.
 
 ### v1.0.6 — 2026-12-20
 
@@ -103,6 +79,10 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 
 История выпусков Desktop App Groups Plus. Полные описания и установщики — на [странице релизов](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+### v1.0.7 — 2026-12-21
+
+- **Группы в Проводнике:** пока мод включён, каждая группа также отображается как папка в «Рабочем столе» Проводника и закреплена в его панели навигации со своей иконкой; открытие папки показывает ярлыки группы в Проводнике. Значки скрыты с сетки значков рабочего стола, поэтому там показывается только плитка мода; записи автоматически добавляются, переименовываются и удаляются при изменении групп. Они подаются модом только внутри Проводника (в реестр ничего не записывается) и исчезают при отключении или удалении мода.
+
 ### v1.0.6 — 2026-12-20
 
 - **Поиск 2.0:** многословные запросы в любом порядке, названия групп в результатах, недавние приложения при пустом запросе, а Ctrl+Enter или ПКМ → «Открыть расположение файла» показывают файл в Проводнике.
@@ -167,6 +147,10 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 ## Deutsch
 
 Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Installer stehen auf der [Releases-Seite](https://github.com/UseAbout/desktop-app-groups-plus/releases).
+
+### v1.0.7 — 2026-12-21
+
+- **Gruppen im Datei-Explorer:** Solange der Mod läuft, erscheint jede Gruppe zusätzlich als Ordner im Desktop-Ordner des Datei-Explorers und ist mit ihrem eigenen Symbol in der Navigationsleiste angeheftet; beim Öffnen werden die Verknüpfungen der Gruppe im Explorer angezeigt. Die Einträge sind im Desktop-Symbolraster ausgeblendet, sodass dort nur die Kachel des Mods zu sehen ist, und werden beim Ändern von Gruppen automatisch hinzugefügt, umbenannt und entfernt. Sie werden nur innerhalb des Explorers vom Mod bereitgestellt (nichts wird in die Registry geschrieben) und verschwinden, wenn der Mod deaktiviert oder entfernt wird.
 
 ### v1.0.6 — 2026-12-20
 
@@ -233,6 +217,10 @@ Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Insta
 
 Historique des versions de Desktop App Groups Plus. Les notes complètes et les installateurs sont sur la [page des releases](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+### v1.0.7 — 2026-12-21
+
+- **Groupes dans l’Explorateur de fichiers :** tant que le mod est actif, chaque groupe apparaît aussi comme un dossier dans le dossier Bureau de l’Explorateur de fichiers et est épinglé dans son volet de navigation avec sa propre icône ; l’ouvrir parcourt les raccourcis du groupe dans l’Explorateur. Les entrées sont masquées de la grille d’icônes du bureau pour n’y laisser que la tuile du mod, et sont ajoutées, renommées et supprimées automatiquement lorsque les groupes changent. Elles sont fournies uniquement à l’intérieur de l’Explorateur par le mod (rien n’est écrit dans le registre) et disparaissent quand le mod est désactivé ou supprimé.
+
 ### v1.0.6 — 2026-12-20
 
 - **Recherche 2.0 :** requêtes à plusieurs mots dans n'importe quel ordre, noms des groupes dans les résultats, applications récemment lancées affichées quand le champ est vide, et Ctrl+Entrée / clic droit → « Ouvrir l’emplacement du fichier » pour révéler le fichier dans l’Explorateur.
@@ -297,6 +285,10 @@ Historique des versions de Desktop App Groups Plus. Les notes complètes et les 
 ## 中文
 
 Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releases 页面](https://github.com/UseAbout/desktop-app-groups-plus/releases)。
+
+### v1.0.7 — 2026-12-21
+
+- **文件资源管理器中的分组：** 模组运行时，每个分组还会作为文件夹显示在文件资源管理器的“桌面”中，并带有各自的分组图标固定在导航窗格中；打开即可在资源管理器中浏览该分组的快捷方式。这些条目在桌面图标网格中隐藏，因此桌面上只显示模组的磁贴；分组变化时条目会自动添加、重命名或移除。条目仅由模组在资源管理器内部提供（不会写入注册表），停用或移除模组后即消失。
 
 ### v1.0.6 — 2026-12-20
 
@@ -363,6 +355,10 @@ Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releas
 
 Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 설치 프로그램은 [Releases 페이지](https://github.com/UseAbout/desktop-app-groups-plus/releases)에서 확인할 수 있습니다.
 
+### v1.0.7 — 2026-12-21
+
+- **파일 탐색기의 그룹:** 모드가 실행 중일 때 모든 그룹이 파일 탐색기의 ‘바탕 화면’ 폴더에 폴더로 표시되고 고유한 그룹 아이콘과 함께 탐색 창에 고정됩니다. 폴더를 열면 탐색기에서 그룹의 바로 가기를 둘러볼 수 있습니다. 항목은 바탕 화면 아이콘 격자에서 숨겨져 모드의 타일만 표시되며, 그룹이 변경되면 자동으로 추가·이름 변경·제거됩니다. 항목은 탐색기 내부에서만 모드가 제공하며(레지스트리에 아무것도 기록하지 않음), 모드를 비활성화하거나 제거하면 사라집니다.
+
 ### v1.0.6 — 2026-12-20
 
 - **검색 2.0:** 순서와 관계없는 다중 단어 검색, 결과에 그룹 이름 표시, 빈 입력 시 최근 실행한 앱 표시, Ctrl+Enter 또는 마우스 오른쪽 클릭 → "파일 위치 열기"로 탐색기에서 파일 위치 표시.
@@ -427,6 +423,10 @@ Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 �
 ## 日本語
 
 Desktop App Groups Plus のリリース履歴です。詳細なリリース ノートとインストーラーは [Releases ページ](https://github.com/UseAbout/desktop-app-groups-plus/releases)にあります。
+
+### v1.0.7 — 2026-12-21
+
+- **ファイル エクスプローラー内のグループ:** MOD の実行中は、各グループがファイル エクスプローラーの [デスクトップ] フォルダーにもフォルダーとして表示され、グループ独自のアイコン付きでナビゲーション ウィンドウに固定されます。開くとエクスプローラーでグループのショートカットを閲覧できます。エントリはデスクトップのアイコン グリッドからは非表示になり MOD のタイルだけが表示され、グループの変更に合わせて追加・名前変更・削除が自動で行われます。エントリはエクスプローラー内でのみ MOD が提供し (レジストリには何も書き込まれません)、MOD を無効化または削除すると消えます。
 
 ### v1.0.6 — 2026-12-20
 

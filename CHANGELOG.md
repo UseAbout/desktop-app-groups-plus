@@ -10,6 +10,34 @@
 
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+### v1.0.9 — 2026-12-22
+
+- **Duplicate Desktop entry in File Explorer fixed:** with “Show all folders” enabled (`NavPaneShowAllFolders`), Explorer’s navigation pane showed two “Desktop” entries: the Desktop root with the groups and the physical Desktop folder, which Windows 11 26H2 lists as a namespace child (`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`, `CLSID_ThisPCDesktopRegFolder`). The second one is a plain folder view (`%USERPROFILE%\Desktop`) and never lists namespace entries such as This PC, Recycle Bin or the mod’s groups. While the mod runs, the redundant Desktop folder entry is skipped when Explorer enumerates the HKLM `Desktop\NameSpace` key (the registry hooks now also track that key), so the Desktop root with the groups is the only Desktop entry. Nothing is written to HKCU/HKLM, and with “Show all folders” off the enumeration is unchanged.
+
+### v1.0.9 — 2026-12-22
+
+- **Исправлен второй «Рабочий стол» в Проводнике:** при включённой опции «Показать все папки» (`NavPaneShowAllFolders`) в панели навигации Проводника показывались два «Рабочих стола»: корневой «Рабочий стол» с группами и обычная папка рабочего стола, которую Windows 11 26H2 перечисляет как дочерний элемент пространства имён (`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`, `CLSID_ThisPCDesktopRegFolder`). Второй — это обычный вид папки (`%USERPROFILE%\Desktop`), и в нём никогда не показываются элементы пространства имён: «Этот компьютер», «Корзина» или группы мода. Пока мод запущен, этот лишний элемент рабочего стола пропускается при перечислении ключа HKLM `Desktop\NameSpace` (хуки реестра теперь отслеживают и этот ключ), поэтому остаётся только корневой «Рабочий стол» с группами. В HKCU/HKLM ничего не записывается, а при выключенной опции перечисление не меняется.
+
+### v1.0.9 — 2026-12-22
+
+- **Doppelter Desktop-Eintrag im Datei-Explorer behoben:** Mit aktiviertem „Alle Ordner anzeigen“ (`NavPaneShowAllFolders`) zeigte die Navigationsleiste des Datei-Explorers zwei „Desktop“-Einträge: den Desktop-Stamm mit den Gruppen und den physischen Desktop-Ordner, den Windows 11 26H2 als Namespace-Unterelement auflistet (`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`, `CLSID_ThisPCDesktopRegFolder`). Der zweite ist eine einfache Ordneransicht (`%USERPROFILE%\Desktop`) und listet nie Namespace-Elemente wie Dieser PC, Papierkorb oder die Gruppen des Mods. Solange der Mod läuft, wird der überflüssige Desktop-Ordner beim Aufzählen des HKLM-Schlüssels `Desktop\NameSpace` übersprungen (die Registry-Hooks erfassen jetzt auch diesen Schlüssel), sodass der Desktop-Stamm mit den Gruppen der einzige Desktop-Eintrag ist. In HKCU/HKLM wird nichts geschrieben, und bei ausgeschaltetem „Alle Ordner anzeigen“ bleibt die Aufzählung unverändert.
+
+### v1.0.9 — 2026-12-22
+
+- **Entrée Bureau en double dans l’Explorateur de fichiers corrigée :** avec « Afficher tous les dossiers » activé (`NavPaneShowAllFolders`), le volet de navigation de l’Explorateur affichait deux entrées « Bureau » : la racine Bureau avec les groupes et le dossier Bureau physique, que Windows 11 26H2 liste comme élément d’espace de noms enfant (`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`, `CLSID_ThisPCDesktopRegFolder`). Le second est une simple vue de dossier (`%USERPROFILE%\Desktop`) et ne liste jamais les éléments d’espace de noms comme Ce PC, la Corbeille ou les groupes du mod. Tant que le mod est actif, l’entrée de dossier Bureau superflue est ignorée lors de l’énumération de la clé HKLM `Desktop\NameSpace` (les hooks de registre suivent désormais aussi cette clé), de sorte que la racine Bureau avec les groupes est la seule entrée Bureau. Rien n’est écrit dans HKCU/HKLM, et l’énumération reste inchangée lorsque « Afficher tous les dossiers » est désactivé.
+
+### v1.0.9 — 2026-12-22
+
+- **修复文件资源管理器中重复的“桌面”条目：** 开启“显示所有文件夹”（`NavPaneShowAllFolders`）时，文件资源管理器的导航窗格会显示两个“桌面”：带分组的桌面根目录，以及 Windows 11 26H2 作为命名空间子项列出的物理桌面文件夹（`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`，`CLSID_ThisPCDesktopRegFolder`）。后者只是普通文件夹视图（`%USERPROFILE%\Desktop`），从不列出“此电脑”“回收站”或模组分组等命名空间条目。模组运行期间，文件资源管理器枚举 HKLM 的 `Desktop\NameSpace` 键时会跳过这个多余的桌面文件夹条目（注册表钩子现在也会跟踪该键），因此带分组的桌面根目录成为唯一的“桌面”条目。不会向 HKCU/HKLM 写入任何内容；关闭“显示所有文件夹”时枚举保持不变。
+
+### v1.0.9 — 2026-12-22
+
+- **파일 탐색기의 중복된 ‘바탕 화면’ 항목 수정:** ‘모든 폴더 표시’(`NavPaneShowAllFolders`)를 켜면 파일 탐색기 탐색 창에 두 개의 ‘바탕 화면’이 표시되었습니다. 그룹이 있는 바탕 화면 루트와 Windows 11 26H2가 네임스페이스 하위 항목으로 나열하는 실제 바탕 화면 폴더(`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`, `CLSID_ThisPCDesktopRegFolder`)입니다. 두 번째는 일반 폴더 보기(`%USERPROFILE%\Desktop`)이며 ‘내 PC’, ‘휴지통’ 또는 모드의 그룹 같은 네임스페이스 항목을 표시하지 않습니다. 모드가 실행 중일 때 파일 탐색기가 HKLM `Desktop\NameSpace` 키를 열거하면 이 불필요한 바탕 화면 폴더 항목을 건너뛰므로(레지스트리 후크가 이제 이 키도 추적합니다) 그룹이 있는 바탕 화면 루트만 남습니다. HKCU/HKLM에는 아무것도 기록되지 않으며, ‘모든 폴더 표시’가 꺼져 있으면 열거 결과는 그대로입니다.
+
+### v1.0.9 — 2026-12-22
+
+- **ファイル エクスプローラーの重複した [デスクトップ] エントリを修正:** [すべてのフォルダーを表示]（`NavPaneShowAllFolders`）を有効にすると、ファイル エクスプローラーのナビゲーション ウィンドウに 2 つの [デスクトップ] が表示されていました。グループがあるデスクトップ ルートと、Windows 11 26H2 が名前空間の子項目として一覧表示する実際のデスクトップ フォルダー（`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`、`CLSID_ThisPCDesktopRegFolder`）です。2 つ目は通常のフォルダー ビュー（`%USERPROFILE%\Desktop`）であり、[PC]、ごみ箱、MOD のグループなどの名前空間項目は表示されません。MOD の実行中、ファイル エクスプローラーが HKLM の `Desktop\NameSpace` キーを列挙するときにこの不要なデスクトップ フォルダー項目をスキップするため（レジストリ フックはこのキーも追跡するようになりました）、グループがあるデスクトップ ルートだけが [デスクトップ] として残ります。HKCU/HKLM には何も書き込まれず、[すべてのフォルダーを表示] がオフの場合は列挙結果は変わりません。
+
 ### v1.0.8 — 2026-12-22
 
 - **Windows 11 26H2 fix:** group entries in File Explorer no longer appear as extra small icons on the desktop, so deleting a small icon can no longer delete a group. Windows 11 26H2 hides namespace items through the per-item `System.HideOnDesktop` property and reads `HideDesktopIcons` through the `SHRegGet*` helpers; the mod now sets that property on its private CLSID entries and answers those helper reads for its own GUIDs. Groups still appear in File Explorer’s Desktop folder and navigation pane, and nothing is written to the registry.

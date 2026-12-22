@@ -10,6 +10,34 @@
 
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+### v1.0.10 — 2026-12-22
+
+- **Groups in file dialogs and other apps:** each group is now also visible in the standard Open/Save file dialogs of other programs and in any shell view, not only inside File Explorer. The group entries are registered per-user in the registry while the mod runs, hidden from the desktop icon grid on Windows 11 26H2, updated automatically, and removed when the mod is disabled or unloaded; the uninstaller removes leftovers (for example after a crash).
+
+### v1.0.10 — 2026-12-22
+
+- **Группы в диалогах открытия файлов и других программах:** каждая группа теперь также видна в стандартных диалогах открытия и сохранения файлов других программ и в любом представлении оболочки, а не только внутри Проводника. Записи групп регистрируются для текущего пользователя в реестре, пока мод запущен, скрыты с сетки значков рабочего стола в Windows 11 26H2, обновляются автоматически и удаляются при отключении или выгрузке мода; деинсталлятор убирает остатки (например, после сбоя).
+
+### v1.0.10 — 2026-12-22
+
+- **Gruppen in Dateidialogen und anderen Apps:** Jede Gruppe ist jetzt auch in den Standard-Dialogen „Öffnen“/„Speichern“ anderer Programme und in jeder Shell-Ansicht sichtbar, nicht nur im Datei-Explorer. Die Gruppeneinträge werden für den aktuellen Benutzer in der Registry registriert, solange der Mod läuft, unter Windows 11 26H2 im Desktop-Symbolraster ausgeblendet, automatisch aktualisiert und beim Deaktivieren oder Entladen entfernt; der Deinstaller beseitigt Reste (zum Beispiel nach einem Absturz).
+
+### v1.0.10 — 2026-12-22
+
+- **Groupes dans les boîtes de dialogue de fichiers et les autres applications :** chaque groupe est désormais aussi visible dans les boîtes de dialogue Ouvrir/Enregistrer standard des autres programmes et dans toute vue du shell, pas seulement dans l’Explorateur de fichiers. Les entrées de groupe sont enregistrées pour l’utilisateur actuel dans le registre tant que le mod est actif, masquées de la grille d’icônes du bureau sous Windows 11 26H2, mises à jour automatiquement et supprimées quand le mod est désactivé ou déchargé ; le désinstalleur nettoie les restes (par exemple après un plantage).
+
+### v1.0.10 — 2026-12-22
+
+- **文件对话框和其他程序中的分组：** 每个分组现在也会显示在其他程序的标准“打开/保存”文件对话框以及所有 Shell 视图中，而不仅限于文件资源管理器内部。模组运行期间会为当前用户注册分组条目，在 Windows 11 26H2 上从桌面图标网格中隐藏，自动更新，并在停用或卸载模组时删除；卸载程序会清理残留条目（例如崩溃后留下的）。
+
+### v1.0.10 — 2026-12-22
+
+- **파일 대화 상자 및 다른 앱의 그룹:** 이제 각 그룹이 파일 탐색기 내부뿐 아니라 다른 프로그램의 표준 ‘열기/저장’ 파일 대화 상자와 모든 셸 보기에도 표시됩니다. 그룹 항목은 모드가 실행 중일 때 현재 사용자용으로 레지스트리에 등록되고, Windows 11 26H2에서 바탕 화면 아이콘 격자에서 숨겨지며, 자동으로 갱신되고 모드를 비활성화하거나 언로드할 때 제거됩니다. 설치 제거 프로그램은 남은 항목(예: 충돌 후)을 정리합니다.
+
+### v1.0.10 — 2026-12-22
+
+- **ファイル ダイアログと他のアプリでのグループ:** 各グループが、ファイル エクスプローラー内だけでなく、他のプログラムの標準の [開く]/[保存] ファイル ダイアログやすべてのシェル ビューにも表示されるようになりました。グループの項目は MOD の実行中に現在のユーザー向けとしてレジストリに登録され、Windows 11 26H2 ではデスクトップのアイコン グリッドから非表示になり、自動で更新され、MOD を無効化またはアンロードすると削除されます。アンインストーラーはクラッシュ後などに残った項目も整理します。
+
 ### v1.0.9 — 2026-12-22
 
 - **Duplicate Desktop entry in File Explorer fixed:** with “Show all folders” enabled (`NavPaneShowAllFolders`), Explorer’s navigation pane showed two “Desktop” entries: the Desktop root with the groups and the physical Desktop folder, which Windows 11 26H2 lists as a namespace child (`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`, `CLSID_ThisPCDesktopRegFolder`). The second one is a plain folder view (`%USERPROFILE%\Desktop`) and never lists namespace entries such as This PC, Recycle Bin or the mod’s groups. While the mod runs, the redundant Desktop folder entry is skipped when Explorer enumerates the HKLM `Desktop\NameSpace` key (the registry hooks now also track that key), so the Desktop root with the groups is the only Desktop entry. Nothing is written to HKCU/HKLM, and with “Show all folders” off the enumeration is unchanged.

@@ -1,8 +1,8 @@
 ﻿; Inno Setup 6 script for Desktop App Groups Plus
-; Builds DesktopAppGroupsPlus-Setup-1.0.9.exe
+; Builds DesktopAppGroupsPlus-Setup-1.0.10.exe
 
 #define MyAppName "Desktop App Groups Plus"
-#define MyAppVersion "1.0.9"
+#define MyAppVersion "1.0.10"
 #define MyAppPublisher "UseAbout"
 #define MyAppURL "https://github.com/UseAbout/desktop-app-groups-plus"
 #define MyAppExeName "DesktopAppGroupsCreate.exe"
@@ -16,7 +16,7 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}/releases
-VersionInfoVersion=1.0.9.0
+VersionInfoVersion=1.0.10.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription={#MyAppName} Setup
 VersionInfoProductName={#MyAppName}
@@ -271,6 +271,32 @@ begin
   Sleep(1500);
 end;
 
+procedure RemoveExplorerNamespaceEntries();
+var
+  Names: TArrayOfString;
+  I: Integer;
+  Guid, HideKey, NsKey, ClsidKey: String;
+begin
+  { The mod registers each group as a namespace entry in the current user's
+    registry so File Explorer and other apps' file dialogs see it. It removes
+    them when disabled; this is the uninstall fallback if any are left behind
+    after a crash. The group folders themselves stay in
+    %LOCALAPPDATA%\DesktopAppGroups\Groups. }
+  HideKey := 'Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel';
+  NsKey := 'Software\Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace';
+  ClsidKey := 'Software\Classes\CLSID';
+  if RegGetValueNames(HKCU, 'Software\DesktopAppGroupsPlus\ExplorerNamespace', Names) then
+    for I := 0 to GetArrayLength(Names) - 1 do
+    begin
+      Guid := Names[I];
+      RegDeleteValue(HKCU, HideKey, Guid);
+      RegDeleteKeyIncludingSubkeys(HKCU, ClsidKey + '\' + Guid);
+      RegDeleteKeyIncludingSubkeys(HKCU, NsKey + '\' + Guid);
+    end;
+  RegDeleteKeyIncludingSubkeys(HKCU, 'Software\DesktopAppGroupsPlus\ExplorerNamespace');
+  RegDeleteKeyIfEmpty(HKCU, 'Software\DesktopAppGroupsPlus');
+end;
+
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   Cli, BackupDir, BackupData, BackupSettings: String;
@@ -298,5 +324,8 @@ begin
       Exec(Cli, 'mod remove ' + ModId + ' --yes', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   end
   else if CurUninstallStep = usPostUninstall then
+  begin
+    RemoveExplorerNamespaceEntries();
     SHChangeNotify($08000000, 0, 0, 0);
+  end;
 end;

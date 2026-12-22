@@ -10,6 +10,34 @@
 
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+### v1.0.11 — 2026-12-22
+
+- **Setting and cleanup hardening:** the registered group list is kept in Windhawk's storage (the temporary HKCU tracking key from 1.0.10 is removed), the unload race that could re-create entries after cleanup is closed, and orphaned `{70310000-…}` entries are removed only when their `TargetFolderPath` points inside the mod's groups folder. A new setting **Show groups in File Explorer and other apps' file dialogs** (on by default) controls the integration; turn it off to keep the registry untouched (groups then appear only as desktop tiles). If Explorer exits unexpectedly or crashes, the per-user entries may remain until the mod next starts or the standalone uninstaller removes them.
+
+### v1.0.11 — 2026-12-22
+
+- **Настройка и надёжная очистка:** список зарегистрированных групп хранится в хранилище Windhawk (временный ключ отслеживания в HKCU из 1.0.10 удаляется), гонка при выгрузке, из-за которой записи могли создаваться после очистки, закрыта, а осиротевшие записи `{70310000-…}` удаляются только если их `TargetFolderPath` указывает внутрь папки групп мода. Новая настройка **«Показывать группы в Проводнике и диалогах файлов других программ»** (включена по умолчанию) управляет интеграцией; выключите её, чтобы не трогать реестр (тогда группы показываются только плитками на рабочем столе). Если Проводник завершился неожиданно или упал, записи текущего пользователя могут оставаться, пока мод не запустится снова или отдельный деинсталлятор их не удалит.
+
+### v1.0.11 — 2026-12-22
+
+- **Einstellung und robustere Bereinigung:** Die Liste der registrierten Gruppen wird im Windhawk-Speicher geführt (der temporäre HKCU-Schlüssel aus 1.0.10 wird entfernt), eine Race beim Entladen, die Einträge nach der Bereinigung wieder anlegen konnte, ist geschlossen, und verwaiste `{70310000-…}`-Einträge werden nur gelöscht, wenn ihr `TargetFolderPath` in den Gruppenordner des Mods zeigt. Eine neue Einstellung **„Gruppen im Datei-Explorer und in Dateidialogen anderer Apps anzeigen“** (standardmäßig an) steuert die Integration; ausschalten lässt die Registry unberührt (Gruppen erscheinen dann nur als Desktop-Kacheln). Wenn Explorer unerwartet endet oder abstürzt, können die Einträge des aktuellen Benutzers bleiben, bis der Mod wieder startet oder der Deinstaller sie entfernt.
+
+### v1.0.11 — 2026-12-22
+
+- **Réglage et nettoyage renforcé :** la liste des groupes enregistrés est conservée dans le stockage de Windhawk (la clé de suivi temporaire HKCU de 1.0.10 est supprimée), la course au déchargement qui pouvait recréer les entrées après le nettoyage est fermée, et les entrées orphelines `{70310000-…}` ne sont supprimées que si leur `TargetFolderPath` pointe dans le dossier des groupes du mod. Un nouveau réglage **Afficher les groupes dans l’Explorateur de fichiers et les boîtes de dialogue d’autres applications** (activé par défaut) contrôle l’intégration ; désactivez-le pour ne pas toucher au registre (les groupes n’apparaissent alors que comme tuiles du bureau). Si l’Explorateur se termine ou plante de façon inattendue, les entrées de l’utilisateur actuel peuvent subsister jusqu’au prochain démarrage du mod ou jusqu’à ce que le désinstalleur les supprime.
+
+### v1.0.11 — 2026-12-22
+
+- **设置与清理加固：** 已注册分组的列表改为保存在 Windhawk 存储中（会删除 1.0.10 的临时 HKCU 跟踪键），修复了卸载时可能在清理后重新写入条目的竞态，并且只有在 `TargetFolderPath` 指向模组分组文件夹时才会删除孤立的 `{70310000-…}` 条目。新增设置**“在文件资源管理器和其他程序的文件对话框中显示分组”**（默认开启）控制此集成；关闭后不会改动注册表（分组仅显示为桌面磁贴）。如果资源管理器异常退出或崩溃，当前用户条目可能会保留到模组下次启动或独立卸载程序将其删除。
+
+### v1.0.11 — 2026-12-22
+
+- **설정 및 정리 강화:** 등록된 그룹 목록이 Windhawk 저장소에 보관되며(1.0.10의 임시 HKCU 추적 키는 제거됨), 정리 후 항목을 다시 만들 수 있던 언로드 경쟁 조건이 해결되었고, 고아 `{70310000-…}` 항목은 `TargetFolderPath`가 모드의 그룹 폴더를 가리킬 때만 삭제됩니다. 새 설정 **‘파일 탐색기와 다른 앱의 파일 대화 상자에 그룹 표시’**(기본 켜짐)가 이 통합을 제어합니다. 끄면 레지스트리를 건드리지 않으며 그룹은 바탕 화면 타일로만 표시됩니다. 탐색기가 비정상 종료되거나 충돌하면 현재 사용자 항목이 모드가 다시 시작되거나 설치 제거 프로그램이 삭제할 때까지 남을 수 있습니다.
+
+### v1.0.11 — 2026-12-22
+
+- **設定とクリーンアップの強化:** 登録済みグループの一覧を Windhawk のストレージに保存するようにし (1.0.10 の一時的な HKCU 追跡キーは削除)、クリーンアップ後に項目を再作成し得るアンロード競合を解消しました。また、孤立した `{70310000-…}` 項目は `TargetFolderPath` が MOD のグループ フォルダー内を指す場合のみ削除します。新しい設定 **「グループをファイル エクスプローラーと他のアプリのファイル ダイアログに表示する」** (既定でオン) でこの統合を制御でき、オフにするとレジストリを変更せずグループはデスクトップのタイルとしてのみ表示されます。エクスプローラーが予期せず終了・クラッシュした場合、現在のユーザーの項目は MOD の次回起動またはアンインストーラーによる削除まで残ることがあります。
+
 ### v1.0.10 — 2026-12-22
 
 - **Groups in file dialogs and other apps:** each group is now also visible in the standard Open/Save file dialogs of other programs and in any shell view, not only inside File Explorer. The group entries are registered per-user in the registry while the mod runs, hidden from the desktop icon grid on Windows 11 26H2, updated automatically, and removed when the mod is disabled or unloaded; the uninstaller removes leftovers (for example after a crash).

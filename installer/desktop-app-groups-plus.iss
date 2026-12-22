@@ -1,8 +1,8 @@
 ﻿; Inno Setup 6 script for Desktop App Groups Plus
-; Builds DesktopAppGroupsPlus-Setup-1.0.10.exe
+; Builds DesktopAppGroupsPlus-Setup-1.0.11.exe
 
 #define MyAppName "Desktop App Groups Plus"
-#define MyAppVersion "1.0.10"
+#define MyAppVersion "1.0.11"
 #define MyAppPublisher "UseAbout"
 #define MyAppURL "https://github.com/UseAbout/desktop-app-groups-plus"
 #define MyAppExeName "DesktopAppGroupsCreate.exe"
@@ -16,7 +16,7 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}/releases
-VersionInfoVersion=1.0.10.0
+VersionInfoVersion=1.0.11.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription={#MyAppName} Setup
 VersionInfoProductName={#MyAppName}
@@ -271,11 +271,38 @@ begin
   Sleep(1500);
 end;
 
+function IsModNamespaceGuid(const S: String): Boolean;
+begin
+  Result := (Length(S) = 38) and (CompareText(Copy(S, 1, 10), '{70310000-') = 0);
+end;
+
+function IsOurNamespaceEntry(const ClsidKey, S: String): Boolean;
+var
+  Target, Root: String;
+begin
+  Result := False;
+  Target := '';
+  if RegQueryStringValue(HKCU, ClsidKey + '\' + S + '\Instance\InitPropertyBag',
+                         'TargetFolderPath', Target) then
+  begin
+    Root := Lowercase(ExpandConstant('{localappdata}\DesktopAppGroups\Groups')) + '\';
+    Result := (Length(Target) > Length(Root)) and
+              (Copy(Lowercase(Target), 1, Length(Root)) = Root);
+  end;
+end;
+
+procedure RemoveNamespaceGuidEntry(const HideKey, NsKey, ClsidKey, S: String);
+begin
+  RegDeleteValue(HKCU, HideKey, S);
+  RegDeleteKeyIncludingSubkeys(HKCU, ClsidKey + '\' + S);
+  RegDeleteKeyIncludingSubkeys(HKCU, NsKey + '\' + S);
+end;
+
 procedure RemoveExplorerNamespaceEntries();
 var
   Names: TArrayOfString;
   I: Integer;
-  Guid, HideKey, NsKey, ClsidKey: String;
+  HideKey, NsKey, ClsidKey: String;
 begin
   { The mod registers each group as a namespace entry in the current user's
     registry so File Explorer and other apps' file dialogs see it. It removes
@@ -285,14 +312,28 @@ begin
   HideKey := 'Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel';
   NsKey := 'Software\Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace';
   ClsidKey := 'Software\Classes\CLSID';
+  { Tracking key written by 1.0.10. }
   if RegGetValueNames(HKCU, 'Software\DesktopAppGroupsPlus\ExplorerNamespace', Names) then
     for I := 0 to GetArrayLength(Names) - 1 do
-    begin
-      Guid := Names[I];
-      RegDeleteValue(HKCU, HideKey, Guid);
-      RegDeleteKeyIncludingSubkeys(HKCU, ClsidKey + '\' + Guid);
-      RegDeleteKeyIncludingSubkeys(HKCU, NsKey + '\' + Guid);
-    end;
+      if IsModNamespaceGuid(Names[I]) then
+        RemoveNamespaceGuidEntry(HideKey, NsKey, ClsidKey, Names[I]);
+  { Orphans from 1.0.11+ (tracking list lives in Windhawk storage): only
+    delete entries whose CLSID points at the mod's groups root. }
+  if RegGetSubkeyNames(HKCU, NsKey, Names) then
+    for I := 0 to GetArrayLength(Names) - 1 do
+      if IsModNamespaceGuid(Names[I]) and
+         IsOurNamespaceEntry(ClsidKey, Names[I]) then
+        RemoveNamespaceGuidEntry(HideKey, NsKey, ClsidKey, Names[I]);
+  if RegGetSubkeyNames(HKCU, ClsidKey, Names) then
+    for I := 0 to GetArrayLength(Names) - 1 do
+      if IsModNamespaceGuid(Names[I]) and
+         IsOurNamespaceEntry(ClsidKey, Names[I]) then
+        RemoveNamespaceGuidEntry(HideKey, NsKey, ClsidKey, Names[I]);
+  if RegGetValueNames(HKCU, HideKey, Names) then
+    for I := 0 to GetArrayLength(Names) - 1 do
+      if IsModNamespaceGuid(Names[I]) and
+         IsOurNamespaceEntry(ClsidKey, Names[I]) then
+        RemoveNamespaceGuidEntry(HideKey, NsKey, ClsidKey, Names[I]);
   RegDeleteKeyIncludingSubkeys(HKCU, 'Software\DesktopAppGroupsPlus\ExplorerNamespace');
   RegDeleteKeyIfEmpty(HKCU, 'Software\DesktopAppGroupsPlus');
 end;

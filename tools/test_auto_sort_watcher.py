@@ -1,0 +1,393 @@
+#!/usr/bin/env python3
+"""Runs an isolated integration test of the auto-sort watcher and mover.
+
+Extracts the shipped rules helpers and watcher block from the mod source,
+compiles them with Windhawk's bundled clang++ against small stubs (test
+Desktop/Groups folders and in-memory group data), then checks real file moves:
+new matching files are moved, existing/renamed/locked/excluded files stay,
+precedence and the drag-out cooldown work. No real Desktop or mod data is used.
+Run: python tools/test_auto_sort_watcher.py
+"""
+
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PROGRAM_FILES = Path(os.environ.get("ProgramFiles", r"C:\Program Files"))
+CLANG = PROGRAM_FILES / "Windhawk/Compiler/bin/clang++.exe"
+RUNTIME = PROGRAM_FILES / "Windhawk/ModsRuntime/64"
+src = (ROOT / "src/desktop-app-groups-plus.wh.cpp").read_text(encoding="utf-8")
+pure_start = src.index("// <auto-sort-pure>")
+pure_end = src.index("// </auto-sort-pure>") + len("// </auto-sort-pure>")
+pure = src[pure_start:pure_end]
+watch_start = src.index("constexpr PCWSTR kAutoSortEnabledKey =")
+watch_end = src.index("void StartGroupWatcher()")
+watch = src[watch_start:watch_end]
+
+harness = r'''
+#include <windows.h>
+#include <shobjidl.h>
+#include <shlobj.h>
+#include <shlwapi.h>
+#include <wrl/client.h>
+#include <algorithm>
+#include <atomic>
+#include <cstdio>
+#include <cstring>
+#include <cwctype>
+#include <functional>
+#include <map>
+#include <mutex>
+#include <set>
+#include <string>
+#include <vector>
+using Microsoft::WRL::ComPtr;
+static std::wstring g_testDesktop, g_testRoot;
+static std::map<std::wstring, std::map<std::wstring, std::wstring>> g_testData;
+static std::mutex g_testLock;
+static std::atomic<int> g_checks{0}, g_tiles{0};
+thread_local bool t_isWatcherThread = false;
+std::wstring GetDesktopFolderPath() { return g_testDesktop; }
+std::wstring GetGroupsRootPath() { return g_testRoot; }
+std::vector<std::wstring> FindAllGroups(const std::wstring& root) {
+    std::vector<std::wstring> out;
+    WIN32_FIND_DATAW fd = {};
+    HANDLE h = FindFirstFileW((root + L"\\*").c_str(), &fd);
+    if (h == INVALID_HANDLE_VALUE) return out;
+    do {
+        std::wstring n = fd.cFileName;
+        if ((fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && n != L"." && n != L"..") out.push_back(n);
+    } while (FindNextFileW(h, &fd));
+    FindClose(h);
+    return out;
+}
+bool IsGroupFolder(const std::wstring& path) {
+    DWORD a = GetFileAttributesW(path.c_str());
+    return a != INVALID_FILE_ATTRIBUTES && (a & FILE_ATTRIBUTE_DIRECTORY);
+}
+void RequestGroupCheck(const std::wstring&) { g_checks++; }
+void RequestTilesSync() { g_tiles++; }
+std::wstring ReadGroupValue(const std::wstring& folder, PCWSTR name) {
+    std::lock_guard<std::mutex> lock(g_testLock);
+    auto f = g_testData.find(folder);
+    if (f == g_testData.end()) return L"";
+    auto v = f->second.find(name);
+    return v == f->second.end() ? L"" : v->second;
+}
+void WriteGroupValue(const std::wstring& folder, PCWSTR name, PCWSTR value) {
+    std::lock_guard<std::mutex> lock(g_testLock);
+    if (value) g_testData[folder][name] = value;
+    else { g_testData[folder].erase(name); if (g_testData[folder].empty()) g_testData.erase(folder); }
+}
+std::wstring FileIdText(HANDLE file) {
+    BY_HANDLE_FILE_INFORMATION info = {};
+    if (!GetFileInformationByHandle(file, &info)) return L"";
+    WCHAR buf[64];
+    swprintf_s(buf, L"%08X%08X-%08X%08X", info.dwVolumeSerialNumber, info.nFileIndexHigh,
+               info.nFileIndexLow, info.nFileSizeLow, info.nFileSizeHigh);
+    return buf;
+}
+void Wh_Log(PCWSTR, ...) {}
+''' + pure + r'''
+''' + watch + r'''
+static void CreateFileWith(const std::wstring& path, const char* text) {
+    HANDLE h = CreateFileW(path.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,
+                           FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (h != INVALID_HANDLE_VALUE) {
+        DWORD written = 0;
+        WriteFile(h, text, (DWORD)strlen(text), &written, nullptr);
+        CloseHandle(h);
+    }
+}
+static bool Exists(const std::wstring& path) {
+    return GetFileAttributesW(path.c_str()) != INVALID_FILE_ATTRIBUTES;
+}
+static std::string ReadAll(const std::wstring& path) {
+    HANDLE h = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr,
+                           OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (h == INVALID_HANDLE_VALUE) return {};
+    char buf[128] = {};
+    DWORD read = 0;
+    ReadFile(h, buf, sizeof(buf) - 1, &read, nullptr);
+    CloseHandle(h);
+    return std::string(buf, read);
+}
+static void CreateLargeFile(const std::wstring& path, DWORD bytes) {
+    HANDLE h = CreateFileW(path.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,
+                           FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (h == INVALID_HANDLE_VALUE) return;
+    std::vector<char> block(64 * 1024, 'x');
+    while (bytes > 0) {
+        DWORD chunk = std::min<DWORD>(bytes, (DWORD)block.size());
+        DWORD written = 0;
+        WriteFile(h, block.data(), chunk, &written, nullptr);
+        bytes -= chunk;
+    }
+    CloseHandle(h);
+}
+static AutoSortRule Rule(bool enabled, std::vector<std::wstring> patterns, int priority = 50,
+                         int maxSizeMb = 0, int delaySec = 0,
+                         std::vector<std::wstring> exclusions = {}) {
+    AutoSortRule rule;
+    rule.enabled = enabled;
+    rule.priority = priority;
+    rule.maxSizeMb = maxSizeMb;
+    rule.delaySec = delaySec;
+    rule.patterns = std::move(patterns);
+    rule.exclusions = std::move(exclusions);
+    return rule;
+}
+static bool HasOtherFileStartingWith(const std::wstring& dir, const std::wstring& prefix,
+                                     const std::wstring& exclude) {
+    WIN32_FIND_DATAW fd = {};
+    HANDLE h = FindFirstFileW((dir + L"\\*").c_str(), &fd);
+    if (h == INVALID_HANDLE_VALUE) return false;
+    bool found = false;
+    do {
+        std::wstring name = fd.cFileName;
+        if (_wcsicmp(name.c_str(), exclude.c_str()) != 0 &&
+            _wcsnicmp(name.c_str(), prefix.c_str(), prefix.size()) == 0) {
+            found = true;
+            break;
+        }
+    } while (FindNextFileW(h, &fd));
+    FindClose(h);
+    return found;
+}
+static std::wstring Desktop(const wchar_t* name) { return g_testDesktop + L"\\" + name; }
+static std::wstring Group(const wchar_t* group, const wchar_t* name) {
+    return g_testRoot + L"\\" + group + L"\\" + name;
+}
+static bool WaitForMs(int ms, const std::function<bool()>& pred) {
+    ULONGLONG end = GetTickCount64() + ms;
+    while (GetTickCount64() < end) {
+        if (pred()) return true;
+        Sleep(40);
+    }
+    return pred();
+}
+static int failures = 0;
+static void Check(bool value, const char* name) {
+    if (!value) { failures++; std::printf("FAIL: %s\n", name); }
+    else std::printf("ok: %s\n", name);
+}
+int main() {
+    int argc = 0;
+    LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
+    if (argc < 3 || !argv) return 2;
+    g_testDesktop = argv[1];
+    g_testRoot = argv[2];
+    std::wstring images = g_testRoot + L"\\Images";
+    std::wstring docs = g_testRoot + L"\\Docs";
+    std::wstring aaa = g_testRoot + L"\\AAA";
+    std::wstring reports = g_testRoot + L"\\Reports";
+    std::wstring zeta = g_testRoot + L"\\Zeta";
+    std::wstring alpha = g_testRoot + L"\\Alpha";
+    std::wstring small = g_testRoot + L"\\Small";
+    std::wstring big = g_testRoot + L"\\Big";
+    std::wstring slow = g_testRoot + L"\\Slow";
+    std::wstring exSkip = g_testRoot + L"\\ExSkip";
+    std::wstring exFallback = g_testRoot + L"\\ExFallback";
+    CreateDirectoryW(g_testDesktop.c_str(), nullptr);
+    CreateDirectoryW(g_testRoot.c_str(), nullptr);
+    CreateDirectoryW(images.c_str(), nullptr);
+    CreateDirectoryW(docs.c_str(), nullptr);
+    CreateDirectoryW(aaa.c_str(), nullptr);
+    CreateDirectoryW(reports.c_str(), nullptr);
+    CreateDirectoryW(zeta.c_str(), nullptr);
+    CreateDirectoryW(alpha.c_str(), nullptr);
+    CreateDirectoryW(small.c_str(), nullptr);
+    CreateDirectoryW(big.c_str(), nullptr);
+    CreateDirectoryW(slow.c_str(), nullptr);
+    CreateDirectoryW(exSkip.c_str(), nullptr);
+    CreateDirectoryW(exFallback.c_str(), nullptr);
+
+    WriteAutoSortConfig(images, Rule(true, {L"*.jpg", L"*.png"}));
+    WriteAutoSortConfig(docs, Rule(true, {L"*.pdf"}));
+    WriteAutoSortConfig(aaa, Rule(true, {L"*.png"}));
+    WriteAutoSortConfig(reports, Rule(true, {L"report*.pdf"}));
+    WriteAutoSortConfig(zeta, Rule(true, {L"*.webp"}, 10));
+    WriteAutoSortConfig(alpha, Rule(true, {L"*.webp"}, 50));
+    WriteAutoSortConfig(small, Rule(true, {L"*.bin"}, 10, 1));
+    WriteAutoSortConfig(big, Rule(true, {L"*.bin"}, 50));
+    WriteAutoSortConfig(slow, Rule(true, {L"*.txt"}, 50, 0, 2));
+    WriteAutoSortConfig(exSkip, Rule(true, {L"*.gif"}, 10, 0, 0, {L"skip*", L"temp*"}));
+    WriteAutoSortConfig(exFallback, Rule(true, {L"*.gif"}, 50));
+
+    AutoSortRule slowRule = ReadAutoSortConfig(slow);
+    Check(slowRule.enabled && slowRule.priority == 50 && slowRule.maxSizeMb == 0 &&
+              slowRule.delaySec == 2 && slowRule.patterns.size() == 1,
+          "extra settings round-trip");
+    AutoSortRule skipRule = ReadAutoSortConfig(exSkip);
+    Check(skipRule.exclusions.size() == 2 && skipRule.exclusions[0] == L"skip*" &&
+              skipRule.exclusions[1] == L"temp*",
+          "exclusion masks round-trip");
+
+    CreateFileWith(Desktop(L"old.jpg"), "old");
+    CreateFileWith(Desktop(L"oldkeep.png"), "old");
+    StartAutoSortWatcher();
+    Sleep(350);
+
+    CreateFileWith(Desktop(L"photo.jpg"), "photo");
+    Check(WaitForMs(6000, [] { return Exists(Group(L"Images", L"photo.jpg")); }), "new jpg moved to Images");
+    Check(!Exists(Desktop(L"photo.jpg")), "new jpg left desktop");
+    Check(g_checks.load() > 0, "group check requested");
+    Check(g_tiles.load() > 0, "tile sync requested");
+
+    CreateFileWith(Desktop(L"notes.pdf"), "notes");
+    Check(WaitForMs(6000, [] { return Exists(Group(L"Docs", L"notes.pdf")); }), "new pdf moved to Docs");
+
+    // "Docs" sorts first; its *.pdf rule wins over "Reports" report*.pdf, so
+    // disable Docs briefly to test the wildcard rule.
+    WriteAutoSortConfig(docs, Rule(false, {L"*.pdf"}));
+    CreateFileWith(Desktop(L"report-2026.pdf"), "report");
+    Check(WaitForMs(6000, [] { return Exists(Group(L"Reports", L"report-2026.pdf")); }),
+          "custom wildcard moves to Reports");
+    CreateFileWith(Desktop(L"my-report.pdf"), "not report prefix");
+    Sleep(1800);
+    Check(Exists(Desktop(L"my-report.pdf")), "wildcard does not match wrong prefix");
+    WriteAutoSortConfig(docs, Rule(true, {L"*.pdf"}));
+
+    // Name collisions keep the existing group file and get a renamed copy
+    // (Windows localizes the suffix, e.g. " (2)" or " — копия").
+    CreateFileWith(Group(L"Images", L"collide.jpg"), "already in group");
+    CreateFileWith(Desktop(L"collide.jpg"), "new from desktop");
+    Check(WaitForMs(6000, [] {
+              return HasOtherFileStartingWith(g_testRoot + L"\\Images", L"collide", L"collide.jpg");
+          }),
+          "collision creates a renamed copy");
+    Check(!Exists(Desktop(L"collide.jpg")), "collision source left desktop");
+    Check(ReadAll(Group(L"Images", L"collide.jpg")) == "already in group",
+          "collision does not overwrite existing group file");
+
+    CreateFileWith(Desktop(L"prio.png"), "prio");
+    Check(WaitForMs(6000, [] { return Exists(Group(L"AAA", L"prio.png")); }), "alphabetically first group wins");
+    Check(!Exists(Group(L"Images", L"prio.png")), "second matching group skipped");
+
+    CreateFileWith(Desktop(L"shortcut.lnk"), "lnk");
+    CreateFileWith(Desktop(L"archive.tmp"), "tmp");
+    CreateFileWith(Desktop(L"partial.crdownload"), "partial");
+    CreateFileWith(Desktop(L"random.xyz"), "unmatched");
+    CreateDirectoryW(Desktop(L"Album.jpg").c_str(), nullptr);
+    Sleep(2200);
+    Check(Exists(Desktop(L"shortcut.lnk")), "lnk stays");
+    Check(Exists(Desktop(L"archive.tmp")), "tmp stays");
+    Check(Exists(Desktop(L"partial.crdownload")), "partial stays");
+    Check(Exists(Desktop(L"random.xyz")), "unmatched stays");
+    Check(Exists(Desktop(L"Album.jpg")), "folder stays");
+
+    HANDLE locked = CreateFileW(Desktop(L"locked.jpg").c_str(), GENERIC_WRITE, 0, nullptr,
+                                CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    DWORD written = 0;
+    WriteFile(locked, "lock", 4, &written, nullptr);
+    Sleep(2200);
+    Check(Exists(Desktop(L"locked.jpg")), "open file not moved");
+    CloseHandle(locked);
+    Check(WaitForMs(6000, [] { return Exists(Group(L"Images", L"locked.jpg")); }), "file moved after handle closed");
+
+    CreateFileWith(Desktop(L"old.jpg"), "overwritten");
+    Sleep(1800);
+    Check(Exists(Desktop(L"old.jpg")), "overwritten existing stays");
+
+    Check(MoveFileExW(Desktop(L"oldkeep.png").c_str(), Desktop(L"renamedkeep.png").c_str(),
+                      MOVEFILE_REPLACE_EXISTING) != 0, "rename helper ok");
+    Sleep(1800);
+    Check(Exists(Desktop(L"renamedkeep.png")), "renamed existing stays");
+    Check(!Exists(Group(L"Images", L"renamedkeep.png")), "renamed existing not sorted");
+    Check(!Exists(Desktop(L"oldkeep.png")), "old name gone");
+
+    Check(MoveFileExW(Group(L"Images", L"photo.jpg").c_str(), Desktop(L"photo.jpg").c_str(), 0) != 0,
+          "drag out helper ok");
+    Sleep(1800);
+    Check(Exists(Desktop(L"photo.jpg")), "returned file stays on desktop");
+    Check(!Exists(Group(L"Images", L"photo.jpg")), "returned file not bounced back");
+
+    WriteAutoSortConfig(aaa, Rule(false, {L"*.png"}));
+    CreateFileWith(Desktop(L"noprio.png"), "noprio");
+    Check(WaitForMs(6000, [] { return Exists(Group(L"Images", L"noprio.png")); }), "disabled group skipped");
+
+    // Lower priority number beats alphabetical order.
+    CreateFileWith(Desktop(L"priority.webp"), "webp");
+    Check(WaitForMs(6000, [] { return Exists(Group(L"Zeta", L"priority.webp")); }),
+          "lower priority number beats alphabetical order");
+    Check(!Exists(Group(L"Alpha", L"priority.webp")), "higher priority number skipped");
+
+    // Exclusion masks skip the excluding group and can pass to the next match.
+    CreateFileWith(Desktop(L"skip-me.gif"), "gif");
+    Check(WaitForMs(6000, [] { return Exists(Group(L"ExFallback", L"skip-me.gif")); }),
+          "excluded name passed to next matching group");
+    Check(!Exists(Group(L"ExSkip", L"skip-me.gif")), "excluded name not taken by excluding group");
+    CreateFileWith(Desktop(L"normal.gif"), "gif");
+    Check(WaitForMs(6000, [] { return Exists(Group(L"ExSkip", L"normal.gif")); }),
+          "non-excluded gif goes to priority group");
+    WriteAutoSortConfig(exFallback, Rule(false, {L"*.gif"}));
+    CreateFileWith(Desktop(L"skip-two.gif"), "gif");
+    Sleep(1800);
+    Check(Exists(Desktop(L"skip-two.gif")), "excluded name stays when no other group takes it");
+
+    // Maximum size skips oversized files, while smaller ones are still moved.
+    CreateFileWith(Desktop(L"small.bin"), "small");
+    Check(WaitForMs(6000, [] { return Exists(Group(L"Small", L"small.bin")); }),
+          "small file goes to size-limited group");
+    CreateLargeFile(Desktop(L"big.bin"), 2 * 1024 * 1024);
+    Check(WaitForMs(6000, [] { return Exists(Group(L"Big", L"big.bin")); }),
+          "oversized file passes to next matching group");
+    Check(!Exists(Group(L"Small", L"big.bin")), "oversized file skipped by limited group");
+    WriteAutoSortConfig(big, Rule(false, {L"*.bin"}));
+    CreateLargeFile(Desktop(L"huge.bin"), 2 * 1024 * 1024);
+    Sleep(1800);
+    Check(Exists(Desktop(L"huge.bin")), "oversized file stays when no group accepts it");
+
+    // A per-group delay holds matching files before moving.
+    CreateFileWith(Desktop(L"slow.txt"), "slow");
+    Sleep(600);
+    Check(Exists(Desktop(L"slow.txt")), "delay keeps new file on desktop");
+    Check(!Exists(Group(L"Slow", L"slow.txt")), "delay holds file from group");
+    Check(WaitForMs(6000, [] { return Exists(Group(L"Slow", L"slow.txt")); }),
+          "delayed file moved after delay");
+
+    StopAutoSortWatcher();
+    std::printf(failures ? "FAILED %d\n" : "ALL OK\n", failures);
+    return failures ? 1 : 0;
+}
+'''
+
+tmp = Path(tempfile.mkdtemp(prefix="autosort_watcher_"))
+try:
+    cpp = tmp / "test.cpp"
+    exe = tmp / "test.exe"
+    cpp.write_text(harness, encoding="utf-8")
+    compiler = CLANG
+    if not compiler.exists():
+        print(f"clang++ not found: {compiler}", file=sys.stderr)
+        sys.exit(2)
+    croot = compiler.parent.parent
+    cmd = [str(compiler), "-x", "c++", "-std=c++23", "-target", "x86_64-w64-windows-gnu",
+           "-mconsole",
+           "-nostdinc++", "-isystem", str(croot / "include/c++/v1"),
+           "-isystem", str(croot / "include"),
+           "-L", str(croot / "x86_64-w64-mingw32/lib"), "-fuse-ld=lld",
+           "-lole32", "-luuid", "-lshlwapi", "-lshell32", "-ladvapi32", "-luser32",
+           "-Wno-invalid-constexpr", "-o", str(exe), str(cpp)]
+    r = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
+    if r.returncode != 0 or not exe.exists():
+        print(r.stdout)
+        print(r.stderr)
+        sys.exit(1)
+    for name in ("libc++.whl", "libunwind.whl"):
+        shutil.copy2(RUNTIME / name, tmp / name)
+    desktop = tmp / "desktop"
+    groups = tmp / "groups"
+    desktop.mkdir(); groups.mkdir()
+    res = subprocess.run([str(exe), str(desktop), str(groups)], cwd=tmp, timeout=90,
+                         capture_output=True, text=True, errors="replace")
+    print(res.stdout)
+    print(res.stderr)
+    print("rc", res.returncode)
+    sys.exit(res.returncode)
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)

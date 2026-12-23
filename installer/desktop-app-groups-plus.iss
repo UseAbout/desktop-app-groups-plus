@@ -1,8 +1,8 @@
 ﻿; Inno Setup 6 script for Desktop App Groups Plus
-; Builds DesktopAppGroupsPlus-Setup-1.0.12.exe
+; Builds DesktopAppGroupsPlus-Setup-1.1.0.exe
 
 #define MyAppName "Desktop App Groups Plus"
-#define MyAppVersion "1.0.12"
+#define MyAppVersion "1.1.0"
 #define MyAppPublisher "UseAbout"
 #define MyAppURL "https://github.com/UseAbout/desktop-app-groups-plus"
 #define MyAppExeName "DesktopAppGroupsCreate.exe"
@@ -16,7 +16,7 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}/releases
-VersionInfoVersion=1.0.12.0
+VersionInfoVersion=1.1.0.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription={#MyAppName} Setup
 VersionInfoProductName={#MyAppName}
@@ -333,7 +333,7 @@ begin
 end;
 
 { Read the mod's stored GUID tracking list (plain 1.0.11 value or the long
-  piece format used from 1.0.12) before Windhawk's mod remove deletes it. }
+  piece format used from 1.1.0) before Windhawk's mod remove deletes it. }
 procedure ReadTrackingGuids();
 var
   Names: TArrayOfString;

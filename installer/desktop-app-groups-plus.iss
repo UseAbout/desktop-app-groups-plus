@@ -1,8 +1,8 @@
 ﻿; Inno Setup 6 script for Desktop App Groups Plus
-; Builds DesktopAppGroupsPlus-Setup-1.0.11.exe
+; Builds DesktopAppGroupsPlus-Setup-1.0.12.exe
 
 #define MyAppName "Desktop App Groups Plus"
-#define MyAppVersion "1.0.11"
+#define MyAppVersion "1.0.12"
 #define MyAppPublisher "UseAbout"
 #define MyAppURL "https://github.com/UseAbout/desktop-app-groups-plus"
 #define MyAppExeName "DesktopAppGroupsCreate.exe"
@@ -16,7 +16,7 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}/releases
-VersionInfoVersion=1.0.11.0
+VersionInfoVersion=1.0.12.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription={#MyAppName} Setup
 VersionInfoProductName={#MyAppName}
@@ -100,6 +100,9 @@ const
   OldStorageKey = 'SOFTWARE\Windhawk\Engine\ModsWritable\desktop-app-groups\LocalStorage';
   NewStorageKey = 'SOFTWARE\Windhawk\Engine\ModsWritable\local@desktop-app-groups-plus\LocalStorage';
   PRIMARY_LANG_RUSSIAN = $19;
+
+var
+  SavedTrackingGuids: TArrayOfString;
 
 procedure SHChangeNotify(wEventId: Integer; uFlags: UINT; dwItem1, dwItem2: Integer);
   external 'SHChangeNotify@shell32.dll stdcall';
@@ -208,8 +211,9 @@ begin
   end;
   if Cli = '' then
   begin
-    MsgBox(CustomMessage('ErrWindhawkMissing'), mbError, MB_OK);
-    Exit;
+    Msg := CustomMessage('ErrWindhawkMissing');
+    MsgBox(Msg, mbError, MB_OK);
+    Abort;
   end;
 
   WizardForm.StatusLabel.Caption := CustomMessage('InstallingMod');
@@ -220,7 +224,7 @@ begin
   begin
     Msg := CustomMessage('ErrModInstall') + ' ' + IntToStr(ResultCode);
     MsgBox(Msg, mbError, MB_OK);
-    Exit;
+    Abort;
   end;
 
   { Restore the group data and settings saved by a previous uninstall, if any,
@@ -264,7 +268,7 @@ begin
   begin
     Msg := CustomMessage('ErrModEnable') + ' ' + IntToStr(ResultCode);
     MsgBox(Msg, mbError, MB_OK);
-    Exit;
+    Abort;
   end;
 
   SHChangeNotify($08000000, 0, 0, 0);
@@ -272,13 +276,115 @@ begin
 end;
 
 function IsModNamespaceGuid(const S: String): Boolean;
+var
+  I: Integer;
+  C: String;
 begin
-  Result := (Length(S) = 38) and (CompareText(Copy(S, 1, 10), '{70310000-') = 0);
+  Result := False;
+  if Length(S) <> 38 then Exit;
+  if (S[1] <> '{') or (S[10] <> '-') or (S[15] <> '-') or (S[20] <> '-') or
+     (S[25] <> '-') or (S[38] <> '}') then Exit;
+  if CompareText(Copy(S, 2, 8), '70310000') <> 0 then Exit;
+  for I := 11 to 37 do
+    if (I <> 15) and (I <> 20) and (I <> 25) then
+    begin
+      C := Uppercase(S[I]);
+      if Pos(C, '0123456789ABCDEF') = 0 then Exit;
+    end;
+  Result := True;
+end;
+
+procedure AddTrackingGuid(const S: String);
+var
+  N: Integer;
+begin
+  if IsModNamespaceGuid(S) then
+  begin
+    N := GetArrayLength(SavedTrackingGuids);
+    SetArrayLength(SavedTrackingGuids, N + 1);
+    SavedTrackingGuids[N] := S;
+  end;
+end;
+
+function AddGuidsFromText(const Text: String): Integer;
+var
+  I, Start: Integer;
+  Guid: String;
+begin
+  Result := 0;
+  Start := 1;
+  for I := 1 to Length(Text) do
+    if Text[I] = '|' then
+    begin
+      Guid := Trim(Copy(Text, Start, I - Start));
+      if IsModNamespaceGuid(Guid) then
+      begin
+        AddTrackingGuid(Guid);
+        Inc(Result);
+      end;
+      Start := I + 1;
+    end;
+  Guid := Trim(Copy(Text, Start, Length(Text) - Start + 1));
+  if IsModNamespaceGuid(Guid) then
+  begin
+    AddTrackingGuid(Guid);
+    Inc(Result);
+  end;
+end;
+
+{ Read the mod's stored GUID tracking list (plain 1.0.11 value or the long
+  piece format used from 1.0.12) before Windhawk's mod remove deletes it. }
+procedure ReadTrackingGuids();
+var
+  Names: TArrayOfString;
+  I, Gen, Count, PieceIndex: Integer;
+  ValueName, Suffix, Prefix, Text, Piece, PieceName: String;
+  Value: DWORD;
+begin
+  SavedTrackingGuids := [];
+  if not RegGetValueNames(HKLM, NewStorageKey, Names) then Exit;
+  for I := 0 to GetArrayLength(Names) - 1 do
+  begin
+    ValueName := Names[I];
+    Suffix := '';
+
+    if Length(ValueName) > 18 then
+    begin
+      Suffix := Copy(ValueName, Length(ValueName) - 17, 18);
+      if CompareText(Suffix, '-ExplorerNamespace') = 0 then
+        if RegQueryStringValue(HKLM, NewStorageKey, ValueName, Text) then
+          AddGuidsFromText(Text);
+    end;
+
+    if Length(ValueName) > 25 then
+    begin
+      Suffix := Copy(ValueName, Length(ValueName) - 24, 25);
+      if CompareText(Suffix, '-ExplorerNamespace-Pieces') = 0 then
+      begin
+        if RegQueryDWordValue(HKLM, NewStorageKey, ValueName, Value) then
+        begin
+          Gen := Value div 1000000;
+          Count := Value mod 1000000;
+          Prefix := Copy(ValueName, 1, Length(ValueName) - 7);
+          Text := '';
+          for PieceIndex := 0 to Count - 1 do
+          begin
+            PieceName := Prefix + '-' + IntToStr(Gen) + '-' + IntToStr(PieceIndex);
+            if RegQueryStringValue(HKLM, NewStorageKey, PieceName, Piece) then
+              if (Length(Piece) >= 2) and (Copy(Piece, 1, 1) = '*') and
+                 (Copy(Piece, Length(Piece), 1) = '*') then
+                Text := Text + Copy(Piece, 2, Length(Piece) - 2);
+          end;
+          AddGuidsFromText(Text);
+        end;
+      end;
+    end;
+  end;
 end;
 
 function IsOurNamespaceEntry(const ClsidKey, S: String): Boolean;
 var
-  Target, Root: String;
+  Target, Root, Tail: String;
 begin
   Result := False;
   Target := '';
@@ -286,8 +392,10 @@ begin
                          'TargetFolderPath', Target) then
   begin
     Root := Lowercase(ExpandConstant('{localappdata}\DesktopAppGroups\Groups')) + '\';
+    Tail := Copy(Lowercase(Target), Length(Root) + 1, Length(Target));
     Result := (Length(Target) > Length(Root)) and
-              (Copy(Lowercase(Target), 1, Length(Root)) = Root);
+              (Copy(Lowercase(Target), 1, Length(Root)) = Root) and
+              (Pos('\', Tail) = 0) and (Tail <> '.') and (Tail <> '..');
   end;
 end;
 
@@ -312,6 +420,11 @@ begin
   HideKey := 'Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel';
   NsKey := 'Software\Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace';
   ClsidKey := 'Software\Classes\CLSID';
+  { GUIDs read from the mod's tracked list before Windhawk deleted it. This
+    also catches partially removed entries (for example a leftover hide-list
+    value whose CLSID is already gone). }
+  for I := 0 to GetArrayLength(SavedTrackingGuids) - 1 do
+    RemoveNamespaceGuidEntry(HideKey, NsKey, ClsidKey, SavedTrackingGuids[I]);
   { Tracking key written by 1.0.10. }
   if RegGetValueNames(HKCU, 'Software\DesktopAppGroupsPlus\ExplorerNamespace', Names) then
     for I := 0 to GetArrayLength(Names) - 1 do
@@ -342,6 +455,7 @@ procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   Cli, BackupDir, BackupData, BackupSettings: String;
   ResultCode: Integer;
+  BackupOk, Removed: Boolean;
 begin
   if CurUninstallStep = usUninstall then
   begin
@@ -349,6 +463,8 @@ begin
       Export them first, next to the group folders, so the installer can
       restore them on a later reinstall. The group folders themselves stay in
       %LOCALAPPDATA%\DesktopAppGroups\Groups either way. }
+    ReadTrackingGuids();
+    BackupOk := True;
     BackupDir := ExpandConstant('{localappdata}\DesktopAppGroups');
     BackupData := BackupDir + '\group-data-backup.reg';
     BackupSettings := BackupDir + '\group-settings-backup.reg';
@@ -356,13 +472,44 @@ begin
        RegKeyExists(HKLM, 'SOFTWARE\Windhawk\Engine\Mods\local@desktop-app-groups-plus\Settings') then
       ForceDirectories(BackupDir);
     if RegKeyExists(HKLM, 'SOFTWARE\Windhawk\Engine\ModsWritable\local@desktop-app-groups-plus') then
+    begin
+      ResultCode := -1;
       Exec(ExpandConstant('{sys}\reg.exe'), 'export "HKLM\SOFTWARE\Windhawk\Engine\ModsWritable\local@desktop-app-groups-plus" "' + BackupData + '" /y', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+      if ResultCode <> 0 then
+      begin
+        BackupOk := False;
+        Log('Uninstall: couldn''t export group data backup (code ' + IntToStr(ResultCode) + '). Keeping the stored data.');
+      end;
+    end;
     if RegKeyExists(HKLM, 'SOFTWARE\Windhawk\Engine\Mods\local@desktop-app-groups-plus\Settings') then
+    begin
+      ResultCode := -1;
       Exec(ExpandConstant('{sys}\reg.exe'), 'export "HKLM\SOFTWARE\Windhawk\Engine\Mods\local@desktop-app-groups-plus\Settings" "' + BackupSettings + '" /y', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+      if ResultCode <> 0 then
+      begin
+        BackupOk := False;
+        Log('Uninstall: couldn''t export settings backup (code ' + IntToStr(ResultCode) + '). Keeping the stored data.');
+      end;
+    end;
 
+    Removed := False;
     Cli := FindCli();
-    if Cli <> '' then
+    if (Cli <> '') and BackupOk then
+    begin
+      ResultCode := -1;
       Exec(Cli, 'mod remove ' + ModId + ' --yes', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+      Removed := (ResultCode = 0) and
+                 not RegKeyExists(HKLM, 'SOFTWARE\Windhawk\Engine\Mods\local@desktop-app-groups-plus');
+    end;
+    if not Removed then
+    begin
+      { Fallback if Windhawk's CLI is unavailable or its remove failed. Remove
+        the mod from Windhawk's config; delete its storage only when a backup
+        was written successfully (otherwise keep the data for a reinstall). }
+      RegDeleteKeyIncludingSubkeys(HKLM, NewModKey);
+      if BackupOk then
+        RegDeleteKeyIncludingSubkeys(HKLM, 'SOFTWARE\Windhawk\Engine\ModsWritable\local@desktop-app-groups-plus');
+    end;
   end
   else if CurUninstallStep = usPostUninstall then
   begin

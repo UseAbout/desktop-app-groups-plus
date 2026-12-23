@@ -184,10 +184,21 @@ def main() -> int:
         changelog = read(changelog_path)
         headings = re.findall(r"^## (.+)$", changelog, re.M)
         check(len(headings) == 7, "CHANGELOG.md has all 7 language sections", str(headings))
-        for ver in ["v1.0.0", "v1.0.1", "v1.0.2", "v1.0.3", "v1.0.4", f"v{version}"]:
-            check(ver in changelog, f"CHANGELOG.md covers {ver}")
-        check(changelog.count(f"### v{version} —") == 7,
-              f"CHANGELOG.md has the {version} entry in all 7 languages")
+        sections = re.split(r"(?m)^## .+$\n?", changelog)[1:]
+        minor = re.fullmatch(r"1\.0\.(\d+)", version)
+        required_versions = (
+            [f"v1.0.{i}" for i in range(0, int(minor.group(1)) + 1)]
+            if minor else ["v1.0.0", f"v{version}"]
+        )
+        bad_sections = []
+        for name, body in zip(headings, sections):
+            for ver in required_versions:
+                count = len(re.findall(rf"^### {re.escape(ver)} —", body, re.M))
+                if count != 1:
+                    bad_sections.append(f"{name}:{ver}x{count}")
+        check(len(sections) == 7 and not bad_sections,
+              "CHANGELOG.md has every release in each language section",
+              ", ".join(bad_sections[:12]))
         check(changelog.count("releases/tag/") == 0 and "releases" in changelog,
               "CHANGELOG.md links to the Releases page")
     readme_changelog_links = readme.count("[CHANGELOG.md](CHANGELOG.md)")

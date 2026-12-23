@@ -19,7 +19,7 @@
   <link rel="alternate" hreflang="ja" href="https://useabout.github.io/desktop-app-groups-plus/ja/">
   <link rel="alternate" hreflang="x-default" href="https://useabout.github.io/desktop-app-groups-plus/">
   <link rel="icon" type="image/png" href="../icon.png">
-  <link rel="stylesheet" href="../style.css?v=1.0.11-glass">
+  <link rel="stylesheet" href="../style.css?v=1.0.12-glass">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Desktop App Groups Plus">
@@ -45,7 +45,7 @@
       "name": "Desktop App Groups Plus",
       "operatingSystem": "Windows 11 x64",
       "applicationCategory": "UtilitiesApplication",
-      "softwareVersion": "1.0.11",
+      "softwareVersion": "1.0.12",
       "description": "适用于 Windows 11 的免费开源 Fences 替代方案：把桌面图标变成可自定义的磁贴。基于 Windhawk 的模组（Desktop App Groups 的分支），支持磁贴形状、背景样式、标签、应用计数、拖拽吸附和 15 种界面语言。",
       "url": "https://useabout.github.io/desktop-app-groups-plus/zh/",
       "downloadUrl": "https://github.com/UseAbout/desktop-app-groups-plus/releases/latest",
@@ -85,7 +85,7 @@
           "name": "我需要单独安装 Windhawk 吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不需要。安装程序会检查是否已安装 Windhawk；如果没有，会静默安装随附的官方 Windhawk 1.7.3，然后安装并启用模组。已有的 Windhawk 模组不受影响。"
+            "text": "不需要。安装程序会检查是否已安装 Windhawk；如果没有，会静默安装随附的官方 Windhawk 2.0.0-beta.1，然后安装并启用模组。已有的 Windhawk 模组不受影响。"
           }
         },
         {
@@ -166,7 +166,7 @@
             <h1>适用于 <span class="grad">Windows 11</span> 的免费 Fences 替代方案</h1>
             <p class="lead">Desktop App Groups Plus 把散落在桌面上的图标变成整洁、可自定义的磁贴。将快捷方式拖到分组上，按自己的喜好设置样式，让桌面保持清爽 —— 基于 Windhawk 模组平台。 模组运行时，分组也会显示在文件资源管理器和其他程序的文件对话框中。</p>
             <div class="cta-row">
-              <a class="btn btn-primary" href="https://github.com/UseAbout/desktop-app-groups-plus/releases/download/v1.0.11/DesktopAppGroupsPlus-Setup-1.0.11.exe">
+              <a class="btn btn-primary" href="https://github.com/UseAbout/desktop-app-groups-plus/releases/download/v1.0.12/DesktopAppGroupsPlus-Setup-1.0.12.exe">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 下载 Windows 11 版
               </a>
@@ -176,8 +176,8 @@
               </a>
             </div>
             <div class="meta-line">
-              <span>v1.0.11</span><span class="sep">·</span>
-              <span>13.8 MB</span><span class="sep">·</span>
+              <span>v1.0.12</span><span class="sep">·</span>
+              <span>20.9 MB</span><span class="sep">·</span>
               <span>免费开源</span><span class="sep">·</span>
               <a href="https://github.com/UseAbout/desktop-app-groups-plus/releases/latest">所有版本</a>
             </div>
@@ -467,12 +467,12 @@
           <article class="step">
             <div class="step-num">1</div>
             <h3>下载安装程序</h3>
-            <p>获取 <code>DesktopAppGroupsPlus-Setup-1.0.11.exe</code>（13.8 MB）。安装向导支持英语和俄语。1.0.11 版继续让分组显示在其他程序的“打开/保存”文件对话框中（默认开启；新设置可关闭此功能以不改动注册表），并加强了清理：跟踪列表保存在 Windhawk 存储中，卸载竞态已修复，只有当孤立条目指向模组分组文件夹时才会被删除。</p>
+            <p>获取 <code>DesktopAppGroupsPlus-Setup-1.0.12.exe</code>（20.9 MB）。安装向导支持英语和俄语。1.0.12 版随附官方 Windhawk 2.0.0-beta.1（需要其 CLI），修复安装/卸载错误处理、启动搜索结果崩溃、弹窗动画期间重命名、DPI 布局漂移、强调色标签、特殊字符备份、长 order/desktop.ini/图标路径及 NameSpace 清理；已在运行的程序可能需要重启一次。</p>
           </article>
           <article class="step">
             <div class="step-num">2</div>
             <h3>运行安装向导</h3>
-            <p>如果缺少官方 Windhawk 1.7.3，它会静默安装；然后安装并启用模组，并注册桌面菜单项。如果已安装原版 Desktop App Groups，其设置和分组会自动迁移。</p>
+            <p>如果缺少官方 Windhawk 2.0.0-beta.1，它会静默安装；然后安装并启用模组，并注册桌面菜单项。如果已安装原版 Desktop App Groups，其设置和分组会自动迁移。</p>
           </article>
           <article class="step">
             <div class="step-num">3</div>
@@ -487,8 +487,8 @@
           <p>某些杀毒软件也可能对 Windhawk 本身报警：与所有 Windhawk 模组一样，本模组会加载到 <code>explorer.exe</code> 中并拦截部分函数。这是 Windhawk 的正常行为，不是病毒。模组<strong>不含遥测，也不会访问网络</strong>；完整源代码位于 GitHub 仓库，安装程序由 <code>installer/</code> 中的脚本构建。</p>
           <details>
             <summary>校验下载文件（SHA-256）</summary>
-            <p class="sha">DesktopAppGroupsPlus-Setup-1.0.11.exe — 13,800,763 字节<br>SHA-256: e86881f3bc23cf3070b26a9868b31b917d6342f4c8ca0547573db42cce715cde</p>
-            <p style="margin-top:10px;"><a href="https://github.com/UseAbout/desktop-app-groups-plus/releases/tag/v1.0.11">打开版本发布页 →</a></p>
+            <p class="sha">DesktopAppGroupsPlus-Setup-1.0.12.exe — 20,869,426 字节<br>SHA-256: 19f34be147c085d0691ddd11b13d92f23c02db1a21e5576d30b4e05b91e88528</p>
+            <p style="margin-top:10px;"><a href="https://github.com/UseAbout/desktop-app-groups-plus/releases/tag/v1.0.12">打开版本发布页 →</a></p>
           </details>
         </div>
 
@@ -498,7 +498,7 @@
             <p>免费、开源，在 Windows 11 上不到一分钟即可安装。</p>
           </div>
           <div class="cta-row" style="margin:0;">
-            <a class="btn btn-primary" href="https://github.com/UseAbout/desktop-app-groups-plus/releases/download/v1.0.11/DesktopAppGroupsPlus-Setup-1.0.11.exe">下载 Windows 11 版</a>
+            <a class="btn btn-primary" href="https://github.com/UseAbout/desktop-app-groups-plus/releases/download/v1.0.12/DesktopAppGroupsPlus-Setup-1.0.12.exe">下载 Windows 11 版</a>
             <a class="btn btn-secondary" href="https://github.com/UseAbout/desktop-app-groups-plus">在 GitHub 点个 Star</a>
           </div>
         </div>
@@ -516,7 +516,7 @@
         </details>
         <details class="faq">
           <summary>我需要单独安装 Windhawk 吗？</summary>
-          <p>不需要。安装程序会检查是否已安装 Windhawk；如果没有，会静默安装随附的官方 Windhawk 1.7.3，然后安装并启用模组。已有的 Windhawk 模组不受影响。</p>
+          <p>不需要。安装程序会检查是否已安装 Windhawk；如果没有，会静默安装随附的官方 Windhawk 2.0.0-beta.1，然后安装并启用模组。已有的 Windhawk 模组不受影响。</p>
         </details>
         <details class="faq">
           <summary>为什么 Windows SmartScreen 会提示未知发布者？</summary>

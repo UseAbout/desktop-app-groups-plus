@@ -38,6 +38,7 @@ The mod turns desktop shortcuts and files into **groups** that behave like Start
 
 - **Tile keyboard access, search & menu:** on the desktop, Tab selects the first tile and the arrow keys move between tiles (Home/End, type-ahead, Enter to open, F2 to rename, Shift+F10 for the tile menu, Esc to leave). The tile menu adds Duplicate group, Custom tile icon… (PNG, JPG, GIF, BMP or ICO), Search all groups…, Export/Import groups and settings…; Ctrl+F on the desktop opens the search across all groups.
 - **More tile styling & backups:** label colour (presets or custom), tile icon size (small/normal/large) and "Reset appearance" on the Advanced settings page; the settings panel is more compact, and groups/settings can be backed up to a folder and restored later.
+- **New in 1.0.12 — installer and full-audit fixes:** the installer now bundles official Windhawk 2.0.0-beta.1 (needed for `windhawk-cli.exe`; 1.7.3 had no CLI) and rolls back instead of reporting success on install errors, while uninstall cleanup checks backups and removes tracked/partial namespace entries. Launching a search result no longer uses a freed path; Rename during popup animation, per-layout tile positions across DPI, accent-colour tile labels, backups with `[`/`]`/`%` in group names, very long app order, unreadable `desktop.ini`, icon paths with commas, long namespace tracking lists and orphan cleanup with `..` paths are fixed. Apps already running when the namespace entries are enabled may need one restart.
 - **New in 1.0.11 — setting and cleanup hardening:** the list of registered groups is kept in Windhawk’s storage (the temporary HKCU tracking key from 1.0.10 is removed), the unload race that could re-create entries after cleanup is closed, and orphaned `{70310000-…}` entries are deleted only when their `TargetFolderPath` points into the mod’s groups folder. A new setting **Show groups in File Explorer and other apps’ file dialogs** (on by default) controls the integration; turn it off to keep the registry untouched (groups then appear only as desktop tiles). If Explorer exits unexpectedly or crashes, the per-user entries may remain until the mod next starts or the standalone uninstaller removes them.
 - **New in 1.0.10 — groups in file dialogs and other apps:** every group now also appears in the standard Open/Save file dialogs of other programs (and in any shell view, not only File Explorer). The mod registers its folder entries for the current user while it runs, so they are visible everywhere; they are removed when the mod is disabled or unloaded, and the uninstaller cleans up any leftovers. Entries stay hidden from the desktop icon grid on Windows 11 26H2, so only the mod’s tiles are shown there.
 - **New in 1.0.9 — no duplicate Desktop in File Explorer:** with “Show all folders” enabled, Explorer showed two “Desktop” entries in the navigation pane: the Desktop with the groups and the plain Desktop folder that Windows 11 26H2 lists as a namespace child (it only shows files). While the mod runs, that redundant folder entry is hidden, so the Desktop with the groups is the only one.
@@ -65,10 +66,10 @@ Explorer menu captions also follow the Windows display language: on non-Russian 
 
 ### Installation
 
-1. Download **`DesktopAppGroupsPlus-Setup-1.0.11.exe`** from the [Releases](../../releases/latest) page.
+1. Download **`DesktopAppGroupsPlus-Setup-1.0.12.exe`** from the [Releases](../../releases/latest) page.
 2. Run the installer (administrator rights required) and follow the wizard. The installer UI is available in English and Russian.
 3. What the installer does:
-   - checks for **Windhawk**; if it is missing, silently installs the bundled official Windhawk 1.7.3 setup (this may take a few minutes and needs internet on the first Windhawk run);
+   - checks for **Windhawk**; if it is missing, silently installs the bundled official Windhawk 2.0.0-beta.1 setup (this may take a few minutes and needs internet on the first Windhawk run);
    - installs and enables the **Desktop App Groups Plus** mod (local Windhawk mod `local@desktop-app-groups-plus`);
    - registers **New → App Group** in the modern desktop menu and **Create group** in the classic desktop context menu. Captions follow the Windows display language: English on non-Russian Windows, Russian («Группа приложений» / «Создать группу») on Russian Windows;
    - if the original **Desktop App Groups** was installed before, migrates its settings and group data to Plus and removes the old version so tiles are not duplicated.
@@ -114,9 +115,9 @@ Average values for a typical Windows 11 x64 system; actual numbers depend on the
 | Background processes | None: the mod is a DLL (~0.8 MB) loaded into the already running `explorer.exe`; the helper `DesktopAppGroupsCreate.exe` starts only when the "New" menu item is clicked and exits immediately |
 | Memory | **≈ 1–3 MB** (about 2 MB on average) added to `explorer.exe`; an open group window adds less than 1 MB temporarily and releases it on close |
 | CPU | **≈ 0%** at idle: the background thread waits for events, with no polling or idle timers; opening a group window causes a short burst (under a second of CPU time), then back to ~0% |
-| Disk | **≈ 5.9 MB**: mod (0.8 MB DLL + 0.65 MB source), 38 KB helper and ~4.3 MB uninstaller. The installer download is 13.8 MB, of which ~11 MB is the bundled official Windhawk 1.7.3 setup |
+| Disk | **≈ 5.9 MB**: mod (0.8 MB DLL + 0.65 MB source), 38 KB helper and ~4.3 MB uninstaller. The installer download is 20.9 MB, of which ~18.6 MB is the bundled official Windhawk 2.0.0-beta.1 setup |
 | Network & telemetry | **None**: the mod makes no network requests and collects no telemetry |
-| Group data | Shortcuts and generated icons live in `%LOCALAPPDATA%\DesktopAppGroups\Groups` and are user files; not included in the ~5.3 MB |
+| Group data | Shortcuts and generated icons live in `%LOCALAPPDATA%\DesktopAppGroups\Groups` and are user files; not included in the ~5.9 MB |
 
 Memory and CPU figures are averaged from `explorer.exe` readings with the mod enabled vs disabled over several cycles (rounded). Windhawk itself is a shared modding platform; its files and other mods are not included.
 
@@ -127,20 +128,20 @@ src/desktop-app-groups-plus.wh.cpp      Windhawk mod source
 helper/DesktopAppGroupsCreate.cs        helper for the "New → App Group" menu item
 installer/desktop-app-groups-plus.iss   Inno Setup 6 script
 installer/app.ico                       application icon
-installer/vendor/windhawk_setup.exe     official Windhawk 1.7.3 setup (not tracked in git; downloaded for the build)
+installer/vendor/windhawk_setup.exe     official Windhawk 2.0.0-beta.1 setup (not tracked in git; downloaded for the build)
 docs/screenshots/                       README screenshots
 ```
 
 Build (Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.php) and .NET Framework `csc.exe`):
 
 ```powershell
-# 1. Download the official Windhawk 1.7.3 setup to installer\vendor\windhawk_setup.exe
+# 1. Download the official Windhawk 2.0.0-beta.1 setup to installer\vendor\windhawk_setup.exe
 # 2. Compile the helper:
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ `
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. Build the installer (ISCC.exe from Inno Setup 6):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Output: build\dist\DesktopAppGroupsPlus-Setup-1.0.11.exe
+# Output: build\dist\DesktopAppGroupsPlus-Setup-1.0.12.exe
 ```
 
 You can also install the mod manually: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` and enable it in Windhawk (local mod ID: `local@desktop-app-groups-plus`). The "New → App Group" integration needs `DesktopAppGroupsCreate.exe` and the registry entries from the `[Registry]` section of the `.iss` script.
@@ -185,6 +186,7 @@ You can also install the mod manually: `windhawk-cli.exe mod install --file src\
 
 - **Клавиатура на плитках, поиск и меню:** на рабочем столе Tab выбирает первую плитку, стрелки перемещают между плитками (Home/End, поиск по первым буквам, Enter — открыть, F2 — переименовать, Shift+F10 — меню плитки, Esc — выйти). В меню плитки добавлены «Дублировать группу», «Свой значок плитки…» (PNG, JPG, GIF, BMP или ICO), «Поиск по всем группам…», «Экспорт/Импорт групп и настроек…»; Ctrl+F на рабочем столе открывает поиск по всем группам.
 - **Больше оформления и резервные копии:** цвет подписи (пресеты или свой), размер значков в плитке (маленький/средний/большой) и кнопка «Сбросить оформление» на вкладке «Дополнительные»; панель стала компактнее, а группы и настройки можно сохранить в папку и восстановить позже.
+- **Новое в 1.0.12 — исправления установщика и полного аудита:** установщик теперь комплектует официальный Windhawk 2.0.0-beta.1 (нужен `windhawk-cli.exe`; в 1.7.3 CLI не было) и откатывается вместо сообщения об успехе при ошибке установки; очистка при удалении проверяет бэкапы и удаляет отслеживаемые/частичные записи namespace. Запуск результата поиска больше не использует освобождённый путь; исправлены переименование во время анимации попапа, позиции плиток по раскладкам при смене DPI, цвет метки «акцент Windows», бэкапы с `[`/`]`/`%` в именах групп, очень длинный порядок приложений, нечитаемый `desktop.ini`, пути иконок с запятыми, длинный список отслеживания namespace и очистка сирот с `..`. Уже запущенным программам после включения записей namespace может понадобиться один перезапуск.
 - **Новое в 1.0.11 — настройка и надёжная очистка:** список зарегистрированных групп хранится в хранилище Windhawk (временный ключ отслеживания в HKCU из 1.0.10 удаляется), гонка при выгрузке, из-за которой записи могли создаваться после очистки, закрыта, а осиротевшие записи `{70310000-…}` удаляются только если их `TargetFolderPath` указывает внутрь папки групп мода. Новая настройка **«Показывать группы в Проводнике и диалогах файлов других программ»** (включена по умолчанию) управляет интеграцией; выключите её, чтобы не трогать реестр (тогда группы показываются только плитками на рабочем столе). Если Проводник завершился неожиданно или упал, записи текущего пользователя могут оставаться, пока мод не запустится снова или отдельный деинсталлятор их не удалит.
 - **Новое в 1.0.10 — группы в диалогах открытия файлов и других программах:** каждая группа теперь также отображается в стандартных диалогах открытия и сохранения файлов других программ (и в любом представлении оболочки, а не только в Проводнике). Пока мод запущен, он регистрирует записи своих папок для текущего пользователя, поэтому они видны везде; при отключении или выгрузке мода записи удаляются, а деинсталлятор убирает возможные остатки. В Windows 11 26H2 записи по-прежнему скрыты с сетки значков рабочего стола, поэтому там показываются только плитки мода.
 - **Новое в 1.0.9 — без второго «Рабочего стола» в Проводнике:** при включённой опции «Показать все папки» Проводник показывал в панели навигации два «Рабочих стола»: «Рабочий стол» с группами и обычную папку рабочего стола, которую Windows 11 26H2 добавляет как дочерний элемент пространства имён (в ней видны только файлы). Пока мод запущен, этот лишний элемент скрывается, поэтому остаётся только «Рабочий стол» с группами.
@@ -212,10 +214,10 @@ You can also install the mod manually: `windhawk-cli.exe mod install --file src\
 
 ### Установка
 
-1. Скачайте **`DesktopAppGroupsPlus-Setup-1.0.11.exe`** со страницы [Releases](../../releases/latest).
+1. Скачайте **`DesktopAppGroupsPlus-Setup-1.0.12.exe`** со страницы [Releases](../../releases/latest).
 2. Запустите установщик (потребуются права администратора) и следуйте шагам мастера. Язык установщика — русский или английский.
 3. Что делает установщик:
-   - проверяет наличие **Windhawk**; если его нет, тихо устанавливает приложенный официальный установщик Windhawk 1.7.3 (может занять несколько минут и требует интернет на первом запуске Windhawk);
+   - проверяет наличие **Windhawk**; если его нет, тихо устанавливает приложенный официальный установщик Windhawk 2.0.0-beta.1 (может занять несколько минут и требует интернет на первом запуске Windhawk);
    - устанавливает и включает мод **Desktop App Groups Plus** (локальный мод Windhawk `local@desktop-app-groups-plus`);
    - регистрирует пункт **«Создать → Группа приложений»** в современном меню рабочего стола и **«Создать группу»** в классическом контекстном меню. Подписи выбираются по языку интерфейса Windows: на русской Windows — по-русски, на остальных — **New → App Group** и **Create group**;
    - если ранее был установлен оригинальный **Desktop App Groups**, переносит его настройки и данные групп в Plus и удаляет старую версию, чтобы плитки не дублировались.
@@ -261,9 +263,9 @@ You can also install the mod manually: `windhawk-cli.exe mod install --file src\
 | Фоновые процессы | отдельных процессов нет: мод — это DLL (~0,6 МБ) внутри уже работающего `explorer.exe`; помощник `DesktopAppGroupsCreate.exe` запускается только по клику на пункт меню «Создать» и сразу завершается |
 | Оперативная память | **≈ 1–3 МБ** (в среднем около 2 МБ) дополнительно к `explorer.exe`; открытое окно группы добавляет меньше 1 МБ и освобождает память при закрытии |
 | Процессор | **≈ 0%** в простое: фоновый поток ждёт событий, без опроса и постоянных таймеров; при открытии окна группы — короткий всплеск (меньше секунды процессорного времени), затем снова ~0% |
-| Диск | **≈ 5,9 МБ**: мод (DLL 0,8 МБ + исходник 0,65 МБ), помощник 38 КБ и деинсталлятор ~4,3 МБ. Загружаемый установщик — 13,8 МБ, из них ~11 МБ — официальный установщик Windhawk 1.7.3 |
+| Диск | **≈ 5,9 МБ**: мод (DLL 0,8 МБ + исходник 0,65 МБ), помощник 38 КБ и деинсталлятор ~4,3 МБ. Загружаемый установщик — 20,9 МБ, из них ~18,6 МБ — официальный установщик Windhawk 2.0.0-beta.1 |
 | Сеть и телеметрия | **0**: мод не обращается к сети и не собирает телеметрию |
-| Данные групп | ярлыки и сгенерированные значки лежат в `%LOCALAPPDATA%\DesktopAppGroups\Groups` и считаются пользовательскими файлами; в ~5,3 МБ не входят |
+| Данные групп | ярлыки и сгенерированные значки лежат в `%LOCALAPPDATA%\DesktopAppGroups\Groups` и считаются пользовательскими файлами; в ~5,9 МБ не входят |
 
 Оценка памяти и процессора — усреднённая разница показателей `explorer.exe` с включённым и выключенным модом за несколько циклов (округлённо). Windhawk — общая платформа для модов, её файлы и другие моды в цифры не входят.
 
@@ -276,20 +278,20 @@ src/desktop-app-groups-plus.wh.cpp   исходник мода для Windhawk
 helper/DesktopAppGroupsCreate.cs     маленький помощник для пункта «Создать → Группа приложений»
 installer/desktop-app-groups-plus.iss  скрипт Inno Setup 6
 installer/app.ico                    иконка приложения
-installer/vendor/windhawk_setup.exe  официальный установщик Windhawk 1.7.3 (не хранится в git, скачивается при сборке)
+installer/vendor/windhawk_setup.exe  официальный установщик Windhawk 2.0.0-beta.1 (не хранится в git, скачивается при сборке)
 docs/screenshots/                    скриншоты для README
 ```
 
 Сборка (Windows, PowerShell, установленные [Inno Setup 6](https://jrsoftware.org/isinfo.php) и .NET Framework `csc.exe`):
 
 ```powershell
-# 1. Скачать официальный установщик Windhawk 1.7.3 в installer\vendor\windhawk_setup.exe
+# 1. Скачать официальный установщик Windhawk 2.0.0-beta.1 в installer\vendor\windhawk_setup.exe
 # 2. Скомпилировать помощника:
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ `
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. Собрать установщик (ISCC.exe из папки Inno Setup 6):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Результат: build\dist\DesktopAppGroupsPlus-Setup-1.0.11.exe
+# Результат: build\dist\DesktopAppGroupsPlus-Setup-1.0.12.exe
 ```
 
 Мод также можно установить вручную в Windhawk: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled`, затем включить в Windhawk (ID локального мода — `local@desktop-app-groups-plus`). Для пункта «Создать → Группа приложений» потребуется вручную зарегистрировать `DesktopAppGroupsCreate.exe` (см. секцию `[Registry]` в `.iss`).
@@ -332,6 +334,7 @@ Der Mod verwandelt Desktop-Verknüpfungen und Dateien in **Gruppen**, die sich w
 
 - **Tastaturbedienung der Kacheln, Suche & Menü:** Auf dem Desktop wählt Tab die erste Kachel, die Pfeiltasten wechseln zwischen Kacheln (Pos1/Ende, Tippen zum Suchen, Enter zum Öffnen, F2 zum Umbenennen, Umschalt+F10 für das Kachelmenü, Esc zum Verlassen). Das Kachelmenü bietet jetzt Gruppe duplizieren, Eigenes Kachelsymbol… (PNG, JPG, GIF, BMP oder ICO), Alle Gruppen durchsuchen… sowie Gruppen und Einstellungen exportieren/importieren…; Strg+F auf dem Desktop öffnet die Suche über alle Gruppen.
 - **Mehr Kachelgestaltung & Sicherungen:** Farbe der Beschriftung (Presets oder benutzerdefiniert), Symbolgröße in der Kachel (klein/normal/groß) und „Darstellung auf Standard zurücksetzen“ auf der Seite Erweitert; das Panel ist kompakter, und Gruppen samt Einstellungen lassen sich in einen Ordner exportieren und später wieder importieren.
+- **Neu in 1.0.12 – Installer- und Audit-Korrekturen:** Der Installer bündelt jetzt offizielles Windhawk 2.0.0-beta.1 (nötig für `windhawk-cli.exe`; 1.7.3 hatte keine CLI) und macht bei Installationsfehlern einen Rollback statt Erfolg zu melden; die Deinstallationsbereinigung prüft Backups und entfernt verfolgte/teilweise NameSpace-Einträge. Das Starten eines Suchergebnisses nutzt keinen freigegebenen Pfad mehr; Umbenennen während der Popup-Animation, Kachelpositionen je Layout bei DPI-Wechsel, Akzent-Labelfarben, Backups mit `[`/`]`/`%` in Gruppennamen, sehr lange App-Reihenfolgen, unlesbare `desktop.ini`, Icon-Pfade mit Kommas, lange NameSpace-Tracking-Listen und Waisenbereinigung mit `..`-Pfaden sind behoben. Bereits laufende Apps brauchen nach Aktivierung der NameSpace-Einträge evtl. einen Neustart.
 - **Neu in 1.0.11 – Einstellung und robustere Bereinigung:** Die Liste der registrierten Gruppen wird im Windhawk-Speicher geführt (der temporäre HKCU-Schlüssel aus 1.0.10 wird entfernt), eine Race beim Entladen, die Einträge nach der Bereinigung wieder anlegen konnte, ist geschlossen, und verwaiste `{70310000-…}`-Einträge werden nur gelöscht, wenn ihr `TargetFolderPath` in den Gruppenordner des Mods zeigt. Eine neue Einstellung **„Gruppen im Datei-Explorer und in Dateidialogen anderer Apps anzeigen“** (standardmäßig an) steuert die Integration; ausschalten lässt die Registry unberührt (Gruppen erscheinen dann nur als Desktop-Kacheln). Wenn Explorer unerwartet endet oder abstürzt, können die Einträge des aktuellen Benutzers bleiben, bis der Mod wieder startet oder der Deinstaller sie entfernt.
 - **Neu in 1.0.10 – Gruppen in Dateidialogen und anderen Apps:** Jede Gruppe erscheint jetzt auch in den Standard-Dialogen „Öffnen“/„Speichern“ anderer Programme (und in jeder Shell-Ansicht, nicht nur im Datei-Explorer). Solange der Mod läuft, registriert er seine Ordnereinträge für den aktuellen Benutzer, sodass sie überall sichtbar sind; beim Deaktivieren oder Entladen werden sie entfernt, und der Deinstaller beseitigt eventuelle Reste. Unter Windows 11 26H2 bleiben die Einträge im Desktop-Symbolraster ausgeblendet, sodass dort nur die Kacheln des Mods erscheinen.
 - **Neu in 1.0.9 – kein doppelter Desktop im Datei-Explorer:** Mit aktiviertem „Alle Ordner anzeigen“ zeigte der Datei-Explorer in der Navigationsleiste zwei „Desktop“-Einträge: den Desktop mit den Gruppen und den einfachen Desktop-Ordner, den Windows 11 26H2 als Namespace-Unterelement auflistet (er zeigt nur Dateien). Solange der Mod läuft, wird dieser überflüssige Ordnereintrag ausgeblendet, sodass nur der Desktop mit den Gruppen bleibt.
@@ -359,10 +362,10 @@ Die Beschriftungen der Explorer-Menüs folgen ebenfalls der Windows-Anzeigesprac
 
 ### Installation
 
-1. Lade **`DesktopAppGroupsPlus-Setup-1.0.11.exe`** von der Seite [Releases](../../releases/latest) herunter.
+1. Lade **`DesktopAppGroupsPlus-Setup-1.0.12.exe`** von der Seite [Releases](../../releases/latest) herunter.
 2. Starte den Installer (Administratorrechte erforderlich) und folge dem Assistenten. Die Installer-Oberfläche ist auf Englisch und Russisch verfügbar.
 3. Was der Installer macht:
-   - prüft, ob **Windhawk** vorhanden ist; falls nicht, installiert er still das mitgelieferte offizielle Windhawk-1.7.3-Setup (kann einige Minuten dauern und benötigt beim ersten Windhawk-Start Internet);
+   - prüft, ob **Windhawk** vorhanden ist; falls nicht, installiert er still das mitgelieferte offizielle Windhawk-2.0.0-beta.1-Setup (kann einige Minuten dauern und benötigt beim ersten Windhawk-Start Internet);
    - installiert und aktiviert den Mod **Desktop App Groups Plus** (lokaler Windhawk-Mod `local@desktop-app-groups-plus`);
    - registriert **New → App Group** im modernen Desktop-Menü und **Create group** im klassischen Kontextmenü. Die Beschriftungen folgen der Windows-Anzeigesprache: Englisch auf nicht-russischem Windows, Russisch (»Группа приложений« / »Создать группу«) auf russischem Windows;
    - wenn das ursprüngliche **Desktop App Groups** bereits installiert war, übernimmt es dessen Einstellungen und Gruppendaten in Plus und entfernt die alte Version, damit keine doppelten Kacheln entstehen.
@@ -408,9 +411,9 @@ Durchschnittswerte für ein typisches Windows 11 x64; genaue Werte hängen von d
 | Hintergrundprozesse | Keine: Der Mod ist eine DLL (~0,8 MB) im bereits laufenden `explorer.exe`; der Helfer `DesktopAppGroupsCreate.exe` startet nur beim Klick auf den Menüeintrag „Neu“ und beendet sich sofort wieder |
 | Arbeitsspeicher | **≈ 1–3 MB** (im Schnitt ca. 2 MB) zusätzlich zu `explorer.exe`; ein geöffnetes Gruppenfenster belegt vorübergehend weniger als 1 MB und gibt den Speicher beim Schließen wieder frei |
 | Prozessor | **≈ 0 %** im Leerlauf: Der Hintergrund-Thread wartet auf Ereignisse, ohne Abfragen oder dauerhafte Timer; beim Öffnen eines Gruppenfensters kurzzeitige Last (weniger als eine Sekunde CPU-Zeit), danach wieder ~0 % |
-| Datenträger | **≈ 5,9 MB**: Mod (0,8 MB DLL + 0,65 MB Quellcode), 38 KB Helfer und ~4,3 MB Deinstaller. Der Installer-Download ist 13,8 MB groß, davon ~11 MB das mitgelieferte offizielle Windhawk-1.7.3-Setup |
+| Datenträger | **≈ 5,9 MB**: Mod (0,8 MB DLL + 0,65 MB Quellcode), 38 KB Helfer und ~4,3 MB Deinstaller. Der Installer-Download ist 20,9 MB groß, davon ~18.6 MB das mitgelieferte offizielle Windhawk-2.0.0-beta.1-Setup |
 | Netzwerk & Telemetrie | **Keine**: Der Mod stellt keine Netzwerkanfragen und sammelt keine Telemetrie |
-| Gruppendaten | Verknüpfungen und erzeugte Symbole liegen in `%LOCALAPPDATA%\DesktopAppGroups\Groups` und sind Benutzerdateien; in den ~5,3 MB nicht enthalten |
+| Gruppendaten | Verknüpfungen und erzeugte Symbole liegen in `%LOCALAPPDATA%\DesktopAppGroups\Groups` und sind Benutzerdateien; in den ~5,9 MB nicht enthalten |
 
 Die Speicher- und CPU-Werte sind gemittelte Unterschiede der `explorer.exe`-Messwerte mit aktiviertem bzw. deaktiviertem Mod über mehrere Durchläufe (gerundet). Windhawk ist eine gemeinsame Mod-Plattform; seine Dateien und andere Mods sind nicht enthalten.
 
@@ -421,20 +424,20 @@ src/desktop-app-groups-plus.wh.cpp      Windhawk-Mod-Quellcode
 helper/DesktopAppGroupsCreate.cs        Helfer für den Menüeintrag „Neu → App Group“
 installer/desktop-app-groups-plus.iss   Inno-Setup-6-Skript
 installer/app.ico                       Anwendungssymbol
-installer/vendor/windhawk_setup.exe     offizielles Windhawk-1.7.3-Setup (nicht in Git; wird für den Build heruntergeladen)
+installer/vendor/windhawk_setup.exe     offizielles Windhawk-2.0.0-beta.1-Setup (nicht in Git; wird für den Build heruntergeladen)
 docs/screenshots/                       README-Screenshots
 ```
 
 Build (Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.php) und .NET Framework `csc.exe`):
 
 ```powershell
-# 1. Offizielles Windhawk-1.7.3-Setup nach installer\vendor\windhawk_setup.exe herunterladen
+# 1. Offizielles Windhawk-2.0.0-beta.1-Setup nach installer\vendor\windhawk_setup.exe herunterladen
 # 2. Helfer kompilieren:
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ `
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. Installer bauen (ISCC.exe aus dem Inno-Setup-6-Ordner):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Ergebnis: build\dist\DesktopAppGroupsPlus-Setup-1.0.11.exe
+# Ergebnis: build\dist\DesktopAppGroupsPlus-Setup-1.0.12.exe
 ```
 
 Du kannst den Mod auch manuell installieren: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` und ihn anschließend in Windhawk aktivieren (lokale Mod-ID: `local@desktop-app-groups-plus`). Für die Integration „New → App Group“ werden `DesktopAppGroupsCreate.exe` und die Registry-Einträge aus dem Abschnitt `[Registry]` der `.iss`-Datei benötigt.
@@ -477,6 +480,7 @@ Le mod transforme les raccourcis et fichiers du bureau en **groupes** qui se com
 
 - **Clavier sur les tuiles, recherche et menu :** sur le bureau, Tab sélectionne la première tuile et les flèches passent d’une tuile à l’autre (Début/Fin, saisie pour rechercher, Entrée pour ouvrir, F2 pour renommer, Maj+F10 pour le menu de la tuile, Échap pour quitter). Le menu des tuiles propose désormais Dupliquer le groupe, Icône de tuile personnalisée… (PNG, JPG, GIF, BMP ou ICO), Rechercher dans tous les groupes… et Exporter/Importer les groupes et les paramètres… ; Ctrl+F sur le bureau ouvre la recherche dans tous les groupes.
 - **Plus de style et des sauvegardes :** couleur du libellé (préréglages ou personnalisée), taille des icônes dans la tuile (petite/normale/grande) et « Rétablir l’apparence par défaut » dans la page Avancé ; le panneau est plus compact, et les groupes comme les paramètres peuvent être sauvegardés dans un dossier puis restaurés.
+- **Nouveau en 1.0.12 — correctifs installateur et audit complet :** l’installateur embarque désormais Windhawk officiel 2.0.0-beta.1 (nécessaire pour `windhawk-cli.exe` ; 1.7.3 n’avait pas de CLI) et annule au lieu d’annoncer un succès en cas d’erreur, tandis que le nettoyage de désinstallation vérifie les sauvegardes et retire les entrées NameSpace suivies/partielles. Lancer un résultat de recherche n’utilise plus un chemin libéré ; le renommage pendant l’animation du popup, les positions de tuiles par disposition avec changement de DPI, la couleur d’étiquette d’accent, les sauvegardes avec `[`/`]`/`%` dans les noms de groupe, un ordre d’applications très long, un `desktop.ini` illisible, les chemins d’icônes avec virgules, les longues listes de suivi NameSpace et le nettoyage des orphelins avec `..` sont corrigés. Les applications déjà ouvertes peuvent nécessiter un redémarrage après activation des entrées NameSpace.
 - **Nouveau en 1.0.11 — réglage et nettoyage renforcé :** la liste des groupes enregistrés est conservée dans le stockage de Windhawk (la clé de suivi temporaire HKCU de 1.0.10 est supprimée), la course au déchargement qui pouvait recréer les entrées après le nettoyage est fermée, et les entrées orphelines `{70310000-…}` ne sont supprimées que si leur `TargetFolderPath` pointe dans le dossier des groupes du mod. Un nouveau réglage **Afficher les groupes dans l’Explorateur de fichiers et les boîtes de dialogue d’autres applications** (activé par défaut) contrôle l’intégration ; désactivez-le pour ne pas toucher au registre (les groupes n’apparaissent alors que comme tuiles du bureau). Si l’Explorateur se termine ou plante de façon inattendue, les entrées de l’utilisateur actuel peuvent subsister jusqu’au prochain démarrage du mod ou jusqu’à ce que le désinstalleur les supprime.
 - **Nouveau en 1.0.10 — groupes dans les boîtes de dialogue de fichiers et les autres applications :** chaque groupe apparaît désormais aussi dans les boîtes de dialogue Ouvrir/Enregistrer standard des autres programmes (et dans toute vue du shell, pas seulement l’Explorateur de fichiers). Tant que le mod est actif, il enregistre ses entrées de dossier pour l’utilisateur actuel afin qu’elles soient visibles partout ; elles sont supprimées quand le mod est désactivé ou déchargé, et le désinstalleur nettoie les éventuels restes. Sous Windows 11 26H2, les entrées restent masquées de la grille d’icônes du bureau : seules les tuiles du mod y sont affichées.
 - **Nouveau en 1.0.9 — pas de bureau en double dans l’Explorateur de fichiers :** avec « Afficher tous les dossiers » activé, l’Explorateur de fichiers affichait deux entrées « Bureau » dans le volet de navigation : le Bureau avec les groupes et le dossier Bureau simple que Windows 11 26H2 liste comme élément d’espace de noms enfant (il n’affiche que des fichiers). Tant que le mod est actif, cette entrée de dossier redondante est masquée : seul le Bureau avec les groupes reste.
@@ -504,10 +508,10 @@ Les libellés des menus de l’Explorateur suivent aussi la langue d’affichage
 
 ### Installation
 
-1. Téléchargez **`DesktopAppGroupsPlus-Setup-1.0.11.exe`** depuis la page [Releases](../../releases/latest).
+1. Téléchargez **`DesktopAppGroupsPlus-Setup-1.0.12.exe`** depuis la page [Releases](../../releases/latest).
 2. Lancez l’installateur (droits administrateur requis) et suivez l’assistant. L’interface de l’installateur est disponible en anglais et en russe.
 3. Ce que fait l’installateur :
-   - vérifie la présence de **Windhawk** ; s’il est absent, installe silencieusement l’installateur officiel Windhawk 1.7.3 fourni (cela peut prendre quelques minutes et nécessite Internet au premier lancement de Windhawk) ;
+   - vérifie la présence de **Windhawk** ; s’il est absent, installe silencieusement l’installateur officiel Windhawk 2.0.0-beta.1 fourni (cela peut prendre quelques minutes et nécessite Internet au premier lancement de Windhawk) ;
    - installe et active le mod **Desktop App Groups Plus** (mod Windhawk local `local@desktop-app-groups-plus`) ;
    - enregistre **New → App Group** dans le menu moderne du bureau et **Create group** dans le menu contextuel classique. Les libellés suivent la langue d’affichage de Windows : anglais sur Windows non russe, russe (« Группа приложений » / « Создать группу ») sur Windows russe ;
    - si le mod d’origine **Desktop App Groups** était déjà installé, migre ses paramètres et ses données de groupes vers Plus et supprime l’ancienne version pour éviter les tuiles en double.
@@ -553,9 +557,9 @@ Valeurs moyennes pour un système Windows 11 x64 typique ; les chiffres réels d
 | Processus d’arrière-plan | Aucun : le mod est une DLL (~0,8 Mo) chargée dans `explorer.exe` déjà en cours d’exécution ; l’assistant `DesktopAppGroupsCreate.exe` démarre uniquement au clic sur l’entrée de menu « Nouveau » et se ferme aussitôt |
 | Mémoire | **≈ 1–3 Mo** (environ 2 Mo en moyenne) ajoutés à `explorer.exe` ; une fenêtre de groupe ouverte ajoute temporairement moins de 1 Mo, libéré à la fermeture |
 | Processeur | **≈ 0 %** au repos : le thread d’arrière-plan attend des événements, sans interrogation ni minuteurs permanents ; l’ouverture d’une fenêtre de groupe provoque un bref pic (moins d’une seconde de temps processeur), puis retour à ~0 % |
-| Disque | **≈ 5,9 Mo** : mod (DLL 0,8 Mo + source 0,65 Mo), assistant 38 Ko et désinstalleur ~4,3 Mo. L’installateur téléchargé fait 13,8 Mo, dont ~11 Mo pour l’installateur officiel Windhawk 1.7.3 fourni |
+| Disque | **≈ 5,9 Mo** : mod (DLL 0,8 Mo + source 0,65 Mo), assistant 38 Ko et désinstalleur ~4,3 Mo. L’installateur téléchargé fait 20,9 Mo, dont ~18,6 Mo pour l’installateur officiel Windhawk 2.0.0-beta.1 fourni |
 | Réseau et télémétrie | **Aucun** : le mod n’effectue aucune requête réseau et ne collecte aucune télémétrie |
-| Données des groupes | Les raccourcis et les icônes générées se trouvent dans `%LOCALAPPDATA%\DesktopAppGroups\Groups` et sont des fichiers utilisateur ; non inclus dans les ~5,3 Mo |
+| Données des groupes | Les raccourcis et les icônes générées se trouvent dans `%LOCALAPPDATA%\DesktopAppGroups\Groups` et sont des fichiers utilisateur ; non inclus dans les ~5,9 Mo |
 
 Les chiffres de mémoire et de processeur sont des moyennes (arrondies) des relevés d’`explorer.exe` avec le mod activé puis désactivé sur plusieurs cycles. Windhawk est une plateforme de mods partagée ; ses fichiers et les autres mods ne sont pas inclus.
 
@@ -566,20 +570,20 @@ src/desktop-app-groups-plus.wh.cpp      code source du mod Windhawk
 helper/DesktopAppGroupsCreate.cs        assistant pour l’entrée « New → App Group »
 installer/desktop-app-groups-plus.iss   script Inno Setup 6
 installer/app.ico                       icône de l’application
-installer/vendor/windhawk_setup.exe     installateur officiel Windhawk 1.7.3 (non suivi dans Git ; téléchargé pour la compilation)
+installer/vendor/windhawk_setup.exe     installateur officiel Windhawk 2.0.0-beta.1 (non suivi dans Git ; téléchargé pour la compilation)
 docs/screenshots/                       captures d’écran du README
 ```
 
 Compilation (Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.php) et .NET Framework `csc.exe`) :
 
 ```powershell
-# 1. Télécharger l’installateur officiel Windhawk 1.7.3 dans installer\vendor\windhawk_setup.exe
+# 1. Télécharger l’installateur officiel Windhawk 2.0.0-beta.1 dans installer\vendor\windhawk_setup.exe
 # 2. Compiler l’assistant :
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ `
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. Générer l’installateur (ISCC.exe du dossier Inno Setup 6) :
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Résultat : build\dist\DesktopAppGroupsPlus-Setup-1.0.11.exe
+# Résultat : build\dist\DesktopAppGroupsPlus-Setup-1.0.12.exe
 ```
 
 Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled`, puis l’activer dans Windhawk (ID du mod local : `local@desktop-app-groups-plus`). L’intégration « New → App Group » nécessite `DesktopAppGroupsCreate.exe` et les entrées de registre de la section `[Registry]` du fichier `.iss`.
@@ -622,6 +626,7 @@ Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install 
 
 - **键盘操作磁贴、搜索与菜单：**在桌面上按 Tab 选中第一个磁贴，方向键在磁贴间移动（Home/End、输入字母快速查找、Enter 打开、F2 重命名、Shift+F10 打开磁贴菜单、Esc 退出）。磁贴菜单新增“复制组”“自定义磁贴图标…”（PNG、JPG、GIF、BMP 或 ICO）、“搜索所有组…”“导出/导入组和设置…”；在桌面上按 Ctrl+F 可在所有组中搜索应用。
 - **更多磁贴外观与备份：**“高级”页新增标签颜色（预设或自定义）、磁贴内图标大小（小/普通/大）和“将外观重置为默认值”按钮；设置面板更紧凑，组和设置可导出到文件夹并随时导入恢复。
+- **1.0.12 新增：安装程序与全面审计修复：** 安装程序现随附官方 Windhawk 2.0.0-beta.1（需要其中的 `windhawk-cli.exe`；1.7.3 没有 CLI），安装出错时会回滚而不是报告成功；卸载清理会检查备份并删除跟踪的/部分 NameSpace 条目。启动搜索结果不再使用已释放的路径；修复了弹窗动画期间重命名、跨 DPI 的分组布局磁贴位置、强调色标签颜色、名称含 `[`/`]`/`%` 的备份、超长应用顺序、无法读取的 `desktop.ini`、含逗号的图标路径、长 NameSpace 跟踪列表以及带 `..` 路径的孤立项清理。启用 NameSpace 条目时已在运行的程序可能需要重启一次。
 - **1.0.11 新增：设置与清理加固：** 已注册分组的列表改为保存在 Windhawk 存储中（会删除 1.0.10 的临时 HKCU 跟踪键），修复了卸载时可能在清理后重新写入条目的竞态，并且只有在 `TargetFolderPath` 指向模组分组文件夹时才会删除孤立的 `{70310000-…}` 条目。新增设置**“在文件资源管理器和其他程序的文件对话框中显示分组”**（默认开启）控制此集成；关闭后不会改动注册表（分组仅显示为桌面磁贴）。如果资源管理器异常退出或崩溃，当前用户条目可能会保留到模组下次启动或独立卸载程序将其删除。
 - **1.0.10 新增：文件对话框和其他程序中的分组：** 现在每个分组也会显示在其他程序的标准“打开/保存”文件对话框中（以及所有 Shell 视图中，而不仅是文件资源管理器）。模组运行期间会为当前用户注册分组文件夹条目，因此在各处都可见；停用或卸载模组时会删除这些条目，卸载程序也会清理可能残留的条目。在 Windows 11 26H2 上，这些条目仍会在桌面图标网格中隐藏，那里只显示模组的磁贴。
 - **1.0.9 新增：文件资源管理器不再显示重复的“桌面”：** 开启“显示所有文件夹”时，文件资源管理器导航窗格中会出现两个“桌面”：带分组的桌面，以及 Windows 11 26H2 作为命名空间子项列出的普通桌面文件夹（只显示文件）。模组运行期间会隐藏这个多余的文件夹条目，只保留带分组的桌面。
@@ -649,10 +654,10 @@ Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install 
 
 ### 安装
 
-1. 从 [Releases](../../releases/latest) 页面下载 **`DesktopAppGroupsPlus-Setup-1.0.11.exe`**。
+1. 从 [Releases](../../releases/latest) 页面下载 **`DesktopAppGroupsPlus-Setup-1.0.12.exe`**。
 2. 运行安装程序（需要管理员权限）并按向导操作。安装程序界面提供英语和俄语。
 3. 安装程序会：
-   - 检查是否已安装 **Windhawk**；若没有，则静默安装随附的官方 Windhawk 1.7.3 安装包（可能需要几分钟，首次启动 Windhawk 需要联网）；
+   - 检查是否已安装 **Windhawk**；若没有，则静默安装随附的官方 Windhawk 2.0.0-beta.1 安装包（可能需要几分钟，首次启动 Windhawk 需要联网）；
    - 安装并启用模组 **Desktop App Groups Plus**（Windhawk 本地模组 `local@desktop-app-groups-plus`）；
    - 在现代桌面菜单中注册 **New → App Group**，在经典右键菜单中注册 **Create group**。标题跟随 Windows 显示语言：非俄语 Windows 为英文，俄语 Windows 为俄文（«Группа приложений» / «Создать группу»）；
    - 如果之前安装过原版 **Desktop App Groups**，会把它的设置和分组数据迁移到 Plus，并移除旧版本，避免出现重复磁贴。
@@ -698,9 +703,9 @@ Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install 
 | 后台进程 | 无：模组是加载到已运行的 `explorer.exe` 中的 DLL（约 0.6 MB）；辅助程序 `DesktopAppGroupsCreate.exe` 仅在点击“新建”菜单项时启动并立即退出 |
 | 内存 | 在 `explorer.exe` 基础上增加 **约 1–3 MB**（平均约 2 MB）；打开的组窗口会临时增加不到 1 MB，关闭后释放 |
 | 处理器 | 空闲时 **约 0%**：后台线程等待事件，没有轮询或常驻计时器；打开组窗口时会有短暂峰值（不到 1 秒的 CPU 时间），随后恢复约 0% |
-| 磁盘 | **约 5.9 MB**：模组（DLL 0.8 MB + 源代码 0.65 MB）、辅助程序 38 KB 和卸载程序约 4.3 MB。安装包下载大小为 13.8 MB，其中约 11 MB 是随附的官方 Windhawk 1.7.3 安装程序 |
+| 磁盘 | **约 5.9 MB**：模组（DLL 0.8 MB + 源代码 0.65 MB）、辅助程序 38 KB 和卸载程序约 4.3 MB。安装包下载大小为 20.9 MB，其中约 18.6 MB 是随附的官方 Windhawk 2.0.0-beta.1 安装程序 |
 | 网络与遥测 | 无：模组不发起网络请求，也不收集遥测 |
-| 分组数据 | 快捷方式和生成的图标位于 `%LOCALAPPDATA%\DesktopAppGroups\Groups`，属于用户文件，不计入约 5.3 MB |
+| 分组数据 | 快捷方式和生成的图标位于 `%LOCALAPPDATA%\DesktopAppGroups\Groups`，属于用户文件，不计入约 5.9 MB |
 
 内存和 CPU 数据是在多个周期内开启/关闭模组时 `explorer.exe` 读数的平均值（四舍五入）。Windhawk 是共享的模组平台，其文件和其他模组不计入。
 
@@ -711,20 +716,20 @@ src/desktop-app-groups-plus.wh.cpp      Windhawk 模组源代码
 helper/DesktopAppGroupsCreate.cs        “New → App Group”菜单项的辅助程序
 installer/desktop-app-groups-plus.iss   Inno Setup 6 脚本
 installer/app.ico                       应用程序图标
-installer/vendor/windhawk_setup.exe     官方 Windhawk 1.7.3 安装包（不纳入 Git，构建时下载）
+installer/vendor/windhawk_setup.exe     官方 Windhawk 2.0.0-beta.1 安装包（不纳入 Git，构建时下载）
 docs/screenshots/                       README 截图
 ```
 
 构建（Windows、PowerShell、[Inno Setup 6](https://jrsoftware.org/isinfo.php) 和 .NET Framework `csc.exe`）：
 
 ```powershell
-# 1. 下载官方 Windhawk 1.7.3 安装包到 installer\vendor\windhawk_setup.exe
+# 1. 下载官方 Windhawk 2.0.0-beta.1 安装包到 installer\vendor\windhawk_setup.exe
 # 2. 编译辅助程序：
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ `
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. 构建安装程序（Inno Setup 6 目录中的 ISCC.exe）：
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# 输出：build\dist\DesktopAppGroupsPlus-Setup-1.0.11.exe
+# 输出：build\dist\DesktopAppGroupsPlus-Setup-1.0.12.exe
 ```
 
 也可以手动安装模组：`windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled`，然后在 Windhawk 中启用（本地模组 ID：`local@desktop-app-groups-plus`）。“New → App Group”集成需要 `DesktopAppGroupsCreate.exe` 以及 `.iss` 脚本 `[Registry]` 部分中的注册表项。
@@ -767,6 +772,7 @@ Windows 11 및 [Windhawk](https://windhawk.net)용 [Desktop App Groups](https://
 
 - **타일 키보드 조작, 검색 및 메뉴:** 바탕 화면에서 Tab으로 첫 번째 타일을 선택하고 화살표 키로 타일 사이를 이동합니다(Home/End, 문자 입력으로 빠른 검색, Enter로 열기, F2로 이름 바꾸기, Shift+F10으로 타일 메뉴, Esc로 나가기). 타일 메뉴에 그룹 복제, 사용자 지정 타일 아이콘…(PNG, JPG, GIF, BMP, ICO), 모든 그룹 검색…, 그룹 및 설정 내보내기/가져오기…가 추가되었습니다. 바탕 화면에서 Ctrl+F로 모든 그룹 검색을 엽니다.
 - **타일 꾸미기 확장 및 백업:** 고급 페이지에 레이블 색(프리셋 또는 사용자 지정), 타일 아이콘 크기(작게/보통/크게), 모양을 기본값으로 재설정 버튼이 추가되었습니다. 패널이 더 간결해졌고, 그룹과 설정을 폴더로 내보내고 나중에 가져올 수 있습니다.
+- **1.0.12의 새로운 기능 — 설치 관리자 및 전체 감사 수정:** 설치 관리자가 이제 공식 Windhawk 2.0.0-beta.1을 함께 제공하고(`windhawk-cli.exe` 필요, 1.7.3에는 CLI 없음) 설치 오류 시 성공 대신 롤백합니다. 제거 정리는 백업을 확인하고 추적/부분 NameSpace 항목을 제거합니다. 검색 결과 실행이 해제된 경로를 더 이상 사용하지 않으며, 팝업 애니메이션 중 이름 변경, DPI 변경 시 레이아웃별 타일 위치, 강조색 라벨, 그룹 이름의 `[`/`]`/`%` 백업, 매우 긴 앱 순서, 읽을 수 없는 `desktop.ini`, 쉼표가 있는 아이콘 경로, 긴 NameSpace 추적 목록, `..` 경로 고아 정리가 수정되었습니다. NameSpace 항목을 활성화할 때 이미 실행 중이던 앱은 한 번 재시작해야 할 수 있습니다.
 - **1.0.11의 새로운 기능 — 설정 및 정리 강화:** 등록된 그룹 목록이 Windhawk 저장소에 보관되며(1.0.10의 임시 HKCU 추적 키는 제거됨), 정리 후 항목을 다시 만들 수 있던 언로드 경쟁 조건이 해결되었고, 고아 `{70310000-…}` 항목은 `TargetFolderPath`가 모드의 그룹 폴더를 가리킬 때만 삭제됩니다. 새 설정 **‘파일 탐색기와 다른 앱의 파일 대화 상자에 그룹 표시’**(기본 켜짐)가 이 통합을 제어합니다. 끄면 레지스트리를 건드리지 않으며 그룹은 바탕 화면 타일로만 표시됩니다. 탐색기가 비정상 종료되거나 충돌하면 현재 사용자 항목이 모드가 다시 시작되거나 설치 제거 프로그램이 삭제할 때까지 남을 수 있습니다.
 - **1.0.10의 새로운 기능 — 파일 대화 상자 및 다른 앱의 그룹:** 이제 모든 그룹이 다른 프로그램의 표준 ‘열기/저장’ 파일 대화 상자와 파일 탐색기뿐 아니라 모든 셸 보기에도 표시됩니다. 모드가 실행 중일 때 현재 사용자용 폴더 항목을 등록하므로 어디서나 볼 수 있으며, 모드를 비활성화하거나 언로드하면 항목이 제거되고 설치 제거 프로그램이 남은 항목을 정리합니다. Windows 11 26H2에서는 항목이 바탕 화면 아이콘 격자에서 계속 숨겨져 모드의 타일만 표시됩니다.
 - **1.0.9의 새로운 기능 — 파일 탐색기에 중복된 ‘바탕 화면’ 없음:** ‘모든 폴더 표시’를 켜면 파일 탐색기 탐색 창에 두 개의 ‘바탕 화면’이 표시되었습니다. 그룹이 있는 바탕 화면과 Windows 11 26H2가 네임스페이스 하위 항목으로 나열하는 일반 바탕 화면 폴더(파일만 표시)입니다. 모드가 실행 중일 때는 이 불필요한 폴더 항목을 숨겨 그룹이 있는 바탕 화면만 남깁니다.
@@ -794,10 +800,10 @@ Windows 11 및 [Windhawk](https://windhawk.net)용 [Desktop App Groups](https://
 
 ### 설치
 
-1. [Releases](../../releases/latest) 페이지에서 **`DesktopAppGroupsPlus-Setup-1.0.11.exe`**를 다운로드합니다.
+1. [Releases](../../releases/latest) 페이지에서 **`DesktopAppGroupsPlus-Setup-1.0.12.exe`**를 다운로드합니다.
 2. 설치 관리자를 실행하고(관리자 권한 필요) 마법사를 따릅니다. 설치 관리자 UI는 영어와 러시아어로 제공됩니다.
 3. 설치 관리자가 하는 일:
-   - **Windhawk** 설치 여부를 확인하고, 없으면 함께 제공되는 공식 Windhawk 1.7.3 설치 프로그램을 자동으로 설치합니다(몇 분 정도 걸릴 수 있으며 첫 Windhawk 실행 시 인터넷이 필요합니다).
+   - **Windhawk** 설치 여부를 확인하고, 없으면 함께 제공되는 공식 Windhawk 2.0.0-beta.1 설치 프로그램을 자동으로 설치합니다(몇 분 정도 걸릴 수 있으며 첫 Windhawk 실행 시 인터넷이 필요합니다).
    - **Desktop App Groups Plus** 모드(Windhawk 로컬 모드 `local@desktop-app-groups-plus`)를 설치하고 사용하도록 설정합니다.
    - 최신 바탕 화면 메뉴에 **New → App Group**을, 클래식 상황에 맞는 메뉴에 **Create group**을 등록합니다. 캡션은 Windows 표시 언어를 따릅니다(러시아어가 아닌 Windows에서는 영어, 러시아어 Windows에서는 «Группа приложений» / «Создать группу»).
    - 이전에 원본 **Desktop App Groups**가 설치되어 있었다면 해당 설정과 그룹 데이터를 Plus로 마이그레이션하고 이전 버전을 제거하여 타일이 중복되지 않게 합니다.
@@ -843,9 +849,9 @@ Windows 11 및 [Windhawk](https://windhawk.net)용 [Desktop App Groups](https://
 | 백그라운드 프로세스 | 없음: 모드는 이미 실행 중인 `explorer.exe`에 로드되는 DLL(~0.8 MB)이며, 도우미 `DesktopAppGroupsCreate.exe`는 "새로 만들기" 메뉴 항목을 클릭할 때만 시작하고 즉시 종료됩니다 |
 | 메모리 | `explorer.exe`에 **약 1–3 MB**(평균 약 2 MB) 추가; 열린 그룹 창은 일시적으로 1 MB 미만을 추가하며 닫으면 해제됩니다 |
 | CPU | 유휴 시 **약 0%**: 백그라운드 스레드가 이벤트를 기다리며 폴링이나 상시 타이머가 없습니다. 그룹 창을 열 때 잠깐 상승(1초 미만의 CPU 시간)한 뒤 다시 ~0%로 돌아갑니다 |
-| 디스크 | **약 5.9 MB**: 모드(DLL 0.8 MB + 소스 0.65 MB), 도우미 38 KB, 제거 프로그램 약 4.3 MB. 설치 관리자 다운로드는 13.8 MB이며 그중 약 11 MB는 함께 제공되는 공식 Windhawk 1.7.3 설치 프로그램입니다 |
+| 디스크 | **약 5.9 MB**: 모드(DLL 0.8 MB + 소스 0.65 MB), 도우미 38 KB, 제거 프로그램 약 4.3 MB. 설치 관리자 다운로드는 20.9 MB이며 그중 약 18.6 MB는 함께 제공되는 공식 Windhawk 2.0.0-beta.1 설치 프로그램입니다 |
 | 네트워크 및 텔레메트리 | **없음**: 네트워크 요청이나 텔레메트리 수집이 없습니다 |
-| 그룹 데이터 | 바로 가기와 생성된 아이콘은 `%LOCALAPPDATA%\DesktopAppGroups\Groups`에 있으며 사용자 파일이므로 ~5.3 MB에 포함되지 않습니다 |
+| 그룹 데이터 | 바로 가기와 생성된 아이콘은 `%LOCALAPPDATA%\DesktopAppGroups\Groups`에 있으며 사용자 파일이므로 ~5.9 MB에 포함되지 않습니다 |
 
 메모리 및 CPU 수치는 여러 사이클에 걸쳐 모드를 켜고 끈 상태의 `explorer.exe` 측정값 차이를 평균(반올림)한 것입니다. Windhawk은 공용 모딩 플랫폼이므로 해당 파일과 다른 모드는 포함되지 않습니다.
 
@@ -856,20 +862,20 @@ src/desktop-app-groups-plus.wh.cpp      Windhawk 모드 소스
 helper/DesktopAppGroupsCreate.cs        "New → App Group" 메뉴 항목용 도우미
 installer/desktop-app-groups-plus.iss   Inno Setup 6 스크립트
 installer/app.ico                       응용 프로그램 아이콘
-installer/vendor/windhawk_setup.exe     공식 Windhawk 1.7.3 설치 프로그램(Git에 추적되지 않으며 빌드 시 다운로드)
+installer/vendor/windhawk_setup.exe     공식 Windhawk 2.0.0-beta.1 설치 프로그램(Git에 추적되지 않으며 빌드 시 다운로드)
 docs/screenshots/                       README 스크린샷
 ```
 
 빌드(Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.php) 및 .NET Framework `csc.exe`):
 
 ```powershell
-# 1. 공식 Windhawk 1.7.3 설치 프로그램을 installer\vendor\windhawk_setup.exe로 다운로드
+# 1. 공식 Windhawk 2.0.0-beta.1 설치 프로그램을 installer\vendor\windhawk_setup.exe로 다운로드
 # 2. 도우미 컴파일:
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ `
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. 설치 관리자 빌드(Inno Setup 6 폴더의 ISCC.exe):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# 결과: build\dist\DesktopAppGroupsPlus-Setup-1.0.11.exe
+# 결과: build\dist\DesktopAppGroupsPlus-Setup-1.0.12.exe
 ```
 
 모드를 수동으로 설치할 수도 있습니다: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` 후 Windhawk에서 활성화(로컬 모드 ID: `local@desktop-app-groups-plus`). "New → App Group" 통합에는 `DesktopAppGroupsCreate.exe`와 `.iss` 스크립트의 `[Registry]` 섹션에 있는 레지스트리 항목이 필요합니다.
@@ -912,6 +918,7 @@ Windows 11 と [Windhawk](https://windhawk.net) 向けの [Desktop App Groups](h
 
 - **タイルのキーボード操作、検索、メニュー：**デスクトップで Tab を押すと最初のタイルが選ばれ、矢印キーでタイル間を移動できます (Home/End、文字入力による検索、Enter で開く、F2 で名前変更、Shift+F10 でタイル メニュー、Esc で終了)。タイル メニューにはグループを複製、タイルのカスタム アイコン… (PNG、JPG、GIF、BMP、ICO)、すべてのグループを検索…、グループと設定のエクスポート/インポート…が追加されました。デスクトップで Ctrl+F を押すと全グループ検索が開きます。
 - **タイルの見た目とバックアップ：**詳細ページにラベルの色 (プリセットまたはカスタム)、タイル内のアイコンサイズ (小/標準/大)、外観を既定に戻すボタンが加わりました。パネルはよりコンパクトになり、グループと設定をフォルダーにエクスポートして後からインポートできます。
+- **1.0.12 の新機能 — インストーラーと全体監査の修正:** インストーラーは公式 Windhawk 2.0.0-beta.1 を同梱するようになり (`windhawk-cli.exe` が必要、1.7.3 には CLI なし)、インストールエラー時は成功報告ではなくロールバックします。アンインストール清掃はバックアップを確認し、追跡/部分 NameSpace 項目を削除します。検索結果の起動が解放済みパスを使わなくなり、ポップアップ アニメーション中の名前変更、DPI 変更時のレイアウト別タイル位置、アクセント色ラベル、グループ名に `[`/`]`/`%` を含むバックアップ、非常に長いアプリ順、読めない `desktop.ini`、カンマを含むアイコン パス、長い NameSpace 追跡リスト、`..` パスの孤立項目清掃を修正しました。NameSpace 項目を有効化した時点で起動中のアプリは一度再起動が必要な場合があります。
 - **1.0.11 の新機能 — 設定とクリーンアップの強化:** 登録済みグループの一覧を Windhawk のストレージに保存するようにし (1.0.10 の一時的な HKCU 追跡キーは削除)、クリーンアップ後に項目を再作成し得るアンロード競合を解消しました。また、孤立した `{70310000-…}` 項目は `TargetFolderPath` が MOD のグループ フォルダー内を指す場合のみ削除します。新しい設定 **「グループをファイル エクスプローラーと他のアプリのファイル ダイアログに表示する」** (既定でオン) でこの統合を制御でき、オフにするとレジストリを変更せずグループはデスクトップのタイルとしてのみ表示されます。エクスプローラーが予期せず終了・クラッシュした場合、現在のユーザーの項目は MOD の次回起動またはアンインストーラーによる削除まで残ることがあります。
 - **1.0.10 の新機能 — ファイル ダイアログと他のアプリでのグループ:** 各グループが、他のプログラムの標準の [開く]/[保存] ファイル ダイアログ (ファイル エクスプローラーだけでなくすべてのシェル ビュー) にも表示されるようになりました。MOD の実行中は現在のユーザー向けにフォルダーの項目を登録するためどこからでも見え、MOD を無効化またはアンロードすると項目は削除され、アンインストーラーが残った項目を整理します。Windows 11 26H2 では項目はデスクトップのアイコン グリッドから引き続き非表示になり、MOD のタイルだけが表示されます。
 - **1.0.9 の新機能 — ファイル エクスプローラーに重複した [デスクトップ] なし:** [すべてのフォルダーを表示] を有効にすると、ファイル エクスプローラーのナビゲーション ウィンドウに 2 つの [デスクトップ] が表示されていました。グループがあるデスクトップと、Windows 11 26H2 が名前空間の子項目として一覧表示する通常のデスクトップ フォルダー (ファイルのみ表示) です。MOD の実行中はこの不要なフォルダー項目を非表示にするため、グループがあるデスクトップだけが残ります。
@@ -939,10 +946,10 @@ Windows 11 と [Windhawk](https://windhawk.net) 向けの [Desktop App Groups](h
 
 ### インストール
 
-1. [Releases](../../releases/latest) ページから **`DesktopAppGroupsPlus-Setup-1.0.11.exe`** をダウンロードします。
+1. [Releases](../../releases/latest) ページから **`DesktopAppGroupsPlus-Setup-1.0.12.exe`** をダウンロードします。
 2. インストーラーを実行し（管理者権限が必要）、ウィザードに従います。インストーラーの UI は英語とロシア語に対応しています。
 3. インストーラーの動作:
-   - **Windhawk** がインストールされているか確認し、ない場合は同梱の公式 Windhawk 1.7.3 セットアップをサイレント インストールします（数分かかることがあり、初回の Windhawk 起動にはインターネット接続が必要です）。
+   - **Windhawk** がインストールされているか確認し、ない場合は同梱の公式 Windhawk 2.0.0-beta.1 セットアップをサイレント インストールします（数分かかることがあり、初回の Windhawk 起動にはインターネット接続が必要です）。
    - MOD **Desktop App Groups Plus**（Windhawk ローカル MOD `local@desktop-app-groups-plus`）をインストールして有効にします。
    - モダンなデスクトップ メニューに **New → App Group**、クラシックなコンテキスト メニューに **Create group** を登録します。キャプションは Windows の表示言語に従います（ロシア語以外の Windows は英語、ロシア語の Windows は «Группа приложений» / «Создать группу»）。
    - 以前にオリジナルの **Desktop App Groups** がインストールされていた場合は、設定とグループ データを Plus に移行し、旧バージョンを削除してタイルが重複しないようにします。
@@ -988,9 +995,9 @@ Windows 11 と [Windhawk](https://windhawk.net) 向けの [Desktop App Groups](h
 | バックグラウンド プロセス | なし: MOD は既に実行中の `explorer.exe` に読み込まれる DLL（約 0.6 MB）です。ヘルパー `DesktopAppGroupsCreate.exe` は「新規」メニュー項目をクリックしたときだけ起動し、すぐに終了します |
 | メモリ | `explorer.exe` に **約 1–3 MB**（平均約 2 MB）を追加。開いたグループ ウィンドウは一時的に 1 MB 未満を追加し、閉じると解放されます |
 | CPU | アイドル時 **約 0%**: バックグラウンド スレッドはイベントを待機し、ポーリングや常駐タイマーはありません。グループ ウィンドウを開くと短時間だけ上昇（1 秒未満の CPU 時間）し、その後 ~0% に戻ります |
-| ディスク | **約 5.9 MB**: MOD（DLL 0.8 MB + ソース 0.65 MB）、ヘルパー 38 KB、アンインストーラー約 4.3 MB。インストーラーのダウンロードは 13.8 MB で、うち約 11 MB は同梱の公式 Windhawk 1.7.3 セットアップです |
+| ディスク | **約 5.9 MB**: MOD（DLL 0.8 MB + ソース 0.65 MB）、ヘルパー 38 KB、アンインストーラー約 4.3 MB。インストーラーのダウンロードは 20.9 MB で、うち約 18.6 MB は同梱の公式 Windhawk 2.0.0-beta.1 セットアップです |
 | ネットワークとテレメトリ | **なし**: ネットワーク アクセスやテレメトリ収集はありません |
-| グループ データ | ショートカットと生成されたアイコンは `%LOCALAPPDATA%\DesktopAppGroups\Groups` にあり、ユーザー ファイルのため ~5.3 MB には含まれません |
+| グループ データ | ショートカットと生成されたアイコンは `%LOCALAPPDATA%\DesktopAppGroups\Groups` にあり、ユーザー ファイルのため ~5.9 MB には含まれません |
 
 メモリと CPU の数値は、複数サイクルにわたり MOD を有効/無効にしたときの `explorer.exe` の測定値の差を平均（四捨五入）したものです。Windhawk は共有の MOD プラットフォームであり、そのファイルや他の MOD は含まれていません。
 
@@ -1001,20 +1008,20 @@ src/desktop-app-groups-plus.wh.cpp      Windhawk MOD のソース
 helper/DesktopAppGroupsCreate.cs        「New → App Group」メニュー項目用ヘルパー
 installer/desktop-app-groups-plus.iss   Inno Setup 6 スクリプト
 installer/app.ico                       アプリケーション アイコン
-installer/vendor/windhawk_setup.exe     公式 Windhawk 1.7.3 セットアップ（Git 管理外、ビルド時にダウンロード）
+installer/vendor/windhawk_setup.exe     公式 Windhawk 2.0.0-beta.1 セットアップ（Git 管理外、ビルド時にダウンロード）
 docs/screenshots/                       README 用スクリーンショット
 ```
 
 ビルド（Windows、PowerShell、[Inno Setup 6](https://jrsoftware.org/isinfo.php) と .NET Framework `csc.exe`）:
 
 ```powershell
-# 1. 公式 Windhawk 1.7.3 セットアップを installer\vendor\windhawk_setup.exe にダウンロード
+# 1. 公式 Windhawk 2.0.0-beta.1 セットアップを installer\vendor\windhawk_setup.exe にダウンロード
 # 2. ヘルパーをコンパイル:
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ `
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. インストーラーをビルド（Inno Setup 6 フォルダーの ISCC.exe）:
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# 出力: build\dist\DesktopAppGroupsPlus-Setup-1.0.11.exe
+# 出力: build\dist\DesktopAppGroupsPlus-Setup-1.0.12.exe
 ```
 
 MOD を手動でインストールすることもできます: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` を実行し、Windhawk で有効にします（ローカル MOD ID: `local@desktop-app-groups-plus`）。「New → App Group」の統合には `DesktopAppGroupsCreate.exe` と `.iss` スクリプトの `[Registry]` セクションのレジストリ エントリが必要です。

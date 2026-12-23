@@ -1,4 +1,4 @@
-# Builds DesktopAppGroupsPlus-Setup-1.0.11.exe
+# Builds DesktopAppGroupsPlus-Setup-1.0.12.exe
 # Requirements: Inno Setup 6 (ISCC.exe), .NET Framework 4 csc.exe (built into Windows).
 # Run from an elevated or normal PowerShell:  powershell -ExecutionPolicy Bypass -File installer\build.ps1
 $ErrorActionPreference = 'Stop'
@@ -9,8 +9,8 @@ $staging = Join-Path $repo 'build\staging'
 
 if (-not (Test-Path -LiteralPath $windhawk)) {
     New-Item -ItemType Directory -Path $vendor -Force | Out-Null
-    Write-Host 'Downloading official Windhawk 1.7.3 setup...'
-    Invoke-WebRequest -Uri 'https://github.com/ramensoftware/windhawk/releases/download/v1.7.3/windhawk_setup.exe' -OutFile $windhawk -UseBasicParsing
+    Write-Host 'Downloading official Windhawk 2.0.0-beta.1 setup...'
+    Invoke-WebRequest -Uri 'https://github.com/ramensoftware/windhawk/releases/download/2.0.0-beta.1/windhawk_setup.exe' -OutFile $windhawk -UseBasicParsing
 }
 
 New-Item -ItemType Directory -Path $staging -Force | Out-Null
@@ -23,4 +23,4 @@ if (-not (Test-Path -LiteralPath $iscc)) { $iscc = Join-Path ${env:ProgramFiles(
 & $iscc (Join-Path $PSScriptRoot 'desktop-app-groups-plus.iss')
 if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
 
-Write-Host ('Done: ' + (Join-Path $repo 'build\dist\DesktopAppGroupsPlus-Setup-1.0.11.exe'))
+Write-Host ('Done: ' + (Join-Path $repo 'build\dist\DesktopAppGroupsPlus-Setup-1.0.12.exe'))

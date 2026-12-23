@@ -8,119 +8,34 @@
 
 ## English
 
+
+
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
+
+
+### v1.0.12 — 2026-12-23
+
+- **Installer fixed:** bundles official Windhawk 2.0.0-beta.1, whose `windhawk-cli.exe` the installer needs (Windhawk 1.7.3 had no CLI, so a clean machine could not install the mod); aborts and rolls back on install/enable errors instead of reporting success; checks backup exports and `mod remove`, keeps stored data when a backup failed, and uninstall cleanup now reads the mod's tracked GUID list (including piece-stored values) to remove partial/orphaned namespace, CLSID and hide-list entries.
+- **Search crash fixed:** launching a search result or opening its file location copies the path before the search window (and its index) is destroyed, eliminating a use-after-free.
+- **Popup, tiles and colours:** Rename (F2 or title click) during the opening animation uses the popup's full layout width instead of a zero-width edit field; restored per-layout tile positions no longer drift when the monitor DPI changes; the Windows accent colour label swatch is resolved for tiles and follows accent changes.
+- **Groups, backups, icons and cleanup:** group names with `[`, `]` or `%` are encoded in backup INI section names so export/import restores them; very long `Order` values stay in Windhawk storage when desktop.ini can't hold them and migration verifies read-back before deleting storage; unreadable desktop.ini is no longer overwritten; icon resource parsing handles commas in paths; the namespace tracking list uses piece-stored long text; orphan cleanup rejects `..` paths; stored groups load before icon-preset migration; group checks and dissolves are serialized; existing apps may need one restart after enabling the namespace entries.
+- **Docs and checks:** README/site (7 languages) and CHANGELOG corrected (releases 1.0.8–1.0.12 now under each language section); `tools/check_release.py` checks every version in every language section; installer rebuilt with Windhawk 2.0.0-beta.1.
 
 ### v1.0.11 — 2026-12-22
 
 - **Setting and cleanup hardening:** the registered group list is kept in Windhawk's storage (the temporary HKCU tracking key from 1.0.10 is removed), the unload race that could re-create entries after cleanup is closed, and orphaned `{70310000-…}` entries are removed only when their `TargetFolderPath` points inside the mod's groups folder. A new setting **Show groups in File Explorer and other apps' file dialogs** (on by default) controls the integration; turn it off to keep the registry untouched (groups then appear only as desktop tiles). If Explorer exits unexpectedly or crashes, the per-user entries may remain until the mod next starts or the standalone uninstaller removes them.
 
-### v1.0.11 — 2026-12-22
-
-- **Настройка и надёжная очистка:** список зарегистрированных групп хранится в хранилище Windhawk (временный ключ отслеживания в HKCU из 1.0.10 удаляется), гонка при выгрузке, из-за которой записи могли создаваться после очистки, закрыта, а осиротевшие записи `{70310000-…}` удаляются только если их `TargetFolderPath` указывает внутрь папки групп мода. Новая настройка **«Показывать группы в Проводнике и диалогах файлов других программ»** (включена по умолчанию) управляет интеграцией; выключите её, чтобы не трогать реестр (тогда группы показываются только плитками на рабочем столе). Если Проводник завершился неожиданно или упал, записи текущего пользователя могут оставаться, пока мод не запустится снова или отдельный деинсталлятор их не удалит.
-
-### v1.0.11 — 2026-12-22
-
-- **Einstellung und robustere Bereinigung:** Die Liste der registrierten Gruppen wird im Windhawk-Speicher geführt (der temporäre HKCU-Schlüssel aus 1.0.10 wird entfernt), eine Race beim Entladen, die Einträge nach der Bereinigung wieder anlegen konnte, ist geschlossen, und verwaiste `{70310000-…}`-Einträge werden nur gelöscht, wenn ihr `TargetFolderPath` in den Gruppenordner des Mods zeigt. Eine neue Einstellung **„Gruppen im Datei-Explorer und in Dateidialogen anderer Apps anzeigen“** (standardmäßig an) steuert die Integration; ausschalten lässt die Registry unberührt (Gruppen erscheinen dann nur als Desktop-Kacheln). Wenn Explorer unerwartet endet oder abstürzt, können die Einträge des aktuellen Benutzers bleiben, bis der Mod wieder startet oder der Deinstaller sie entfernt.
-
-### v1.0.11 — 2026-12-22
-
-- **Réglage et nettoyage renforcé :** la liste des groupes enregistrés est conservée dans le stockage de Windhawk (la clé de suivi temporaire HKCU de 1.0.10 est supprimée), la course au déchargement qui pouvait recréer les entrées après le nettoyage est fermée, et les entrées orphelines `{70310000-…}` ne sont supprimées que si leur `TargetFolderPath` pointe dans le dossier des groupes du mod. Un nouveau réglage **Afficher les groupes dans l’Explorateur de fichiers et les boîtes de dialogue d’autres applications** (activé par défaut) contrôle l’intégration ; désactivez-le pour ne pas toucher au registre (les groupes n’apparaissent alors que comme tuiles du bureau). Si l’Explorateur se termine ou plante de façon inattendue, les entrées de l’utilisateur actuel peuvent subsister jusqu’au prochain démarrage du mod ou jusqu’à ce que le désinstalleur les supprime.
-
-### v1.0.11 — 2026-12-22
-
-- **设置与清理加固：** 已注册分组的列表改为保存在 Windhawk 存储中（会删除 1.0.10 的临时 HKCU 跟踪键），修复了卸载时可能在清理后重新写入条目的竞态，并且只有在 `TargetFolderPath` 指向模组分组文件夹时才会删除孤立的 `{70310000-…}` 条目。新增设置**“在文件资源管理器和其他程序的文件对话框中显示分组”**（默认开启）控制此集成；关闭后不会改动注册表（分组仅显示为桌面磁贴）。如果资源管理器异常退出或崩溃，当前用户条目可能会保留到模组下次启动或独立卸载程序将其删除。
-
-### v1.0.11 — 2026-12-22
-
-- **설정 및 정리 강화:** 등록된 그룹 목록이 Windhawk 저장소에 보관되며(1.0.10의 임시 HKCU 추적 키는 제거됨), 정리 후 항목을 다시 만들 수 있던 언로드 경쟁 조건이 해결되었고, 고아 `{70310000-…}` 항목은 `TargetFolderPath`가 모드의 그룹 폴더를 가리킬 때만 삭제됩니다. 새 설정 **‘파일 탐색기와 다른 앱의 파일 대화 상자에 그룹 표시’**(기본 켜짐)가 이 통합을 제어합니다. 끄면 레지스트리를 건드리지 않으며 그룹은 바탕 화면 타일로만 표시됩니다. 탐색기가 비정상 종료되거나 충돌하면 현재 사용자 항목이 모드가 다시 시작되거나 설치 제거 프로그램이 삭제할 때까지 남을 수 있습니다.
-
-### v1.0.11 — 2026-12-22
-
-- **設定とクリーンアップの強化:** 登録済みグループの一覧を Windhawk のストレージに保存するようにし (1.0.10 の一時的な HKCU 追跡キーは削除)、クリーンアップ後に項目を再作成し得るアンロード競合を解消しました。また、孤立した `{70310000-…}` 項目は `TargetFolderPath` が MOD のグループ フォルダー内を指す場合のみ削除します。新しい設定 **「グループをファイル エクスプローラーと他のアプリのファイル ダイアログに表示する」** (既定でオン) でこの統合を制御でき、オフにするとレジストリを変更せずグループはデスクトップのタイルとしてのみ表示されます。エクスプローラーが予期せず終了・クラッシュした場合、現在のユーザーの項目は MOD の次回起動またはアンインストーラーによる削除まで残ることがあります。
-
 ### v1.0.10 — 2026-12-22
 
 - **Groups in file dialogs and other apps:** each group is now also visible in the standard Open/Save file dialogs of other programs and in any shell view, not only inside File Explorer. The group entries are registered per-user in the registry while the mod runs, hidden from the desktop icon grid on Windows 11 26H2, updated automatically, and removed when the mod is disabled or unloaded; the uninstaller removes leftovers (for example after a crash).
-
-### v1.0.10 — 2026-12-22
-
-- **Группы в диалогах открытия файлов и других программах:** каждая группа теперь также видна в стандартных диалогах открытия и сохранения файлов других программ и в любом представлении оболочки, а не только внутри Проводника. Записи групп регистрируются для текущего пользователя в реестре, пока мод запущен, скрыты с сетки значков рабочего стола в Windows 11 26H2, обновляются автоматически и удаляются при отключении или выгрузке мода; деинсталлятор убирает остатки (например, после сбоя).
-
-### v1.0.10 — 2026-12-22
-
-- **Gruppen in Dateidialogen und anderen Apps:** Jede Gruppe ist jetzt auch in den Standard-Dialogen „Öffnen“/„Speichern“ anderer Programme und in jeder Shell-Ansicht sichtbar, nicht nur im Datei-Explorer. Die Gruppeneinträge werden für den aktuellen Benutzer in der Registry registriert, solange der Mod läuft, unter Windows 11 26H2 im Desktop-Symbolraster ausgeblendet, automatisch aktualisiert und beim Deaktivieren oder Entladen entfernt; der Deinstaller beseitigt Reste (zum Beispiel nach einem Absturz).
-
-### v1.0.10 — 2026-12-22
-
-- **Groupes dans les boîtes de dialogue de fichiers et les autres applications :** chaque groupe est désormais aussi visible dans les boîtes de dialogue Ouvrir/Enregistrer standard des autres programmes et dans toute vue du shell, pas seulement dans l’Explorateur de fichiers. Les entrées de groupe sont enregistrées pour l’utilisateur actuel dans le registre tant que le mod est actif, masquées de la grille d’icônes du bureau sous Windows 11 26H2, mises à jour automatiquement et supprimées quand le mod est désactivé ou déchargé ; le désinstalleur nettoie les restes (par exemple après un plantage).
-
-### v1.0.10 — 2026-12-22
-
-- **文件对话框和其他程序中的分组：** 每个分组现在也会显示在其他程序的标准“打开/保存”文件对话框以及所有 Shell 视图中，而不仅限于文件资源管理器内部。模组运行期间会为当前用户注册分组条目，在 Windows 11 26H2 上从桌面图标网格中隐藏，自动更新，并在停用或卸载模组时删除；卸载程序会清理残留条目（例如崩溃后留下的）。
-
-### v1.0.10 — 2026-12-22
-
-- **파일 대화 상자 및 다른 앱의 그룹:** 이제 각 그룹이 파일 탐색기 내부뿐 아니라 다른 프로그램의 표준 ‘열기/저장’ 파일 대화 상자와 모든 셸 보기에도 표시됩니다. 그룹 항목은 모드가 실행 중일 때 현재 사용자용으로 레지스트리에 등록되고, Windows 11 26H2에서 바탕 화면 아이콘 격자에서 숨겨지며, 자동으로 갱신되고 모드를 비활성화하거나 언로드할 때 제거됩니다. 설치 제거 프로그램은 남은 항목(예: 충돌 후)을 정리합니다.
-
-### v1.0.10 — 2026-12-22
-
-- **ファイル ダイアログと他のアプリでのグループ:** 各グループが、ファイル エクスプローラー内だけでなく、他のプログラムの標準の [開く]/[保存] ファイル ダイアログやすべてのシェル ビューにも表示されるようになりました。グループの項目は MOD の実行中に現在のユーザー向けとしてレジストリに登録され、Windows 11 26H2 ではデスクトップのアイコン グリッドから非表示になり、自動で更新され、MOD を無効化またはアンロードすると削除されます。アンインストーラーはクラッシュ後などに残った項目も整理します。
 
 ### v1.0.9 — 2026-12-22
 
 - **Duplicate Desktop entry in File Explorer fixed:** with “Show all folders” enabled (`NavPaneShowAllFolders`), Explorer’s navigation pane showed two “Desktop” entries: the Desktop root with the groups and the physical Desktop folder, which Windows 11 26H2 lists as a namespace child (`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`, `CLSID_ThisPCDesktopRegFolder`). The second one is a plain folder view (`%USERPROFILE%\Desktop`) and never lists namespace entries such as This PC, Recycle Bin or the mod’s groups. While the mod runs, the redundant Desktop folder entry is skipped when Explorer enumerates the HKLM `Desktop\NameSpace` key (the registry hooks now also track that key), so the Desktop root with the groups is the only Desktop entry. Nothing is written to HKCU/HKLM, and with “Show all folders” off the enumeration is unchanged.
 
-### v1.0.9 — 2026-12-22
-
-- **Исправлен второй «Рабочий стол» в Проводнике:** при включённой опции «Показать все папки» (`NavPaneShowAllFolders`) в панели навигации Проводника показывались два «Рабочих стола»: корневой «Рабочий стол» с группами и обычная папка рабочего стола, которую Windows 11 26H2 перечисляет как дочерний элемент пространства имён (`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`, `CLSID_ThisPCDesktopRegFolder`). Второй — это обычный вид папки (`%USERPROFILE%\Desktop`), и в нём никогда не показываются элементы пространства имён: «Этот компьютер», «Корзина» или группы мода. Пока мод запущен, этот лишний элемент рабочего стола пропускается при перечислении ключа HKLM `Desktop\NameSpace` (хуки реестра теперь отслеживают и этот ключ), поэтому остаётся только корневой «Рабочий стол» с группами. В HKCU/HKLM ничего не записывается, а при выключенной опции перечисление не меняется.
-
-### v1.0.9 — 2026-12-22
-
-- **Doppelter Desktop-Eintrag im Datei-Explorer behoben:** Mit aktiviertem „Alle Ordner anzeigen“ (`NavPaneShowAllFolders`) zeigte die Navigationsleiste des Datei-Explorers zwei „Desktop“-Einträge: den Desktop-Stamm mit den Gruppen und den physischen Desktop-Ordner, den Windows 11 26H2 als Namespace-Unterelement auflistet (`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`, `CLSID_ThisPCDesktopRegFolder`). Der zweite ist eine einfache Ordneransicht (`%USERPROFILE%\Desktop`) und listet nie Namespace-Elemente wie Dieser PC, Papierkorb oder die Gruppen des Mods. Solange der Mod läuft, wird der überflüssige Desktop-Ordner beim Aufzählen des HKLM-Schlüssels `Desktop\NameSpace` übersprungen (die Registry-Hooks erfassen jetzt auch diesen Schlüssel), sodass der Desktop-Stamm mit den Gruppen der einzige Desktop-Eintrag ist. In HKCU/HKLM wird nichts geschrieben, und bei ausgeschaltetem „Alle Ordner anzeigen“ bleibt die Aufzählung unverändert.
-
-### v1.0.9 — 2026-12-22
-
-- **Entrée Bureau en double dans l’Explorateur de fichiers corrigée :** avec « Afficher tous les dossiers » activé (`NavPaneShowAllFolders`), le volet de navigation de l’Explorateur affichait deux entrées « Bureau » : la racine Bureau avec les groupes et le dossier Bureau physique, que Windows 11 26H2 liste comme élément d’espace de noms enfant (`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`, `CLSID_ThisPCDesktopRegFolder`). Le second est une simple vue de dossier (`%USERPROFILE%\Desktop`) et ne liste jamais les éléments d’espace de noms comme Ce PC, la Corbeille ou les groupes du mod. Tant que le mod est actif, l’entrée de dossier Bureau superflue est ignorée lors de l’énumération de la clé HKLM `Desktop\NameSpace` (les hooks de registre suivent désormais aussi cette clé), de sorte que la racine Bureau avec les groupes est la seule entrée Bureau. Rien n’est écrit dans HKCU/HKLM, et l’énumération reste inchangée lorsque « Afficher tous les dossiers » est désactivé.
-
-### v1.0.9 — 2026-12-22
-
-- **修复文件资源管理器中重复的“桌面”条目：** 开启“显示所有文件夹”（`NavPaneShowAllFolders`）时，文件资源管理器的导航窗格会显示两个“桌面”：带分组的桌面根目录，以及 Windows 11 26H2 作为命名空间子项列出的物理桌面文件夹（`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`，`CLSID_ThisPCDesktopRegFolder`）。后者只是普通文件夹视图（`%USERPROFILE%\Desktop`），从不列出“此电脑”“回收站”或模组分组等命名空间条目。模组运行期间，文件资源管理器枚举 HKLM 的 `Desktop\NameSpace` 键时会跳过这个多余的桌面文件夹条目（注册表钩子现在也会跟踪该键），因此带分组的桌面根目录成为唯一的“桌面”条目。不会向 HKCU/HKLM 写入任何内容；关闭“显示所有文件夹”时枚举保持不变。
-
-### v1.0.9 — 2026-12-22
-
-- **파일 탐색기의 중복된 ‘바탕 화면’ 항목 수정:** ‘모든 폴더 표시’(`NavPaneShowAllFolders`)를 켜면 파일 탐색기 탐색 창에 두 개의 ‘바탕 화면’이 표시되었습니다. 그룹이 있는 바탕 화면 루트와 Windows 11 26H2가 네임스페이스 하위 항목으로 나열하는 실제 바탕 화면 폴더(`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`, `CLSID_ThisPCDesktopRegFolder`)입니다. 두 번째는 일반 폴더 보기(`%USERPROFILE%\Desktop`)이며 ‘내 PC’, ‘휴지통’ 또는 모드의 그룹 같은 네임스페이스 항목을 표시하지 않습니다. 모드가 실행 중일 때 파일 탐색기가 HKLM `Desktop\NameSpace` 키를 열거하면 이 불필요한 바탕 화면 폴더 항목을 건너뛰므로(레지스트리 후크가 이제 이 키도 추적합니다) 그룹이 있는 바탕 화면 루트만 남습니다. HKCU/HKLM에는 아무것도 기록되지 않으며, ‘모든 폴더 표시’가 꺼져 있으면 열거 결과는 그대로입니다.
-
-### v1.0.9 — 2026-12-22
-
-- **ファイル エクスプローラーの重複した [デスクトップ] エントリを修正:** [すべてのフォルダーを表示]（`NavPaneShowAllFolders`）を有効にすると、ファイル エクスプローラーのナビゲーション ウィンドウに 2 つの [デスクトップ] が表示されていました。グループがあるデスクトップ ルートと、Windows 11 26H2 が名前空間の子項目として一覧表示する実際のデスクトップ フォルダー（`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`、`CLSID_ThisPCDesktopRegFolder`）です。2 つ目は通常のフォルダー ビュー（`%USERPROFILE%\Desktop`）であり、[PC]、ごみ箱、MOD のグループなどの名前空間項目は表示されません。MOD の実行中、ファイル エクスプローラーが HKLM の `Desktop\NameSpace` キーを列挙するときにこの不要なデスクトップ フォルダー項目をスキップするため（レジストリ フックはこのキーも追跡するようになりました）、グループがあるデスクトップ ルートだけが [デスクトップ] として残ります。HKCU/HKLM には何も書き込まれず、[すべてのフォルダーを表示] がオフの場合は列挙結果は変わりません。
-
 ### v1.0.8 — 2026-12-22
 
 - **Windows 11 26H2 fix:** group entries in File Explorer no longer appear as extra small icons on the desktop, so deleting a small icon can no longer delete a group. Windows 11 26H2 hides namespace items through the per-item `System.HideOnDesktop` property and reads `HideDesktopIcons` through the `SHRegGet*` helpers; the mod now sets that property on its private CLSID entries and answers those helper reads for its own GUIDs. Groups still appear in File Explorer’s Desktop folder and navigation pane, and nothing is written to the registry.
-
-### v1.0.8 — 2026-12-22
-
-- **Исправление для Windows 11 26H2:** записи групп в Проводнике больше не появляются как лишние маленькие значки на рабочем столе, поэтому удаление такого значка больше не удаляет группу. Windows 11 26H2 скрывает элементы пространства имён через свойство `System.HideOnDesktop` и читает `HideDesktopIcons` через функции `SHRegGet*`; теперь мод задаёт это свойство для своих CLSID в приватном кусте и сам отвечает на такие чтения для своих GUID. Группы по-прежнему отображаются в «Рабочем столе» Проводника и его панели навигации, а в системный реестр ничего не записывается.
-
-### v1.0.8 — 2026-12-22
-
-- **Fix für Windows 11 26H2:** Die Gruppeneinträge im Datei-Explorer erscheinen nicht mehr als zusätzliche kleine Symbole auf dem Desktop, sodass das Löschen eines kleinen Symbols keine Gruppe mehr entfernen kann. Windows 11 26H2 blendet Namespace-Elemente über die Eigenschaft `System.HideOnDesktop` aus und liest `HideDesktopIcons` über die `SHRegGet*`-Helfer; der Mod setzt diese Eigenschaft jetzt für seine CLSID-Einträge im privaten Hive und beantwortet diese Lesezugriffe für seine eigenen GUIDs. Die Gruppen erscheinen weiterhin im Desktop-Ordner des Datei-Explorers und in der Navigationsleiste, und es wird nichts in die Registry geschrieben.
-
-### v1.0.8 — 2026-12-22
-
-- **Correctif pour Windows 11 26H2 :** les entrées de groupe dans l’Explorateur de fichiers n’apparaissent plus comme de petites icônes supplémentaires sur le bureau, et supprimer une telle icône ne peut plus supprimer un groupe. Windows 11 26H2 masque les éléments d’espace de noms via la propriété `System.HideOnDesktop` et lit `HideDesktopIcons` via les fonctions `SHRegGet*` ; le mod définit désormais cette propriété sur ses entrées CLSID dans la ruche privée et répond à ces lectures pour ses propres GUID. Les groupes restent visibles dans le dossier Bureau de l’Explorateur de fichiers et son volet de navigation, et rien n’est écrit dans le registre.
-
-### v1.0.8 — 2026-12-22
-
-- **Windows 11 26H2 修复：** 文件资源管理器中的分组条目不再在桌面上显示为多余的小图标，删除这样的小图标也不会再删除整个分组。Windows 11 26H2 通过每个项目的 `System.HideOnDesktop` 属性隐藏命名空间项目，并通过 `SHRegGet*` 辅助函数读取 `HideDesktopIcons`；模组现在会在私有配置单元的 CLSID 条目中设置该属性，并为自己的 GUID 应答这些读取。分组仍会显示在文件资源管理器的“桌面”和导航窗格中，且不会向注册表写入任何内容。
-
-### v1.0.8 — 2026-12-22
-
-- **Windows 11 26H2 수정:** 파일 탐색기의 그룹 항목이 바탕 화면에 불필요한 작은 아이콘으로 더 이상 표시되지 않으며, 이런 작은 아이콘을 삭제해도 그룹 전체가 삭제되지 않습니다. Windows 11 26H2는 네임스페이스 항목을 항목별 `System.HideOnDesktop` 속성으로 숨기고 `HideDesktopIcons`를 `SHRegGet*` 도우미로 읽습니다. 이제 모드는 비공개 하이브의 CLSID 항목에 이 속성을 설정하고 자체 GUID에 대한 해당 읽기에 응답합니다. 그룹은 파일 탐색기의 ‘바탕 화면’ 폴더와 탐색 창에 계속 표시되며 레지스트리에는 아무것도 기록되지 않습니다.
-
-### v1.0.8 — 2026-12-22
-
-- **Windows 11 26H2 対応の修正:** ファイル エクスプローラー内のグループ エントリがデスクトップに余分な小さいアイコンとして表示されなくなり、そのアイコンを削除してもグループ全体が削除されなくなりました。Windows 11 26H2 は名前空間項目を項目ごとの `System.HideOnDesktop` プロパティで非表示にし、`HideDesktopIcons` を `SHRegGet*` ヘルパー経由で読み取ります。MOD はプライベート ハイブの CLSID エントリにこのプロパティを設定し、独自の GUID に対するこれらの読み取りに応答するようになりました。グループは引き続きファイル エクスプローラーの [デスクトップ] フォルダーとナビゲーション ウィンドウに表示され、レジストリには何も書き込まれません。
 
 ### v1.0.7 — 2026-12-21
 
@@ -189,7 +104,34 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 
 ## Русский
 
+
+
 История выпусков Desktop App Groups Plus. Полные описания и установщики — на [странице релизов](https://github.com/UseAbout/desktop-app-groups-plus/releases).
+
+
+### v1.0.12 — 2026-12-23
+
+- **Исправлен установщик:** комплектует официальный Windhawk 2.0.0-beta.1, чей `windhawk-cli.exe` нужен для установки мода (в Windhawk 1.7.3 CLI не было, поэтому на чистой машине мод не ставился); при ошибке установки/включения установщик прерывается с откатом, а не сообщает об успехе; проверяет экспорт бэкапов и `mod remove`, сохраняет данные при сбое бэкапа; очистка при удалении читает список отслеживаемых GUID мода (включая длинные piece-значения) и удаляет частичные/осиротевшие записи namespace, CLSID и hide-list.
+- **Исправлено падение поиска:** запуск результата поиска или открытие его расположения копирует путь до уничтожения окна поиска (и его индекса), устраняя use-after-free.
+- **Попап, плитки и цвета:** переименование (F2 или клик по заголовку) во время анимации открытия использует полную ширину макета попапа вместо поля нулевой ширины; восстановленные позиции плиток по раскладкам больше не уезжают при смене DPI монитора; цвет метки «Цвет акцента Windows» теперь подставляется для плиток и следует за сменой акцента.
+- **Группы, бэкапы, иконки и очистка:** имена групп с `[`, `]` или `%` кодируются в именах секций INI бэкапа, поэтому экспорт/импорт их восстанавливает; очень длинные `Order` остаются в хранилище Windhawk, если не влезают в desktop.ini, а миграция проверяет прочитанное перед удалением копии; нечитаемый desktop.ini больше не перезаписывается; разбор иконок учитывает запятые в путях; список отслеживания namespace хранится длинным текстом; очистка сирот отклоняет пути с `..`; сохранённые группы загружаются до миграции пресета иконок; проверка и растворение группы сериализованы; уже запущенным программам может понадобиться один перезапуск после включения записей namespace.
+- **Документация и проверки:** README/сайт (7 языков) и CHANGELOG исправлены (релизы 1.0.8–1.0.12 теперь в каждой языковой секции); `tools/check_release.py` проверяет каждую версию в каждой языковой секции; установщик пересобран с Windhawk 2.0.0-beta.1.
+
+### v1.0.11 — 2026-12-22
+
+- **Настройка и надёжная очистка:** список зарегистрированных групп хранится в хранилище Windhawk (временный ключ отслеживания в HKCU из 1.0.10 удаляется), гонка при выгрузке, из-за которой записи могли создаваться после очистки, закрыта, а осиротевшие записи `{70310000-…}` удаляются только если их `TargetFolderPath` указывает внутрь папки групп мода. Новая настройка **«Показывать группы в Проводнике и диалогах файлов других программ»** (включена по умолчанию) управляет интеграцией; выключите её, чтобы не трогать реестр (тогда группы показываются только плитками на рабочем столе). Если Проводник завершился неожиданно или упал, записи текущего пользователя могут оставаться, пока мод не запустится снова или отдельный деинсталлятор их не удалит.
+
+### v1.0.10 — 2026-12-22
+
+- **Группы в диалогах открытия файлов и других программах:** каждая группа теперь также видна в стандартных диалогах открытия и сохранения файлов других программ и в любом представлении оболочки, а не только внутри Проводника. Записи групп регистрируются для текущего пользователя в реестре, пока мод запущен, скрыты с сетки значков рабочего стола в Windows 11 26H2, обновляются автоматически и удаляются при отключении или выгрузке мода; деинсталлятор убирает остатки (например, после сбоя).
+
+### v1.0.9 — 2026-12-22
+
+- **Исправлен второй «Рабочий стол» в Проводнике:** при включённой опции «Показать все папки» (`NavPaneShowAllFolders`) в панели навигации Проводника показывались два «Рабочих стола»: корневой «Рабочий стол» с группами и обычная папка рабочего стола, которую Windows 11 26H2 перечисляет как дочерний элемент пространства имён (`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`, `CLSID_ThisPCDesktopRegFolder`). Второй — это обычный вид папки (`%USERPROFILE%\Desktop`), и в нём никогда не показываются элементы пространства имён: «Этот компьютер», «Корзина» или группы мода. Пока мод запущен, этот лишний элемент рабочего стола пропускается при перечислении ключа HKLM `Desktop\NameSpace` (хуки реестра теперь отслеживают и этот ключ), поэтому остаётся только корневой «Рабочий стол» с группами. В HKCU/HKLM ничего не записывается, а при выключенной опции перечисление не меняется.
+
+### v1.0.8 — 2026-12-22
+
+- **Исправление для Windows 11 26H2:** записи групп в Проводнике больше не появляются как лишние маленькие значки на рабочем столе, поэтому удаление такого значка больше не удаляет группу. Windows 11 26H2 скрывает элементы пространства имён через свойство `System.HideOnDesktop` и читает `HideDesktopIcons` через функции `SHRegGet*`; теперь мод задаёт это свойство для своих CLSID в приватном кусте и сам отвечает на такие чтения для своих GUID. Группы по-прежнему отображаются в «Рабочем столе» Проводника и его панели навигации, а в системный реестр ничего не записывается.
 
 ### v1.0.7 — 2026-12-21
 
@@ -258,7 +200,34 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 
 ## Deutsch
 
+
+
 Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Installer stehen auf der [Releases-Seite](https://github.com/UseAbout/desktop-app-groups-plus/releases).
+
+
+### v1.0.12 — 2026-12-23
+
+- **Installer korrigiert:** bündelt offizielles Windhawk 2.0.0-beta.1, dessen `windhawk-cli.exe` zur Mod-Installation nötig ist (Windhawk 1.7.3 hatte keine CLI, daher schlug die Installation auf einem sauberen PC fehl); bricht bei Installations-/Aktivierungsfehlern mit Rollback ab statt Erfolg zu melden; prüft Backup-Exporte und `mod remove`, behält gespeicherte Daten bei fehlgeschlagenem Backup; die Deinstallationsbereinigung liest nun die verfolgte GUID-Liste des Mods (inklusive lang gespeicherter Werte) und entfernt teilweise/verwaiste NameSpace-, CLSID- und Hide-List-Einträge.
+- **Suche-Absturz behoben:** Das Starten eines Suchergebnisses oder Öffnen seines Speicherorts kopiert den Pfad, bevor das Suchfenster (und sein Index) zerstört wird — kein Use-after-free mehr.
+- **Popup, Kacheln und Farben:** Umbenennen (F2 oder Titel-Klick) während der Öffnungsanimation nutzt die volle Layoutbreite des Popups statt eines Edit-Felds mit Breite 0; wiederhergestellte Kachelpositionen je Bildschirmanordnung driften nicht mehr bei geänderter Monitor-DPI; die Beschriftungsfarbe „Windows-Akzentfarbe“ wird für Kacheln aufgelöst und folgt Akzentänderungen.
+- **Gruppen, Backups, Symbole und Bereinigung:** Gruppennamen mit `[`, `]` oder `%` werden in INI-Abschnittsnamen kodiert, sodass Export/Import sie wiederherstellt; sehr lange `Order`-Werte bleiben in Windhawks Speicher, wenn sie nicht in desktop.ini passen, und die Migration prüft das Zurücklesen vor dem Löschen; nicht lesbare desktop.ini wird nicht mehr überschrieben; Icon-Ressourcen-Parsing beachtet Kommas in Pfaden; die NameSpace-Tracking-Liste nutzt langen Speicher; Waisenbereinigung lehnt `..`-Pfade ab; gespeicherte Gruppen werden vor der Icon-Preset-Migration geladen; Gruppenprüfung und Auflösen sind serialisiert; bereits laufende Apps brauchen nach Aktivierung der NameSpace-Einträge evtl. einen Neustart.
+- **Dokumentation und Prüfungen:** README/Website (7 Sprachen) und CHANGELOG korrigiert (Releases 1.0.8–1.0.12 stehen nun in jeder Sprachsektion); `tools/check_release.py` prüft jede Version in jeder Sprachsektion; Installer mit Windhawk 2.0.0-beta.1 neu gebaut.
+
+### v1.0.11 — 2026-12-22
+
+- **Einstellung und robustere Bereinigung:** Die Liste der registrierten Gruppen wird im Windhawk-Speicher geführt (der temporäre HKCU-Schlüssel aus 1.0.10 wird entfernt), eine Race beim Entladen, die Einträge nach der Bereinigung wieder anlegen konnte, ist geschlossen, und verwaiste `{70310000-…}`-Einträge werden nur gelöscht, wenn ihr `TargetFolderPath` in den Gruppenordner des Mods zeigt. Eine neue Einstellung **„Gruppen im Datei-Explorer und in Dateidialogen anderer Apps anzeigen“** (standardmäßig an) steuert die Integration; ausschalten lässt die Registry unberührt (Gruppen erscheinen dann nur als Desktop-Kacheln). Wenn Explorer unerwartet endet oder abstürzt, können die Einträge des aktuellen Benutzers bleiben, bis der Mod wieder startet oder der Deinstaller sie entfernt.
+
+### v1.0.10 — 2026-12-22
+
+- **Gruppen in Dateidialogen und anderen Apps:** Jede Gruppe ist jetzt auch in den Standard-Dialogen „Öffnen“/„Speichern“ anderer Programme und in jeder Shell-Ansicht sichtbar, nicht nur im Datei-Explorer. Die Gruppeneinträge werden für den aktuellen Benutzer in der Registry registriert, solange der Mod läuft, unter Windows 11 26H2 im Desktop-Symbolraster ausgeblendet, automatisch aktualisiert und beim Deaktivieren oder Entladen entfernt; der Deinstaller beseitigt Reste (zum Beispiel nach einem Absturz).
+
+### v1.0.9 — 2026-12-22
+
+- **Doppelter Desktop-Eintrag im Datei-Explorer behoben:** Mit aktiviertem „Alle Ordner anzeigen“ (`NavPaneShowAllFolders`) zeigte die Navigationsleiste des Datei-Explorers zwei „Desktop“-Einträge: den Desktop-Stamm mit den Gruppen und den physischen Desktop-Ordner, den Windows 11 26H2 als Namespace-Unterelement auflistet (`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`, `CLSID_ThisPCDesktopRegFolder`). Der zweite ist eine einfache Ordneransicht (`%USERPROFILE%\Desktop`) und listet nie Namespace-Elemente wie Dieser PC, Papierkorb oder die Gruppen des Mods. Solange der Mod läuft, wird der überflüssige Desktop-Ordner beim Aufzählen des HKLM-Schlüssels `Desktop\NameSpace` übersprungen (die Registry-Hooks erfassen jetzt auch diesen Schlüssel), sodass der Desktop-Stamm mit den Gruppen der einzige Desktop-Eintrag ist. In HKCU/HKLM wird nichts geschrieben, und bei ausgeschaltetem „Alle Ordner anzeigen“ bleibt die Aufzählung unverändert.
+
+### v1.0.8 — 2026-12-22
+
+- **Fix für Windows 11 26H2:** Die Gruppeneinträge im Datei-Explorer erscheinen nicht mehr als zusätzliche kleine Symbole auf dem Desktop, sodass das Löschen eines kleinen Symbols keine Gruppe mehr entfernen kann. Windows 11 26H2 blendet Namespace-Elemente über die Eigenschaft `System.HideOnDesktop` aus und liest `HideDesktopIcons` über die `SHRegGet*`-Helfer; der Mod setzt diese Eigenschaft jetzt für seine CLSID-Einträge im privaten Hive und beantwortet diese Lesezugriffe für seine eigenen GUIDs. Die Gruppen erscheinen weiterhin im Desktop-Ordner des Datei-Explorers und in der Navigationsleiste, und es wird nichts in die Registry geschrieben.
 
 ### v1.0.7 — 2026-12-21
 
@@ -327,7 +296,34 @@ Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Insta
 
 ## Français
 
+
+
 Historique des versions de Desktop App Groups Plus. Les notes complètes et les installateurs sont sur la [page des releases](https://github.com/UseAbout/desktop-app-groups-plus/releases).
+
+
+### v1.0.12 — 2026-12-23
+
+- **Programme d’installation corrigé :** embarque Windhawk officiel 2.0.0-beta.1, dont `windhawk-cli.exe` est nécessaire pour installer le mod (Windhawk 1.7.3 n’avait pas de CLI, l’installation sur une machine propre échouait) ; il s’interrompt et annule en cas d’erreur d’installation/activation au lieu d’annoncer un succès ; vérifie les exports de sauvegarde et `mod remove`, conserve les données stockées si la sauvegarde échoue ; le nettoyage de désinstallation lit désormais la liste des GUID suivis du mod (y compris les valeurs longues) pour supprimer les entrées partielles/orphelines NameSpace, CLSID et hide-list.
+- **Plantage de la recherche corrigé :** lancer un résultat ou ouvrir son emplacement copie le chemin avant la destruction de la fenêtre de recherche (et de son index), supprimant un use-after-free.
+- **Popup, tuiles et couleurs :** le renommage (F2 ou clic sur le titre) pendant l’animation d’ouverture utilise la largeur complète du popup au lieu d’un champ de largeur nulle ; les positions de tuiles restaurées par disposition ne dérivent plus quand la DPI du moniteur change ; la couleur d’étiquette « couleur d’accent Windows » est résolue pour les tuiles et suit les changements d’accent.
+- **Groupes, sauvegardes, icônes et nettoyage :** les noms de groupe avec `[`, `]` ou `%` sont encodés dans les sections INI de sauvegarde pour être restaurés ; les valeurs `Order` très longues restent dans le stockage Windhawk si desktop.ini ne peut pas les contenir et la migration vérifie la relecture avant de supprimer ; un desktop.ini illisible n’est plus écrasé ; l’analyse des ressources d’icône gère les virgules dans les chemins ; la liste de suivi NameSpace utilise un stockage long ; le nettoyage des orphelins rejette les chemins `..` ; les groupes stockés sont chargés avant la migration du préréglage d’icônes ; vérification et dissolution d’un groupe sont sérialisées ; les applications déjà ouvertes peuvent nécessiter un redémarrage après activation des entrées NameSpace.
+- **Documentation et contrôles :** README/site (7 langues) et CHANGELOG corrigés (les versions 1.0.8–1.0.12 figurent dans chaque section de langue) ; `tools/check_release.py` vérifie chaque version dans chaque section ; installateur reconstruit avec Windhawk 2.0.0-beta.1.
+
+### v1.0.11 — 2026-12-22
+
+- **Réglage et nettoyage renforcé :** la liste des groupes enregistrés est conservée dans le stockage de Windhawk (la clé de suivi temporaire HKCU de 1.0.10 est supprimée), la course au déchargement qui pouvait recréer les entrées après le nettoyage est fermée, et les entrées orphelines `{70310000-…}` ne sont supprimées que si leur `TargetFolderPath` pointe dans le dossier des groupes du mod. Un nouveau réglage **Afficher les groupes dans l’Explorateur de fichiers et les boîtes de dialogue d’autres applications** (activé par défaut) contrôle l’intégration ; désactivez-le pour ne pas toucher au registre (les groupes n’apparaissent alors que comme tuiles du bureau). Si l’Explorateur se termine ou plante de façon inattendue, les entrées de l’utilisateur actuel peuvent subsister jusqu’au prochain démarrage du mod ou jusqu’à ce que le désinstalleur les supprime.
+
+### v1.0.10 — 2026-12-22
+
+- **Groupes dans les boîtes de dialogue de fichiers et les autres applications :** chaque groupe est désormais aussi visible dans les boîtes de dialogue Ouvrir/Enregistrer standard des autres programmes et dans toute vue du shell, pas seulement dans l’Explorateur de fichiers. Les entrées de groupe sont enregistrées pour l’utilisateur actuel dans le registre tant que le mod est actif, masquées de la grille d’icônes du bureau sous Windows 11 26H2, mises à jour automatiquement et supprimées quand le mod est désactivé ou déchargé ; le désinstalleur nettoie les restes (par exemple après un plantage).
+
+### v1.0.9 — 2026-12-22
+
+- **Entrée Bureau en double dans l’Explorateur de fichiers corrigée :** avec « Afficher tous les dossiers » activé (`NavPaneShowAllFolders`), le volet de navigation de l’Explorateur affichait deux entrées « Bureau » : la racine Bureau avec les groupes et le dossier Bureau physique, que Windows 11 26H2 liste comme élément d’espace de noms enfant (`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`, `CLSID_ThisPCDesktopRegFolder`). Le second est une simple vue de dossier (`%USERPROFILE%\Desktop`) et ne liste jamais les éléments d’espace de noms comme Ce PC, la Corbeille ou les groupes du mod. Tant que le mod est actif, l’entrée de dossier Bureau superflue est ignorée lors de l’énumération de la clé HKLM `Desktop\NameSpace` (les hooks de registre suivent désormais aussi cette clé), de sorte que la racine Bureau avec les groupes est la seule entrée Bureau. Rien n’est écrit dans HKCU/HKLM, et l’énumération reste inchangée lorsque « Afficher tous les dossiers » est désactivé.
+
+### v1.0.8 — 2026-12-22
+
+- **Correctif pour Windows 11 26H2 :** les entrées de groupe dans l’Explorateur de fichiers n’apparaissent plus comme de petites icônes supplémentaires sur le bureau, et supprimer une telle icône ne peut plus supprimer un groupe. Windows 11 26H2 masque les éléments d’espace de noms via la propriété `System.HideOnDesktop` et lit `HideDesktopIcons` via les fonctions `SHRegGet*` ; le mod définit désormais cette propriété sur ses entrées CLSID dans la ruche privée et répond à ces lectures pour ses propres GUID. Les groupes restent visibles dans le dossier Bureau de l’Explorateur de fichiers et son volet de navigation, et rien n’est écrit dans le registre.
 
 ### v1.0.7 — 2026-12-21
 
@@ -396,7 +392,34 @@ Historique des versions de Desktop App Groups Plus. Les notes complètes et les 
 
 ## 中文
 
+
+
 Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releases 页面](https://github.com/UseAbout/desktop-app-groups-plus/releases)。
+
+
+### v1.0.12 — 2026-12-23
+
+- **安装程序修复：** 随附官方 Windhawk 2.0.0-beta.1，其 `windhawk-cli.exe` 是安装模组所必需的（Windhawk 1.7.3 没有 CLI，导致全新电脑无法安装）；安装/启用失败时会中止并回滚，而不是报告成功；检查备份导出与 `mod remove`，备份失败时保留已存数据；卸载清理会读取模组跟踪的 GUID 列表（包括长文本分片值），删除部分/孤立的 NameSpace、CLSID 和 hide-list 条目。
+- **搜索崩溃修复：** 启动搜索结果或打开其位置时，先复制路径再销毁搜索窗口（及其索引），消除 use-after-free。
+- **弹窗、磁贴与颜色：** 打开动画期间重命名（F2 或点击标题）使用弹窗完整布局宽度，而不是零宽度编辑框；恢复按显示器布局保存的磁贴位置时不再因 DPI 变化漂移；“Windows 强调色”标签颜色会正确解析并随强调色变化。
+- **分组、备份、图标与清理：** 名称含 `[`、`]` 或 `%` 的分组在备份 INI 节名中编码，导出/导入可正常恢复；超长 `Order` 在 desktop.ini 放不下时保留在 Windhawk 存储中，迁移时先校验回读再删除；无法读取的 desktop.ini 不再被覆盖；图标资源解析支持路径中的逗号；NameSpace 跟踪列表改用长文本存储；孤立项清理拒绝 `..` 路径；先加载已存分组再做图标预设迁移；分组检查与解散串行化；已运行的程序在启用 NameSpace 条目后可能需要重启一次。
+- **文档与检查：** README/网站（7 种语言）和 CHANGELOG 已修正（1.0.8–1.0.12 版本现位于各语言分区）；`tools/check_release.py` 检查每个语言分区中的每个版本；安装程序已用 Windhawk 2.0.0-beta.1 重建。
+
+### v1.0.11 — 2026-12-22
+
+- **设置与清理加固：** 已注册分组的列表改为保存在 Windhawk 存储中（会删除 1.0.10 的临时 HKCU 跟踪键），修复了卸载时可能在清理后重新写入条目的竞态，并且只有在 `TargetFolderPath` 指向模组分组文件夹时才会删除孤立的 `{70310000-…}` 条目。新增设置**“在文件资源管理器和其他程序的文件对话框中显示分组”**（默认开启）控制此集成；关闭后不会改动注册表（分组仅显示为桌面磁贴）。如果资源管理器异常退出或崩溃，当前用户条目可能会保留到模组下次启动或独立卸载程序将其删除。
+
+### v1.0.10 — 2026-12-22
+
+- **文件对话框和其他程序中的分组：** 每个分组现在也会显示在其他程序的标准“打开/保存”文件对话框以及所有 Shell 视图中，而不仅限于文件资源管理器内部。模组运行期间会为当前用户注册分组条目，在 Windows 11 26H2 上从桌面图标网格中隐藏，自动更新，并在停用或卸载模组时删除；卸载程序会清理残留条目（例如崩溃后留下的）。
+
+### v1.0.9 — 2026-12-22
+
+- **修复文件资源管理器中重复的“桌面”条目：** 开启“显示所有文件夹”（`NavPaneShowAllFolders`）时，文件资源管理器的导航窗格会显示两个“桌面”：带分组的桌面根目录，以及 Windows 11 26H2 作为命名空间子项列出的物理桌面文件夹（`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`，`CLSID_ThisPCDesktopRegFolder`）。后者只是普通文件夹视图（`%USERPROFILE%\Desktop`），从不列出“此电脑”“回收站”或模组分组等命名空间条目。模组运行期间，文件资源管理器枚举 HKLM 的 `Desktop\NameSpace` 键时会跳过这个多余的桌面文件夹条目（注册表钩子现在也会跟踪该键），因此带分组的桌面根目录成为唯一的“桌面”条目。不会向 HKCU/HKLM 写入任何内容；关闭“显示所有文件夹”时枚举保持不变。
+
+### v1.0.8 — 2026-12-22
+
+- **Windows 11 26H2 修复：** 文件资源管理器中的分组条目不再在桌面上显示为多余的小图标，删除这样的小图标也不会再删除整个分组。Windows 11 26H2 通过每个项目的 `System.HideOnDesktop` 属性隐藏命名空间项目，并通过 `SHRegGet*` 辅助函数读取 `HideDesktopIcons`；模组现在会在私有配置单元的 CLSID 条目中设置该属性，并为自己的 GUID 应答这些读取。分组仍会显示在文件资源管理器的“桌面”和导航窗格中，且不会向注册表写入任何内容。
 
 ### v1.0.7 — 2026-12-21
 
@@ -465,7 +488,34 @@ Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releas
 
 ## 한국어
 
+
+
 Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 설치 프로그램은 [Releases 페이지](https://github.com/UseAbout/desktop-app-groups-plus/releases)에서 확인할 수 있습니다.
+
+
+### v1.0.12 — 2026-12-23
+
+- **설치 관리자 수정:** 공식 Windhawk 2.0.0-beta.1을 함께 제공합니다. 모드 설치에는 `windhawk-cli.exe`가 필요한데 Windhawk 1.7.3에는 CLI가 없어 새 PC에서 설치가 실패했습니다. 설치/활성화 오류 시 성공으로 보고하지 않고 중단·롤백합니다. 백업 내보내기와 `mod remove`를 검사하고 백업 실패 시 저장 데이터를 보존합니다. 제거 정리는 모드가 추적하는 GUID 목록(긴 조각 저장 값 포함)을 읽어 부분/고아 NameSpace, CLSID, hide-list 항목을 삭제합니다.
+- **검색 충돌 수정:** 검색 결과를 실행하거나 위치를 열 때 검색 창(및 인덱스)을 파괴하기 전에 경로를 복사하여 use-after-free를 제거했습니다.
+- **팝업, 타일, 색상:** 열기 애니메이션 중 이름 바꾸기(F2 또는 제목 클릭)가 너비 0인 편집 상자 대신 팝업 전체 레이아웃 너비를 사용합니다. 디스플레이 레이아웃별 타일 위치 복원 시 모니터 DPI가 달라도 더 이상 위치가 밀리지 않습니다. ‘Windows 강조색’ 라벨 색상이 타일에 적용되고 강조색 변경을 따릅니다.
+- **그룹, 백업, 아이콘, 정리:** 이름에 `[`, `]`, `%`가 있는 그룹은 백업 INI 섹션 이름에 인코딩되어 내보내기/가져오기가 복원합니다. 아주 긴 `Order` 값은 desktop.ini에 들어가지 않으면 Windhawk 저장소에 유지되고, 마이그레이션은 삭제 전에 다시 읽은 값을 검증합니다. 읽을 수 없는 desktop.ini를 덮어쓰지 않습니다. 아이콘 리소스 파싱이 경로의 쉼표를 처리합니다. NameSpace 추적 목록은 긴 텍스트 조각 저장을 사용합니다. 고아 정리는 `..` 경로를 거부합니다. 저장된 그룹을 아이콘 프리셋 마이그레이션 전에 불러옵니다. 그룹 검사와 해산은 직렬화됩니다. 이미 실행 중인 앱은 NameSpace 항목 활성화 후 한 번 재시작해야 할 수 있습니다.
+- **문서 및 검사:** README/사이트(7개 언어)와 CHANGELOG를 수정했습니다(1.0.8–1.0.12 릴리스가 각 언어 섹션에 위치). `tools/check_release.py`는 모든 언어 섹션의 모든 버전을 확인합니다. 설치 관리자를 Windhawk 2.0.0-beta.1로 다시 빌드했습니다.
+
+### v1.0.11 — 2026-12-22
+
+- **설정 및 정리 강화:** 등록된 그룹 목록이 Windhawk 저장소에 보관되며(1.0.10의 임시 HKCU 추적 키는 제거됨), 정리 후 항목을 다시 만들 수 있던 언로드 경쟁 조건이 해결되었고, 고아 `{70310000-…}` 항목은 `TargetFolderPath`가 모드의 그룹 폴더를 가리킬 때만 삭제됩니다. 새 설정 **‘파일 탐색기와 다른 앱의 파일 대화 상자에 그룹 표시’**(기본 켜짐)가 이 통합을 제어합니다. 끄면 레지스트리를 건드리지 않으며 그룹은 바탕 화면 타일로만 표시됩니다. 탐색기가 비정상 종료되거나 충돌하면 현재 사용자 항목이 모드가 다시 시작되거나 설치 제거 프로그램이 삭제할 때까지 남을 수 있습니다.
+
+### v1.0.10 — 2026-12-22
+
+- **파일 대화 상자 및 다른 앱의 그룹:** 이제 각 그룹이 파일 탐색기 내부뿐 아니라 다른 프로그램의 표준 ‘열기/저장’ 파일 대화 상자와 모든 셸 보기에도 표시됩니다. 그룹 항목은 모드가 실행 중일 때 현재 사용자용으로 레지스트리에 등록되고, Windows 11 26H2에서 바탕 화면 아이콘 격자에서 숨겨지며, 자동으로 갱신되고 모드를 비활성화하거나 언로드할 때 제거됩니다. 설치 제거 프로그램은 남은 항목(예: 충돌 후)을 정리합니다.
+
+### v1.0.9 — 2026-12-22
+
+- **파일 탐색기의 중복된 ‘바탕 화면’ 항목 수정:** ‘모든 폴더 표시’(`NavPaneShowAllFolders`)를 켜면 파일 탐색기 탐색 창에 두 개의 ‘바탕 화면’이 표시되었습니다. 그룹이 있는 바탕 화면 루트와 Windows 11 26H2가 네임스페이스 하위 항목으로 나열하는 실제 바탕 화면 폴더(`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`, `CLSID_ThisPCDesktopRegFolder`)입니다. 두 번째는 일반 폴더 보기(`%USERPROFILE%\Desktop`)이며 ‘내 PC’, ‘휴지통’ 또는 모드의 그룹 같은 네임스페이스 항목을 표시하지 않습니다. 모드가 실행 중일 때 파일 탐색기가 HKLM `Desktop\NameSpace` 키를 열거하면 이 불필요한 바탕 화면 폴더 항목을 건너뛰므로(레지스트리 후크가 이제 이 키도 추적합니다) 그룹이 있는 바탕 화면 루트만 남습니다. HKCU/HKLM에는 아무것도 기록되지 않으며, ‘모든 폴더 표시’가 꺼져 있으면 열거 결과는 그대로입니다.
+
+### v1.0.8 — 2026-12-22
+
+- **Windows 11 26H2 수정:** 파일 탐색기의 그룹 항목이 바탕 화면에 불필요한 작은 아이콘으로 더 이상 표시되지 않으며, 이런 작은 아이콘을 삭제해도 그룹 전체가 삭제되지 않습니다. Windows 11 26H2는 네임스페이스 항목을 항목별 `System.HideOnDesktop` 속성으로 숨기고 `HideDesktopIcons`를 `SHRegGet*` 도우미로 읽습니다. 이제 모드는 비공개 하이브의 CLSID 항목에 이 속성을 설정하고 자체 GUID에 대한 해당 읽기에 응답합니다. 그룹은 파일 탐색기의 ‘바탕 화면’ 폴더와 탐색 창에 계속 표시되며 레지스트리에는 아무것도 기록되지 않습니다.
 
 ### v1.0.7 — 2026-12-21
 
@@ -534,7 +584,34 @@ Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 �
 
 ## 日本語
 
+
+
 Desktop App Groups Plus のリリース履歴です。詳細なリリース ノートとインストーラーは [Releases ページ](https://github.com/UseAbout/desktop-app-groups-plus/releases)にあります。
+
+
+### v1.0.12 — 2026-12-23
+
+- **インストーラー修正:** 公式 Windhawk 2.0.0-beta.1 を同梱します。MOD のインストールには `windhawk-cli.exe` が必要ですが、Windhawk 1.7.3 には CLI がなく、クリーンな PC ではインストールに失敗していました。インストール/有効化エラー時は成功と報告せず中止・ロールバックします。バックアップのエクスポートと `mod remove` を確認し、バックアップ失敗時は保存データを残します。アンインストール時の清掃は MOD の追跡 GUID リスト（長文ピース保存を含む）を読み、部分/孤立した NameSpace、CLSID、hide-list 項目を削除します。
+- **検索クラッシュ修正:** 検索結果の起動や場所を開く際、検索ウィンドウ（とインデックス）を破棄する前にパスをコピーするようにし、use-after-free を解消しました。
+- **ポップアップ、タイル、色:** 開くアニメーション中の名前変更（F2 またはタイトルクリック）は幅 0 の編集欄ではなくポップアップのレイアウト全幅を使用します。モニター DPI が変わってもレイアウトごとの保存タイル位置がずれなくなりました。「Windows アクセントカラー」のラベル色がタイルに反映され、アクセント変更に追従します。
+- **グループ、バックアップ、アイコン、清掃:** 名前に `[`、`]`、`%` を含むグループはバックアップ INI のセクション名でエンコードされ、エクスポート/インポートで復元されます。非常に長い `Order` は desktop.ini に収まらない場合 Windhawk ストレージに残し、移行時は削除前に読み戻しを検証します。読めない desktop.ini は上書きしません。アイコン リソース解析はパス内のカンマに対応しました。NameSpace 追跡リストは長文ピース保存を使用します。孤立項目の清掃は `..` パスを拒否します。保存済みグループをアイコン プリセット移行より先に読み込みます。グループ検査と解散は直列化されます。既に起動中のアプリは NameSpace 項目を有効化した後に一度再起動が必要な場合があります。
+- **ドキュメントと検査:** README/サイト（7 言語）と CHANGELOG を修正し、1.0.8–1.0.12 のリリースを各言語セクションに配置しました。`tools/check_release.py` は各言語セクションの全バージョンを確認します。インストーラーは Windhawk 2.0.0-beta.1 で再ビルドしました。
+
+### v1.0.11 — 2026-12-22
+
+- **設定とクリーンアップの強化:** 登録済みグループの一覧を Windhawk のストレージに保存するようにし (1.0.10 の一時的な HKCU 追跡キーは削除)、クリーンアップ後に項目を再作成し得るアンロード競合を解消しました。また、孤立した `{70310000-…}` 項目は `TargetFolderPath` が MOD のグループ フォルダー内を指す場合のみ削除します。新しい設定 **「グループをファイル エクスプローラーと他のアプリのファイル ダイアログに表示する」** (既定でオン) でこの統合を制御でき、オフにするとレジストリを変更せずグループはデスクトップのタイルとしてのみ表示されます。エクスプローラーが予期せず終了・クラッシュした場合、現在のユーザーの項目は MOD の次回起動またはアンインストーラーによる削除まで残ることがあります。
+
+### v1.0.10 — 2026-12-22
+
+- **ファイル ダイアログと他のアプリでのグループ:** 各グループが、ファイル エクスプローラー内だけでなく、他のプログラムの標準の [開く]/[保存] ファイル ダイアログやすべてのシェル ビューにも表示されるようになりました。グループの項目は MOD の実行中に現在のユーザー向けとしてレジストリに登録され、Windows 11 26H2 ではデスクトップのアイコン グリッドから非表示になり、自動で更新され、MOD を無効化またはアンロードすると削除されます。アンインストーラーはクラッシュ後などに残った項目も整理します。
+
+### v1.0.9 — 2026-12-22
+
+- **ファイル エクスプローラーの重複した [デスクトップ] エントリを修正:** [すべてのフォルダーを表示]（`NavPaneShowAllFolders`）を有効にすると、ファイル エクスプローラーのナビゲーション ウィンドウに 2 つの [デスクトップ] が表示されていました。グループがあるデスクトップ ルートと、Windows 11 26H2 が名前空間の子項目として一覧表示する実際のデスクトップ フォルダー（`{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}`、`CLSID_ThisPCDesktopRegFolder`）です。2 つ目は通常のフォルダー ビュー（`%USERPROFILE%\Desktop`）であり、[PC]、ごみ箱、MOD のグループなどの名前空間項目は表示されません。MOD の実行中、ファイル エクスプローラーが HKLM の `Desktop\NameSpace` キーを列挙するときにこの不要なデスクトップ フォルダー項目をスキップするため（レジストリ フックはこのキーも追跡するようになりました）、グループがあるデスクトップ ルートだけが [デスクトップ] として残ります。HKCU/HKLM には何も書き込まれず、[すべてのフォルダーを表示] がオフの場合は列挙結果は変わりません。
+
+### v1.0.8 — 2026-12-22
+
+- **Windows 11 26H2 対応の修正:** ファイル エクスプローラー内のグループ エントリがデスクトップに余分な小さいアイコンとして表示されなくなり、そのアイコンを削除してもグループ全体が削除されなくなりました。Windows 11 26H2 は名前空間項目を項目ごとの `System.HideOnDesktop` プロパティで非表示にし、`HideDesktopIcons` を `SHRegGet*` ヘルパー経由で読み取ります。MOD はプライベート ハイブの CLSID エントリにこのプロパティを設定し、独自の GUID に対するこれらの読み取りに応答するようになりました。グループは引き続きファイル エクスプローラーの [デスクトップ] フォルダーとナビゲーション ウィンドウに表示され、レジストリには何も書き込まれません。
 
 ### v1.0.7 — 2026-12-21
 

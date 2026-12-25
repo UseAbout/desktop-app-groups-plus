@@ -22,6 +22,7 @@ The mod turns desktop shortcuts and files into **groups** that behave like Start
 
 ### Added in Plus
 
+- **Manual sorting, move journal and safer moves (new in 1.2.0):** in the Sorting page, “Sort existing files…” previews what will move and skips open or locked files; every auto or manual move is recorded in the group’s journal with a desktop notification, and the last batch can be undone in one click (files locked at that moment stay in the journal so you can retry). Files with related companions (for example subtitles or sidecar files) are moved carefully and you are warned about related files left behind.
 - **Auto-sort new desktop files (new in 1.1.0):** every group can collect new files from the Desktop by type — Images, Documents, Video, Audio — with expandable lists of supported formats shown as removable chips, plus custom masks, exclusions, per-group priority (1–99), maximum size and a delay before moving. Only new files that have finished copying and are no longer open are moved; shortcuts, folders, hidden/system files and partial downloads are skipped, and files dragged out are left alone for 15 minutes. Rules are per group (never under “All groups”), save instantly and are included in backups. Small “?” badges in the settings panel explain auto-sort and key tile options in all 15 languages.
 - **Tile shape and proportions:** horizontal rectangle, square (default) or vertical rectangle; proportions `4:3`, `3:2`, `2:1`, `16:9`. The icon grid adapts automatically (2×2 in a square, 4×2, 2×4 and more in rectangles).
 - **Background style:** `Glass` (original), `Solid` (opaque card in the group's colour, or dark slate when no colour is set) and `Outline` (border only).
@@ -67,7 +68,7 @@ Explorer menu captions also follow the Windows display language: on non-Russian 
 
 ### Installation
 
-1. Download **`DesktopAppGroupsPlus-Setup-1.1.0.exe`** from the [Releases](../../releases/latest) page.
+1. Download **`DesktopAppGroupsPlus-Setup-1.2.0.exe`** from the [Releases](../../releases/latest) page.
 2. Run the installer (administrator rights required) and follow the wizard. The installer UI is available in English and Russian.
 3. What the installer does:
    - checks for **Windhawk**; if it is missing, silently installs the bundled official Windhawk 2.0.0-beta.1 setup (this may take a few minutes and needs internet on the first Windhawk run);
@@ -143,7 +144,7 @@ Build (Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.php) an
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. Build the installer (ISCC.exe from Inno Setup 6):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Output: build\dist\DesktopAppGroupsPlus-Setup-1.1.0.exe
+# Output: build\dist\DesktopAppGroupsPlus-Setup-1.2.0.exe
 ```
 
 You can also install the mod manually: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` and enable it in Windhawk (local mod ID: `local@desktop-app-groups-plus`). The "New → App Group" integration needs `DesktopAppGroupsCreate.exe` and the registry entries from the `[Registry]` section of the `.iss` script.
@@ -172,6 +173,7 @@ You can also install the mod manually: `windhawk-cli.exe mod install --file src\
 
 ### Что добавлено в Plus
 
+- **Ручная сортировка, журнал переносов и безопасный перенос (новое в 1.2.0):** на вкладке «Сортировка» кнопка «Отсортировать существующие файлы…» показывает список файлов к переносу и пропускает открытые или заблокированные; каждый автоматический и ручной перенос записывается в журнал группы и показывает уведомление, а последний перенос можно отменить одной кнопкой (файлы, которые в этот момент открыты, остаются в журнале — попробуйте ещё раз позже). Файлы со связанными спутниками (например, субтитрами или sidecar-файлами) переносятся аккуратно, а о связанных файлах, оставшихся на рабочем столе, появляется предупреждение.
 - **Автосортировка новых файлов с рабочего стола (новое в 1.1.0):** каждая группа может сама забирать новые файлы с рабочего стола по типу — «Изображения», «Документы», «Видео», «Аудио» — со списком поддерживаемых форматов в виде отключаемых чипов, а также свои маски, исключения, приоритет группы (1–99), максимальный размер и задержку перед переносом. Переносятся только новые файлы, которые уже дописались и не открыты; ярлыки, папки, скрытые/системные файлы и недокачанные загрузки пропускаются, а вытащенные из группы файлы 15 минут не возвращаются. Правила хранятся отдельно для каждой группы (никогда не для «Все группы»), сохраняются сразу и входят в резервные копии. Значки «?» в настройках объясняют автосортировку и ключевые параметры плитки на всех 15 языках.
 - **Форма и пропорции плитки:** горизонтальный прямоугольник, квадрат (по умолчанию) или вертикальный прямоугольник; пропорции `4:3`, `3:2`, `2:1`, `16:9`. Сетка иконок подстраивается автоматически — от 2×2 в квадрате до 4×2, 2×4 и больше.
 - **Стиль фона:** `Стекло` (как в оригинале), `Сплошной цвет` (плотная карточка цвета группы или тёмно-графитовая без цвета) и `Контур` (только рамка).
@@ -217,7 +219,7 @@ You can also install the mod manually: `windhawk-cli.exe mod install --file src\
 
 ### Установка
 
-1. Скачайте **`DesktopAppGroupsPlus-Setup-1.1.0.exe`** со страницы [Releases](../../releases/latest).
+1. Скачайте **`DesktopAppGroupsPlus-Setup-1.2.0.exe`** со страницы [Releases](../../releases/latest).
 2. Запустите установщик (потребуются права администратора) и следуйте шагам мастера. Язык установщика — русский или английский.
 3. Что делает установщик:
    - проверяет наличие **Windhawk**; если его нет, тихо устанавливает приложенный официальный установщик Windhawk 2.0.0-beta.1 (может занять несколько минут и требует интернет на первом запуске Windhawk);
@@ -295,7 +297,7 @@ docs/screenshots/                    скриншоты для README
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. Собрать установщик (ISCC.exe из папки Inno Setup 6):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Результат: build\dist\DesktopAppGroupsPlus-Setup-1.1.0.exe
+# Результат: build\dist\DesktopAppGroupsPlus-Setup-1.2.0.exe
 ```
 
 Мод также можно установить вручную в Windhawk: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled`, затем включить в Windhawk (ID локального мода — `local@desktop-app-groups-plus`). Для пункта «Создать → Группа приложений» потребуется вручную зарегистрировать `DesktopAppGroupsCreate.exe` (см. секцию `[Registry]` в `.iss`).
@@ -322,6 +324,7 @@ Der Mod verwandelt Desktop-Verknüpfungen und Dateien in **Gruppen**, die sich w
 
 ### Neu in Plus
 
+- **Manuelles Sortieren, Verschiebungsprotokoll und sichereres Verschieben (neu in 1.2.0):** Auf der Seite „Sortierung“ zeigt „Vorhandene Dateien sortieren…“ vor dem Verschieben eine Vorschau und überspringt geöffnete oder gesperrte Dateien; jede automatische und manuelle Verschiebung landet im Protokoll der Gruppe mit einer Desktop-Benachrichtigung, und der letzte Vorgang lässt sich mit einem Klick rückgängig machen (zu diesem Zeitpunkt gesperrte Dateien bleiben im Protokoll und können später erneut versucht werden). Dateien mit zusammengehörigen Begleitern (z. B. Untertitel oder Sidecar-Dateien) werden vorsichtig verschoben und auf zurückbleibende verknüpfte Dateien wird hingewiesen.
 - **Neue Desktop-Dateien automatisch sortieren (neu in 1.1.0):** Jede Gruppe kann neue Dateien vom Desktop nach Typ sammeln – Bilder, Dokumente, Video, Audio – mit aufklappbaren Listen der unterstützten Formate als abwählbare Chips, dazu eigene Masken, Ausschlüsse, Gruppenpriorität (1–99), Maximalgröße und Verzögerung vor dem Verschieben. Nur neue, fertig kopierte und nicht geöffnete Dateien werden verschoben; Verknüpfungen, Ordner, versteckte/Systemdateien und unvollständige Downloads bleiben unberührt, herausgezogene Dateien werden 15 Minuten lang nicht zurückgeholt. Regeln gelten pro Gruppe (nie unter „Alle Gruppen“), werden sofort gespeichert und sind in Sicherungen enthalten. Kleine „?“-Abzeichen im Einstellungsbereich erklären Auto-Sortierung und wichtige Kacheloptionen in allen 15 Sprachen.
 - **Kachelform und Seitenverhältnis:** horizontaler Balken, Quadrat (Standard) oder vertikaler Balken; Seitenverhältnisse `4:3`, `3:2`, `2:1`, `16:9`. Das Symbolraster passt sich automatisch an (2×2 im Quadrat, 4×2, 2×4 und mehr im Rechteck).
 - **Hintergrundstil:** `Glas` (wie im Original), `Einfarbig` (deckende Karte in der Gruppenfarbe oder dunkles Schiefergrau ohne Farbe) und `Kontur` (nur Rahmen).
@@ -367,7 +370,7 @@ Die Beschriftungen der Explorer-Menüs folgen ebenfalls der Windows-Anzeigesprac
 
 ### Installation
 
-1. Lade **`DesktopAppGroupsPlus-Setup-1.1.0.exe`** von der Seite [Releases](../../releases/latest) herunter.
+1. Lade **`DesktopAppGroupsPlus-Setup-1.2.0.exe`** von der Seite [Releases](../../releases/latest) herunter.
 2. Starte den Installer (Administratorrechte erforderlich) und folge dem Assistenten. Die Installer-Oberfläche ist auf Englisch und Russisch verfügbar.
 3. Was der Installer macht:
    - prüft, ob **Windhawk** vorhanden ist; falls nicht, installiert er still das mitgelieferte offizielle Windhawk-2.0.0-beta.1-Setup (kann einige Minuten dauern und benötigt beim ersten Windhawk-Start Internet);
@@ -443,7 +446,7 @@ Build (Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.php) un
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. Installer bauen (ISCC.exe aus dem Inno-Setup-6-Ordner):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Ergebnis: build\dist\DesktopAppGroupsPlus-Setup-1.1.0.exe
+# Ergebnis: build\dist\DesktopAppGroupsPlus-Setup-1.2.0.exe
 ```
 
 Du kannst den Mod auch manuell installieren: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` und ihn anschließend in Windhawk aktivieren (lokale Mod-ID: `local@desktop-app-groups-plus`). Für die Integration „New → App Group“ werden `DesktopAppGroupsCreate.exe` und die Registry-Einträge aus dem Abschnitt `[Registry]` der `.iss`-Datei benötigt.
@@ -470,6 +473,7 @@ Le mod transforme les raccourcis et fichiers du bureau en **groupes** qui se com
 
 ### Nouveautés de Plus
 
+- **Tri manuel, journal des déplacements et transferts plus sûrs (nouveau en 1.2.0) :** dans la page « Tri », « Trier les fichiers existants… » affiche un aperçu avant déplacement et ignore les fichiers ouverts ou verrouillés ; chaque déplacement automatique ou manuel est consigné dans le journal du groupe avec une notification sur le bureau, et le dernier lot peut être annulé en un clic (les fichiers verrouillés à ce moment restent dans le journal pour réessayer plus tard). Les fichiers ayant des fichiers liés (sous-titres, fichiers annexes, etc.) sont déplacés avec prudence et un avertissement signale ceux qui restent sur le bureau.
 - **Tri automatique des nouveaux fichiers du bureau (nouveau en 1.1.0) :** chaque groupe peut récupérer les nouveaux fichiers du bureau par type — Images, Documents, Vidéo, Audio — avec des listes dépliables des formats pris en charge sous forme de puces désactivables, ainsi que des masques personnalisés, exclusions, priorité du groupe (1–99), taille maximale et délai avant déplacement. Seuls les nouveaux fichiers dont la copie est terminée et qui ne sont pas ouverts sont déplacés ; raccourcis, dossiers, fichiers cachés/système et téléchargements partiels sont ignorés, et un fichier sorti du groupe y reste hors de portée pendant 15 minutes. Les règles sont propres à chaque groupe (jamais sous « Tous les groupes »), enregistrées instantanément et incluses dans les sauvegardes. De petits badges « ? » dans les réglages expliquent le tri automatique et les options clés des tuiles dans les 15 langues.
 - **Forme et proportions de la tuile :** rectangle horizontal, carré (par défaut) ou rectangle vertical ; proportions `4:3`, `3:2`, `2:1`, `16:9`. La grille d’icônes s’adapte automatiquement (2×2 dans un carré, 4×2, 2×4 et plus dans un rectangle).
 - **Style du fond :** `Verre` (comme l’original), `Uni` (carte opaque dans la couleur du groupe, ou gris ardoise foncé sans couleur) et `Contour` (bordure seule).
@@ -515,7 +519,7 @@ Les libellés des menus de l’Explorateur suivent aussi la langue d’affichage
 
 ### Installation
 
-1. Téléchargez **`DesktopAppGroupsPlus-Setup-1.1.0.exe`** depuis la page [Releases](../../releases/latest).
+1. Téléchargez **`DesktopAppGroupsPlus-Setup-1.2.0.exe`** depuis la page [Releases](../../releases/latest).
 2. Lancez l’installateur (droits administrateur requis) et suivez l’assistant. L’interface de l’installateur est disponible en anglais et en russe.
 3. Ce que fait l’installateur :
    - vérifie la présence de **Windhawk** ; s’il est absent, installe silencieusement l’installateur officiel Windhawk 2.0.0-beta.1 fourni (cela peut prendre quelques minutes et nécessite Internet au premier lancement de Windhawk) ;
@@ -591,7 +595,7 @@ Compilation (Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.p
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. Générer l’installateur (ISCC.exe du dossier Inno Setup 6) :
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Résultat : build\dist\DesktopAppGroupsPlus-Setup-1.1.0.exe
+# Résultat : build\dist\DesktopAppGroupsPlus-Setup-1.2.0.exe
 ```
 
 Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled`, puis l’activer dans Windhawk (ID du mod local : `local@desktop-app-groups-plus`). L’intégration « New → App Group » nécessite `DesktopAppGroupsCreate.exe` et les entrées de registre de la section `[Registry]` du fichier `.iss`.
@@ -618,6 +622,7 @@ Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install 
 
 ### Plus 新增功能
 
+- **手动整理、移动日志与更安全的移动（1.2.0 新增）：** 在“排序”页中，“整理现有文件…”会在移动前显示预览并跳过已打开或锁定的文件；每次自动或手动移动都会记录到该组的日志并在桌面显示通知，最近一批可一键撤销（当时被锁定的文件会留在日志中，方便稍后重试）。带有相关伴随文件（如字幕或附属文件）的文件会被谨慎移动，并提示仍在桌面上的相关文件。
 - **自动整理桌面新文件（1.1.0 新增）：** 每个组可按类型自动收纳桌面上的新文件——图片、文档、视频、音频——支持展开查看受支持格式并以可取消的芯片形式开关，还可设置自定义掩码、排除项、组优先级（1–99）、最大大小和移动前延迟。只移动已完成复制且未被打开的新文件；快捷方式、文件夹、隐藏/系统文件和未完成下载会被跳过，拖出组的文件在 15 分钟内不会被收回。规则按组保存（绝不在“所有组”下显示），立即生效并包含在备份中。设置面板中的小“?”徽标用全部 15 种语言解释自动整理和关键磁贴选项。
 - **磁贴形状与比例：** 横向矩形、正方形（默认）或纵向矩形；比例 `4:3`、`3:2`、`2:1`、`16:9`。图标网格会自动调整（正方形 2×2，矩形 4×2、2×4 及更多）。
 - **背景样式：** `玻璃`（同原版）、`纯色`（使用分组颜色的不透明卡片，未设置颜色时为深石板灰）和 `描边`（仅边框）。
@@ -663,7 +668,7 @@ Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install 
 
 ### 安装
 
-1. 从 [Releases](../../releases/latest) 页面下载 **`DesktopAppGroupsPlus-Setup-1.1.0.exe`**。
+1. 从 [Releases](../../releases/latest) 页面下载 **`DesktopAppGroupsPlus-Setup-1.2.0.exe`**。
 2. 运行安装程序（需要管理员权限）并按向导操作。安装程序界面提供英语和俄语。
 3. 安装程序会：
    - 检查是否已安装 **Windhawk**；若没有，则静默安装随附的官方 Windhawk 2.0.0-beta.1 安装包（可能需要几分钟，首次启动 Windhawk 需要联网）；
@@ -739,7 +744,7 @@ docs/screenshots/                       README 截图
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. 构建安装程序（Inno Setup 6 目录中的 ISCC.exe）：
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# 输出：build\dist\DesktopAppGroupsPlus-Setup-1.1.0.exe
+# 输出：build\dist\DesktopAppGroupsPlus-Setup-1.2.0.exe
 ```
 
 也可以手动安装模组：`windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled`，然后在 Windhawk 中启用（本地模组 ID：`local@desktop-app-groups-plus`）。“New → App Group”集成需要 `DesktopAppGroupsCreate.exe` 以及 `.iss` 脚本 `[Registry]` 部分中的注册表项。
@@ -766,6 +771,7 @@ Windows 11 및 [Windhawk](https://windhawk.net)용 [Desktop App Groups](https://
 
 ### Plus의 새로운 기능
 
+- **수동 정리, 이동 기록 및 더 안전한 이동(1.2.0 신규):** “정렬” 페이지의 “기존 파일 정리…”는 이동 전에 미리 보여 주고 열려 있거나 잠긴 파일은 건너뜁니다. 자동·수동 이동은 모두 그룹의 기록에 남고 바탕 화면 알림이 표시되며, 마지막 묶음은 한 번의 클릭으로 취소할 수 있습니다(그 순간 잠긴 파일은 기록에 남아 나중에 다시 시도 가능). 관련 파일(자막, 곁들임 파일 등)이 있는 파일은 신중하게 이동하고 바탕 화면에 남은 관련 파일을 알려 줍니다.
 - **새 바탕 화면 파일 자동 정리(1.1.0 신규):** 각 그룹이 새 파일을 유형별로(이미지, 문서, 동영상, 오디오) 모을 수 있으며, 지원 형식을 펼쳐서 끄고 켤 수 있는 칩으로 보여 주고 사용자 지정 마스크, 제외 항목, 그룹 우선순위(1–99), 최대 크기, 이동 전 지연도 설정할 수 있습니다. 복사가 끝나고 열려 있지 않은 새 파일만 이동하며, 바로 가기, 폴더, 숨김/시스템 파일, 미완료 다운로드는 건너뛰고 그룹에서 꺼낸 파일은 15분 동안 다시 가져오지 않습니다. 규칙은 그룹별로 저장되고(“모든 그룹”에서는 표시되지 않음) 즉시 적용되며 백업에 포함됩니다. 설정 패널의 작은 “?” 배지가 15개 언어로 자동 정리와 주요 타일 옵션을 설명합니다.
 - **타일 모양 및 비율:** 가로 직사각형, 정사각형(기본값) 또는 세로 직사각형, 비율 `4:3`, `3:2`, `2:1`, `16:9`. 아이콘 격자가 자동으로 조정됩니다(정사각형 2×2, 직사각형 4×2, 2×4 이상).
 - **배경 스타일:** `유리`(원본과 동일), `단색`(그룹 색상의 불투명 카드 또는 색상이 없으면 짙은 회색) 및 `테두리`(외곽선만).
@@ -811,7 +817,7 @@ Windows 11 및 [Windhawk](https://windhawk.net)용 [Desktop App Groups](https://
 
 ### 설치
 
-1. [Releases](../../releases/latest) 페이지에서 **`DesktopAppGroupsPlus-Setup-1.1.0.exe`**를 다운로드합니다.
+1. [Releases](../../releases/latest) 페이지에서 **`DesktopAppGroupsPlus-Setup-1.2.0.exe`**를 다운로드합니다.
 2. 설치 관리자를 실행하고(관리자 권한 필요) 마법사를 따릅니다. 설치 관리자 UI는 영어와 러시아어로 제공됩니다.
 3. 설치 관리자가 하는 일:
    - **Windhawk** 설치 여부를 확인하고, 없으면 함께 제공되는 공식 Windhawk 2.0.0-beta.1 설치 프로그램을 자동으로 설치합니다(몇 분 정도 걸릴 수 있으며 첫 Windhawk 실행 시 인터넷이 필요합니다).
@@ -887,7 +893,7 @@ docs/screenshots/                       README 스크린샷
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. 설치 관리자 빌드(Inno Setup 6 폴더의 ISCC.exe):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# 결과: build\dist\DesktopAppGroupsPlus-Setup-1.1.0.exe
+# 결과: build\dist\DesktopAppGroupsPlus-Setup-1.2.0.exe
 ```
 
 모드를 수동으로 설치할 수도 있습니다: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` 후 Windhawk에서 활성화(로컬 모드 ID: `local@desktop-app-groups-plus`). "New → App Group" 통합에는 `DesktopAppGroupsCreate.exe`와 `.iss` 스크립트의 `[Registry]` 섹션에 있는 레지스트리 항목이 필요합니다.
@@ -914,6 +920,7 @@ Windows 11 と [Windhawk](https://windhawk.net) 向けの [Desktop App Groups](h
 
 ### Plus で追加された機能
 
+- **手動整理、移動履歴、安全な移動 (1.2.0 の新機能):** 「並べ替え」ページの「既存のファイルを整理…」は移動前にプレビューを表示し、開かれているファイルやロックされたファイルをスキップします。自動・手動の移動はすべてグループの履歴に記録されデスクトップ通知が出て、最後のバッチはワンクリックで元に戻せます（その時点でロックされていたファイルは履歴に残り、後で再試行できます）。関連ファイル（字幕や付随ファイルなど）がある場合は慎重に移動し、デスクトップに残る関連ファイルを警告します。
 - **新しいデスクトップ ファイルの自動整理（1.1.0 の新機能）：** 各グループが新しいファイルを種類別（画像、ドキュメント、動画、音声）に集められるようになり、対応形式を展開してチップでオン/オフできます。カスタム マスク、除外、グループ優先度（1–99）、最大サイズ、移動前の遅延も設定可能です。コピーが完了し開かれていない新しいファイルだけを移動し、ショートカット、フォルダー、隠し/システム ファイル、未完了のダウンロードは対象外です。グループからドラッグして出したファイルは 15 分間戻されません。ルールはグループごとに保存され（「すべてのグループ」には表示されません）、即座に反映されバックアップにも含まれます。設定パネルの小さな「?」バッジが 15 言語で自動整理と主なタイル設定を説明します。
 - **タイルの形状と縦横比:** 横長の長方形、正方形（既定）、縦長の長方形。縦横比 `4:3`、`3:2`、`2:1`、`16:9`。アイコン グリッドは自動的に調整されます（正方形で 2×2、長方形で 4×2、2×4 以上）。
 - **背景スタイル:** `ガラス`（オリジナルと同じ）、`単色`（グループの色の不透明カード、色なしの場合は濃いスレート グレー）、`枠線`（枠のみ）。
@@ -959,7 +966,7 @@ Windows 11 と [Windhawk](https://windhawk.net) 向けの [Desktop App Groups](h
 
 ### インストール
 
-1. [Releases](../../releases/latest) ページから **`DesktopAppGroupsPlus-Setup-1.1.0.exe`** をダウンロードします。
+1. [Releases](../../releases/latest) ページから **`DesktopAppGroupsPlus-Setup-1.2.0.exe`** をダウンロードします。
 2. インストーラーを実行し（管理者権限が必要）、ウィザードに従います。インストーラーの UI は英語とロシア語に対応しています。
 3. インストーラーの動作:
    - **Windhawk** がインストールされているか確認し、ない場合は同梱の公式 Windhawk 2.0.0-beta.1 セットアップをサイレント インストールします（数分かかることがあり、初回の Windhawk 起動にはインターネット接続が必要です）。
@@ -1035,7 +1042,7 @@ docs/screenshots/                       README 用スクリーンショット
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
 # 3. インストーラーをビルド（Inno Setup 6 フォルダーの ISCC.exe）:
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# 出力: build\dist\DesktopAppGroupsPlus-Setup-1.1.0.exe
+# 出力: build\dist\DesktopAppGroupsPlus-Setup-1.2.0.exe
 ```
 
 MOD を手動でインストールすることもできます: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` を実行し、Windhawk で有効にします（ローカル MOD ID: `local@desktop-app-groups-plus`）。「New → App Group」の統合には `DesktopAppGroupsCreate.exe` と `.iss` スクリプトの `[Registry]` セクションのレジストリ エントリが必要です。

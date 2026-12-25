@@ -13,6 +13,12 @@
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.2.0 — 2026-12-25
+
+- **Sort existing desktop files:** in the Sorting page, “Sort existing files…” previews what will move and skips open or locked files; related files left behind are reported.
+- **Move journal, notifications and undo:** every automatic or manual move is recorded in the group’s journal, a desktop notification appears and the last batch can be undone in one click; files locked at undo time stay in the journal so you can retry.
+- **Docs and installer:** README and website (7 languages) describe the new features; the installer is rebuilt as `DesktopAppGroupsPlus-Setup-1.2.0.exe` with bundled Windhawk 2.0.0-beta.1.
+
 ### v1.1.0 — 2026-12-24
 
 - **Auto-sort new desktop files:** every group can collect new files from the Desktop by type — Images, Documents, Video, Audio — with expandable lists of supported formats shown as removable chips, plus custom masks, exclusions, per-group priority (1–99), maximum size and a delay before moving. Only new files that have finished copying and are no longer open are moved; shortcuts, folders, hidden/system files and partial downloads are skipped, and files dragged out are left alone for 15 minutes. Rules are per group (never under “All groups”), save instantly and are included in backups.
@@ -114,6 +120,12 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 
 История выпусков Desktop App Groups Plus. Полные описания и установщики — на [странице релизов](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.2.0 — 2026-12-25
+
+- **Сортировка существующих файлов:** на вкладке «Сортировка» кнопка «Отсортировать существующие файлы…» показывает предпросмотр и пропускает открытые или заблокированные файлы, а о связанных файлах, оставшихся на рабочем столе, предупреждает.
+- **Журнал переносов, уведомления и отмена:** каждый автоматический и ручной перенос записывается в журнал группы, появляется уведомление на рабочем столе, а последний перенос можно отменить в один клик; файлы, заблокированные в момент отмены, остаются в журнале для повторной попытки.
+- **Документация и установщик:** README и сайт (7 языков) описывают новые возможности; установщик пересобран как `DesktopAppGroupsPlus-Setup-1.2.0.exe` с официальным Windhawk 2.0.0-beta.1.
 
 ### v1.1.0 — 2026-12-24
 
@@ -217,6 +229,12 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Installer stehen auf der [Releases-Seite](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.2.0 — 2026-12-25
+
+- **Vorhandene Desktop-Dateien sortieren:** Auf der Seite „Sortierung“ zeigt „Vorhandene Dateien sortieren…“ eine Vorschau und überspringt geöffnete oder gesperrte Dateien; zurückbleibende verknüpfte Dateien werden gemeldet.
+- **Verschiebungsprotokoll, Benachrichtigungen und Rückgängig:** Jede automatische oder manuelle Verschiebung wird im Protokoll der Gruppe gespeichert, eine Desktop-Benachrichtigung erscheint und der letzte Vorgang lässt sich mit einem Klick rückgängig machen; beim Rückgängigmachen gesperrte Dateien bleiben im Protokoll für einen neuen Versuch.
+- **Dokumentation und Installer:** README und Website (7 Sprachen) beschreiben die neuen Funktionen; der Installer wurde als `DesktopAppGroupsPlus-Setup-1.2.0.exe` mit mitgeliefertem Windhawk 2.0.0-beta.1 neu gebaut.
+
 ### v1.1.0 — 2026-12-24
 
 - **Neue Desktop-Dateien automatisch sortieren:** Jede Gruppe kann neue Dateien vom Desktop nach Typ sammeln – Bilder, Dokumente, Video, Audio – mit aufklappbaren Listen der unterstützten Formate als abwählbare Chips, dazu eigene Masken, Ausschlüsse, Gruppenpriorität (1–99), Maximalgröße und Verzögerung vor dem Verschieben. Nur neue, fertig kopierte und nicht geöffnete Dateien werden verschoben; Verknüpfungen, Ordner, versteckte/Systemdateien und unvollständige Downloads bleiben unberührt, herausgezogene Dateien werden 15 Minuten lang nicht zurückgeholt. Regeln gelten pro Gruppe (nie unter „Alle Gruppen“), werden sofort gespeichert und sind in Sicherungen enthalten.
@@ -318,6 +336,12 @@ Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Insta
 
 Historique des versions de Desktop App Groups Plus. Les notes complètes et les installateurs sont sur la [page des releases](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.2.0 — 2026-12-25
+
+- **Tri des fichiers existants :** dans la page « Tri », « Trier les fichiers existants… » affiche un aperçu et ignore les fichiers ouverts ou verrouillés ; les fichiers liés laissés sur le bureau sont signalés.
+- **Journal des déplacements, notifications et annulation :** chaque déplacement automatique ou manuel est consigné dans le journal du groupe, une notification s’affiche sur le bureau et le dernier lot peut être annulé en un clic ; les fichiers verrouillés au moment de l’annulation restent dans le journal pour réessayer.
+- **Documentation et installateur :** le README et le site (7 langues) décrivent les nouvelles fonctions ; l’installateur est reconstruit en `DesktopAppGroupsPlus-Setup-1.2.0.exe` avec Windhawk 2.0.0-beta.1 fourni.
 
 ### v1.1.0 — 2026-12-24
 
@@ -421,6 +445,12 @@ Historique des versions de Desktop App Groups Plus. Les notes complètes et les 
 Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releases 页面](https://github.com/UseAbout/desktop-app-groups-plus/releases)。
 
 
+### v1.2.0 — 2026-12-25
+
+- **整理现有文件：** 在“排序”页中，“整理现有文件…”会先预览再移动，跳过已打开或锁定的文件，并提示留在桌面上的相关文件。
+- **移动日志、通知与撤销：** 每次自动或手动移动都会记入该组日志并显示桌面通知，最近一批可一键撤销；撤销时被锁定的文件会保留在日志中，方便重试。
+- **文档与安装程序：** README 和网站（7 种语言）介绍了新功能；安装程序已重新构建为 `DesktopAppGroupsPlus-Setup-1.2.0.exe`，随附 Windhawk 2.0.0-beta.1。
+
 ### v1.1.0 — 2026-12-24
 
 - **自动整理桌面新文件：** 每个组可按类型自动收纳桌面上的新文件——图片、文档、视频、音频——支持展开查看受支持格式并以可取消的芯片形式开关，还可设置自定义掩码、排除项、组优先级（1–99）、最大大小和移动前延迟。只移动已完成复制且未被打开的新文件；快捷方式、文件夹、隐藏/系统文件和未完成下载会被跳过，拖出组的文件在 15 分钟内不会被收回。规则按组保存（绝不在“所有组”下显示），立即生效并包含在备份中。
@@ -523,6 +553,12 @@ Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releas
 Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 설치 프로그램은 [Releases 페이지](https://github.com/UseAbout/desktop-app-groups-plus/releases)에서 확인할 수 있습니다.
 
 
+### v1.2.0 — 2026-12-25
+
+- **기존 바탕 화면 파일 정리:** “정렬” 페이지의 “기존 파일 정리…”는 이동 전에 미리 보여 주고 열려 있거나 잠긴 파일은 건너뛰며, 바탕 화면에 남은 관련 파일을 알려 줍니다.
+- **이동 기록, 알림 및 취소:** 자동·수동 이동은 모두 그룹 기록에 남고 바탕 화면 알림이 표시되며 마지막 묶음은 한 번의 클릭으로 취소할 수 있습니다. 취소 시 잠긴 파일은 기록에 남아 다시 시도할 수 있습니다.
+- **문서 및 설치 관리자:** README와 웹사이트(7개 언어)에 새 기능을 설명했으며, 설치 관리자를 공식 Windhawk 2.0.0-beta.1과 함께 `DesktopAppGroupsPlus-Setup-1.2.0.exe`로 다시 빌드했습니다.
+
 ### v1.1.0 — 2026-12-24
 
 - **새 바탕 화면 파일 자동 정리:** 각 그룹이 새 파일을 유형별로(이미지, 문서, 동영상, 오디오) 모을 수 있으며, 지원 형식을 펼쳐서 끄고 켤 수 있는 칩으로 보여 주고 사용자 지정 마스크, 제외 항목, 그룹 우선순위(1–99), 최대 크기, 이동 전 지연도 설정할 수 있습니다. 복사가 끝나고 열려 있지 않은 새 파일만 이동하며, 바로 가기, 폴더, 숨김/시스템 파일, 미완료 다운로드는 건너뛰고 그룹에서 꺼낸 파일은 15분 동안 다시 가져오지 않습니다. 규칙은 그룹별로 저장되고(“모든 그룹”에서는 표시되지 않음) 즉시 적용되며 백업에 포함됩니다.
@@ -624,6 +660,12 @@ Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 �
 
 Desktop App Groups Plus のリリース履歴です。詳細なリリース ノートとインストーラーは [Releases ページ](https://github.com/UseAbout/desktop-app-groups-plus/releases)にあります。
 
+
+### v1.2.0 — 2026-12-25
+
+- **既存のデスクトップ ファイルを整理：** 「並べ替え」ページの「既存のファイルを整理…」はプレビューを表示し、開かれているファイルやロックされたファイルをスキップして、デスクトップに残った関連ファイルを警告します。
+- **移動履歴、通知、取り消し：** 自動・手動の移動はすべてグループの履歴に記録されデスクトップ通知が表示され、最後のバッチはワンクリックで元に戻せます。取り消し時にロックされていたファイルは履歴に残り、再試行できます。
+- **ドキュメントとインストーラー：** README とサイト（7 言語）で新機能を説明し、インストーラーは公式 Windhawk 2.0.0-beta.1 同梱の `DesktopAppGroupsPlus-Setup-1.2.0.exe` として再ビルドしました。
 
 ### v1.1.0 — 2026-12-24
 

@@ -191,6 +191,100 @@ int main() {
     CHECK(AutoSortDecodePatterns(encodedExclusions, true) == storedExclusions);
     CHECK(AutoSortDecodePatterns(encodedExclusions).empty());
 
+    // Journal escaping and storage round-trip, including delimiter-like names.
+    CHECK(AutoSortEscapeJournalField(L"a|b;c%d*e") == L"a%007Cb%003Bc%0025d%002Ae");
+    CHECK(AutoSortUnescapeJournalField(L"a%007Cb%003Bc%0025d%002Ae") == L"a|b;c%d*e");
+    CHECK(AutoSortUnescapeJournalField(L"bad%ZZ%41end") == L"bad%ZZ%41end");
+    CHECK(AutoSortUnescapeJournalField(L"bad%ZZ%0041end") == L"bad%ZZAend");
+    CHECK(AutoSortUnescapeJournalField(L"a%0000b") == L"ab");
+    std::vector<AutoSortJournalBatch> journal;
+    AutoSortJournalBatch batch;
+    batch.time = 12345;
+    batch.manual = true;
+    batch.entries = {{L"photo.jpg", L"photo.jpg"},
+                     {L"a|b;c%d*.txt", L"weird|name;%.txt"}};
+    journal.push_back(batch);
+    std::wstring storedJournal = AutoSortSerializeJournal(journal);
+    CHECK(storedJournal.find(L'*') == std::wstring::npos);
+    CHECK(storedJournal.find(L'\n') == std::wstring::npos);
+    CHECK(storedJournal.find(L'\r') == std::wstring::npos);
+    auto roundTripJournal = AutoSortDeserializeJournal(storedJournal);
+    CHECK(roundTripJournal.size() == 1);
+    CHECK(roundTripJournal[0].time == 12345 && roundTripJournal[0].manual);
+    CHECK(roundTripJournal[0].entries.size() == 2);
+    CHECK(roundTripJournal[0].entries[0].sourceName == L"photo.jpg");
+    CHECK(roundTripJournal[0].entries[0].destinationName == L"photo.jpg");
+    CHECK(roundTripJournal[0].entries[1].sourceName == L"a|b;c%d*.txt");
+    CHECK(roundTripJournal[0].entries[1].destinationName == L"weird|name;%.txt");
+    // Empty batches and broken entries are dropped on serialization.
+    std::vector<AutoSortJournalBatch> withEmpty = journal;
+    AutoSortJournalBatch emptyBatch;
+    emptyBatch.time = 999;
+    withEmpty.push_back(emptyBatch);
+    withEmpty[0].entries.push_back({L"", L"x"});
+    withEmpty[0].entries.push_back({L"x", L""});
+    auto cleanRoundTrip = AutoSortDeserializeJournal(AutoSortSerializeJournal(withEmpty));
+    CHECK(cleanRoundTrip.size() == 1);
+    CHECK(cleanRoundTrip[0].entries.size() == 2);
+    // Decoding is defensive: malformed batches are ignored.
+    auto defensiveJournal = AutoSortDeserializeJournal(
+        L"bad|1|a|b;123|2|a|b;456|1|only;789|0|x|y;790|1|a|b|extra");
+    CHECK(defensiveJournal.size() == 1);
+    CHECK(defensiveJournal[0].time == 789 && !defensiveJournal[0].manual);
+    CHECK(defensiveJournal[0].entries.size() == 1);
+    CHECK(defensiveJournal[0].entries[0].sourceName == L"x");
+    CHECK(AutoSortDeserializeJournal(L"").empty());
+    CHECK(AutoSortDeserializeJournal(L"123|0|a|b").size() == 1);
+
+    std::vector<AutoSortJournalBatch> manyBatches;
+    for (int i = 0; i < 25; i++) {
+        AutoSortJournalBatch item;
+        item.time = 1000 + (unsigned long long)i;
+        item.entries = {{L"f" + std::to_wstring(i) + L".txt", L"f.txt"}};
+        manyBatches.push_back(item);
+    }
+    AutoSortTrimJournal(&manyBatches, 20, 200);
+    CHECK(manyBatches.size() == 20);
+    CHECK(manyBatches.front().time == 1005);
+    CHECK(manyBatches.back().time == 1024);
+    std::vector<AutoSortJournalBatch> bigNewest;
+    AutoSortJournalBatch huge;
+    for (int i = 0; i < 250; i++) {
+        huge.entries.push_back({L"n" + std::to_wstring(i), L"n"});
+    }
+    AutoSortJournalBatch old;
+    old.time = 1;
+    old.entries = {{L"old", L"old"}};
+    bigNewest.push_back(old);
+    bigNewest.push_back(huge);
+    AutoSortTrimJournal(&bigNewest, 20, 200);
+    CHECK(bigNewest.size() == 1);
+    CHECK(bigNewest[0].entries.size() == 250);
+
+    // Related desktop items (for "these related files will stay" warnings).
+    CHECK(AutoSortNamesRelated(L"movie.mkv", L"movie.srt"));
+    CHECK(AutoSortNamesRelated(L"MOVIE.MKV", L"movie.srt"));
+    CHECK(AutoSortNamesRelated(L"photo.jpg", L"photo.cr2"));
+    CHECK(AutoSortNamesRelated(L"movie.mkv", L"movie.ru.srt"));
+    CHECK(AutoSortNamesRelated(L"movie.ru.srt", L"movie.mkv"));
+    CHECK(AutoSortNamesRelated(L"page.html", L"page_files"));
+    CHECK(AutoSortNamesRelated(L"page_files", L"page.htm"));
+    CHECK(!AutoSortNamesRelated(L"photo.jpg", L"photo.jpg"));
+    CHECK(!AutoSortNamesRelated(L"photo.jpg", L"photo2.jpg"));
+    CHECK(!AutoSortNamesRelated(L"photo.jpg", L"scan.jpg"));
+    CHECK(!AutoSortNamesRelated(L"photo.jpg", L"photo-copy.jpg"));
+    CHECK(!AutoSortNamesRelated(L"", L"photo.jpg"));
+    CHECK(!AutoSortNamesRelated(L"photo.jpg", L""));
+
+    // Numbered collision names.
+    CHECK(AutoSortNumberedName(L"photo.jpg", 1) == L"photo.jpg");
+    CHECK(AutoSortNumberedName(L"photo.jpg", 2) == L"photo (2).jpg");
+    CHECK(AutoSortNumberedName(L"photo.jpg", 10) == L"photo (10).jpg");
+    CHECK(AutoSortNumberedName(L"archive.tar.gz", 2) == L"archive.tar (2).gz");
+    CHECK(AutoSortNumberedName(L"README", 2) == L"README (2)");
+    CHECK(AutoSortNumberedName(L".gitignore", 2) == L".gitignore (2)");
+    CHECK(AutoSortNumberedName(L"", 2).empty());
+
     // Settings UI helpers: category on/off, individual format chips and
     // integer parsing for the extra fields.
     std::vector<std::wstring> uiPatterns;

@@ -92,6 +92,10 @@ std::wstring FileIdText(HANDLE file) {
     return buf;
 }
 void Wh_Log(PCWSTR, ...) {}
+enum class Text { AutoSortNotifyMoved, AutoSortNotifyLocked, AutoSortNotifyRelated };
+std::wstring Tr(Text) { return L""; }
+static std::atomic<HWND> g_desktopDefView{nullptr};
+static UINT g_msgAutoSortToast = 0;
 ''' + pure + r'''
 ''' + watch + r'''
 static void CreateFileWith(const std::wstring& path, const char* text) {
@@ -192,6 +196,8 @@ int main() {
     std::wstring slow = g_testRoot + L"\\Slow";
     std::wstring exSkip = g_testRoot + L"\\ExSkip";
     std::wstring exFallback = g_testRoot + L"\\ExFallback";
+    std::wstring manual = g_testRoot + L"\\Manual";
+    std::wstring undoGroup = g_testRoot + L"\\UndoGroup";
     CreateDirectoryW(g_testDesktop.c_str(), nullptr);
     CreateDirectoryW(g_testRoot.c_str(), nullptr);
     CreateDirectoryW(images.c_str(), nullptr);
@@ -205,6 +211,8 @@ int main() {
     CreateDirectoryW(slow.c_str(), nullptr);
     CreateDirectoryW(exSkip.c_str(), nullptr);
     CreateDirectoryW(exFallback.c_str(), nullptr);
+    CreateDirectoryW(manual.c_str(), nullptr);
+    CreateDirectoryW(undoGroup.c_str(), nullptr);
 
     WriteAutoSortConfig(images, Rule(true, {L"*.jpg", L"*.png"}));
     WriteAutoSortConfig(docs, Rule(true, {L"*.pdf"}));
@@ -217,6 +225,8 @@ int main() {
     WriteAutoSortConfig(slow, Rule(true, {L"*.txt"}, 50, 0, 2));
     WriteAutoSortConfig(exSkip, Rule(true, {L"*.gif"}, 10, 0, 0, {L"skip*", L"temp*"}));
     WriteAutoSortConfig(exFallback, Rule(true, {L"*.gif"}, 50));
+    WriteAutoSortConfig(manual, Rule(false, {L"*.docx"}, 50, 1, 0, {L"draft*"}));
+    WriteAutoSortConfig(undoGroup, Rule(true, {L"*.tif"}, 50));
 
     AutoSortRule slowRule = ReadAutoSortConfig(slow);
     Check(slowRule.enabled && slowRule.priority == 50 && slowRule.maxSizeMb == 0 &&
@@ -233,7 +243,11 @@ int main() {
     Sleep(350);
 
     CreateFileWith(Desktop(L"photo.jpg"), "photo");
-    Check(WaitForMs(6000, [] { return Exists(Group(L"Images", L"photo.jpg")); }), "new jpg moved to Images");
+    Check(WaitForMs(6000, [] {
+              return Exists(Group(L"Images", L"photo.jpg")) && g_checks.load() > 0 &&
+                     g_tiles.load() > 0;
+          }),
+          "new jpg moved to Images");
     Check(!Exists(Desktop(L"photo.jpg")), "new jpg left desktop");
     Check(g_checks.load() > 0, "group check requested");
     Check(g_tiles.load() > 0, "tile sync requested");
@@ -256,10 +270,8 @@ int main() {
     // (Windows localizes the suffix, e.g. " (2)" or " — копия").
     CreateFileWith(Group(L"Images", L"collide.jpg"), "already in group");
     CreateFileWith(Desktop(L"collide.jpg"), "new from desktop");
-    Check(WaitForMs(6000, [] {
-              return HasOtherFileStartingWith(g_testRoot + L"\\Images", L"collide", L"collide.jpg");
-          }),
-          "collision creates a renamed copy");
+    Check(WaitForMs(6000, [] { return Exists(Group(L"Images", L"collide (2).jpg")); }),
+          "collision creates deterministic numbered copy");
     Check(!Exists(Desktop(L"collide.jpg")), "collision source left desktop");
     Check(ReadAll(Group(L"Images", L"collide.jpg")) == "already in group",
           "collision does not overwrite existing group file");
@@ -349,6 +361,114 @@ int main() {
     Check(!Exists(Group(L"Slow", L"slow.txt")), "delay holds file from group");
     Check(WaitForMs(6000, [] { return Exists(Group(L"Slow", L"slow.txt")); }),
           "delayed file moved after delay");
+
+    // Automatic moves are recorded in the group's journal.
+    auto imagesJournal = ReadAutoSortJournal(images);
+    bool foundPhotoJournal = false;
+    for (const AutoSortJournalBatch& batch : imagesJournal) {
+        if (batch.manual) continue;
+        for (const AutoSortJournalEntry& entry : batch.entries) {
+            if (entry.sourceName == L"photo.jpg" && entry.destinationName == L"photo.jpg") {
+                foundPhotoJournal = true;
+            }
+        }
+    }
+    Check(foundPhotoJournal, "automatic move recorded in journal");
+
+    // Existing files: scan finds matching unlocked files only, reports locked
+    // ones separately, and ignores excluded names.
+    CreateFileWith(Desktop(L"existing1.docx"), "one");
+    CreateFileWith(Desktop(L"existing2.docx"), "two");
+    CreateFileWith(Desktop(L"draft.docx"), "draft");
+    CreateFileWith(Desktop(L"existing1.xyz"), "related one");
+    CreateFileWith(Desktop(L"existing2.zzz"), "related two");
+    CreateFileWith(Group(L"Manual", L"existing2.docx"), "already in group");
+    HANDLE manualLocked = CreateFileW(Desktop(L"locked.docx").c_str(), GENERIC_WRITE, 0, nullptr,
+                                      CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    AutoSortRule manualRule = ReadAutoSortConfig(manual);
+    AutoSortExistingPlan existingPlan = AutoSortScanExisting(g_testDesktop, manualRule);
+    bool hasExisting1 = false, hasExisting2 = false, hasDraft = false, hasLocked = false;
+    for (const AutoSortExistingItem& item : existingPlan.items) {
+        if (item.name == L"existing1.docx") hasExisting1 = true;
+        if (item.name == L"existing2.docx") hasExisting2 = true;
+        if (item.name == L"draft.docx") hasDraft = true;
+    }
+    for (const std::wstring& name : existingPlan.locked) {
+        if (name == L"locked.docx") hasLocked = true;
+    }
+    Check(existingPlan.items.size() == 2 && hasExisting1 && hasExisting2,
+          "existing scan finds only matching unlocked files");
+    Check(!hasDraft, "existing scan respects exclusion masks");
+    Check(hasLocked && existingPlan.locked.size() == 1, "existing scan reports locked files separately");
+
+    std::vector<std::wstring> relatedLeft =
+        AutoSortRelatedLeftForManual(g_testDesktop, existingPlan.items);
+    bool hasXyz = false, hasZzz = false;
+    for (const std::wstring& name : relatedLeft) {
+        if (name == L"existing1.xyz") hasXyz = true;
+        if (name == L"existing2.zzz") hasZzz = true;
+    }
+    Check(hasXyz && hasZzz && relatedLeft.size() == 2,
+          "related desktop files reported for existing preview");
+
+    std::vector<AutoSortJournalEntry> manualEntries;
+    for (const AutoSortExistingItem& item : existingPlan.items) {
+        std::wstring movedName;
+        HRESULT moveResult = AutoSortMoveToGroup(item.path, manual, item.name, &movedName);
+        if (SUCCEEDED(moveResult)) {
+            manualEntries.push_back({item.name, movedName});
+        }
+    }
+    Check(manualEntries.size() == 2, "manual existing moves succeed");
+    Check(Exists(Group(L"Manual", L"existing1.docx")), "existing1 moved into group");
+    Check(Exists(Group(L"Manual", L"existing2 (2).docx")), "existing2 moved with numbered name");
+    Check(ReadAll(Group(L"Manual", L"existing2.docx")) == "already in group",
+          "manual collision keeps existing group file");
+    Check(Exists(Desktop(L"draft.docx")), "excluded existing file stays on desktop");
+    CloseHandle(manualLocked);
+    Check(Exists(Desktop(L"locked.docx")), "locked existing file stays on desktop");
+    AppendAutoSortJournal(manual, true, manualEntries);
+    auto manualJournal = ReadAutoSortJournal(manual);
+    Check(manualJournal.size() == 1 && manualJournal[0].manual &&
+              manualJournal[0].entries.size() == 2,
+          "manual batch recorded as one journal entry");
+    Check(manualJournal[0].entries[0].sourceName == L"existing1.docx" &&
+              manualJournal[0].entries[0].destinationName == L"existing1.docx",
+          "manual journal keeps first entry");
+    Check(manualJournal[0].entries[1].sourceName == L"existing2.docx" &&
+              manualJournal[0].entries[1].destinationName == L"existing2 (2).docx",
+          "manual journal keeps numbered destination name");
+    AppendAutoSortJournal(manual, false, {{L"later.png", L"later.png"}});
+    auto journalBeforeUndo = ReadAutoSortJournal(manual);
+    Check(journalBeforeUndo.size() == 2, "later automatic batch sits after undo target");
+    UpdateAutoSortJournalAfterUndo(manual, journalBeforeUndo[0].time, {});
+    auto journalAfterUndo = ReadAutoSortJournal(manual);
+    Check(journalAfterUndo.size() == 1 &&
+              journalAfterUndo[0].entries[0].sourceName == L"later.png",
+          "undo removes only the target batch and keeps newer batches");
+    UpdateAutoSortJournalAfterUndo(
+        manual, journalAfterUndo[0].time,
+        {AutoSortJournalEntry{L"later.png", L"later.png"},
+         AutoSortJournalEntry{L"locked.png", L"locked.png"}});
+    auto journalPartialUndo = ReadAutoSortJournal(manual);
+    Check(journalPartialUndo.size() == 1 && journalPartialUndo[0].entries.size() == 2 &&
+              journalPartialUndo[0].entries[1].sourceName == L"locked.png",
+          "partial undo keeps failed entries in the batch");
+
+    // Moving a file back to the Desktop and remembering it keeps the watcher
+    // from moving it into the group again (the undo path).
+    CreateFileWith(Desktop(L"restore.tif"), "restore");
+    Check(WaitForMs(6000, [] { return Exists(Group(L"UndoGroup", L"restore.tif")); }),
+          "restore test file moved into UndoGroup");
+    std::wstring restoredName;
+    HRESULT restoreResult = AutoSortMoveToGroup(Group(L"UndoGroup", L"restore.tif"),
+                                                g_testDesktop, L"restore.tif", &restoredName);
+    Check(SUCCEEDED(restoreResult) && restoredName == L"restore.tif",
+          "restore move back to desktop succeeds");
+    AutoSortRememberFile(Desktop(L"restore.tif"), restoredName);
+    Sleep(2000);
+    Check(Exists(Desktop(L"restore.tif")), "restored file stays on desktop");
+    Check(!Exists(Group(L"UndoGroup", L"restore.tif")), "restored file is not bounced back");
 
     StopAutoSortWatcher();
     std::printf(failures ? "FAILED %d\n" : "ALL OK\n", failures);

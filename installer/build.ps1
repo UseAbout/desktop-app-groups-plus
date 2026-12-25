@@ -1,4 +1,4 @@
-# Builds DesktopAppGroupsPlus-Setup-1.1.0.exe
+# Builds DesktopAppGroupsPlus-Setup-1.2.0.exe
 # Requirements: Inno Setup 6 (ISCC.exe), .NET Framework 4 csc.exe (built into Windows).
 # Run from an elevated or normal PowerShell:  powershell -ExecutionPolicy Bypass -File installer\build.ps1
 $ErrorActionPreference = 'Stop'
@@ -23,4 +23,4 @@ if (-not (Test-Path -LiteralPath $iscc)) { $iscc = Join-Path ${env:ProgramFiles(
 & $iscc (Join-Path $PSScriptRoot 'desktop-app-groups-plus.iss')
 if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
 
-Write-Host ('Done: ' + (Join-Path $repo 'build\dist\DesktopAppGroupsPlus-Setup-1.1.0.exe'))
+Write-Host ('Done: ' + (Join-Path $repo 'build\dist\DesktopAppGroupsPlus-Setup-1.2.0.exe'))

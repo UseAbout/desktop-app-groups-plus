@@ -1,8 +1,8 @@
 ﻿; Inno Setup 6 script for Desktop App Groups Plus
-; Builds DesktopAppGroupsPlus-Setup-1.2.1.exe
+; Builds DesktopAppGroupsPlus-Setup-1.2.2.exe
 
 #define MyAppName "Desktop App Groups Plus"
-#define MyAppVersion "1.2.1"
+#define MyAppVersion "1.2.2"
 #define MyAppPublisher "UseAbout"
 #define MyAppURL "https://github.com/UseAbout/desktop-app-groups-plus"
 #define MyAppExeName "DesktopAppGroupsCreate.exe"
@@ -16,7 +16,7 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}/releases
-VersionInfoVersion=1.2.1.0
+VersionInfoVersion=1.2.2.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription={#MyAppName} Setup
 VersionInfoProductName={#MyAppName}

@@ -13,6 +13,10 @@
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.2.2 — 2026-12-27
+
+- **Installer integrity hotfix:** the bundled Windhawk 2.0.0-beta.1 setup in 1.2.0–1.2.1 was corrupted (it did not match the official release and failed signature verification). The official signed setup (SHA-256 `c1b437e0a4684966aafa19a61f74994d069f72d602df273d7ebf7b6bc0fce4f4`) is bundled again, and `installer/build.ps1` now verifies its SHA-256 on every build and downloads a fresh copy on mismatch. The quiet installer changes from 1.2.1 are kept.
+
 ### v1.2.1 — 2026-12-27
 
 - **Quiet installer:** the bundled Windhawk setup runs without windows and Windhawk restarts in tray-only mode, so its main window does not pop up during installation; on fresh installs the Windhawk tray icon is hidden and the auto-shown toolkit is disabled. The setup wizard skips the Welcome and Ready pages and, in silent mode, writes errors to the setup log instead of showing message boxes.
@@ -124,6 +128,10 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 
 История выпусков Desktop App Groups Plus. Полные описания и установщики — на [странице релизов](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.2.2 — 2026-12-27
+
+- **Срочное исправление целостности установщика:** встроенный установщик Windhawk 2.0.0-beta.1 в версиях 1.2.0–1.2.1 оказался повреждён (не совпадал с официальным релизом и не проходил проверку подписи). В сборку возвращён официальный подписанный установщик (SHA-256 `c1b437e0a4684966aafa19a61f74994d069f72d602df273d7ebf7b6bc0fce4f4`), а `installer/build.ps1` теперь проверяет его SHA-256 при каждой сборке и скачивает заново при несовпадении. Тихие изменения установщика из 1.2.1 сохранены.
 
 ### v1.2.1 — 2026-12-27
 
@@ -237,6 +245,10 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Installer stehen auf der [Releases-Seite](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.2.2 — 2026-12-27
+
+- **Dringender Integritäts-Hotfix für den Installer:** Das mitgelieferte Windhawk-2.0.0-beta.1-Setup in 1.2.0–1.2.1 war beschädigt (wich von der offiziellen Version ab und bestand die Signaturprüfung nicht). Das offizielle signierte Setup (SHA-256 `c1b437e0a4684966aafa19a61f74994d069f72d602df273d7ebf7b6bc0fce4f4`) ist wieder enthalten, und `installer/build.ps1` prüft jetzt bei jedem Build die SHA-256 und lädt bei Abweichung neu herunter. Die leisen Installer-Änderungen aus 1.2.1 bleiben erhalten.
+
 ### v1.2.1 — 2026-12-27
 
 - **Leiser Installer:** Das mitgelieferte Windhawk-Setup läuft ohne Fenster und Windhawk startet im Tray-only-Modus neu, sodass während der Installation kein Hauptfenster erscheint; bei Neuinstallationen werden das Windhawk-Traysymbol ausgeblendet und das automatisch angezeigte Toolkit deaktiviert. Der Assistent überspringt die Willkommens- und Bereit-Seiten und schreibt Fehler im Silent-Modus ins Installationsprotokoll statt in Meldungsfenster.
@@ -348,6 +360,10 @@ Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Insta
 
 Historique des versions de Desktop App Groups Plus. Les notes complètes et les installateurs sont sur la [page des releases](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.2.2 — 2026-12-27
+
+- **Correctif urgent d’intégrité de l’installateur :** l’installateur Windhawk 2.0.0-beta.1 fourni dans 1.2.0–1.2.1 était corrompu (différent de la version officielle et refusé à la vérification de signature). L’installateur officiel signé (SHA-256 `c1b437e0a4684966aafa19a61f74994d069f72d602df273d7ebf7b6bc0fce4f4`) est de nouveau inclus, et `installer/build.ps1` vérifie désormais son SHA-256 à chaque build et le retélécharge en cas d’écart. Les améliorations d’installation silencieuse de 1.2.1 sont conservées.
 
 ### v1.2.1 — 2026-12-27
 
@@ -461,6 +477,10 @@ Historique des versions de Desktop App Groups Plus. Les notes complètes et les 
 Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releases 页面](https://github.com/UseAbout/desktop-app-groups-plus/releases)。
 
 
+### v1.2.2 — 2026-12-27
+
+- **安装程序完整性紧急修复：** 1.2.0–1.2.1 中内置的 Windhawk 2.0.0-beta.1 安装程序已损坏（与官方版本不一致且签名校验失败）。现已重新打包官方已签名的安装程序（SHA-256 `c1b437e0a4684966aafa19a61f74994d069f72d602df273d7ebf7b6bc0fce4f4`），并且 `installer/build.ps1` 现在每次构建都会校验其 SHA-256，不匹配时重新下载。1.2.1 的静默安装改进保持不变。
+
 ### v1.2.1 — 2026-12-27
 
 - **静默安装程序：** 内置的 Windhawk 安装程序以无窗口方式运行，Windhawk 随后以 tray-only 模式重启，安装期间不会弹出主窗口；全新安装时会隐藏 Windhawk 托盘图标并关闭 toolkit 的自动显示。安装向导跳过欢迎和确认页面，静默模式下错误会写入安装日志而不再弹出对话框。
@@ -573,6 +593,10 @@ Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releas
 Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 설치 프로그램은 [Releases 페이지](https://github.com/UseAbout/desktop-app-groups-plus/releases)에서 확인할 수 있습니다.
 
 
+### v1.2.2 — 2026-12-27
+
+- **설치 관리자 무결성 긴급 수정:** 1.2.0–1.2.1에 포함된 Windhawk 2.0.0-beta.1 설치 프로그램이 손상되어 있었습니다(공식 릴리스와 불일치, 서명 검증 실패). 공식 서명 설치 프로그램(SHA-256 `c1b437e0a4684966aafa19a61f74994d069f72d602df273d7ebf7b6bc0fce4f4`)을 다시 포함했고, 이제 `installer/build.ps1`이 빌드할 때마다 SHA-256을 검증하며 불일치 시 다시 다운로드합니다. 1.2.1의 조용한 설치 개선은 유지됩니다.
+
 ### v1.2.1 — 2026-12-27
 
 - **조용한 설치 관리자:** 포함된 Windhawk 설치 프로그램이 창 없이 실행되고 Windhawk는 tray-only 모드로 다시 시작되므로 설치 중에 기본 창이 나타나지 않습니다. 새 설치에서는 Windhawk 트레이 아이콘이 숨겨지고 toolkit 자동 표시가 꺼집니다. 설치 마법사는 시작/준비 페이지를 건너뛰며, 자동 모드에서는 오류를 메시지 상자 대신 설치 로그에 기록합니다.
@@ -684,6 +708,10 @@ Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 �
 
 Desktop App Groups Plus のリリース履歴です。詳細なリリース ノートとインストーラーは [Releases ページ](https://github.com/UseAbout/desktop-app-groups-plus/releases)にあります。
 
+
+### v1.2.2 — 2026-12-27
+
+- **インストーラーの整合性に関する緊急修正:** 1.2.0–1.2.1 に同梱されていた Windhawk 2.0.0-beta.1 セットアップが破損していました（公式リリースと一致せず、署名検証も失敗）。公式の署名済みセットアップ（SHA-256 `c1b437e0a4684966aafa19a61f74994d069f72d602df273d7ebf7b6bc0fce4f4`）を再同梱し、`installer/build.ps1` はビルドごとに SHA-256 を検証して不一致時に再ダウンロードするようになりました。1.2.1 の静かなインストール変更はそのままです。
 
 ### v1.2.1 — 2026-12-27
 

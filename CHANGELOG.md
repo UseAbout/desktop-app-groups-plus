@@ -13,6 +13,13 @@
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.3.0 — 2026-12-27
+
+- **Sort the whole Desktop:** the tile menu’s new “Sort Desktop files…” command applies the enabled sorting rules of all groups at once — in the same priority order as auto-sort — and shows which group will receive each file in a single preview before moving. Open or locked files are skipped, related files left behind are reported, and clicking “Move” records one manual journal batch per receiving group.
+- **Multi-step undo:** the move journal now stays open after an undo, so several recent batches can be undone one after another. Locked files remain in the journal for a retry, and restored files are not sorted again automatically.
+- **Actionable move notifications:** auto-sort, per-group and Desktop-wide moves show an “Undo” button on the desktop toast; clicking it returns the moved file(s) (or the whole multi-group Desktop sort) to the Desktop. The toast stays while the pointer is over it.
+- **Safer undo:** journal file names are validated before undo, so an edited or stale journal (for example in desktop.ini) can’t point outside the group folder.
+
 ### v1.2.2 — 2026-12-27
 
 - **Installer integrity hotfix:** the bundled Windhawk 2.0.0-beta.1 setup in 1.2.0–1.2.1 was corrupted (it did not match the official release and failed signature verification). The official signed setup (SHA-256 `c1b437e0a4684966aafa19a61f74994d069f72d602df273d7ebf7b6bc0fce4f4`) is bundled again, and `installer/build.ps1` now verifies its SHA-256 on every build and downloads a fresh copy on mismatch. The quiet installer changes from 1.2.1 are kept.
@@ -128,6 +135,13 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 
 История выпусков Desktop App Groups Plus. Полные описания и установщики — на [странице релизов](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.3.0 — 2026-12-27
+
+- **Разбор всего рабочего стола:** новый пункт меню плитки «Разобрать рабочий стол…» применяет включённые правила сортировки всех групп сразу — в том же порядке приоритета, что и автосортировка, — и в одном предпросмотре показывает, какая группа получит каждый файл, до переноса. Открытые и заблокированные файлы пропускаются, оставшиеся связанные файлы перечисляются, а нажатие «Перенести» записывает в журнал каждой группы-получателя отдельную ручную партию.
+- **Многошаговая отмена:** журнал переносов теперь остаётся открытым после отмены, поэтому несколько последних партий можно отменить подряд. Заблокированные файлы остаются в журнале для повторной попытки, а возвращённые файлы больше не сортируются автоматически.
+- **Уведомления с действием:** после автосортировки, сортировки отдельной группы и разбора всего рабочего стола в уведомлении на рабочем столе появляется кнопка «Отменить»: она возвращает перенесённые файлы (или весь результат общего разбора) обратно. Пока указатель на уведомлении, оно не исчезает.
+- **Безопаснее отмена:** имена файлов из журнала проверяются перед отменой, поэтому изменённый или устаревший журнал (например, в desktop.ini) не сможет выйти за пределы папки группы.
 
 ### v1.2.2 — 2026-12-27
 
@@ -245,6 +259,13 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Installer stehen auf der [Releases-Seite](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.3.0 — 2026-12-27
+
+- **Den ganzen Desktop sortieren:** Der neue Kachelmenü-Befehl „Desktop-Dateien sortieren…“ wendet die aktivierten Sortierregeln aller Gruppen auf einmal an – in derselben Prioritätsreihenfolge wie die Auto-Sortierung – und zeigt vor dem Verschieben in einer Vorschau, welche Gruppe jede Datei erhält. Geöffnete oder gesperrte Dateien werden übersprungen, zurückbleibende verknüpfte Dateien gemeldet, und „Verschieben“ protokolliert pro empfangender Gruppe einen manuellen Stapel.
+- **Mehrstufiges Rückgängig:** Das Verschiebungsprotokoll bleibt nach einem Rückgängigmachen geöffnet, sodass mehrere letzte Stapel nacheinander rückgängig gemacht werden können. Gesperrte Dateien bleiben für einen neuen Versuch im Protokoll, und zurückgeholte Dateien werden nicht wieder automatisch sortiert.
+- **Benachrichtigungen mit Aktion:** Auto-Sortierung, Sortierung pro Gruppe und Desktop-weite Sortierung zeigen eine „Rückgängig“-Schaltfläche in der Desktop-Benachrichtigung; ein Klick bringt die verschobenen Dateien (oder die gesamte gruppenübergreifende Sortierung) zurück. Solange der Zeiger auf der Benachrichtigung ist, bleibt sie sichtbar.
+- **Sichereres Rückgängigmachen:** Dateinamen aus dem Protokoll werden vor dem Rückgängigmachen geprüft, damit ein geändertes oder veraltetes Protokoll (etwa in desktop.ini) nicht aus dem Gruppenordner herauszeigen kann.
+
 ### v1.2.2 — 2026-12-27
 
 - **Dringender Integritäts-Hotfix für den Installer:** Das mitgelieferte Windhawk-2.0.0-beta.1-Setup in 1.2.0–1.2.1 war beschädigt (wich von der offiziellen Version ab und bestand die Signaturprüfung nicht). Das offizielle signierte Setup (SHA-256 `c1b437e0a4684966aafa19a61f74994d069f72d602df273d7ebf7b6bc0fce4f4`) ist wieder enthalten, und `installer/build.ps1` prüft jetzt bei jedem Build die SHA-256 und lädt bei Abweichung neu herunter. Die leisen Installer-Änderungen aus 1.2.1 bleiben erhalten.
@@ -360,6 +381,13 @@ Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Insta
 
 Historique des versions de Desktop App Groups Plus. Les notes complètes et les installateurs sont sur la [page des releases](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.3.0 — 2026-12-27
+
+- **Trier tout le bureau :** la nouvelle commande « Trier les fichiers du bureau… » du menu des tuiles applique les règles de tri activées de tous les groupes à la fois — dans le même ordre de priorité que le tri automatique — et montre dans un seul aperçu quel groupe recevra chaque fichier avant de le déplacer. Les fichiers ouverts ou verrouillés sont ignorés, les fichiers liés laissés sur place sont signalés, et « Déplacer » enregistre un lot manuel dans le journal de chaque groupe destinataire.
+- **Annulation multi-étapes :** le journal des déplacements reste ouvert après une annulation, ce qui permet d’annuler plusieurs derniers lots l’un après l’autre. Les fichiers verrouillés restent dans le journal pour réessayer plus tard, et les fichiers restaurés ne sont plus triés automatiquement.
+- **Notifications de déplacement actionnables :** le tri automatique, le tri par groupe et le tri de tout le bureau affichent un bouton « Annuler » sur la notification du bureau ; un clic renvoie sur le bureau les fichiers déplacés (ou tout le lot multi-groupes). La notification reste affichée tant que le pointeur est dessus.
+- **Annulation plus sûre :** les noms de fichiers du journal sont validés avant l’annulation, afin qu’un journal modifié ou obsolète (par exemple dans desktop.ini) ne puisse pas sortir du dossier du groupe.
 
 ### v1.2.2 — 2026-12-27
 
@@ -477,6 +505,13 @@ Historique des versions de Desktop App Groups Plus. Les notes complètes et les 
 Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releases 页面](https://github.com/UseAbout/desktop-app-groups-plus/releases)。
 
 
+### v1.3.0 — 2026-12-27
+
+- **整理整个桌面：** 磁贴菜单新增的“整理桌面文件…”命令会一次应用所有分组已启用的排序规则（顺序与自动整理的优先级相同），并在移动前通过一个预览显示每个文件将进入哪个分组。已打开或锁定的文件会被跳过，留下的相关文件会给出提示；点击“移动”会为每个接收分组各记录一批手动移动日志。
+- **多步撤销：** 撤销后移动日志窗口保持打开，因此可以连续撤销最近多批移动。被锁定的文件会留在日志中以便重试，已恢复的文件不会被再次自动整理。
+- **可操作的移动通知：** 自动整理、单组整理和全桌面整理都会在桌面通知上显示“撤销”按钮；点击即可将移动的文件（或整个跨组整理）送回桌面。指针停在通知上时，通知不会消失。
+- **更安全的撤销：** 撤销前会校验日志中的文件名，因此被修改或过期的日志（例如 desktop.ini 中的日志）无法指向分组文件夹之外。
+
 ### v1.2.2 — 2026-12-27
 
 - **安装程序完整性紧急修复：** 1.2.0–1.2.1 中内置的 Windhawk 2.0.0-beta.1 安装程序已损坏（与官方版本不一致且签名校验失败）。现已重新打包官方已签名的安装程序（SHA-256 `c1b437e0a4684966aafa19a61f74994d069f72d602df273d7ebf7b6bc0fce4f4`），并且 `installer/build.ps1` 现在每次构建都会校验其 SHA-256，不匹配时重新下载。1.2.1 的静默安装改进保持不变。
@@ -593,6 +628,13 @@ Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releas
 Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 설치 프로그램은 [Releases 페이지](https://github.com/UseAbout/desktop-app-groups-plus/releases)에서 확인할 수 있습니다.
 
 
+### v1.3.0 — 2026-12-27
+
+- **바탕 화면 전체 정리:** 타일 메뉴에 새로 추가된 “바탕 화면 파일 정리…” 명령은 활성화된 모든 그룹의 정렬 규칙을 한 번에 적용하며(자동 정리와 같은 우선순위 순서), 이동 전에 한 미리 보기에서 각 파일이 어느 그룹으로 갈지 보여 줍니다. 열려 있거나 잠긴 파일은 건너뛰고 남은 관련 파일을 알려 주며, “이동”을 누르면 받는 그룹마다 별도의 수동 기록이 남습니다.
+- **다단계 실행 취소:** 취소 후에도 이동 기록 창이 열려 있어 최근 여러 묶음을 연속으로 취소할 수 있습니다. 잠긴 파일은 다시 시도할 수 있도록 기록에 남고, 되돌린 파일은 다시 자동 정리되지 않습니다.
+- **실행 가능한 이동 알림:** 자동 정리, 그룹별 정리, 바탕 화면 전체 정리 모두 바탕 화면 알림에 “실행 취소” 버튼을 표시합니다. 클릭하면 이동한 파일(또는 여러 그룹 전체 정리 결과)이 바탕 화면으로 돌아옵니다. 포인터가 알림 위에 있으면 알림이 유지됩니다.
+- **더 안전한 실행 취소:** 실행 취소 전에 기록의 파일 이름을 검증하므로 수정되었거나 오래된 기록(예: desktop.ini)이 그룹 폴더 밖을 가리킬 수 없습니다.
+
 ### v1.2.2 — 2026-12-27
 
 - **설치 관리자 무결성 긴급 수정:** 1.2.0–1.2.1에 포함된 Windhawk 2.0.0-beta.1 설치 프로그램이 손상되어 있었습니다(공식 릴리스와 불일치, 서명 검증 실패). 공식 서명 설치 프로그램(SHA-256 `c1b437e0a4684966aafa19a61f74994d069f72d602df273d7ebf7b6bc0fce4f4`)을 다시 포함했고, 이제 `installer/build.ps1`이 빌드할 때마다 SHA-256을 검증하며 불일치 시 다시 다운로드합니다. 1.2.1의 조용한 설치 개선은 유지됩니다.
@@ -708,6 +750,13 @@ Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 �
 
 Desktop App Groups Plus のリリース履歴です。詳細なリリース ノートとインストーラーは [Releases ページ](https://github.com/UseAbout/desktop-app-groups-plus/releases)にあります。
 
+
+### v1.3.0 — 2026-12-27
+
+- **デスクトップ全体を整理:** タイル メニューに追加された「デスクトップのファイルを整理…」は、有効になっているすべてのグループの並べ替えルールを一度に適用し（自動整理と同じ優先度順）、移動前に 1 つのプレビューで各ファイルがどのグループに入るかを示します。開かれている・ロックされたファイルはスキップされ、残った関連ファイルが警告されます。「移動」を押すと、受け取るグループごとに手動のバッチが履歴に記録されます。
+- **多段階の元に戻す:** 元に戻した後も移動履歴ウィンドウが開いたままになるため、直近の複数バッチを続けて元に戻せます。ロックされたファイルは再試行用に履歴へ残り、戻したファイルは再び自動整理されません。
+- **操作できる移動通知:** 自動整理・グループ別整理・デスクトップ全体の整理のいずれでも、デスクトップ通知に「元に戻す」ボタンが表示されます。クリックすると移動したファイル（または複数グループの整理結果全体）がデスクトップに戻ります。ポインターを通知に合わせている間は通知が残ります。
+- **より安全な取り消し:** 取り消しの前に履歴のファイル名を検証するため、変更されたり古くなったりした履歴（desktop.ini など）がグループ フォルダーの外を指すことはできません。
 
 ### v1.2.2 — 2026-12-27
 

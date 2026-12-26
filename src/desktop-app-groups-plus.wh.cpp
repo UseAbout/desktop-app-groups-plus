@@ -16,7 +16,7 @@
 // @description:uk-UA  Об'єднуйте значки робочого столу в папки, як у меню «Пуск», перетягуючи один значок на інший
 // @description:zh-CN  将一个桌面图标拖到另一个上，即可像“开始”菜单那样把它们归入文件夹
 // @description:zh-TW  將一個桌面圖示拖曳到另一個上，即可像「開始」功能表一樣將它們歸入資料夾
-// @version         1.2.2
+// @version         1.3.0
 // @author          UseAbout
 // @github          https://github.com/UseAbout
 // @homepage        https://github.com/UseAbout/desktop-app-groups-plus
@@ -1554,7 +1554,30 @@ std::wstring AutoSortNumberedName(const std::wstring& desired, int index) {
     }
     return desired.substr(0, dot) + suffix + desired.substr(dot);
 }
+
+struct AutoSortUndoRef {
+    std::wstring groupPath;
+    unsigned long long batchTime = 0;
+};
 // </auto-sort-pure>
+
+// Undo must only ever touch direct children of a group folder. A stale or
+// edited journal (for example one kept in desktop.ini) must not be able to
+// point outside of the group.
+bool IsPlainAutoSortFileName(const std::wstring& name) {
+    if (name.empty() || name == L"." || name == L"..") {
+        return false;
+    }
+    if (name.find_first_of(L"\\/:*?\"<>|") != std::wstring::npos) {
+        return false;
+    }
+    for (WCHAR ch : name) {
+        if (ch < L' ') {
+            return false;
+        }
+    }
+    return true;
+}
 
 // ---- Staying safe while unloading -------------------------------------------
 //
@@ -1794,6 +1817,10 @@ AutoSortNotifyMoveFailed,
 AutoSortJournalAndMore,
 HelpAutoSortExisting,
 HelpAutoSortJournal,
+TileMenuSortDesktop,
+AutoSortGlobalTitle,
+AutoSortGlobalNone,
+AutoSortToastUndo,
 Count,
 };
 constexpr int kTextCount = (int)Text::Count;
@@ -2006,6 +2033,10 @@ const Translation kTranslations[] = {
          L"… and ",
          L"Find matching files already on the Desktop and preview them before moving them into this group. Open and locked files are left alone.",
          L"Recent moves into this group. Undo returns the files from the last move back to the Desktop.",
+         L"Sort Desktop files…",
+         L"Sort Desktop files",
+         L"No Desktop files match the enabled sorting rules.",
+         L"Undo",
      }},
     {L"de",
      {
@@ -2209,6 +2240,10 @@ const Translation kTranslations[] = {
          L"… und ",
          L"Passende Dateien auf dem Desktop finden und vor dem Verschieben in diese Gruppe anzeigen. Geöffnete und gesperrte Dateien werden nicht angerührt.",
          L"Letzte Verschiebungen in diese Gruppe. Rückgängig holt die Dateien der letzten Verschiebung auf den Desktop zurück.",
+         L"Desktop-Dateien sortieren…",
+         L"Desktop-Dateien sortieren",
+         L"Keine Desktop-Dateien entsprechen den aktivierten Sortierregeln.",
+         L"Rückgängig",
      }},
     {L"es",
      {
@@ -2412,6 +2447,10 @@ const Translation kTranslations[] = {
          L"… y ",
          L"Buscar archivos adecuados que ya están en el escritorio y mostrarlos antes de moverlos a este grupo. Los archivos abiertos o bloqueados no se tocan.",
          L"Movimientos recientes a este grupo. Deshacer devuelve los archivos del último movimiento al escritorio.",
+         L"Ordenar archivos del escritorio…",
+         L"Ordenar archivos del escritorio",
+         L"Ningún archivo del escritorio coincide con las reglas de ordenación activadas.",
+         L"Deshacer",
      }},
     {L"fr",
      {
@@ -2615,6 +2654,10 @@ const Translation kTranslations[] = {
          L"… et ",
          L"Trouver les fichiers correspondants déjà sur le Bureau et les afficher avant de les déplacer dans ce groupe. Les fichiers ouverts ou verrouillés ne sont pas touchés.",
          L"Déplacements récents vers ce groupe. Annuler renvoie les fichiers du dernier déplacement sur le Bureau.",
+         L"Trier les fichiers du bureau…",
+         L"Trier les fichiers du bureau",
+         L"Aucun fichier du bureau ne correspond aux règles de tri activées.",
+         L"Annuler",
      }},
     {L"it",
      {
@@ -2818,6 +2861,10 @@ const Translation kTranslations[] = {
          L"… e ",
          L"Trova i file adatti già sul desktop e mostrali prima di spostarli in questo gruppo. I file aperti o bloccati non vengono toccati.",
          L"Spostamenti recenti in questo gruppo. Annulla riporta sul desktop i file dell'ultimo spostamento.",
+         L"Ordina i file del desktop…",
+         L"Ordina i file del desktop",
+         L"Nessun file del desktop corrisponde alle regole di ordinamento attivate.",
+         L"Annulla",
      }},
     {L"ja",
      {
@@ -3021,6 +3068,10 @@ const Translation kTranslations[] = {
          L"…ほか",
          L"デスクトップにある対象ファイルを見つけ、このグループへ移動する前に一覧を表示します。開いているファイルやロック中のファイルには触れません。",
          L"このグループへの最近の移動です。取り消すと最後の移動分をデスクトップに戻します。",
+         L"デスクトップのファイルを整理…",
+         L"デスクトップのファイルを整理",
+         L"有効な並べ替えルールに一致するデスクトップのファイルはありません。",
+         L"元に戻す",
      }},
     {L"ko",
      {
@@ -3224,6 +3275,10 @@ const Translation kTranslations[] = {
          L"… 외 ",
          L"바탕 화면에 이미 있는 대상 파일을 찾아 이 그룹으로 이동하기 전에 미리 보여 줍니다. 열려 있거나 잠긴 파일은 건드리지 않습니다.",
          L"이 그룹으로 최근 이동한 기록입니다. 취소하면 마지막 이동한 파일을 바탕 화면으로 되돌립니다.",
+         L"바탕 화면 파일 정리…",
+         L"바탕 화면 파일 정리",
+         L"활성화된 정렬 규칙과 일치하는 바탕 화면 파일이 없습니다.",
+         L"실행 취소",
      }},
     {L"nl",
      {
@@ -3427,6 +3482,10 @@ const Translation kTranslations[] = {
          L"… en ",
          L"Zoek passende bestanden die al op het bureaublad staan en toon ze voordat ze naar deze groep gaan. Geopende en vergrendelde bestanden blijven ongemoeid.",
          L"Recente verplaatsingen naar deze groep. Ongedaan maken zet de bestanden van de laatste verplaatsing terug op het bureaublad.",
+         L"Bureaubladbestanden sorteren…",
+         L"Bureaubladbestanden sorteren",
+         L"Er zijn geen bureaubladbestanden die overeenkomen met de ingeschakelde sorteerregels.",
+         L"Ongedaan maken",
      }},
     {L"pl",
      {
@@ -3630,6 +3689,10 @@ const Translation kTranslations[] = {
          L"… i jeszcze ",
          L"Znajdź pasujące pliki już na pulpicie i pokaż je przed przeniesieniem do tej grupy. Otwarte i zablokowane pliki nie są ruszane.",
          L"Ostatnie przeniesienia do tej grupy. Cofnięcie zwróci pliki z ostatniego przeniesienia na pulpit.",
+         L"Sortuj pliki pulpitu…",
+         L"Sortuj pliki pulpitu",
+         L"Żadne pliki na pulpicie nie pasują do włączonych reguł sortowania.",
+         L"Cofnij",
      }},
     {L"pt",
      {
@@ -3833,6 +3896,10 @@ const Translation kTranslations[] = {
          L"… e ",
          L"Encontrar ficheiros adequados já na área de trabalho e mostrá-los antes de os mover para este grupo. Ficheiros abertos ou bloqueados não são tocados.",
          L"Movimentos recentes para este grupo. Anular devolve os ficheiros do último movimento à área de trabalho.",
+         L"Classificar arquivos da área de trabalho…",
+         L"Classificar arquivos da área de trabalho",
+         L"Nenhum arquivo da área de trabalho corresponde às regras de classificação ativadas.",
+         L"Desfazer",
      }},
     {L"ru",
      {
@@ -4036,6 +4103,10 @@ const Translation kTranslations[] = {
          L"… и ещё ",
          L"Найти на рабочем столе уже лежащие подходящие файлы и показать список перед переносом в эту группу. Открытые и занятые файлы не трогаются.",
          L"Здесь последние переносы в эту группу. Кнопка отмены вернёт файлы последнего переноса обратно на рабочий стол.",
+         L"Разобрать рабочий стол…",
+         L"Разобрать рабочий стол",
+         L"Нет файлов на рабочем столе, подходящих под включённые правила сортировки.",
+         L"Отменить",
      }},
     {L"tr",
      {
@@ -4239,6 +4310,10 @@ const Translation kTranslations[] = {
          L"… ve ",
          L"Masaüstünde zaten bulunan uygun dosyaları bulun ve bu gruba taşımadan önce listeyi gösterin. Açık veya kilitli dosyalara dokunulmaz.",
          L"Bu gruba son taşımalar. Geri alma, son taşımadaki dosyaları masaüstüne döndürür.",
+         L"Masaüstü dosyalarını düzenle…",
+         L"Masaüstü dosyalarını düzenle",
+         L"Etkin sıralama kurallarıyla eşleşen masaüstü dosyası yok.",
+         L"Geri al",
      }},
     {L"uk",
      {
@@ -4442,6 +4517,10 @@ const Translation kTranslations[] = {
          L"… і ще ",
          L"Знайти на робочому столі вже наявні відповідні файли та показати список перед перенесенням до цієї групи. Відкриті та зайняті файли не чіпаються.",
          L"Тут останні перенесення до цієї групи. Скасування поверне файли останнього перенесення назад на робочий стіл.",
+         L"Розібрати робочий стіл…",
+         L"Розібрати робочий стіл",
+         L"Немає файлів на робочому столі, що відповідають увімкненим правилам сортування.",
+         L"Скасувати",
      }},
     {L"zh-CN",
      {
@@ -4645,6 +4724,10 @@ const Translation kTranslations[] = {
          L"… 以及 ",
          L"查找桌面上已存在且符合条件的文件，并在移入此组前显示预览。已打开或被占用的文件不会动。",
          L"此组最近的移动记录。撤销会将上次移动的文件放回桌面。",
+         L"整理桌面文件…",
+         L"整理桌面文件",
+         L"没有符合已启用排序规则的桌面文件。",
+         L"撤销",
      }},
     {L"zh-TW",
      {
@@ -4848,6 +4931,10 @@ const Translation kTranslations[] = {
          L"… 以及 ",
          L"尋找桌面上已存在且符合條件的檔案，並在移入此群組前顯示預覽。已開啟或被佔用的檔案不會移動。",
          L"此群組最近的移動記錄。復原會將上次移動的檔案放回桌面。",
+         L"整理桌面檔案…",
+         L"整理桌面檔案",
+         L"沒有符合已啟用排序規則的桌面檔案。",
+         L"復原",
      }},
 };
 
@@ -9874,10 +9961,10 @@ void WriteAutoSortJournal(const std::wstring& folderPath,
            (int)journal.size(), (int)entries);
 }
 
-void AppendAutoSortJournal(const std::wstring& folderPath, bool manual,
-                           const std::vector<AutoSortJournalEntry>& entries) {
+unsigned long long AppendAutoSortJournal(const std::wstring& folderPath, bool manual,
+                                         const std::vector<AutoSortJournalEntry>& entries) {
     if (entries.empty()) {
-        return;
+        return 0;
     }
     std::lock_guard<std::recursive_mutex> lock(g_autoSortJournalMutex);
     std::vector<AutoSortJournalBatch> journal = ReadAutoSortJournal(folderPath);
@@ -9890,8 +9977,10 @@ void AppendAutoSortJournal(const std::wstring& folderPath, bool manual,
     }
     batch.manual = manual;
     batch.entries = entries;
+    unsigned long long batchTime = batch.time;
     journal.push_back(std::move(batch));
     WriteAutoSortJournal(folderPath, std::move(journal));
+    return batchTime;
 }
 
 // Applies an undo to the batch it started from, after re-reading the journal so
@@ -10142,7 +10231,13 @@ std::wstring AutoSortJoinNames(const std::vector<std::wstring>& names, size_t ma
     return out;
 }
 
-void RequestAutoSortToast(const std::wstring& text) {
+struct AutoSortToastRequest {
+    std::wstring text;
+    std::vector<AutoSortUndoRef> undo;
+};
+
+void RequestAutoSortToast(const std::wstring& text,
+                          std::vector<AutoSortUndoRef> undo = {}) {
     if (text.empty()) {
         return;
     }
@@ -10150,7 +10245,7 @@ void RequestAutoSortToast(const std::wstring& text) {
     if (!view || !g_msgAutoSortToast) {
         return;
     }
-    auto* payload = new std::wstring(text);
+    auto* payload = new AutoSortToastRequest{text, std::move(undo)};
     if (!PostMessageW(view, g_msgAutoSortToast, 0, (LPARAM)payload)) {
         delete payload;
     }
@@ -10292,6 +10387,98 @@ AutoSortExistingPlan AutoSortScanExisting(const std::wstring& desktopPath,
         item.name = entry.name;
         item.path = std::move(path);
         item.size = entry.size;
+        plan.items.push_back(std::move(item));
+    }
+    return plan;
+}
+
+struct AutoSortGlobalCandidate {
+    std::wstring folderPath;
+    std::wstring groupName;
+    AutoSortRule rule;
+};
+
+struct AutoSortGlobalPlanItem {
+    AutoSortExistingItem item;
+    std::wstring groupPath;
+    std::wstring groupName;
+};
+
+struct AutoSortGlobalPlan {
+    std::vector<AutoSortGlobalPlanItem> items;
+    std::vector<std::wstring> locked;
+    std::vector<std::wstring> groupOrder;
+};
+
+// Every group with auto-sort enabled, in the same order FindAutoSortTarget
+// uses: lower priority number first, then group name.
+std::vector<AutoSortGlobalCandidate> GetAutoSortGlobalCandidates() {
+    std::vector<AutoSortGlobalCandidate> candidates;
+    std::wstring groupsRoot = GetGroupsRootPath();
+    if (groupsRoot.empty()) {
+        return candidates;
+    }
+    for (const std::wstring& group : FindAllGroups(groupsRoot)) {
+        std::wstring folderPath = groupsRoot + L"\\" + group;
+        AutoSortRule rule = ReadAutoSortConfig(folderPath);
+        if (!rule.enabled || rule.patterns.empty()) {
+            continue;
+        }
+        candidates.push_back({folderPath, group, std::move(rule)});
+    }
+    std::sort(candidates.begin(), candidates.end(),
+              [](const AutoSortGlobalCandidate& a, const AutoSortGlobalCandidate& b) {
+                  if (a.rule.priority != b.rule.priority) {
+                      return a.rule.priority < b.rule.priority;
+                  }
+                  return _wcsicmp(a.groupName.c_str(), b.groupName.c_str()) < 0;
+              });
+    return candidates;
+}
+
+// Scans the Desktop and assigns every matching file to the first group whose
+// enabled auto-sort rule accepts it. Open or locked files are reported
+// separately and never included in `items`.
+AutoSortGlobalPlan AutoSortScanGlobalExisting(const std::wstring& desktopPath) {
+    AutoSortGlobalPlan plan;
+    std::vector<AutoSortGlobalCandidate> candidates = GetAutoSortGlobalCandidates();
+    for (const AutoSortGlobalCandidate& candidate : candidates) {
+        plan.groupOrder.push_back(candidate.folderPath);
+    }
+    if (candidates.empty()) {
+        return plan;
+    }
+    for (const AutoSortDesktopEntry& entry : AutoSortListDesktopEntries(desktopPath)) {
+        if ((entry.attributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT |
+                                 FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM |
+                                 FILE_ATTRIBUTE_TEMPORARY)) != 0 ||
+            AutoSortIsHardExcludedName(entry.name)) {
+            continue;
+        }
+        const AutoSortGlobalCandidate* target = nullptr;
+        for (const AutoSortGlobalCandidate& candidate : candidates) {
+            if (AutoSortRuleAcceptsFile(candidate.rule, entry.name, entry.size)) {
+                target = &candidate;
+                break;
+            }
+        }
+        if (!target) {
+            continue;
+        }
+        std::wstring path = desktopPath + L"\\" + entry.name;
+        HANDLE handle = CreateFileW(path.c_str(), DELETE | FILE_READ_ATTRIBUTES, 0, nullptr,
+                                    OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+        if (handle == INVALID_HANDLE_VALUE) {
+            plan.locked.push_back(entry.name);
+            continue;
+        }
+        CloseHandle(handle);
+        AutoSortGlobalPlanItem item;
+        item.item.name = entry.name;
+        item.item.path = std::move(path);
+        item.item.size = entry.size;
+        item.groupPath = target->folderPath;
+        item.groupName = target->groupName;
         plan.items.push_back(std::move(item));
     }
     return plan;
@@ -10517,7 +10704,8 @@ bool ProcessAutoSortPending(AutoSortWatcherState& state, const std::wstring& key
         AutoSortJournalEntry journalEntry;
         journalEntry.sourceName = pending.name;
         journalEntry.destinationName = movedName;
-        AppendAutoSortJournal(target, false, {journalEntry});
+        unsigned long long batchTime =
+            AppendAutoSortJournal(target, false, {journalEntry});
         std::vector<std::wstring> related =
             AutoSortRelatedRemainingForAuto(state, pending.name, target);
         std::wstring toast = std::wstring(Tr(Text::AutoSortNotifyMoved)) + L"«" + pending.name +
@@ -10526,7 +10714,11 @@ bool ProcessAutoSortPending(AutoSortWatcherState& state, const std::wstring& key
             toast += L"\n" + std::wstring(Tr(Text::AutoSortNotifyRelated)) +
                      AutoSortJoinNames(related, 4);
         }
-        RequestAutoSortToast(toast);
+        std::vector<AutoSortUndoRef> undo;
+        if (batchTime) {
+            undo.push_back({target, batchTime});
+        }
+        RequestAutoSortToast(toast, std::move(undo));
         RequestGroupCheck(target);
         RequestTilesSync();
         return true;
@@ -15949,7 +16141,7 @@ void OpenAutoSortInput(AutoSortInputKind kind) {
 // The auto-sort preview and journal window. It is drawn in the settings
 // panel's style rather than using a system message box, so the preview and
 // undo confirmation look like the rest of the mod.
-enum class AutoSortModalMode { Existing, Journal };
+enum class AutoSortModalMode { Existing, Journal, Global };
 
 struct AutoSortModalLine {
     std::wstring text;
@@ -15964,6 +16156,7 @@ struct AutoSortModalState {
     std::wstring title;
     std::vector<AutoSortModalLine> lines;
     std::vector<std::wstring> moveNames;
+    std::vector<AutoSortGlobalPlanItem> globalItems;
     std::wstring actionCaption;
     std::wstring cancelCaption;
     bool actionEnabled = false;
@@ -16082,10 +16275,17 @@ void CloseAutoSortModal(bool refreshPanel = true) {
     if (!window) {
         return;
     }
+    AutoSortModalMode mode = g_autoSortModal.mode;
     bool wasMenuOpen = g_autoSortModal.wasMenuOpen;
     g_autoSortModal.window = nullptr;
     DestroyWindow(window);
     g_autoSortModal = AutoSortModalState();
+    if (mode == AutoSortModalMode::Global && !g_popupWindow) {
+        // The Desktop-wide modal has no popup: it created its own font/DPI
+        // context, which is released together with the modal.
+        FreePopupResources();
+        return;
+    }
     if (HWND panel = g_panel.window) {
         EnableWindow(panel, TRUE);
         if (refreshPanel) {
@@ -16101,18 +16301,43 @@ void CloseAutoSortModal(bool refreshPanel = true) {
     }
 }
 
-void UndoLastAutoSortBatch(const std::wstring& groupPath) {
-    std::vector<AutoSortJournalBatch> journal = ReadAutoSortJournal(groupPath);
-    if (journal.empty()) {
-        RequestAutoSortToast(Tr(Text::AutoSortNotifyUndoEmpty));
-        return;
-    }
-    std::wstring desktop = GetDesktopFolderPath();
-    AutoSortJournalBatch batch = journal.back();
-    std::vector<AutoSortJournalEntry> remaining;
-    std::vector<std::wstring> failedNames;
+struct AutoSortUndoStats {
     int restored = 0;
+    std::vector<std::wstring> failedNames;
+    bool hadBatch = false;
+};
+
+// Undoes one recorded batch in `groupPath`. Matching by the batch time (not
+// just "the last one") keeps the action correct when several batches are
+// undone in a row or when the watcher records a move while undo is running.
+AutoSortUndoStats UndoAutoSortBatchAt(const std::wstring& groupPath,
+                                      unsigned long long batchTime) {
+    AutoSortUndoStats stats;
+    if (groupPath.empty() || batchTime == 0 || !IsGroupFolder(groupPath)) {
+        return stats;
+    }
+    std::vector<AutoSortJournalBatch> journal = ReadAutoSortJournal(groupPath);
+    const AutoSortJournalBatch* found = nullptr;
+    for (const AutoSortJournalBatch& batch : journal) {
+        if (batch.time == batchTime) {
+            found = &batch;
+            break;
+        }
+    }
+    if (!found) {
+        return stats;
+    }
+    AutoSortJournalBatch batch = *found;
+    stats.hadBatch = true;
+    std::wstring desktop = GetDesktopFolderPath();
+    std::vector<AutoSortJournalEntry> remaining;
     for (const AutoSortJournalEntry& entry : batch.entries) {
+        if (!IsPlainAutoSortFileName(entry.sourceName) ||
+            !IsPlainAutoSortFileName(entry.destinationName)) {
+            remaining.push_back(entry);
+            stats.failedNames.push_back(entry.sourceName);
+            continue;
+        }
         std::wstring sourcePath = groupPath + L"\\" + entry.destinationName;
         DWORD attributes = GetFileAttributesW(sourcePath.c_str());
         if (attributes == INVALID_FILE_ATTRIBUTES) {
@@ -16120,48 +16345,174 @@ void UndoLastAutoSortBatch(const std::wstring& groupPath) {
         }
         if ((attributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT)) != 0) {
             remaining.push_back(entry);
-            failedNames.push_back(entry.sourceName);
+            stats.failedNames.push_back(entry.sourceName);
             continue;
         }
         HANDLE handle = CreateFileW(sourcePath.c_str(), DELETE | FILE_READ_ATTRIBUTES, 0, nullptr,
                                     OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
         if (handle == INVALID_HANDLE_VALUE) {
             remaining.push_back(entry);
-            failedNames.push_back(entry.sourceName);
+            stats.failedNames.push_back(entry.sourceName);
             continue;
         }
         CloseHandle(handle);
         std::wstring restoredName;
         HRESULT result = AutoSortMoveToGroup(sourcePath, desktop, entry.sourceName, &restoredName);
         if (SUCCEEDED(result)) {
-            restored++;
+            stats.restored++;
             AutoSortRememberFile(desktop + L"\\" + restoredName, restoredName);
         } else {
             remaining.push_back(entry);
-            failedNames.push_back(entry.sourceName);
+            stats.failedNames.push_back(entry.sourceName);
         }
     }
     UpdateAutoSortJournalAfterUndo(groupPath, batch.time, remaining);
-    std::wstring toast = std::wstring(Tr(Text::AutoSortNotifyUndoDone)) + std::to_wstring(restored);
-    if (!failedNames.empty()) {
-        toast += L"\n" + std::wstring(Tr(Text::AutoSortNotifyUndoFailed)) +
-                 AutoSortJoinNames(failedNames, 4);
+    return stats;
+}
+
+std::wstring AutoSortUndoToastText(const AutoSortUndoStats& stats) {
+    if (!stats.hadBatch) {
+        return Tr(Text::AutoSortNotifyUndoEmpty);
     }
-    RequestAutoSortToast(toast);
-    RequestGroupCheck(groupPath);
+    std::wstring toast = std::wstring(Tr(Text::AutoSortNotifyUndoDone)) +
+                         std::to_wstring(stats.restored);
+    if (!stats.failedNames.empty()) {
+        toast += L"\n" + std::wstring(Tr(Text::AutoSortNotifyUndoFailed)) +
+                 AutoSortJoinNames(stats.failedNames, 4);
+    }
+    return toast;
+}
+
+// Undoes the given recorded batches (one per affected group, used by the
+// "Undo" button of a move notification).
+void UndoAutoSortRefs(const std::vector<AutoSortUndoRef>& refs) {
+    AutoSortUndoStats total;
+    std::vector<std::wstring> groups;
+    for (const AutoSortUndoRef& ref : refs) {
+        AutoSortUndoStats stats = UndoAutoSortBatchAt(ref.groupPath, ref.batchTime);
+        if (!stats.hadBatch) {
+            continue;
+        }
+        total.hadBatch = true;
+        total.restored += stats.restored;
+        for (const std::wstring& name : stats.failedNames) {
+            if (std::find(total.failedNames.begin(), total.failedNames.end(), name) ==
+                total.failedNames.end()) {
+                total.failedNames.push_back(name);
+            }
+        }
+        if (std::find(groups.begin(), groups.end(), ref.groupPath) == groups.end()) {
+            groups.push_back(ref.groupPath);
+        }
+    }
+    RequestAutoSortToast(AutoSortUndoToastText(total));
+    for (const std::wstring& group : groups) {
+        RequestGroupCheck(group);
+    }
+    RequestTilesSync();
+}
+
+void OpenAutoSortJournalModal();
+
+// Moves the files of a Desktop-wide preview (already checked by the user) and
+// records one manual journal batch per receiving group.
+void ExecuteGlobalAutoSort(const std::vector<AutoSortGlobalPlanItem>& items,
+                           const std::wstring& desktop) {
+    struct GroupMoves {
+        std::wstring groupPath;
+        std::vector<AutoSortJournalEntry> entries;
+    };
+    std::vector<GroupMoves> groups;
+    int moved = 0;
+    int failed = 0;
+    for (const AutoSortGlobalPlanItem& item : items) {
+        if (g_stopping) {
+            break;
+        }
+        if (!IsGroupFolder(item.groupPath)) {
+            failed++;
+            continue;
+        }
+        std::wstring sourcePath = desktop + L"\\" + item.item.name;
+        std::wstring movedName;
+        HRESULT result = AutoSortMoveToGroup(sourcePath, item.groupPath, item.item.name,
+                                             &movedName);
+        if (FAILED(result)) {
+            failed++;
+            continue;
+        }
+        moved++;
+        auto it = std::find_if(groups.begin(), groups.end(), [&](const GroupMoves& group) {
+            return group.groupPath == item.groupPath;
+        });
+        if (it == groups.end()) {
+            groups.push_back({item.groupPath, {}});
+            it = std::prev(groups.end());
+        }
+        AutoSortJournalEntry entry;
+        entry.sourceName = item.item.name;
+        entry.destinationName = movedName;
+        it->entries.push_back(std::move(entry));
+    }
+
+    std::vector<AutoSortUndoRef> undo;
+    for (GroupMoves& group : groups) {
+        unsigned long long batchTime =
+            AppendAutoSortJournal(group.groupPath, true, group.entries);
+        if (batchTime) {
+            undo.push_back({group.groupPath, batchTime});
+        }
+        RequestGroupCheck(group.groupPath);
+    }
+
+    std::wstring toast;
+    if (moved > 0) {
+        toast = std::wstring(Tr(Text::AutoSortNotifyManualDone)) + std::to_wstring(moved);
+    }
+    if (failed > 0) {
+        if (!toast.empty()) {
+            toast += L"\n";
+        }
+        toast += std::wstring(Tr(Text::AutoSortNotifyMoveFailed)) + std::to_wstring(failed);
+    }
+    if (toast.empty()) {
+        toast = Tr(Text::AutoSortGlobalNone);
+    }
+    RequestAutoSortToast(toast, std::move(undo));
     RequestTilesSync();
 }
 
 void ExecuteAutoSortModalAction() {
     AutoSortModalMode mode = g_autoSortModal.mode;
+    if (mode == AutoSortModalMode::Global) {
+        std::vector<AutoSortGlobalPlanItem> items = g_autoSortModal.globalItems;
+        std::wstring desktop = GetDesktopFolderPath();
+        ExecuteGlobalAutoSort(items, desktop);
+        CloseAutoSortModal(true);
+        return;
+    }
     std::wstring groupPath = g_autoSortModal.groupPath;
     if (groupPath.empty() || !IsGroupFolder(groupPath)) {
         CloseAutoSortModal(true);
         return;
     }
     if (mode == AutoSortModalMode::Journal) {
-        UndoLastAutoSortBatch(groupPath);
-        CloseAutoSortModal(true);
+        std::vector<AutoSortJournalBatch> journal = ReadAutoSortJournal(groupPath);
+        if (journal.empty()) {
+            RequestAutoSortToast(Tr(Text::AutoSortNotifyUndoEmpty));
+            CloseAutoSortModal(true);
+            return;
+        }
+        AutoSortUndoStats stats = UndoAutoSortBatchAt(groupPath, journal.back().time);
+        RequestAutoSortToast(AutoSortUndoToastText(stats));
+        RequestGroupCheck(groupPath);
+        RequestTilesSync();
+        // Keep the journal open after an undo, so several recent moves can be
+        // undone one after another.
+        CloseAutoSortModal(false);
+        if (!g_stopping) {
+            OpenAutoSortJournalModal();
+        }
         return;
     }
 
@@ -16194,8 +16545,9 @@ void ExecuteAutoSortModalAction() {
             failed++;
         }
     }
+    unsigned long long batchTime = 0;
     if (!moved.empty()) {
-        AppendAutoSortJournal(groupPath, true, moved);
+        batchTime = AppendAutoSortJournal(groupPath, true, moved);
     }
     std::wstring toast;
     if (!moved.empty()) {
@@ -16210,20 +16562,56 @@ void ExecuteAutoSortModalAction() {
     if (toast.empty()) {
         toast = Tr(Text::AutoSortExistingNone);
     }
-    RequestAutoSortToast(toast);
+    std::vector<AutoSortUndoRef> undo;
+    if (batchTime) {
+        undo.push_back({groupPath, batchTime});
+    }
+    RequestAutoSortToast(toast, std::move(undo));
     RequestGroupCheck(groupPath);
     RequestTilesSync();
     CloseAutoSortModal(true);
 }
 
 void ShowAutoSortModal() {
-    if (g_autoSortModal.window || !g_popup.isGroup || g_panel.allGroups ||
-        !g_windowClassesRegistered || g_autoSortPanelClassName.empty()) {
+    if (g_autoSortModal.window || !g_windowClassesRegistered ||
+        g_autoSortPanelClassName.empty()) {
         return;
     }
-    HWND popup = g_popupWindow;
-    if (!popup || !IsWindow(popup)) {
-        return;
+    bool standalone = g_autoSortModal.mode == AutoSortModalMode::Global;
+    HWND owner = nullptr;
+    HMONITOR monitor = nullptr;
+    if (standalone) {
+        FreePopupResources();
+        POINT cursor = {};
+        GetCursorPos(&cursor);
+        monitor = MonitorFromPoint(cursor, MONITOR_DEFAULTTONEAREST);
+        UINT dpiX = 96, dpiY = 96;
+        GetDpiForMonitor(monitor, MDT_EFFECTIVE_DPI, &dpiX, &dpiY);
+        // A Desktop-wide modal has no popup, so give it the same DPI, theme
+        // and font context the popup normally provides.
+        g_popup.dpi = dpiX;
+        g_popup.dark = IsSystemDarkMode();
+        g_popup.highContrast = IsHighContrast();
+        g_popup.glass = false;
+        g_popup.tint = kNoTint;
+        CreatePopupFonts();
+        owner = g_desktopDefView.load();
+        if (!owner) {
+            owner = g_desktopList.load();
+        }
+        if (!owner) {
+            owner = GetShellWindow();
+        }
+    } else {
+        if (!g_popup.isGroup || g_panel.allGroups) {
+            return;
+        }
+        HWND popup = g_popupWindow;
+        if (!popup || !IsWindow(popup)) {
+            return;
+        }
+        owner = popup;
+        monitor = MonitorFromWindow(popup, MONITOR_DEFAULTTONEAREST);
     }
     int width = Px(460);
     int pad = Px(18);
@@ -16234,7 +16622,6 @@ void ShowAutoSortModal() {
     int height = buttonsTop + buttonHeight + Px(16);
     MONITORINFO monitorInfo = {};
     monitorInfo.cbSize = sizeof(monitorInfo);
-    HMONITOR monitor = MonitorFromWindow(popup, MONITOR_DEFAULTTONEAREST);
     GetMonitorInfoW(monitor, &monitorInfo);
     int workWidth = monitorInfo.rcWork.right - monitorInfo.rcWork.left;
     int workHeight = monitorInfo.rcWork.bottom - monitorInfo.rcWork.top;
@@ -16259,9 +16646,12 @@ void ShowAutoSortModal() {
 
     HWND window = CreateWindowExW(WS_EX_TOOLWINDOW, g_autoSortPanelClassName.c_str(),
                                   g_autoSortModal.title.c_str(), WS_POPUP, x, y, width, height,
-                                  popup, nullptr, g_module, nullptr);
+                                  owner, nullptr, g_module, nullptr);
     if (!window) {
         g_autoSortModal = AutoSortModalState();
+        if (standalone) {
+            FreePopupResources();
+        }
         return;
     }
     g_autoSortModal.window = window;
@@ -16269,12 +16659,14 @@ void ShowAutoSortModal() {
     DwmSetWindowAttribute(window, 33, &cornerPreference, sizeof(cornerPreference));
     BOOL darkMode = g_popup.dark;
     DwmSetWindowAttribute(window, 20, &darkMode, sizeof(darkMode));
-    g_autoSortModal.glass = g_popup.glass && EnableBlurBehind(window);
-    g_popup.menuOpen = true;
+    g_autoSortModal.glass = !standalone && g_popup.glass && EnableBlurBehind(window);
+    if (!standalone) {
+        g_popup.menuOpen = true;
+    }
     ShowWindow(window, SW_SHOW);
     SetForegroundWindow(window);
     SetFocus(window);
-    if (g_panel.window) {
+    if (!standalone && g_panel.window) {
         EnableWindow(g_panel.window, FALSE);
     }
     InvalidateRect(window, nullptr, FALSE);
@@ -16487,13 +16879,105 @@ void OpenAutoSortExistingModal() {
     ShowAutoSortModal();
 }
 
+// Desktop-wide sorting: every enabled group rule is applied in priority order,
+// and the preview shows which group will receive which files before anything
+// moves.
+void OpenAutoSortGlobalModal() {
+    if (g_autoSortModal.window || !g_windowClassesRegistered ||
+        g_autoSortPanelClassName.empty()) {
+        return;
+    }
+    AutoSortModalState state;
+    state.mode = AutoSortModalMode::Global;
+    state.title = Tr(Text::AutoSortGlobalTitle);
+    state.cancelCaption = Tr(Text::AutoSortExistingCancel);
+    std::wstring desktop = GetDesktopFolderPath();
+    AutoSortGlobalPlan plan = AutoSortScanGlobalExisting(desktop);
+    if (plan.items.empty()) {
+        state.lines.push_back({Tr(Text::AutoSortGlobalNone), true});
+        if (!plan.locked.empty()) {
+            state.lines.push_back(
+                {std::wstring(Tr(Text::AutoSortExistingLocked)) +
+                     AutoSortJoinNames(plan.locked, 4),
+                 true});
+        }
+        state.cancelCaption = Tr(Text::AutoSortExistingClose);
+        state.actionEnabled = false;
+    } else {
+        state.actionEnabled = true;
+        state.actionCaption = std::wstring(Tr(Text::AutoSortExistingMove)) + L" (" +
+                              std::to_wstring(plan.items.size()) + L")";
+        state.lines.push_back(
+            {std::wstring(Tr(Text::AutoSortExistingSummary)) +
+                 std::to_wstring(plan.items.size()),
+             false});
+        constexpr size_t kShownGroups = 8;
+        size_t shownGroups = 0;
+        size_t hiddenGroups = 0;
+        for (const std::wstring& groupPath : plan.groupOrder) {
+            std::vector<std::wstring> names;
+            std::wstring groupName;
+            for (const AutoSortGlobalPlanItem& item : plan.items) {
+                if (item.groupPath == groupPath) {
+                    if (groupName.empty()) {
+                        groupName = item.groupName;
+                    }
+                    names.push_back(item.item.name);
+                }
+            }
+            if (names.empty()) {
+                continue;
+            }
+            if (shownGroups >= kShownGroups) {
+                hiddenGroups++;
+                continue;
+            }
+            state.lines.push_back({groupName + L": " + AutoSortJoinNames(names, 4), false});
+            shownGroups++;
+        }
+        if (hiddenGroups > 0) {
+            state.lines.push_back(
+                {std::wstring(Tr(Text::AutoSortJournalAndMore)) + std::to_wstring(hiddenGroups),
+                 true});
+        }
+        if (!plan.locked.empty()) {
+            state.lines.push_back(
+                {std::wstring(Tr(Text::AutoSortExistingLocked)) +
+                     AutoSortJoinNames(plan.locked, 4),
+                 true});
+        }
+        std::vector<AutoSortExistingItem> moving;
+        moving.reserve(plan.items.size());
+        for (const AutoSortGlobalPlanItem& item : plan.items) {
+            moving.push_back(item.item);
+        }
+        std::vector<std::wstring> related = AutoSortRelatedLeftForManual(desktop, moving);
+        if (!related.empty()) {
+            state.lines.push_back(
+                {std::wstring(Tr(Text::AutoSortExistingRelated)) +
+                     AutoSortJoinNames(related, 4),
+                 true});
+        }
+        state.globalItems = std::move(plan.items);
+    }
+    g_autoSortModal = std::move(state);
+    ShowAutoSortModal();
+}
+
 // A small toast shown at the bottom-right of the desktop after a move or an
 // undo. Posted from the watcher thread to DefView, so it is always created by
 // the desktop UI thread. Messages replace the current toast.
 struct AutoSortToastState {
     HWND window = nullptr;
     std::wstring text;
+    std::vector<AutoSortUndoRef> undo;
+    RECT undoRect = {};
+    bool undoHovered = false;
+    bool undoPressed = false;
+    bool trackingMouse = false;
 };
+
+constexpr UINT kMsgAutoSortToastUndo = WM_APP + 44;
 
 AutoSortToastState g_autoSortToast;
 
@@ -16563,6 +17047,18 @@ void PaintAutoSortToast(HWND window, HDC screen) {
                                            DT_NOPREFIX);
         canvas.BlendMask(mask, pad, pad + (int)i * lineHeight, colors.text);
     }
+    if (!g_autoSortToast.undo.empty()) {
+        const RECT& r = g_autoSortToast.undoRect;
+        float opacity = g_autoSortToast.undoPressed
+                            ? 0.78f
+                            : (g_autoSortToast.undoHovered ? 0.90f : 1.0f);
+        canvas.FillRoundedRect((float)r.left, (float)r.top, (float)r.right, (float)r.bottom,
+                               (float)Px(6), colors.accent, opacity);
+        TextMask label = RenderTextMask(g_popup.labelFont, Tr(Text::AutoSortToastUndo),
+                                        r.right - r.left, r.bottom - r.top,
+                                        DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+        canvas.BlendMask(label, r.left, r.top, colors.onAccent);
+    }
     if (g_popup.highContrast) {
         canvas.FillRoundedRect(0, 0, (float)client.right, (float)client.bottom, (float)Px(10), 0, 0,
                                colors.text, 1.0f, (float)Px(1));
@@ -16588,6 +17084,14 @@ void PaintAutoSortToast(HWND window, HDC screen) {
     DeleteObject(buffer);
 }
 
+bool AutoSortToastPointInUndo(LPARAM lParam) {
+    if (g_autoSortToast.undo.empty()) {
+        return false;
+    }
+    POINT point = {GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)};
+    return PtInRect(&g_autoSortToast.undoRect, point) != FALSE;
+}
+
 LRESULT CALLBACK AutoSortToastWndProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam) {
     BusyScope busy;
     switch (message) {
@@ -16602,6 +17106,59 @@ LRESULT CALLBACK AutoSortToastWndProc(HWND window, UINT message, WPARAM wParam, 
             return 1;
         case WM_MOUSEACTIVATE:
             return MA_NOACTIVATE;
+        case WM_MOUSEMOVE: {
+            if (g_autoSortToast.undo.empty()) {
+                return 0;
+            }
+            if (!g_autoSortToast.trackingMouse) {
+                TRACKMOUSEEVENT track = {sizeof(track), TME_LEAVE, window, 0};
+                TrackMouseEvent(&track);
+                g_autoSortToast.trackingMouse = true;
+            }
+            bool hit = AutoSortToastPointInUndo(lParam);
+            if (hit != g_autoSortToast.undoHovered) {
+                g_autoSortToast.undoHovered = hit;
+                InvalidateRect(window, nullptr, FALSE);
+            }
+            // Keep the toast while the pointer is over it.
+            KillTimer(window, 1);
+            return 0;
+        }
+        case WM_MOUSELEAVE:
+            g_autoSortToast.trackingMouse = false;
+            if (g_autoSortToast.undoHovered) {
+                g_autoSortToast.undoHovered = false;
+                InvalidateRect(window, nullptr, FALSE);
+            }
+            if (!g_autoSortToast.undo.empty()) {
+                SetTimer(window, 1, 10000, nullptr);
+            }
+            return 0;
+        case WM_LBUTTONDOWN:
+            if (AutoSortToastPointInUndo(lParam)) {
+                g_autoSortToast.undoPressed = true;
+                SetCapture(window);
+                InvalidateRect(window, nullptr, FALSE);
+            }
+            return 0;
+        case WM_LBUTTONUP: {
+            bool wasPressed = g_autoSortToast.undoPressed;
+            g_autoSortToast.undoPressed = false;
+            if (GetCapture() == window) {
+                ReleaseCapture();
+            }
+            if (wasPressed && AutoSortToastPointInUndo(lParam)) {
+                PostMessageW(window, kMsgAutoSortToastUndo, 0, 0);
+            }
+            InvalidateRect(window, nullptr, FALSE);
+            return 0;
+        }
+        case WM_CAPTURECHANGED:
+            if (g_autoSortToast.undoPressed) {
+                g_autoSortToast.undoPressed = false;
+                InvalidateRect(window, nullptr, FALSE);
+            }
+            return 0;
         case WM_TIMER:
             if (wParam == 1) {
                 DestroyWindow(window);
@@ -16610,10 +17167,19 @@ LRESULT CALLBACK AutoSortToastWndProc(HWND window, UINT message, WPARAM wParam, 
         case WM_CLOSE:
             DestroyWindow(window);
             return 0;
+        case kMsgAutoSortToastUndo: {
+            std::vector<AutoSortUndoRef> undo = std::move(g_autoSortToast.undo);
+            g_autoSortToast.undo.clear();
+            DestroyWindow(window);
+            if (!undo.empty()) {
+                UndoAutoSortRefs(undo);
+            }
+            return 0;
+        }
         case WM_NCDESTROY:
             KillTimer(window, 1);
             if (g_autoSortToast.window == window) {
-                g_autoSortToast.window = nullptr;
+                g_autoSortToast = AutoSortToastState();
             }
             break;
     }
@@ -16640,15 +17206,19 @@ void DestroyAutoSortToast() {
             SendMessageW(window, WM_CLOSE, 0, 0);
         }
     }
-    g_autoSortToast.text.clear();
+    g_autoSortToast = AutoSortToastState();
 }
 
-void ShowAutoSortToast(const std::wstring& text) {
+void ShowAutoSortToast(const std::wstring& text, const std::vector<AutoSortUndoRef>& undo) {
     if (text.empty() || !g_windowClassesRegistered || !g_autoSortToastClassRegistered ||
         g_autoSortToastClassName.empty()) {
         return;
     }
+    bool hasUndo = !undo.empty();
     g_autoSortToast.text = text;
+    g_autoSortToast.undo = undo;
+    g_autoSortToast.undoHovered = false;
+    g_autoSortToast.undoPressed = false;
     int pad = Px(14);
     int lineHeight = Px(19);
     int maxTextWidth = Px(360);
@@ -16658,8 +17228,18 @@ void ShowAutoSortToast(const std::wstring& text) {
     if (lines.size() > kMaxToastLines) {
         lines.resize(kMaxToastLines);
     }
+    int textHeight = std::max(1, (int)lines.size()) * lineHeight;
+    int buttonHeight = hasUndo ? Px(26) : 0;
+    int buttonGap = hasUndo ? Px(8) : 0;
     int width = maxTextWidth + pad * 2;
-    int height = std::max(1, (int)lines.size()) * lineHeight + pad * 2;
+    int height = pad + textHeight + buttonGap + buttonHeight + pad;
+    g_autoSortToast.undoRect = {0, 0, 0, 0};
+    if (hasUndo) {
+        int captionWidth = TextWidth(g_popup.labelFont, Tr(Text::AutoSortToastUndo));
+        int buttonWidth = std::min(maxTextWidth, std::max(Px(84), captionWidth + Px(28)));
+        int top = pad + textHeight + buttonGap;
+        g_autoSortToast.undoRect = {pad, top, pad + buttonWidth, top + buttonHeight};
+    }
     POINT cursor = {};
     GetCursorPos(&cursor);
     HMONITOR monitor = MonitorFromPoint(cursor, MONITOR_DEFAULTTONEAREST);
@@ -16671,11 +17251,11 @@ void ShowAutoSortToast(const std::wstring& text) {
     x = std::max((int)monitorInfo.rcWork.left, x);
     y = std::max((int)monitorInfo.rcWork.top, y);
 
+    DWORD exStyle = WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | (hasUndo ? 0 : WS_EX_TRANSPARENT);
     HWND window = g_autoSortToast.window;
     if (!window || !IsWindow(window)) {
-        window = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TRANSPARENT,
-                                 g_autoSortToastClassName.c_str(), L"", WS_POPUP, x, y, width,
-                                 height, nullptr, nullptr, g_module, nullptr);
+        window = CreateWindowExW(exStyle, g_autoSortToastClassName.c_str(), L"", WS_POPUP, x, y,
+                                 width, height, nullptr, nullptr, g_module, nullptr);
         if (!window) {
             return;
         }
@@ -16685,12 +17265,18 @@ void ShowAutoSortToast(const std::wstring& text) {
         BOOL darkMode = g_popup.dark;
         DwmSetWindowAttribute(window, 20, &darkMode, sizeof(darkMode));
     } else {
+        LONG_PTR currentStyle = GetWindowLongPtrW(window, GWL_EXSTYLE);
+        LONG_PTR wantedStyle = hasUndo ? (currentStyle & ~WS_EX_TRANSPARENT)
+                                       : (currentStyle | WS_EX_TRANSPARENT);
+        if (wantedStyle != currentStyle) {
+            SetWindowLongPtrW(window, GWL_EXSTYLE, wantedStyle);
+        }
         SetWindowPos(window, HWND_TOPMOST, x, y, width, height,
                      SWP_NOACTIVATE | SWP_NOZORDER);
     }
     if (HWND created = g_autoSortToast.window) {
         KillTimer(created, 1);
-        SetTimer(created, 1, 5000, nullptr);
+        SetTimer(created, 1, hasUndo ? 10000 : 5000, nullptr);
         if (created == window && IsWindowVisible(window) == FALSE) {
             SetWindowPos(window, HWND_TOPMOST, x, y, width, height, SWP_NOACTIVATE | SWP_SHOWWINDOW);
         }
@@ -19217,6 +19803,7 @@ enum TileMenuCommand : UINT {
     kTileMenuAddFiles = 14,
     kTileMenuBackup = 15,
     kTileMenuAutoSort = 16,
+    kTileMenuSortDesktop = 17,
 };
 
 constexpr UINT kMsgTileMenuCommand = WM_APP + 20;  // wParam = tile menu command.
@@ -20009,6 +20596,7 @@ UINT ShowTileContextMenu(HWND window, POINT screenPoint, bool hasCustomIcon) {
     AppendMenuW(menu, MF_STRING, kTileMenuOpenFolder, Tr(Text::TileMenuOpenFolder));
     AppendMenuW(menu, MF_STRING, kTileMenuAddFiles, Tr(Text::TileMenuAddFiles));
     AppendMenuW(menu, MF_STRING, kTileMenuAutoSort, Tr(Text::AutoSortButton));
+    AppendMenuW(menu, MF_STRING, kTileMenuSortDesktop, Tr(Text::TileMenuSortDesktop));
     AppendMenuW(menu, MF_STRING, kTileMenuDuplicate, Tr(Text::TileMenuDuplicate));
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(menu, MF_STRING, kTileMenuCustomIcon, Tr(Text::TileMenuCustomIcon));
@@ -20288,6 +20876,9 @@ void RunTileMenuCommand(std::wstring folderPath, UINT command) {
                 }
                 OpenSettingsPanel(g_popupWindow, 2);
             }
+            break;
+        case kTileMenuSortDesktop:
+            OpenAutoSortGlobalModal();
             break;
         case kTileMenuDuplicate:
             DuplicateGroup(owner, tile);
@@ -21661,10 +22252,10 @@ LRESULT CALLBACK DefViewSubclassProc(HWND window, UINT message, WPARAM wParam,
         return 0;
     }
     if (message == g_msgAutoSortToast && message) {
-        auto* text = (std::wstring*)lParam;
-        if (text) {
-            ShowAutoSortToast(*text);
-            delete text;
+        auto* request = (AutoSortToastRequest*)lParam;
+        if (request) {
+            ShowAutoSortToast(request->text, request->undo);
+            delete request;
         }
         return 0;
     }

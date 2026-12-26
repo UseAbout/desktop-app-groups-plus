@@ -13,6 +13,10 @@
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.2.1 — 2026-12-27
+
+- **Quiet installer:** the bundled Windhawk setup runs without windows and Windhawk restarts in tray-only mode, so its main window does not pop up during installation; on fresh installs the Windhawk tray icon is hidden and the auto-shown toolkit is disabled. The setup wizard skips the Welcome and Ready pages and, in silent mode, writes errors to the setup log instead of showing message boxes.
+
 ### v1.2.0 — 2026-12-25
 
 - **Sort existing desktop files:** in the Sorting page, “Sort existing files…” previews what will move and skips open or locked files; related files left behind are reported.
@@ -120,6 +124,10 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 
 История выпусков Desktop App Groups Plus. Полные описания и установщики — на [странице релизов](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.2.1 — 2026-12-27
+
+- **Тихий установщик:** встроенный установщик Windhawk работает без окон, а Windhawk перезапускается в режиме tray-only, поэтому его главное окно не появляется во время установки; на свежей установке значок Windhawk в трее скрыт, а автоматический показ toolkit отключён. Мастер пропускает страницы приветствия и подтверждения установки, а в тихом режиме ошибки пишутся в лог установки вместо окон сообщений.
 
 ### v1.2.0 — 2026-12-25
 
@@ -229,6 +237,10 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Installer stehen auf der [Releases-Seite](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.2.1 — 2026-12-27
+
+- **Leiser Installer:** Das mitgelieferte Windhawk-Setup läuft ohne Fenster und Windhawk startet im Tray-only-Modus neu, sodass während der Installation kein Hauptfenster erscheint; bei Neuinstallationen werden das Windhawk-Traysymbol ausgeblendet und das automatisch angezeigte Toolkit deaktiviert. Der Assistent überspringt die Willkommens- und Bereit-Seiten und schreibt Fehler im Silent-Modus ins Installationsprotokoll statt in Meldungsfenster.
+
 ### v1.2.0 — 2026-12-25
 
 - **Vorhandene Desktop-Dateien sortieren:** Auf der Seite „Sortierung“ zeigt „Vorhandene Dateien sortieren…“ eine Vorschau und überspringt geöffnete oder gesperrte Dateien; zurückbleibende verknüpfte Dateien werden gemeldet.
@@ -336,6 +348,10 @@ Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Insta
 
 Historique des versions de Desktop App Groups Plus. Les notes complètes et les installateurs sont sur la [page des releases](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.2.1 — 2026-12-27
+
+- **Installateur silencieux :** l’installateur Windhawk fourni s’exécute sans fenêtre et Windhawk redémarre en mode tray-only : sa fenêtre principale n’apparaît donc pas pendant l’installation ; sur une installation neuve, l’icône Windhawk dans la zone de notification est masquée et l’affichage automatique du toolkit est désactivé. L’assistant ignore les pages d’accueil et de confirmation et, en mode silencieux, écrit les erreurs dans le journal d’installation au lieu d’afficher des boîtes de dialogue.
 
 ### v1.2.0 — 2026-12-25
 
@@ -445,6 +461,10 @@ Historique des versions de Desktop App Groups Plus. Les notes complètes et les 
 Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releases 页面](https://github.com/UseAbout/desktop-app-groups-plus/releases)。
 
 
+### v1.2.1 — 2026-12-27
+
+- **静默安装程序：** 内置的 Windhawk 安装程序以无窗口方式运行，Windhawk 随后以 tray-only 模式重启，安装期间不会弹出主窗口；全新安装时会隐藏 Windhawk 托盘图标并关闭 toolkit 的自动显示。安装向导跳过欢迎和确认页面，静默模式下错误会写入安装日志而不再弹出对话框。
+
 ### v1.2.0 — 2026-12-25
 
 - **整理现有文件：** 在“排序”页中，“整理现有文件…”会先预览再移动，跳过已打开或锁定的文件，并提示留在桌面上的相关文件。
@@ -553,6 +573,10 @@ Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releas
 Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 설치 프로그램은 [Releases 페이지](https://github.com/UseAbout/desktop-app-groups-plus/releases)에서 확인할 수 있습니다.
 
 
+### v1.2.1 — 2026-12-27
+
+- **조용한 설치 관리자:** 포함된 Windhawk 설치 프로그램이 창 없이 실행되고 Windhawk는 tray-only 모드로 다시 시작되므로 설치 중에 기본 창이 나타나지 않습니다. 새 설치에서는 Windhawk 트레이 아이콘이 숨겨지고 toolkit 자동 표시가 꺼집니다. 설치 마법사는 시작/준비 페이지를 건너뛰며, 자동 모드에서는 오류를 메시지 상자 대신 설치 로그에 기록합니다.
+
 ### v1.2.0 — 2026-12-25
 
 - **기존 바탕 화면 파일 정리:** “정렬” 페이지의 “기존 파일 정리…”는 이동 전에 미리 보여 주고 열려 있거나 잠긴 파일은 건너뛰며, 바탕 화면에 남은 관련 파일을 알려 줍니다.
@@ -660,6 +684,10 @@ Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 �
 
 Desktop App Groups Plus のリリース履歴です。詳細なリリース ノートとインストーラーは [Releases ページ](https://github.com/UseAbout/desktop-app-groups-plus/releases)にあります。
 
+
+### v1.2.1 — 2026-12-27
+
+- **静かなインストーラー:** 同梱の Windhawk セットアップはウィンドウを表示せずに実行され、Windhawk は tray-only モードで再起動されるため、インストール中にメイン ウィンドウが表示されません。新規インストールでは Windhawk のトレイ アイコンを隠し、ツールキットの自動表示を無効にします。セットアップ ウィザードはようこそページと確認ページを省略し、サイレント モードではエラーをメッセージ ボックスではなくインストール ログに書き込みます。
 
 ### v1.2.0 — 2026-12-25
 

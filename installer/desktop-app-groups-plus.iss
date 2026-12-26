@@ -1,8 +1,8 @@
 ﻿; Inno Setup 6 script for Desktop App Groups Plus
-; Builds DesktopAppGroupsPlus-Setup-1.2.0.exe
+; Builds DesktopAppGroupsPlus-Setup-1.2.1.exe
 
 #define MyAppName "Desktop App Groups Plus"
-#define MyAppVersion "1.2.0"
+#define MyAppVersion "1.2.1"
 #define MyAppPublisher "UseAbout"
 #define MyAppURL "https://github.com/UseAbout/desktop-app-groups-plus"
 #define MyAppExeName "DesktopAppGroupsCreate.exe"
@@ -16,7 +16,7 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}/releases
-VersionInfoVersion=1.2.0.0
+VersionInfoVersion=1.2.1.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription={#MyAppName} Setup
 VersionInfoProductName={#MyAppName}
@@ -24,7 +24,8 @@ VersionInfoProductVersion={#MyAppVersion}
 DefaultDirName={commonappdata}\DesktopAppGroups
 DisableDirPage=yes
 DisableProgramGroupPage=yes
-DisableReadyPage=no
+DisableWelcomePage=yes
+DisableReadyPage=yes
 AllowNoIcons=yes
 PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
@@ -155,6 +156,39 @@ begin
   Result := '';
 end;
 
+function FindWindhawkExe(): String;
+var
+  P: String;
+begin
+  P := ExpandConstant('{pf}\Windhawk\windhawk.exe');
+  if FileExists(P) then begin Result := P; Exit; end;
+  P := GetEnv('ProgramW6432') + '\Windhawk\windhawk.exe';
+  if FileExists(P) then begin Result := P; Exit; end;
+  P := 'C:\Program Files\Windhawk\windhawk.exe';
+  if FileExists(P) then begin Result := P; Exit; end;
+  Result := '';
+end;
+
+procedure RestartWindhawkQuietly();
+var
+  Exe: String;
+  ResultCode: Integer;
+begin
+  Exe := FindWindhawkExe();
+  if Exe = '' then Exit;
+  if Exec(Exe, '-restart -tray-only', '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+    Log('Windhawk restarted in tray-only mode.')
+  else
+    Log('Could not restart Windhawk in tray-only mode: ' + IntToStr(ResultCode));
+end;
+
+procedure ReportError(const Msg: String);
+begin
+  Log('ERROR: ' + Msg);
+  if not WizardSilent then
+    MsgBox(Msg, mbError, MB_OK);
+end;
+
 function RegKeyHasValues(const RootKey: Integer; const SubKey: String): Boolean;
 var
   Names: TArrayOfString;
@@ -188,16 +222,18 @@ procedure CurStepChanged(CurStep: TSetupStep);
 var
   Cli, WhSetup, ModFile, Msg, BackupData, BackupSettings: String;
   I, ResultCode: Integer;
-  WasEmpty: Boolean;
+  WasEmpty, FreshWindhawk: Boolean;
 begin
   if CurStep <> ssPostInstall then Exit;
 
   ApplyShellMenuLanguage();
 
+  FreshWindhawk := False;
   WizardForm.StatusLabel.Caption := CustomMessage('CheckingWindhawk');
   Cli := FindCli();
   if Cli = '' then
   begin
+    FreshWindhawk := True;
     WizardForm.StatusLabel.Caption := CustomMessage('InstallingWindhawk');
     WhSetup := ExpandConstant('{tmp}\windhawk_setup.exe');
     if FileExists(WhSetup) then
@@ -211,19 +247,29 @@ begin
   end;
   if Cli = '' then
   begin
-    Msg := CustomMessage('ErrWindhawkMissing');
-    MsgBox(Msg, mbError, MB_OK);
+    ReportError(CustomMessage('ErrWindhawkMissing'));
     Abort;
+  end;
+
+  if FreshWindhawk then
+  begin
+    { The bundled Windhawk setup is silent (/S), but Windhawk may still open
+      its main window after installing. Restart it in tray-only mode right
+      away and apply quiet defaults for fresh installs: no tray icon and no
+      auto-shown toolkit. Existing Windhawk installs keep their settings. }
+    RestartWindhawkQuietly();
+    Exec(Cli, 'app settings set hideTrayIcon true --quiet', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+    Exec(Cli, 'app settings set dontAutoShowToolkit true --quiet', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   end;
 
   WizardForm.StatusLabel.Caption := CustomMessage('InstallingMod');
   ModFile := ExpandConstant('{tmp}\desktop-app-groups-plus.wh.cpp');
   ResultCode := -1;
-  if (not Exec(Cli, 'mod install --file "' + ModFile + '" --disabled --json', '', SW_HIDE, ewWaitUntilTerminated, ResultCode))
+  if (not Exec(Cli, 'mod install --file "' + ModFile + '" --disabled --json --quiet', '', SW_HIDE, ewWaitUntilTerminated, ResultCode))
      or (ResultCode <> 0) or (not RegKeyExists(HKLM, NewModKey)) then
   begin
     Msg := CustomMessage('ErrModInstall') + ' ' + IntToStr(ResultCode);
-    MsgBox(Msg, mbError, MB_OK);
+    ReportError(Msg);
     Abort;
   end;
 
@@ -258,18 +304,21 @@ begin
         CopyRegValues(OldStorageKey, NewStorageKey);
     end;
     { Remove the original mod so two sets of tiles don't appear. }
-    Exec(Cli, 'mod remove ' + OldModId + ' --yes', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+    Exec(Cli, 'mod remove ' + OldModId + ' --yes --quiet', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   end;
 
   WizardForm.StatusLabel.Caption := CustomMessage('EnablingMod');
   ResultCode := -1;
-  if (not Exec(Cli, 'mod enable ' + ModId, '', SW_HIDE, ewWaitUntilTerminated, ResultCode))
+  if (not Exec(Cli, 'mod enable ' + ModId + ' --quiet', '', SW_HIDE, ewWaitUntilTerminated, ResultCode))
      or (ResultCode <> 0) then
   begin
     Msg := CustomMessage('ErrModEnable') + ' ' + IntToStr(ResultCode);
-    MsgBox(Msg, mbError, MB_OK);
+    ReportError(Msg);
     Abort;
   end;
+
+  if FreshWindhawk then
+    RestartWindhawkQuietly();
 
   SHChangeNotify($08000000, 0, 0, 0);
   Sleep(1500);
@@ -497,7 +546,7 @@ begin
     if (Cli <> '') and BackupOk then
     begin
       ResultCode := -1;
-      Exec(Cli, 'mod remove ' + ModId + ' --yes', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+      Exec(Cli, 'mod remove ' + ModId + ' --yes --quiet', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
       Removed := (ResultCode = 0) and
                  not RegKeyExists(HKLM, 'SOFTWARE\Windhawk\Engine\Mods\local@desktop-app-groups-plus');
     end;

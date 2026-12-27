@@ -287,8 +287,8 @@ class SiteTests(unittest.TestCase):
             self.bs.write_site(Path(tmp))
             for code, rel in self.bs.page_relpaths().items():
                 with self.subTest(locale=code, page=rel):
-                    generated = (Path(tmp) / rel).read_bytes()
-                    committed = (ROOT / "docs" / rel).read_bytes()
+                    generated = (Path(tmp) / rel).read_text(encoding="utf-8")
+                    committed = (ROOT / "docs" / rel).read_text(encoding="utf-8")
                     self.assertEqual(
                         committed, generated,
                         f"{rel} is stale; run python tools/site/build_site.py",

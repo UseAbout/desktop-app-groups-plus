@@ -19,6 +19,7 @@
     var sidebar = document.getElementById("sidebar");
     var toggle = document.querySelector(".menu-toggle");
     var backdrop = document.querySelector(".drawer-backdrop");
+    var mainColumn = document.querySelector(".main-column");
     if (!sidebar || !toggle) return;
 
     var mobile = window.matchMedia("(max-width: 1023.98px)");
@@ -56,6 +57,10 @@
       }
       document.body.classList.add("drawer-open");
       document.body.style.overflow = "hidden";
+      if (mainColumn) {
+        mainColumn.inert = true;
+        mainColumn.setAttribute("aria-hidden", "true");
+      }
       setExpanded(true);
       var focusable = getFocusable();
       (focusable[0] || sidebar).focus();
@@ -71,6 +76,10 @@
       }
       document.body.classList.remove("drawer-open");
       document.body.style.overflow = "";
+      if (mainColumn) {
+        mainColumn.inert = false;
+        mainColumn.removeAttribute("aria-hidden");
+      }
       setExpanded(false);
       if (restoreFocus !== false) {
         var target = lastFocus && typeof lastFocus.focus === "function" ? lastFocus : toggle;
@@ -92,7 +101,8 @@
 
     sidebar.addEventListener("click", function (event) {
       var link = event.target && event.target.closest ? event.target.closest("a") : null;
-      if (isOpen && link) closeDrawer(true);
+      // Let hash navigation continue without pulling focus back to the top-bar toggle.
+      if (isOpen && link) closeDrawer(false);
     });
 
     document.addEventListener("keydown", function (event) {
@@ -221,7 +231,6 @@
       var label = paused ? playLabel : pauseLabel;
       button.textContent = label;
       button.setAttribute("aria-label", label);
-      button.setAttribute("aria-pressed", paused ? "true" : "false");
     }
 
     function setPaused(next) {
@@ -369,17 +378,21 @@
 
     var original = button.textContent;
     var copiedLabel = button.getAttribute("data-copied-label") || original;
+    var failedLabel = button.getAttribute("data-copy-failed-label") || original;
     var timer = null;
 
     function show(state) {
       window.clearTimeout(timer);
-      button.textContent = state === "copied" ? copiedLabel : original;
-      if (state === "copied") button.classList.add("is-copied");
+      var copied = state === "copied";
+      button.textContent = copied ? copiedLabel : state === "select" ? failedLabel : original;
+      if (copied) button.classList.add("is-copied");
       else button.classList.remove("is-copied");
-      timer = window.setTimeout(function () {
-        button.textContent = original;
-        button.classList.remove("is-copied");
-      }, 1800);
+      if (copied) {
+        timer = window.setTimeout(function () {
+          button.textContent = original;
+          button.classList.remove("is-copied");
+        }, 1800);
+      }
     }
 
     function legacyCopy(text) {
@@ -406,7 +419,16 @@
       if (!code || !window.getSelection || !document.createRange) return;
       var selection = window.getSelection();
       var range = document.createRange();
-      range.selectNodeContents(code);
+      var text = code.textContent || "";
+      var start = text.indexOf(value);
+      var node = code.firstChild;
+      if (node && node.nodeType === 3 && start >= 0) {
+        // Select only the hash, not the "SHA-256:" label.
+        range.setStart(node, start);
+        range.setEnd(node, start + value.length);
+      } else {
+        range.selectNodeContents(code);
+      }
       selection.removeAllRanges();
       selection.addRange(range);
     }

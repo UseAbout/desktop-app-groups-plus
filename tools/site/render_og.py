@@ -32,6 +32,7 @@ SITE = Path(__file__).resolve().parent
 LOCALE_DIR = SITE / "locales"
 
 LOCALES = ["en", "ru", "de", "fr", "zh", "ko", "ja"]
+VERSION = "1.3.0"
 SIZE = (1200, 630)
 
 BG = "#0d1015"
@@ -40,7 +41,7 @@ LINE = "#242c39"
 LINE_2 = "#2d3747"
 TEXT = "#e8edf4"
 MUTED = "#8e9bae"
-DIM = "#657184"
+DIM = "#7e8b9e"
 ACCENT = "#4c9aff"
 INK = "#08111f"
 
@@ -55,7 +56,6 @@ CJK_FONTS = {
 }
 
 ICON = DOCS / "icon.png"
-POSTER = DOCS / "screenshots" / "demo-poster.png"
 
 # Layout
 LEFT_X = 72
@@ -173,9 +173,52 @@ def paste_frame(draw: ImageDraw.ImageDraw, canvas: Image.Image, path: Path, top:
     )
 
 
-def tiles_screenshot(code: str) -> Path:
+def shot_path(code: str, name: str) -> Path:
     prefix = {"en": "en-", "ru": ""}.get(code, f"{code}-")
-    return DOCS / "screenshots" / f"{prefix}tiles.png"
+    return DOCS / "screenshots" / f"{prefix}{name}.png"
+
+
+def paste_pair_frame(draw: ImageDraw.ImageDraw, canvas: Image.Image, code: str, top: int, height: int) -> None:
+    """Frame two localized portrait screenshots side by side (popup + settings)."""
+    draw.rounded_rectangle(
+        [FRAME_X, top, FRAME_X + FRAME_W - 1, top + height - 1],
+        radius=FRAME_RADIUS,
+        fill=SURFACE,
+        outline=LINE,
+        width=2,
+    )
+    inner_w = FRAME_W - 2 * FRAME_PAD_X
+    inner_h = height - 2 * FRAME_PAD_Y
+    gap = 14
+    images: list[Image.Image] = []
+    for name in ("popup", "settings-basic"):
+        with Image.open(shot_path(code, name)) as source:
+            picture = source.convert("RGB")
+            width = max(1, int(round(picture.width * inner_h / picture.height)))
+            images.append(picture.resize((width, inner_h), Image.Resampling.LANCZOS))
+    total = sum(image.width for image in images) + gap
+    max_total = inner_w - 16
+    if total > max_total:
+        factor = (max_total - gap) / sum(image.width for image in images)
+        images = [
+            image.resize(
+                (max(1, int(round(image.width * factor))), max(1, int(round(image.height * factor)))),
+                Image.Resampling.LANCZOS,
+            )
+            for image in images
+        ]
+        total = sum(image.width for image in images) + gap
+    x = FRAME_X + (FRAME_W - total) // 2
+    y = top + (height - images[0].height) // 2
+    for image in images:
+        rounded_paste(canvas, image, (x, y), 7)
+        draw.rounded_rectangle(
+            [x - 1, y - 1, x + image.width, y + image.height],
+            radius=7,
+            outline=LINE_2,
+            width=1,
+        )
+        x += image.width + gap
 
 
 def pick_tagline(draw: ImageDraw.ImageDraw, code: str, text: str) -> tuple[ImageFont.FreeTypeFont, list[str], int]:
@@ -211,9 +254,13 @@ def render_card(code: str, data: dict) -> Path:
     draw.text((LEFT_X + BRAND_ICON + 16, BRAND_Y + BRAND_ICON // 2), "Desktop App Groups Plus",
               font=brand_font, fill=TEXT, anchor="lm")
 
-    # Eyebrow with a small accent tick.
+    # Localized eyebrow with a small accent tick, auto-fitted to the left column.
     draw.rectangle([LEFT_X, BRAND_Y + BRAND_ICON + 24, LEFT_X + 26, BRAND_Y + BRAND_ICON + 27], fill=ACCENT)
-    draw.text((LEFT_X, EYEBROW_Y), "WINDHAWK MOD · OPEN SOURCE · V1.3.0", font=mono_font(15, True), fill=MUTED)
+    eyebrow = data["hero"]["eyebrow"]
+    eyebrow_font = text_font(code, 15)
+    while eyebrow_font.size > 11 and draw.textlength(eyebrow, font=eyebrow_font) > LEFT_W:
+        eyebrow_font = text_font(code, eyebrow_font.size - 1)
+    draw.text((LEFT_X, EYEBROW_Y), eyebrow, font=eyebrow_font, fill=MUTED)
 
     # Localized one-line claim, wrapped and auto-fitted to four lines at most.
     tagline_font, lines, line_height = pick_tagline(draw, code, data["og_tagline"])
@@ -233,11 +280,11 @@ def render_card(code: str, data: dict) -> Path:
     draw.text((LEFT_X + button_w // 2, button_y + BUTTON_H // 2 + 1), cta, font=cta_font, fill=INK, anchor="mm")
 
     # Footer facts line.
-    draw.text((LEFT_X, FOOTER_Y), "v1.3.0 · MIT · Windows 11 x64", font=mono_font(16, False), fill=DIM)
+    draw.text((LEFT_X, FOOTER_Y), f"v{VERSION} · MIT · Windows 11 x64", font=mono_font(16, False), fill=DIM)
 
-    # Two real screenshots in flat bordered frames.
-    paste_frame(draw, canvas, tiles_screenshot(code), TOP_FRAME_Y, TOP_H)
-    paste_frame(draw, canvas, POSTER, BOTTOM_FRAME_Y, BOTTOM_H)
+    # Two localized screenshot groups in flat bordered frames.
+    paste_frame(draw, canvas, shot_path(code, "tiles"), TOP_FRAME_Y, TOP_H)
+    paste_pair_frame(draw, canvas, code, BOTTOM_FRAME_Y, BOTTOM_H)
 
     out = DOCS / ("og.png" if code == "en" else f"og-{code}.png")
     canvas.convert("RGB").save(out, format="PNG", optimize=True)
@@ -245,7 +292,7 @@ def render_card(code: str, data: dict) -> Path:
 
 
 def main() -> int:
-    for path in [ICON, POSTER, SEGOE_SEMIBOLD, CONSOLAS]:
+    for path in [ICON, SEGOE_SEMIBOLD, CONSOLAS]:
         if not path.exists():
             raise FileNotFoundError(path)
     for code in LOCALES:

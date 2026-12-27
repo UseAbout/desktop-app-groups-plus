@@ -58,7 +58,7 @@
       </div>
     </aside>
 
-    <button class="drawer-backdrop" type="button" data-drawer-close tabindex="-1" aria-label="{{close_label}}" hidden></button>
+    <button class="drawer-backdrop" type="button" tabindex="-1" aria-label="{{close_label}}" hidden></button>
 
     <div class="main-column">
       <header class="topbar">
@@ -121,7 +121,7 @@
             <div class="panel demo-panel">
               <div class="demo-media">
                 <img class="demo-gif" id="demo-gif" src="{{demo_gif_src}}" width="800" height="500" alt="{{demo_alt}}" data-poster="{{demo_poster_src}}" data-gif="{{demo_gif_src}}" loading="lazy">
-                <button class="demo-toggle" type="button" aria-pressed="false" aria-label="{{pause_demo}}" data-play-label="{{play_demo}}" data-pause-label="{{pause_demo}}">{{pause_demo}}</button>
+                <button class="demo-toggle" type="button" aria-label="{{pause_demo}}" data-play-label="{{play_demo}}" data-pause-label="{{pause_demo}}">{{pause_demo}}</button>
               </div>
               <p class="demo-caption">{{demo_caption}}</p>
             </div>
@@ -142,7 +142,7 @@
               </button>
               <figcaption>
                 <span data-gallery-caption>{{gallery_main_caption}}</span>
-                <span class="gallery-count" data-gallery-count>1 / 6</span>
+                <span class="gallery-count" data-gallery-count>{{gallery_count}}</span>
               </figcaption>
             </figure>
             <div class="gallery-thumbs" role="list" aria-label="{{gallery_thumbs_label}}">{{gallery_thumbs_html}}</div>
@@ -176,7 +176,7 @@
               <p class="install-bytes">{{install_bytes}}</p>
               <div class="sha-block">
                 <code class="sha-value" data-sha="{{installer_sha}}">{{sha_label}} {{installer_sha}}</code>
-                <button class="copy-sha" type="button" data-copy-sha data-copied-label="{{copied_sha}}" aria-live="polite">{{copy_sha}}</button>
+                <button class="copy-sha" type="button" data-copy-sha data-copied-label="{{copied_sha}}" data-copy-failed-label="{{copy_failed}}" aria-live="polite">{{copy_sha}}</button>
               </div>
               <div class="install-actions">
                 <a class="btn primary" href="{{install_download_url}}">{{install_cta}}</a>

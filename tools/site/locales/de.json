@@ -102,7 +102,7 @@
     "title": "Der Desktop bleibt von selbst aufgeräumt",
     "lead": "Regeln sortieren neue Desktop-Dateien in die passende Gruppe. In 1.3.0 räumen dieselben Regeln auch das auf, was schon da liegt.",
     "demo_alt": "Animierte Demo: Gruppe öffnen, Kachel umgestalten, Kachelmenü öffnen, gruppenübergreifend suchen und eine Kachel ziehen.",
-    "demo_caption": "Aufgenommen mit dem Mod unter Windows 11 auf Englisch.",
+    "demo_caption": "Kurze Demo des Mods unter Windows 11.",
     "points": [
       {
         "title": "Neue Dateien automatisch sortieren",
@@ -243,6 +243,7 @@
     "gallery_close": "Screenshot-Ansicht schließen",
     "copy_sha": "Kopieren",
     "copied_sha": "Kopiert",
+    "copy_failed": "Strg+C drücken",
     "faq_eyebrow": "FAQ",
     "faq_title": "Häufige Fragen",
     "faq_lead": "Kurze Antworten zu Installation, Privatsphäre, Speicherung und Deinstallation.",

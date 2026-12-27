@@ -5,12 +5,15 @@ Usage: python tools/test_site.py
 """
 from __future__ import annotations
 
+import copy
+import inspect
 import json
 import re
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools" / "site"))
@@ -194,16 +197,27 @@ class SiteTests(unittest.TestCase):
                     self.assertIn(f'href="#{sid}"', sidebar)
 
     def test_json_ld_is_valid(self):
-        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.pages.get("en", ""), re.S)
-        self.assertTrue(blocks, "no JSON-LD block")
-        for raw in blocks:
-            data = json.loads(raw)
-            graph = data.get("@graph", [data])
-            app = next(item for item in graph if item.get("@type") == "SoftwareApplication")
-            self.assertEqual(app["softwareVersion"], VERSION)
-            self.assertEqual(len(app["screenshot"]), 6)
-            faq = next(item for item in graph if item.get("@type") == "FAQPage")
-            self.assertGreaterEqual(len(faq["mainEntity"]), 7)
+        for code in self.bs.LOCALES:
+            html = self.rendered(code)
+            with self.subTest(locale=code):
+                blocks = re.findall(
+                    r'<script type="application/ld\+json">(.*?)</script>', html, re.S
+                )
+                self.assertTrue(blocks, f"{code}: no JSON-LD block")
+                for raw in blocks:
+                    data = json.loads(raw)
+                    graph = data.get("@graph", [data])
+                    app = next(item for item in graph if item.get("@type") == "SoftwareApplication")
+                    self.assertEqual(app["softwareVersion"], VERSION)
+                    self.assertEqual(app["url"], self.bs.absolute_url(code))
+                    prefix = self.bs.PAGE_INFO[code][1]
+                    expected = [
+                        f"{self.bs.BASE_URL}screenshots/{prefix}{name}.png" for name in SHOTS
+                    ]
+                    self.assertEqual(app["screenshot"], expected)
+                    faq = next(item for item in graph if item.get("@type") == "FAQPage")
+                    self.assertEqual(len(faq["mainEntity"]), len(self.locales[code]["faq"]))
+                    self.assertGreaterEqual(len(faq["mainEntity"]), 7)
 
     def test_no_old_fake_demo_hooks(self):
         for code in self.bs.LOCALES:
@@ -293,6 +307,102 @@ class SiteTests(unittest.TestCase):
                         committed, generated,
                         f"{rel} is stale; run python tools/site/build_site.py",
                     )
+
+    def test_gallery_count_and_dead_hooks_cleaned(self):
+        self.assertNotIn("1 / 6", self.template)
+        self.assertIn("{{gallery_count}}", self.template)
+        for code in self.bs.LOCALES:
+            html = self.rendered(code)
+            with self.subTest(locale=code):
+                self.assertIn("data-gallery-count>1 / 6</span>", html)
+                self.assertNotIn("data-label=", html)
+                self.assertNotIn("data-drawer-close", html)
+        self.assertNotIn("INSTALLER_BYTES", inspect.getsource(self.bs))
+        css = (ROOT / "docs" / "style.css").read_text(encoding="utf-8")
+        self.assertIn(".js .demo-toggle", css, "the .js hook needs a CSS consumer")
+        self.assertRegex(css, r"\.demo-toggle\s*\{[^}]*display:\s*none")
+
+    def test_demo_toggle_uses_label_only(self):
+        button = re.search(r'<button class="demo-toggle"[^>]*>', self.template)
+        self.assertIsNotNone(button, "missing demo toggle in template")
+        self.assertNotIn("aria-pressed", button.group(0))
+        self.assertIn("data-play-label", button.group(0))
+        js = (ROOT / "docs" / "site.js").read_text(encoding="utf-8")
+        demo_js = js[js.index("function initDemoPlayer"):js.index("function initGallery")]
+        self.assertNotIn("aria-pressed", demo_js)
+        self.assertIn("button.textContent", demo_js)
+
+    def test_drawer_inerts_background_and_keeps_focus_on_nav(self):
+        js = (ROOT / "docs" / "site.js").read_text(encoding="utf-8")
+        drawer_js = js[js.index("function initDrawer"):js.index("function initScrollSpy")]
+        self.assertIn("mainColumn", drawer_js)
+        self.assertIn(".inert = true", drawer_js)
+        self.assertIn(".inert = false", drawer_js)
+        click_js = drawer_js[drawer_js.index("sidebar.addEventListener"):]
+        self.assertIn("closeDrawer(false)", click_js)
+
+    def test_copy_sha_failure_has_localized_feedback_and_selects_hash_only(self):
+        for code in self.bs.LOCALES:
+            with self.subTest(locale=code):
+                self.assertIn("copy_failed", self.locales[code]["ui"])
+                self.assertTrue(self.locales[code]["ui"]["copy_failed"].strip())
+                html = self.rendered(code)
+                self.assertIn("data-copy-failed-label=", html)
+        js = (ROOT / "docs" / "site.js").read_text(encoding="utf-8")
+        self.assertIn("data-copy-failed-label", js)
+        select_js = js[js.index("function selectCode"):js.index("function init()")]
+        self.assertIn("indexOf(value)", select_js)
+        self.assertIn("setStart", select_js)
+        self.assertIn("setEnd", select_js)
+
+    def test_locale_copy_polish(self):
+        language_claim = re.compile(r"english|англ|englisch|anglais|英文|영어|英語", re.I)
+        for code in self.bs.LOCALES:
+            with self.subTest(locale=code):
+                self.assertIsNone(
+                    language_claim.search(self.locales[code]["sorting"]["demo_caption"]),
+                    f"{code}: demo caption still claims a recording language",
+                )
+        self.assertNotEqual(self.locales["ja"]["ui"]["footer_issues"].strip().lower(), "issues")
+        self.assertIn(" 바이트", self.locales["ko"]["install"]["bytes"])
+
+    def test_og_renderer_localizes_eyebrow_and_screenshots(self):
+        source = (ROOT / "tools" / "site" / "render_og.py").read_text(encoding="utf-8")
+        self.assertNotIn("WINDHAWK MOD", source)
+        self.assertIn('data["hero"]["eyebrow"]', source)
+        self.assertIn('"popup"', source)
+        self.assertIn('"settings-basic"', source)
+        self.assertNotIn("POSTER", source)
+
+    def test_validate_locale_rejects_empty_values_and_wrong_metadata(self):
+        base = copy.deepcopy(self.locales["en"])
+        broken = copy.deepcopy(base)
+        broken["hero"]["title"] = "   "
+        with self.assertRaises(ValueError):
+            self.bs.validate_locale("en", broken)
+        broken = copy.deepcopy(base)
+        broken["features"][0]["text"] = ""
+        with self.assertRaises(ValueError):
+            self.bs.validate_locale("en", broken)
+        broken = copy.deepcopy(base)
+        broken["html_lang"] = "ru"
+        with self.assertRaises(ValueError):
+            self.bs.validate_locale("en", broken)
+        broken = copy.deepcopy(base)
+        broken["og_locale"] = "ru_RU"
+        with self.assertRaises(ValueError):
+            self.bs.validate_locale("en", broken)
+
+    def test_generator_requires_all_locales_and_writes_nothing_on_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            with mock.patch.object(self.bs, "load_locales", return_value={"en": self.locales["en"]}):
+                with self.assertRaises(ValueError):
+                    self.bs.write_site(out)
+                self.assertFalse(out.exists(), "partial write on missing locales")
+                with self.assertRaises(ValueError):
+                    self.bs.main(["--out", str(out)])
+                self.assertFalse(out.exists(), "--out must require all seven locales")
 
 
 if __name__ == "__main__":

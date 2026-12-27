@@ -102,7 +102,7 @@
     "title": "Keep the desktop tidy automatically",
     "lead": "Rules sort new Desktop files into the right group. In 1.3.0 the same rules can tidy up files that are already there.",
     "demo_alt": "Animated demo: open a group, restyle a tile, open the tile menu, search across groups and drag a tile.",
-    "demo_caption": "Recorded from the mod running in English on Windows 11.",
+    "demo_caption": "A short demo of the mod running on Windows 11.",
     "points": [
       {
         "title": "Auto-sort new files",
@@ -243,6 +243,7 @@
     "gallery_close": "Close screenshot viewer",
     "copy_sha": "Copy",
     "copied_sha": "Copied",
+    "copy_failed": "Press Ctrl+C",
     "faq_eyebrow": "FAQ",
     "faq_title": "Frequently asked questions",
     "faq_lead": "Short answers about installation, privacy, storage and uninstalling.",

@@ -55,7 +55,6 @@ REPO_URL = "https://github.com/UseAbout/desktop-app-groups-plus"
 CHANGELOG_URL = REPO_URL + "/blob/main/CHANGELOG.md"
 VERSION = "1.3.0"
 EXE_NAME = f"DesktopAppGroupsPlus-Setup-{VERSION}.exe"
-INSTALLER_BYTES = 20916436
 INSTALLER_SHA = "b52f19d98fe45a9758d0db36206459035bd59f41ef15bff726855efa05198cd6"
 RELEASE_URL = f"{REPO_URL}/releases/tag/v{VERSION}"
 DOWNLOAD_URL = f"{REPO_URL}/releases/download/v{VERSION}/{EXE_NAME}"
@@ -107,12 +106,40 @@ def load_locales(root: Path = LOCALE_DIR) -> dict[str, dict]:
     return locales
 
 
+def _check_nonempty(value: Any, path: str, code: str) -> None:
+    """Reject empty strings, lists, dicts and null values anywhere in a locale."""
+    if isinstance(value, dict):
+        if not value:
+            raise ValueError(f"{code}: empty object at {path or '<root>'}")
+        for key, item in value.items():
+            _check_nonempty(item, f"{path}.{key}" if path else str(key), code)
+    elif isinstance(value, list):
+        if not value:
+            raise ValueError(f"{code}: empty list at {path or '<root>'}")
+        for index, item in enumerate(value):
+            _check_nonempty(item, f"{path}[{index}]", code)
+    elif isinstance(value, str):
+        if not value.strip():
+            raise ValueError(f"{code}: empty text at {path or '<root>'}")
+    elif value is None:
+        raise ValueError(f"{code}: null value at {path or '<root>'}")
+
+
 def validate_locale(code: str, data: dict) -> None:
+    if code not in PAGE_INFO:
+        raise ValueError(f"unknown locale {code!r}")
+    if not isinstance(data, dict):
+        raise ValueError(f"{code}: locale data must be an object")
     for key in REQUIRED_TOP_KEYS:
         if key not in data:
             raise ValueError(f"{code}: missing locale key {key!r}")
+    _check_nonempty(data, "", code)
     if data["code"] != code:
         raise ValueError(f"{code}: locale code mismatch {data['code']!r}")
+    if data["html_lang"] != PAGE_INFO[code][0]:
+        raise ValueError(f"{code}: html_lang must be {PAGE_INFO[code][0]!r}")
+    if data["og_locale"] != OG_LOCALES[code]:
+        raise ValueError(f"{code}: og_locale must be {OG_LOCALES[code]!r}")
     if len(data["specs"]) != 6:
         raise ValueError(f"{code}: expected 6 specs")
     if len(data["features"]) != 5:
@@ -264,7 +291,7 @@ def build_context(code: str, data: dict) -> dict[str, str]:
             '<div class="gallery-thumb-item" role="listitem">'
             f'<button class="gallery-thumb" type="button" data-gallery-thumb '
             f'data-src="{esc(src)}" data-alt="{esc(shot["alt"])}" '
-            f'data-caption="{esc(shot["caption"])}" data-label="{esc(shot["caption"])}" '
+            f'data-caption="{esc(shot["caption"])}" '
             f'aria-label="{esc(label)}" aria-pressed="false">'
             f'<img src="{esc(src)}" alt="" loading="lazy">'
             f'<span>{esc(shot["caption"])}</span></button></div>'
@@ -363,6 +390,7 @@ def build_context(code: str, data: dict) -> dict[str, str]:
         "gallery_main_src": gallery_main_src,
         "gallery_main_alt": esc(main_shot["alt"]),
         "gallery_main_caption": esc(main_shot["caption"]),
+        "gallery_count": f"1 / {len(screenshots)}",
         "gallery_label": esc(ui["gallery_label"]),
         "gallery_thumbs_label": esc(ui["gallery_thumbs_label"]),
         "gallery_open": esc(ui["gallery_open"]),
@@ -382,6 +410,7 @@ def build_context(code: str, data: dict) -> dict[str, str]:
         "installer_sha": INSTALLER_SHA,
         "copy_sha": esc(ui["copy_sha"]),
         "copied_sha": esc(ui["copied_sha"]),
+        "copy_failed": esc(ui["copy_failed"]),
         "install_cta": esc(install["cta"]),
         "install_release_link": esc(install["release_link"]),
         "install_download_url": DOWNLOAD_URL,
@@ -433,12 +462,14 @@ def write_site(out_root: Path = DOCS, require_all: bool = True) -> list[Path]:
         if missing:
             raise ValueError(f"missing locale files: {', '.join(missing)}")
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
-    written: list[Path] = []
+    # Render and validate every page before touching the output directory.
+    pages: list[tuple[Path, str]] = []
     for code in LOCALES:
         if code not in locales:
             continue
-        page = render_page(code, locales[code], template)
-        target = out_root / page_relpath(code)
+        pages.append((out_root / page_relpath(code), render_page(code, locales[code], template)))
+    written: list[Path] = []
+    for target, page in pages:
         target.parent.mkdir(parents=True, exist_ok=True)
         with target.open("w", encoding="utf-8", newline="\n") as handle:
             handle.write(page)
@@ -449,12 +480,9 @@ def write_site(out_root: Path = DOCS, require_all: bool = True) -> list[Path]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate the localized site pages.")
     parser.add_argument("--out", type=Path, default=None,
-                        help="Output directory (default: repo docs/; requires all seven locales)")
+                        help="Output directory (default: repo docs/); all seven locales are required")
     args = parser.parse_args(argv)
-    if args.out is None:
-        written = write_site(DOCS, require_all=True)
-    else:
-        written = write_site(args.out, require_all=False)
+    written = write_site(args.out or DOCS, require_all=True)
     for path in written:
         print(path)
     return 0

@@ -738,7 +738,7 @@ kbd {
   position: absolute;
   right: 10px;
   bottom: 10px;
-  display: inline-flex;
+  display: none;
   align-items: center;
   justify-content: center;
   min-height: 34px;
@@ -753,6 +753,10 @@ kbd {
   line-height: 1.2;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.js .demo-toggle {
+  display: inline-flex;
 }
 
 .demo-toggle:hover {

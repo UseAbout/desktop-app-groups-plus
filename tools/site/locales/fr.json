@@ -102,7 +102,7 @@
     "title": "Un bureau rangé tout seul",
     "lead": "Des règles classent les nouveaux fichiers du bureau dans le bon groupe. En 1.3.0, les mêmes règles rangent aussi ce qui s’y trouve déjà.",
     "demo_alt": "Démo animée : ouvrir un groupe, modifier le style d’une tuile, ouvrir le menu de la tuile, chercher dans tous les groupes et faire glisser une tuile.",
-    "demo_caption": "Enregistré avec le mod sous Windows 11 en anglais.",
+    "demo_caption": "Courte démonstration du mod sous Windows 11.",
     "points": [
       {
         "title": "Tri automatique des nouveaux fichiers",
@@ -243,6 +243,7 @@
     "gallery_close": "Fermer la visionneuse",
     "copy_sha": "Copier",
     "copied_sha": "Copié",
+    "copy_failed": "Appuyez sur Ctrl+C",
     "faq_eyebrow": "FAQ",
     "faq_title": "Questions fréquentes",
     "faq_lead": "Réponses courtes sur l’installation, la confidentialité, le stockage et la désinstallation.",

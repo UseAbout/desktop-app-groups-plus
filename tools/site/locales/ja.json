@@ -102,7 +102,7 @@
     "title": "デスクトップを自動で片付ける",
     "lead": "ルールが新しいデスクトップ ファイルを適切なグループへ整理します。1.3.0 では、同じルールで既にあるファイルも片付けられます。",
     "demo_alt": "アニメーション デモ：グループを開き、タイルのスタイルを変え、タイル メニューを開き、すべてのグループを検索してタイルをドラッグします。",
-    "demo_caption": "英語版の MOD を Windows 11 で録画したものです。",
+    "demo_caption": "Windows 11 で動作する MOD の短いデモです。",
     "points": [
       {
         "title": "新しいファイルを自動整理",
@@ -243,6 +243,7 @@
     "gallery_close": "スクリーンショット ビューアーを閉じる",
     "copy_sha": "コピー",
     "copied_sha": "コピーしました",
+    "copy_failed": "Ctrl+C でコピー",
     "faq_eyebrow": "FAQ",
     "faq_title": "よくある質問",
     "faq_lead": "インストール、プライバシー、保存場所、アンインストールについての簡潔な回答です。",
@@ -255,6 +256,6 @@
     "nav_changelog": "変更履歴",
     "footer_readme": "README",
     "footer_license": "MIT ライセンス",
-    "footer_issues": "Issues"
+    "footer_issues": "イシュー"
   }
 }

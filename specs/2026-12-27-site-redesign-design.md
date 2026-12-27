@@ -120,10 +120,23 @@ One page per language, same section order and anchor ids:
   3. Сортировка (auto-sort rules, Desktop-wide existing-file sort, journal);
   4. Поиск и клавиатура (Ctrl+F, global hotkey, multi-word, tiles/popup keys);
   5. Проводник и диалоги (groups as folders, Open/Save dialogs, disable option).
-- `#sorting`: focused section with the real `demo.gif` (800×500) in a flat
-  panel and 2–3 short paragraphs or mini-panels explaining auto-sort, "Разобрать
-  рабочий стол…", multi-step undo, toast Undo button. No fake UI mock copy;
-  the GIF is the real feature demo.
+- `#sorting`: focused section with the real `demo.gif` in a flat panel and 2–3
+  short paragraphs or mini-panels explaining auto-sort, "Разобрать рабочий
+  стол…", multi-step undo, toast Undo button. No fake UI mock copy; the GIF is
+  the real feature demo. **Motion handling:** add a static poster frame
+  (`docs/screenshots/demo-poster.png`, extracted from the GIF) and a small
+  pause/play control. The `<img>` keeps the literal markup
+  `screenshots/demo.gif" width="800" height="500"` for `check_release.py`;
+  JS toggles `src` between the GIF and the poster, starts paused (poster) when
+  `prefers-reduced-motion: reduce` matches, and the button is keyboard
+  accessible with an aria-label/pressed state.
+- Legacy sections: the standalone Fences comparison table and the
+  stats/storage panels are intentionally folded into `#overview` facts,
+  `#features` and `#faq` (the FAQ carries the Fences comparison, memory/disk
+  numbers, storage path and backup facts). The keyboard shortcut reference is
+  kept as a compact panel inside `#features`. The footer non-affiliation
+  disclaimer (Markc719, Ramen Software/Windhawk, GitHub, Stardock Fences) and
+  MIT credit stay in every language.
 - `#screenshots`: gallery panel with one large main image + 6 thumbnail buttons
   (localized tiles, popup, settings-basic, settings-advanced, menu, search),
   captions; click thumbnail switches main image; click main image opens an
@@ -165,9 +178,18 @@ One page per language, same section order and anchor ids:
 - `docs/style.css` — rewritten Quiet Dark stylesheet, shared by all pages.
 - `docs/site.js` — small vanilla JS (mobile drawer, scroll-spy, language menu if
   needed, gallery switcher/lightbox, SHA copy); no dependencies.
-- `docs/og*.png` — optionally refreshed in the new palette at 1200×630 (keep the
-  same filenames/dimensions).
+- `docs/screenshots/demo-poster.png` — static first-frame poster for the demo
+  panel (extra file, does not replace `demo.gif`).
+- `docs/og*.png` — refreshed in the new palette at 1200×630 (same filenames and
+  dimensions); optional if generation is skipped.
 - `specs/` stores this design doc (outside the published `docs/` tree).
+
+## Builder check resolutions
+
+- Old standalone sections are folded as described above; footer disclaimer is
+  kept (not dropped).
+- Demo GIF gets a poster + pause/play + reduced-motion pause behavior.
+- No open questions remain before planning.
 
 ## What is left to the builder
 

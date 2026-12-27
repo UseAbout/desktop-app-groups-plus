@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="{{html_lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{meta_description}}">
+  <meta name="keywords" content="{{meta_keywords}}">
+  <meta name="author" content="UseAbout">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="{{theme_color}}">
+  <link rel="canonical" href="{{canonical_url}}">
+{{hreflang_links}}
+  <link rel="icon" type="image/png" href="{{asset_prefix}}icon.png">
+  <link rel="stylesheet" href="{{asset_prefix}}style.css?v={{version}}">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Desktop App Groups Plus">
+  <meta property="og:title" content="{{og_title}}">
+  <meta property="og:description" content="{{og_description}}">
+  <meta property="og:url" content="{{og_url}}">
+  <meta property="og:image" content="{{og_image}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="{{og_locale}}">
+{{og_locale_alt}}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{twitter_title}}">
+  <meta name="twitter:description" content="{{twitter_description}}">
+  <meta name="twitter:image" content="{{twitter_image}}">
+
+  <script type="application/ld+json">{{json_ld}}</script>
+  <script src="{{asset_prefix}}site.js" defer></script>
+</head>
+<body class="site">
+  <a class="skip-link" href="#main">{{skip_label}}</a>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="{{nav_label}}">
+      <a class="brand" href="{{home_href}}">
+        <img src="{{asset_prefix}}icon.png" alt="" width="28" height="28">
+        <span>Desktop App Groups Plus</span>
+      </a>
+
+      <nav class="side-nav" aria-label="{{nav_label}}">
+        <p class="nav-title">{{nav_sections_title}}</p>
+        <ul class="side-links">{{sidebar_sections}}</ul>
+        <p class="nav-title">{{nav_project_title}}</p>
+        <ul class="side-links">{{sidebar_project}}</ul>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="lang-block">
+          <span class="nav-title">{{language_label}}</span>
+          <ul class="lang-list">{{sidebar_languages}}</ul>
+        </div>
+        <p class="version-line">{{version_line}}</p>
+      </div>
+    </aside>
+
+    <button class="drawer-backdrop" type="button" data-drawer-close tabindex="-1" aria-label="{{close_label}}" hidden></button>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="{{open_nav_label}}" data-open-label="{{open_nav_label}}" data-close-label="{{close_label}}">
+            <span></span><span></span><span></span>
+          </button>
+          <a class="topbar-brand" href="{{home_href}}">Desktop App Groups Plus</a>
+          <span class="topbar-section" data-section-label>{{nav_overview_label}}</span>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-lang">{{current_lang_name}}</span>
+          <a class="btn primary topbar-download" href="#install">{{download_label}}</a>
+        </div>
+      </header>
+
+      <main class="main" id="main" tabindex="-1">
+        <section class="section hero" id="overview" aria-labelledby="overview-title">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">{{hero_eyebrow}}</p>
+              <h1 id="overview-title">{{hero_title}}</h1>
+              <p class="lead">{{hero_lead}}</p>
+              <div class="actions">
+                <a class="btn primary" href="#install">{{hero_primary}}</a>
+                <a class="btn" href="https://github.com/UseAbout/desktop-app-groups-plus">{{hero_secondary}}</a>
+              </div>
+              <ul class="spec-list" aria-label="{{specs_label}}">{{specs_html}}</ul>
+            </div>
+            <figure class="hero-shot panel">
+              <img src="{{hero_shot_src}}" alt="{{hero_shot_alt}}" width="740" height="306">
+              <figcaption>{{hero_shot_caption}}</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section" id="features" aria-labelledby="features-title">
+          <header class="section-head">
+            <p class="eyebrow">{{features_eyebrow}}</p>
+            <h2 id="features-title">{{features_title}}</h2>
+            <p class="lead">{{features_lead}}</p>
+          </header>
+          <div class="feature-rows">{{features_rows_html}}</div>
+          <div class="panel shortcuts">
+            <div class="panel-head">
+              <h3>{{shortcuts_title}}</h3>
+              <p>{{shortcuts_hint}}</p>
+            </div>
+            <dl class="shortcut-grid">{{shortcuts_rows_html}}</dl>
+          </div>
+        </section>
+
+        <section class="section" id="sorting" aria-labelledby="sorting-title">
+          <header class="section-head">
+            <p class="eyebrow">{{sorting_eyebrow}}</p>
+            <h2 id="sorting-title">{{sorting_title}}</h2>
+            <p class="lead">{{sorting_lead}}</p>
+          </header>
+          <div class="sorting-layout">
+            <div class="panel demo-panel">
+              <div class="demo-media">
+                <img class="demo-gif" id="demo-gif" src="{{demo_gif_src}}" width="800" height="500" alt="{{demo_alt}}" data-poster="{{demo_poster_src}}" data-gif="{{demo_gif_src}}" loading="lazy">
+                <button class="demo-toggle" type="button" aria-pressed="false" aria-label="{{pause_demo}}" data-play-label="{{play_demo}}" data-pause-label="{{pause_demo}}">{{pause_demo}}</button>
+              </div>
+              <p class="demo-caption">{{demo_caption}}</p>
+            </div>
+            <div class="sorting-points">{{sorting_points_html}}</div>
+          </div>
+        </section>
+
+        <section class="section" id="screenshots" aria-labelledby="screenshots-title">
+          <header class="section-head">
+            <p class="eyebrow">{{screenshots_eyebrow}}</p>
+            <h2 id="screenshots-title">{{screenshots_title}}</h2>
+            <p class="lead">{{screenshots_lead}}</p>
+          </header>
+          <div class="gallery panel">
+            <figure class="gallery-main">
+              <button class="gallery-main-button" type="button" data-gallery-open aria-label="{{gallery_open}}">
+                <img src="{{gallery_main_src}}" alt="{{gallery_main_alt}}" width="740" height="306" data-gallery-main>
+              </button>
+              <figcaption>
+                <span data-gallery-caption>{{gallery_main_caption}}</span>
+                <span class="gallery-count" data-gallery-count>1 / 6</span>
+              </figcaption>
+            </figure>
+            <div class="gallery-thumbs" role="list" aria-label="{{gallery_thumbs_label}}">{{gallery_thumbs_html}}</div>
+          </div>
+
+          <dialog class="lightbox" data-lightbox aria-label="{{gallery_label}}">
+            <div class="lightbox-inner">
+              <button class="lightbox-close" type="button" data-lightbox-close aria-label="{{gallery_close}}">×</button>
+              <button class="lightbox-nav lightbox-prev" type="button" data-lightbox-prev aria-label="{{gallery_prev}}">‹</button>
+              <figure class="lightbox-figure">
+                <img src="{{gallery_main_src}}" alt="{{gallery_main_alt}}" data-lightbox-img>
+                <figcaption data-lightbox-caption>{{gallery_main_caption}}</figcaption>
+              </figure>
+              <button class="lightbox-nav lightbox-next" type="button" data-lightbox-next aria-label="{{gallery_next}}">›</button>
+            </div>
+          </dialog>
+        </section>
+
+        <section class="section" id="install" aria-labelledby="install-title">
+          <header class="section-head">
+            <p class="eyebrow">{{install_eyebrow}}</p>
+            <h2 id="install-title">{{install_title}}</h2>
+            <p class="lead">{{install_lead}}</p>
+          </header>
+          <div class="install-layout">
+            <ol class="install-steps">{{install_steps_html}}</ol>
+            <aside class="panel install-panel" aria-labelledby="install-file-title">
+              <p class="eyebrow">{{install_card_eyebrow}}</p>
+              <h3 id="install-file-title">{{install_file}}</h3>
+              <p class="install-meta">{{install_meta}}</p>
+              <p class="install-bytes">{{install_bytes}}</p>
+              <div class="sha-block">
+                <span class="sha-label">{{sha_label}}</span>
+                <code class="sha-value" data-sha="{{installer_sha}}">{{installer_sha}}</code>
+                <button class="copy-sha" type="button" data-copy-sha data-copied-label="{{copied_sha}}">{{copy_sha}}</button>
+              </div>
+              <div class="install-actions">
+                <a class="btn primary" href="{{install_download_url}}">{{install_cta}}</a>
+                <a class="btn" href="{{release_page_url}}">{{install_release_link}}</a>
+              </div>
+              <p class="install-note">{{install_note}}</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section faq" id="faq" aria-labelledby="faq-title">
+          <header class="section-head">
+            <p class="eyebrow">{{faq_eyebrow}}</p>
+            <h2 id="faq-title">{{faq_title}}</h2>
+            <p class="lead">{{faq_lead}}</p>
+          </header>
+          <div class="faq-list">{{faq_html}}</div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-top">
+          <p class="copyright">{{footer_copyright}}</p>
+          <nav class="footer-links" aria-label="{{footer_nav_label}}">{{footer_links_html}}</nav>
+        </div>
+        <p class="disclaimer">{{footer_disclaimer}}</p>
+        <div class="footer-bottom">
+          <p>{{footer_version_line}}</p>
+          <div class="footer-langs">
+            <span>{{footer_languages_label}}</span>
+            <ul class="lang-list">{{footer_languages}}</ul>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

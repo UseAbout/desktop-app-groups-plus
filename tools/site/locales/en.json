@@ -1,0 +1,260 @@
+{
+  "code": "en",
+  "html_lang": "en",
+  "title": "Desktop App Groups Plus — Free Fences Alternative for Windows 11 (Open Source)",
+  "meta_description": "Free open-source Fences alternative for Windows 11: turn desktop icons into customizable tiles. Windhawk mod, 15 languages, MIT license, no telemetry.",
+  "meta_keywords": "Fences alternative, free Fences alternative, Windows 11 desktop organizer, group desktop icons, desktop icon groups, desktop tiles, Windhawk mod, desktop customization, Desktop App Groups Plus",
+  "og_locale": "en_US",
+  "og_tagline": "Turn scattered desktop icons into tidy, customizable tiles. Free, open source, 15 UI languages, MIT license, no telemetry.",
+  "hero": {
+    "eyebrow": "Windhawk mod · Open source · v1.3.0",
+    "title": "Free Fences alternative for Windows 11",
+    "lead": "Desktop App Groups Plus turns shortcuts and files into groups on your Windows 11 desktop and styles them as tiles. Groups are ordinary folders, so they also appear in File Explorer and Open/Save dialogs while the mod runs.",
+    "primary": "Download for Windows 11",
+    "secondary": "View on GitHub",
+    "shot_alt": "Desktop App Groups Plus on a Windows 11 desktop: Tools, System and Utilities groups shown as styled tiles with app icons.",
+    "shot_caption": "Tools, System and Utilities groups as customizable tiles on a Windows 11 desktop."
+  },
+  "specs": [
+    {
+      "value": "15 UI languages",
+      "label": "plus Same as Windows"
+    },
+    {
+      "value": "Windows 11 x64",
+      "label": "Windhawk installed for you"
+    },
+    {
+      "value": "≈1–3 MB RAM",
+      "label": "added to explorer.exe"
+    },
+    {
+      "value": "≈0% CPU",
+      "label": "while idle"
+    },
+    {
+      "value": "No telemetry",
+      "label": "no network requests"
+    },
+    {
+      "value": "MIT license",
+      "label": "free and open source"
+    }
+  ],
+  "features": [
+    {
+      "title": "Tile shapes & styles",
+      "text": "Choose square, horizontal or vertical tiles in 4:3, 3:2, 2:1 or 16:9 proportions. Backgrounds can be glass, solid colour or outline-only, with light, normal or dense fill and corners from small to fully round."
+    },
+    {
+      "title": "Labels, icons & app counter",
+      "text": "Show or hide the label, set its size and colour, or use a single line with an ellipsis. Replace a tile picture with your own PNG, JPG, GIF, BMP or ICO file, change the icon size, and show the app count as a corner badge, inside the label, or not at all."
+    },
+    {
+      "title": "Groups & layout",
+      "text": "Snap tiles to the desktop grid and screen edges, align them to neighbouring tiles with guide lines, and lock them in place. Keep layouts per monitor and open any group in its own popup window. Right-click a tile to add files, duplicate, dissolve, arrange, create a backup, export or import."
+    },
+    {
+      "title": "Auto-sort & undo",
+      "text": "Each group can collect new Desktop files by type — images, documents, video and audio — or by custom masks. Set priorities, size limits and delays, preview what will move, and undo one or several recent batches from the notification or the move journal."
+    },
+    {
+      "title": "Search, Explorer & dialogs",
+      "text": "Press Ctrl+F to search every group from the desktop, or set an optional global hotkey (Ctrl+Alt+Space by default). Results accept words in any order and remember recent apps. While the mod runs, groups also appear in File Explorer and other apps’ Open/Save dialogs."
+    }
+  ],
+  "shortcuts": [
+    {
+      "keys": "Tab / Shift+Tab",
+      "action": "Select the first or last tile on the desktop"
+    },
+    {
+      "keys": "← ↑ ↓ →",
+      "action": "Move between tiles; Home and End jump to the first or last"
+    },
+    {
+      "keys": "Enter",
+      "action": "Open the selected group"
+    },
+    {
+      "keys": "F2",
+      "action": "Rename the selected group"
+    },
+    {
+      "keys": "Shift+F10",
+      "action": "Open the tile menu"
+    },
+    {
+      "keys": "Ctrl+F",
+      "action": "Search across all groups from the desktop"
+    },
+    {
+      "keys": "Ctrl+Alt+Space",
+      "action": "Open search from any app — optional global hotkey"
+    },
+    {
+      "keys": "Ctrl + drop",
+      "action": "Copy files onto a tile instead of moving them"
+    }
+  ],
+  "sorting": {
+    "eyebrow": "Sorting",
+    "title": "Keep the desktop tidy automatically",
+    "lead": "Rules sort new Desktop files into the right group. In 1.3.0 the same rules can tidy up files that are already there.",
+    "demo_alt": "Animated demo: open a group, restyle a tile, open the tile menu, search across groups and drag a tile.",
+    "demo_caption": "Recorded from the mod running in English on Windows 11.",
+    "points": [
+      {
+        "title": "Auto-sort new files",
+        "text": "Each group watches the Desktop for new, finished files that match its categories or custom masks. Shortcuts, folders and partial downloads are skipped, and every move is written to the group’s journal."
+      },
+      {
+        "title": "Tidy what is already there",
+        "text": "New in 1.3.0: “Sort Desktop files…” in the tile menu previews and sorts existing Desktop files across all enabled groups at once, in the same priority order. The per-group “Sort existing files…” button is still there."
+      },
+      {
+        "title": "Multi-step undo",
+        "text": "Undo a move from the desktop notification, or undo several recent batches one after another from the move journal. Open or locked files are skipped with a warning about related files left behind."
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "tiles",
+      "alt": "Desktop App Groups Plus tiles on a Windows 11 desktop: Tools, System and Utilities groups",
+      "caption": "Tiles on the desktop"
+    },
+    {
+      "file": "popup",
+      "alt": "Group popup window with app icons in Desktop App Groups Plus",
+      "caption": "Group popup"
+    },
+    {
+      "file": "settings-basic",
+      "alt": "Basic tile settings: view, icon size, shape, proportions, style, corners and colour",
+      "caption": "Basic settings"
+    },
+    {
+      "file": "settings-advanced",
+      "alt": "Advanced tile settings: grid, background density, tile icon size, label, label colour, app counter, shadow, highlight and snapping",
+      "caption": "Advanced settings"
+    },
+    {
+      "file": "menu",
+      "alt": "Tile context menu with Open, Rename, Open folder, Add files to group, Duplicate group, Custom tile icon, Dissolve group, Arrange tiles, Search all groups, Create backup, Export/Import and Delete",
+      "caption": "Tile menu"
+    },
+    {
+      "file": "search",
+      "alt": "Search window listing Calculator from the Tools group",
+      "caption": "Search across all groups"
+    }
+  ],
+  "install": {
+    "eyebrow": "Install",
+    "title": "Install in under a minute",
+    "lead": "One installer handles Windhawk, the mod and the desktop menu entries. Windows 11 x64 and administrator rights are required.",
+    "steps": [
+      {
+        "title": "Download the installer",
+        "text": "Get DesktopAppGroupsPlus-Setup-1.3.0.exe (20.9 MB). Version 1.3.0 adds Desktop-wide sorting with multi-step undo and bundles official Windhawk 2.0.0-beta.1."
+      },
+      {
+        "title": "Run the wizard",
+        "text": "The setup silently installs Windhawk 2.0.0-beta.1 if it is missing, installs and enables the mod, and registers the desktop menu entries. If the original Desktop App Groups is installed, its settings and groups are migrated automatically."
+      },
+      {
+        "title": "Create your first group",
+        "text": "Right-click the desktop → New → App Group (or Shift+F10 → Create group), then drag shortcuts and files onto the tile."
+      }
+    ],
+    "card_eyebrow": "Release · v1.3.0",
+    "meta": "Windows 11 x64 · 20.9 MB · Free and open source (MIT)",
+    "bytes": "20,916,436 bytes",
+    "sha_label": "SHA-256:",
+    "cta": "Download installer",
+    "release_link": "Open the release page",
+    "note": "The installer and the mod are not code-signed yet, so SmartScreen may show “Windows protected your PC”. Click More info → Run anyway. The source is public and the mod makes no network requests."
+  },
+  "faq": [
+    {
+      "q": "Is Desktop App Groups Plus a free Fences alternative?",
+      "a": "Yes. It is a free, open-source alternative to Stardock Fences for Windows 11: desktop shortcuts and files become groups that you can style as tiles. Every original feature of Desktop App Groups by Markc719 is kept, with deeper tile customization added."
+    },
+    {
+      "q": "Do I need to install Windhawk separately?",
+      "a": "No. The installer checks for Windhawk and silently installs the bundled official Windhawk 2.0.0-beta.1 if it is missing, then installs and enables the mod. Existing Windhawk mods keep working."
+    },
+    {
+      "q": "Why does Windows SmartScreen warn about an unknown publisher?",
+      "a": "The installer and the mod are not code-signed, so Microsoft Defender SmartScreen may show “Windows protected your PC” on first launch. Click More info, then Run anyway. Some antivirus tools may also flag Windhawk itself, since every Windhawk mod loads into explorer.exe. The source is public in the GitHub repository, and the mod has no telemetry and makes no network requests."
+    },
+    {
+      "q": "How do I group desktop icons in Windows 11?",
+      "a": "After installation, right-click the desktop and choose New → App Group (or Shift+F10 → Create group). Then drag shortcuts and files onto the new group tile to add them."
+    },
+    {
+      "q": "How much memory and CPU does it use?",
+      "a": "On average the mod adds about 1–3 MB of RAM to explorer.exe, uses about 0% CPU while idle, occupies about 6.6 MB on disk excluding Windhawk, and runs no background processes or services."
+    },
+    {
+      "q": "Where are my groups stored, and does it send any data?",
+      "a": "Groups are ordinary folders in %LOCALAPPDATA%\\DesktopAppGroups\\Groups. The group list, tile positions and settings are backed up there to group-data-backup.reg and group-settings-backup.reg. One-click quick backups are stored in Documents\\DesktopAppGroupsPlus Backups (the last 5 are kept), and export/import moves your setup between PCs. There is no telemetry, no account and no network requests: everything runs locally inside explorer.exe as a single Windhawk mod that you can disable in Windhawk at any time."
+    },
+    {
+      "q": "How do I uninstall Desktop App Groups Plus?",
+      "a": "Open Settings → Apps → Installed apps, select Desktop App Groups Plus and click Uninstall. The mod, desktop menu entries and helper are removed. Group folders are kept in %LOCALAPPDATA%\\DesktopAppGroups\\Groups, and the group list, tile positions and settings are backed up there to group-data-backup.reg and group-settings-backup.reg, so reinstalling restores them automatically. To remove all data, delete the %LOCALAPPDATA%\\DesktopAppGroups folder after uninstalling."
+    }
+  ],
+  "footer": {
+    "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
+    "disclaimer": "Desktop App Groups Plus is an independent open-source fork of Desktop App Groups by Markc719 (MIT License). Not affiliated with Markc719, Ramen Software (Windhawk), GitHub or Stardock Systems, Inc. Stardock Fences is a trademark of Stardock Systems, Inc. Code is available under the MIT License.",
+    "version_line": "v1.3.0 · MIT · Windows 11 x64"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "open_nav": "Open navigation",
+    "close": "Close",
+    "download": "Download",
+    "nav_label": "Sidebar",
+    "nav_sections_title": "Sections",
+    "nav_project_title": "Project",
+    "nav_overview": "Overview",
+    "nav_features": "Features",
+    "nav_sorting": "Sorting",
+    "nav_screenshots": "Screenshots",
+    "nav_install": "Install",
+    "nav_faq": "FAQ",
+    "language": "Language",
+    "specs_label": "Key facts",
+    "features_eyebrow": "Features",
+    "features_title": "Everything the mod adds to the desktop",
+    "features_lead": "A fork of Desktop App Groups by Markc719 that keeps every original feature and adds deeper tile styling, snapping, automatic sorting and search.",
+    "shortcuts_title": "Keyboard shortcuts",
+    "shortcuts_hint": "Most actions also work from the keyboard. The global search hotkey is optional and can be changed or cleared in Windhawk settings.",
+    "screenshots_eyebrow": "Screenshots",
+    "screenshots_title": "See it running on Windows 11",
+    "screenshots_lead": "Real captures from the mod in English: tiles on the desktop, the group popup, Basic and Advanced settings, the tile menu and search.",
+    "gallery_label": "Screenshot viewer",
+    "gallery_thumbs_label": "All screenshots",
+    "gallery_open": "Open screenshot",
+    "gallery_prev": "Previous screenshot",
+    "gallery_next": "Next screenshot",
+    "gallery_close": "Close screenshot viewer",
+    "copy_sha": "Copy",
+    "copied_sha": "Copied",
+    "faq_eyebrow": "FAQ",
+    "faq_title": "Frequently asked questions",
+    "faq_lead": "Short answers about installation, privacy, storage and uninstalling.",
+    "pause_demo": "Pause animation",
+    "play_demo": "Play animation",
+    "footer_nav_label": "Project links",
+    "footer_languages": "Languages",
+    "nav_github": "GitHub",
+    "nav_releases": "Releases",
+    "nav_changelog": "Changelog",
+    "footer_readme": "README",
+    "footer_license": "MIT License",
+    "footer_issues": "Issues"
+  }
+}

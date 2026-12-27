@@ -137,7 +137,7 @@
           </header>
           <div class="gallery panel">
             <figure class="gallery-main">
-              <button class="gallery-main-button" type="button" data-gallery-open aria-label="{{gallery_open}}">
+              <button class="gallery-main-button" type="button" data-gallery-open aria-label="{{gallery_open}}: {{gallery_main_caption}}" data-open-label="{{gallery_open}}">
                 <img src="{{gallery_main_src}}" alt="{{gallery_main_alt}}" width="740" height="306" data-gallery-main>
               </button>
               <figcaption>
@@ -176,7 +176,7 @@
               <p class="install-bytes">{{install_bytes}}</p>
               <div class="sha-block">
                 <code class="sha-value" data-sha="{{installer_sha}}">{{sha_label}} {{installer_sha}}</code>
-                <button class="copy-sha" type="button" data-copy-sha data-copied-label="{{copied_sha}}">{{copy_sha}}</button>
+                <button class="copy-sha" type="button" data-copy-sha data-copied-label="{{copied_sha}}" aria-live="polite">{{copy_sha}}</button>
               </div>
               <div class="install-actions">
                 <a class="btn primary" href="{{install_download_url}}">{{install_cta}}</a>

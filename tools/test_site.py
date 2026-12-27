@@ -183,6 +183,37 @@ class SiteTests(unittest.TestCase):
                 for needle in ["try-search", "search-demo", "data-count", "sd-input", "🌐"]:
                     self.assertNotIn(needle, html)
 
+    def test_stylesheet_is_quiet_dark(self):
+        path = ROOT / "docs" / "style.css"
+        self.assertTrue(path.exists(), "docs/style.css missing")
+        css = path.read_text(encoding="utf-8")
+        lower = css.lower()
+        for forbidden in ["@import", "radial-gradient", "linear-gradient", "backdrop-filter", "http://", "https://"]:
+            self.assertNotIn(forbidden, lower, f"style.css must not contain {forbidden}")
+        self.assertIn(":focus-visible", css)
+        self.assertIn("@media (prefers-reduced-motion: reduce)", css)
+        self.assertIn("--bg: #0d1015", css)
+        self.assertIn("--accent: #4c9aff", css)
+        for selector in [".sidebar", ".main", ".topbar", ".feature-rows", ".feature-row",
+                         ".demo-panel", ".demo-media", ".demo-toggle", ".gallery", ".gallery-main",
+                         ".gallery-thumbs", ".lightbox", ".install-panel", ".copy-sha",
+                         ".faq details", ".footer", ".disclaimer", ".lang-list", ".menu-toggle",
+                         ".drawer-backdrop"]:
+            self.assertIn(selector, css, f"style.css missing contract selector {selector}")
+
+    def test_site_script_has_interactions(self):
+        path = ROOT / "docs" / "site.js"
+        self.assertTrue(path.exists(), "docs/site.js missing")
+        js = path.read_text(encoding="utf-8")
+        for name in ["initDrawer", "initScrollSpy", "initDemoPlayer", "initGallery", "initCopySha"]:
+            self.assertIn(name, js, f"site.js missing {name}")
+        self.assertIn("prefers-reduced-motion", js)
+        self.assertIn("IntersectionObserver", js)
+
+    def test_template_loads_shared_styles_and_script(self):
+        self.assertIn('href="{{asset_prefix}}style.css?v={{version}}"', self.template)
+        self.assertIn('<script src="{{asset_prefix}}site.js" defer></script>', self.template)
+
     def test_write_site_outputs_seven_pages(self):
         if any(c not in self.locales for c in self.bs.LOCALES):
             self.skipTest("waiting for all locales")

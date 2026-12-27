@@ -53,6 +53,19 @@ def nonempty_strings(value, path=""):
     return bad
 
 
+def relative_luminance(hex_color):
+    """WCAG relative luminance of a 6-digit hex colour."""
+    channels = [int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def contrast_ratio(foreground, background):
+    """WCAG contrast ratio between two 6-digit hex colours."""
+    lighter, darker = sorted((relative_luminance(foreground), relative_luminance(background)), reverse=True)
+    return (lighter + 0.05) / (darker + 0.05)
+
+
 class SiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -120,6 +133,22 @@ class SiteTests(unittest.TestCase):
                 self.assertIn('hreflang="x-default"', html)
                 # nine-digit installer size must remain on the page for check_release
                 self.assertRegex(html, r"20[ ,.]?916[ ,.]?436")
+
+    def test_hreflang_alternates_map_every_locale(self):
+        for code in self.bs.LOCALES:
+            html = self.rendered(code)
+            links = re.findall(
+                r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', html
+            )
+            mapping = {}
+            for lang, href in links:
+                self.assertNotIn(lang, mapping, f"{code}: duplicate hreflang {lang!r}")
+                mapping[lang] = href
+            expected = {lang: self.bs.absolute_url(lang) for lang in self.bs.LOCALES}
+            expected["x-default"] = self.bs.absolute_url("en")
+            with self.subTest(locale=code):
+                self.assertEqual(mapping, expected)
+                self.assertEqual(len(links), len(self.bs.LOCALES) + 1)
 
     def test_required_screenshot_paths_per_locale(self):
         for code in self.bs.LOCALES:
@@ -201,6 +230,31 @@ class SiteTests(unittest.TestCase):
                          ".drawer-backdrop"]:
             self.assertIn(selector, css, f"style.css missing contract selector {selector}")
 
+    def test_text_tokens_meet_wcag_aa_contrast(self):
+        css = (ROOT / "docs" / "style.css").read_text(encoding="utf-8")
+        tokens = dict(re.findall(r"(--[a-z0-9-]+):\s*(#[0-9a-fA-F]{6})\s*;", css))
+        backgrounds = ["--bg", "--sidebar", "--surface", "--surface-2", "--field"]
+        for text_token in ["--text", "--muted", "--dim"]:
+            for bg_token in backgrounds:
+                ratio = contrast_ratio(tokens[text_token], tokens[bg_token])
+                with self.subTest(text=text_token, background=bg_token):
+                    self.assertGreaterEqual(
+                        ratio, 4.5,
+                        f"{text_token} {tokens[text_token]} on {bg_token} {tokens[bg_token]} is {ratio:.2f}:1",
+                    )
+
+    def test_gallery_main_and_lightbox_follow_image_aspect(self):
+        css = (ROOT / "docs" / "style.css").read_text(encoding="utf-8")
+        main_img_blocks = re.findall(r"\.gallery-main-button img\s*\{([^}]*)\}", css)
+        self.assertTrue(main_img_blocks, "missing .gallery-main-button img rules")
+        for block in main_img_blocks:
+            self.assertNotIn("aspect-ratio", block, "gallery main image must keep its natural aspect")
+        self.assertRegex(main_img_blocks[0], r"max-height:\s*[^;]+;", "gallery main image needs a height cap")
+        button_block = re.search(r"\.gallery-main-button\s*\{([^}]*)\}", css).group(1)
+        self.assertIn("justify-content: center", button_block)
+        lightbox_block = re.search(r"\.lightbox\s*\{([^}]*)\}", css).group(1)
+        self.assertIn("fit-content", lightbox_block, "lightbox should shrink-wrap the current screenshot")
+
     def test_site_script_has_interactions(self):
         path = ROOT / "docs" / "site.js"
         self.assertTrue(path.exists(), "docs/site.js missing")
@@ -224,6 +278,21 @@ class SiteTests(unittest.TestCase):
                 path = Path(tmp) / rel
                 self.assertTrue(path.exists(), f"{code}: {path}")
                 self.assertIn(EXE_NAME, path.read_text(encoding="utf-8"))
+
+
+    def test_committed_docs_pages_match_generator(self):
+        if any(c not in self.locales for c in self.bs.LOCALES):
+            self.skipTest("waiting for all locales")
+        with tempfile.TemporaryDirectory() as tmp:
+            self.bs.write_site(Path(tmp))
+            for code, rel in self.bs.page_relpaths().items():
+                with self.subTest(locale=code, page=rel):
+                    generated = (Path(tmp) / rel).read_bytes()
+                    committed = (ROOT / "docs" / rel).read_bytes()
+                    self.assertEqual(
+                        committed, generated,
+                        f"{rel} is stale; run python tools/site/build_site.py",
+                    )
 
 
 if __name__ == "__main__":

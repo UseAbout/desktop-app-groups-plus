@@ -13,6 +13,11 @@
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.4.1 — 2026-12-28
+
+- **Audit fixes:** the Screenshots template and dialog now use the real Windows Screenshots known folder; the folder watcher caches parsed rules and only rescans when rules change, handles temporarily unavailable folders without losing its baseline, and never mistakes a read failure for an empty folder; retry records are removed only after a successful move and journal the original source folder; popup image previews fall back to the normal file icon if a format cannot be decoded; duplicated groups drop stale retry records; management-dialog buttons fit longer translations and the backup browser lists the groups inside each backup. Further fixes: locked Desktop files stay in the retry list and retry from Move history; the settings panel scrolls when it is taller than the screen; the rules dialog preserves additional custom watched folders and asks for a folder when “Another folder” is selected without one; restoring a backup clears watched folders absent from it; popup thumbnails respect EXIF orientation; undo notifications name the original folder for extra-folder batches; “Retry locked” counts only retryable files; move history is sorted globally by time; and the history search command has the right label and opens dialogs in the foreground.
+- **Installer:** rebuilt as `DesktopAppGroupsPlus-Setup-1.4.1.exe` with bundled official Windhawk 2.0.0-beta.1.
+
 ### v1.4.0 — 2026-12-28
 
 - **Auto-sort from more folders:** each group can also watch Downloads, Pictures\Screenshots or a custom folder in addition to the Desktop. Existing files are left alone; only new files are sorted. Undo returns files to their original folder, and locked files are remembered for retry.
@@ -143,6 +148,11 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 
 История выпусков Desktop App Groups Plus. Полные описания и установщики — на [странице релизов](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.4.1 — 2026-12-28
+
+- **Исправления по аудиту:** шаблон и диалог «Снимки экрана» используют настоящую системную папку снимков Windows; наблюдатель папок кэширует разобранные правила и перечитывает их только при изменениях, корректно переживает временно недоступные папки, не путает ошибку чтения с пустой папкой; записи для повтора удаляются только после успешного перемещения и сохраняют исходную папку в журнале; миниатюры в окне группы при ошибке декодирования показывают обычный значок файла; дубликаты групп очищают старые записи повтора; кнопки диалогов вмещают длинные переводы, а браузер резервных копий показывает список групп внутри копии. Дополнительные исправления: заблокированные файлы на рабочем столе остаются в списке повтора и повторяются из истории перемещений; панель настроек прокручивается, если не помещается на экран; диалог правил сохраняет дополнительные пользовательские папки наблюдения и просит выбрать папку, если «Другая папка» отмечена без пути; восстановление резервной копии очищает папки наблюдения, которых в ней нет; миниатюры в попапе учитывают EXIF-ориентацию; уведомление об отмене называет исходную папку для файлов из дополнительных папок; «Повторить заблокированные» считает только доступные для повтора файлы; история перемещений сортируется по времени глобально; команда истории в поиске получила правильную подпись, а диалоги открываются на переднем плане.
+- **Установщик:** пересобран как `DesktopAppGroupsPlus-Setup-1.4.1.exe` со встроенным официальным Windhawk 2.0.0-beta.1.
 
 ### v1.4.0 — 2026-12-28
 
@@ -275,6 +285,11 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Installer stehen auf der [Releases-Seite](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.4.1 — 2026-12-28
+
+- **Audit-Korrekturen:** Vorlage und Dialog „Screenshots“ verwenden jetzt den echten Windows-Ordner für Bildschirmfotos; der Ordnerüberwacher speichert geparste Regeln im Cache, liest sie nur bei Änderungen neu ein, übersteht vorübergehend nicht verfügbare Ordner und verwechselt Lesefehler nie mit einem leeren Ordner; Wiederholungseinträge werden erst nach erfolgreichem Verschieben entfernt und protokollieren den ursprünglichen Quellordner; Bildvorschauen in Popups fallen bei nicht decodierbaren Formaten auf das normale Dateisymbol zurück; duplizierte Gruppen verlieren alte Wiederholungseinträge; Dialogschaltflächen passen zu längeren Übersetzungen und der Sicherungsbrowser listet die Gruppen jeder Sicherung auf. Weitere Korrekturen: gesperrte Dateien auf dem Desktop bleiben in der Wiederholungsliste und lassen sich aus dem Verschiebungsverlauf wiederholen; das Einstellungsfenster scrollt, wenn es höher als der Bildschirm ist; der Regel-Dialog behält zusätzliche benutzerdefinierte Überwachungsordner und fragt nach einem Ordner, wenn „Anderer Ordner“ ohne Pfad gewählt ist; das Wiederherstellen einer Sicherung entfernt nicht enthaltene Überwachungsordner; Popup-Miniaturansichten beachten die EXIF-Ausrichtung; Rückgängig-Hinweise nennen bei zusätzlichen Ordnern den ursprünglichen Ordner; „Gesperrte wiederholen“ zählt nur wiederholbare Dateien; der Verschiebungsverlauf wird global nach Zeit sortiert; der Verlaufsbefehl in der Suche hat die richtige Beschriftung, und Dialoge öffnen im Vordergrund.
+- **Installer:** neu gebaut als `DesktopAppGroupsPlus-Setup-1.4.1.exe` mit mitgeliefertem offiziellen Windhawk 2.0.0-beta.1.
+
 ### v1.4.0 — 2026-12-28
 
 - **Auto-Sortierung aus weiteren Ordnern:** Jede Gruppe kann zusätzlich zum Desktop auch „Downloads“, `Pictures\Screenshots` oder einen eigenen Ordner überwachen. Vorhandene Dateien bleiben unberührt; nur neue Dateien werden sortiert. Rückgängig bringt Dateien in ihren ursprünglichen Ordner zurück, und blockierte Dateien werden für einen erneuten Versuch gemerkt.
@@ -405,6 +420,11 @@ Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Insta
 
 Historique des versions de Desktop App Groups Plus. Les notes complètes et les installateurs sont sur la [page des releases](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.4.1 — 2026-12-28
+
+- **Corrections d’audit :** le modèle et la boîte de dialogue Captures d’écran utilisent le vrai dossier système des captures Windows ; le surveillant de dossiers met en cache les règles analysées et ne les relit qu’en cas de changement, gère les dossiers temporairement indisponibles sans perdre sa référence et ne confond jamais une erreur de lecture avec un dossier vide ; les entrées de nouvelle tentative ne sont retirées qu’après un déplacement réussi et conservent le dossier source dans le journal ; les miniatures des popups reviennent à l’icône de fichier normale si un format ne peut pas être décodé ; les groupes dupliqués effacent les anciennes entrées de nouvelle tentative ; les boutons des dialogues accueillent les traductions longues et le navigateur de sauvegardes liste les groupes de chaque sauvegarde. Autres corrections : les fichiers verrouillés du Bureau restent dans la liste de nouvelle tentative et se réessaient depuis l’historique des déplacements ; le panneau des paramètres défile s’il dépasse la hauteur de l’écran ; la boîte des règles conserve les dossiers surveillés personnalisés supplémentaires et demande un dossier si « Autre dossier » est coché sans chemin ; la restauration d’une sauvegarde efface les dossiers surveillés absents de celle-ci ; les miniatures du popup respectent l’orientation EXIF ; les notifications d’annulation indiquent le dossier d’origine pour les lots issus de dossiers supplémentaires ; « Réessayer les fichiers verrouillés » ne compte que les fichiers réessayables ; l’historique des déplacements est trié globalement par date ; la commande d’historique de la recherche a le bon libellé et les boîtes de dialogue s’ouvrent au premier plan.
+- **Installateur :** reconstruit en `DesktopAppGroupsPlus-Setup-1.4.1.exe` avec le Windhawk officiel 2.0.0-beta.1 intégré.
 
 ### v1.4.0 — 2026-12-28
 
@@ -537,6 +557,11 @@ Historique des versions de Desktop App Groups Plus. Les notes complètes et les 
 Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releases 页面](https://github.com/UseAbout/desktop-app-groups-plus/releases)。
 
 
+### v1.4.1 — 2026-12-28
+
+- **审计修复：** “屏幕截图”模板和对话框改用 Windows 真实的屏幕截图已知文件夹；文件夹监视器缓存已解析规则并仅在规则变化时重读，正确处理暂时不可用的文件夹、不再把读取失败当作空文件夹；重试记录仅在成功移动后移除，并在日志中保存原始文件夹；弹出窗口中的图片预览在格式无法解码时回退到普通文件图标；复制的分组会清除旧的重试记录；管理对话框按钮可容纳较长的翻译，备份浏览器会列出每份备份中的分组。 其他修复：桌面上的锁定文件会保留在重试列表中，并可从移动历史重试；设置面板高于屏幕时会滚动；规则对话框会保留额外的自定义监视文件夹，若勾选“其他文件夹”但未选择路径则会提示选择；恢复备份会清除备份中不存在的监视文件夹；弹出窗口缩略图会遵循 EXIF 方向；撤销提示会为额外文件夹批次指出原始文件夹；“重试锁定文件”只统计仍可重试的文件；移动历史按时间全局排序；历史搜索命令使用正确标签，并在前台打开对话框。
+- **安装程序：** 重新构建为 `DesktopAppGroupsPlus-Setup-1.4.1.exe`，随附官方 Windhawk 2.0.0-beta.1。
+
 ### v1.4.0 — 2026-12-28
 
 - **从更多文件夹自动整理：** 除桌面外，每个分组还可监视“下载”、`Pictures\Screenshots` 或自定义文件夹。已有文件不受影响，只整理新文件。撤销会将文件送回原文件夹，锁定的文件会被记住以便重试。
@@ -668,6 +693,11 @@ Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releas
 Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 설치 프로그램은 [Releases 페이지](https://github.com/UseAbout/desktop-app-groups-plus/releases)에서 확인할 수 있습니다.
 
 
+### v1.4.1 — 2026-12-28
+
+- **감사 수정:** 스크린샷 템플릿과 대화 상자가 Windows의 실제 스크린샷 알려진 폴더를 사용합니다. 폴더 감시기는 구문 분석한 규칙을 캐시하고 규칙이 바뀔 때만 다시 읽으며, 일시적으로 사용할 수 없는 폴더를 안전하게 처리하고 읽기 실패를 빈 폴더로 오인하지 않습니다. 재시도 항목은 성공적으로 이동한 뒤에만 제거되며 원본 폴더를 기록에 남깁니다. 팝업 이미지 미리 보기는 형식을 디코딩할 수 없으면 일반 파일 아이콘으로 대체됩니다. 복제한 그룹은 오래된 재시도 기록을 지우며, 관리 대화 상자 버튼은 긴 번역을 수용하고 백업 브라우저는 각 백업의 그룹 목록을 표시합니다. 추가 수정: 바탕 화면의 잠긴 파일이 재시도 목록에 남아 이동 기록에서 다시 시도됩니다. 설정 패널은 화면보다 길면 스크롤됩니다. 규칙 대화상자는 추가한 사용자 지정 감시 폴더를 보존하고, 경로 없이 “다른 폴더”를 선택하면 폴더를 요청합니다. 백업을 복원하면 백업에 없는 감시 폴더가 지워집니다. 팝업 미리 보기는 EXIF 방향을 따릅니다. 실행 취소 알림은 추가 폴더 배치의 원래 폴더를 표시합니다. “잠긴 파일 다시 시도”는 재시도 가능한 파일만 셉니다. 이동 기록은 전체 시간순으로 정렬됩니다. 기록 검색 명령은 올바른 이름을 사용하고 대화상자를 전경에 엽니다.
+- **설치 관리자:** 공식 Windhawk 2.0.0-beta.1이 포함된 `DesktopAppGroupsPlus-Setup-1.4.1.exe`로 다시 빌드했습니다.
+
 ### v1.4.0 — 2026-12-28
 
 - **추가 폴더에서 자동 정리:** 각 그룹은 바탕 화면 외에도 다운로드, `Pictures\Screenshots` 또는 사용자 지정 폴더를 감시할 수 있습니다. 기존 파일은 그대로 두고 새 파일만 정리합니다. 실행 취소는 파일을 원래 폴더로 돌려보내며, 잠긴 파일은 다시 시도할 수 있도록 기억합니다.
@@ -798,6 +828,11 @@ Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 �
 
 Desktop App Groups Plus のリリース履歴です。詳細なリリース ノートとインストーラーは [Releases ページ](https://github.com/UseAbout/desktop-app-groups-plus/releases)にあります。
 
+
+### v1.4.1 — 2026-12-28
+
+- **監査修正:** 「スクリーンショット」テンプレートとダイアログが Windows の実際のスクリーンショット用既知フォルダーを使うようになりました。フォルダー監視は解析済みルールをキャッシュし、ルール変更時だけ再読み込みし、一時的に利用できないフォルダーを安全に扱い、読み取り失敗を空フォルダーと誤認しません。再試行記録は移動成功後にだけ削除され、元のフォルダーが履歴に残ります。ポップアップの画像プレビューはデコードできない形式では通常のファイル アイコンに戻ります。複製したグループは古い再試行記録を削除し、管理ダイアログのボタンは長い翻訳にも収まり、バックアップ ブラウザーは各バックアップ内のグループを一覧表示します。 追加修正：デスクトップのロックされたファイルは再試行一覧に残り、移動履歴から再試行できます。設定パネルは画面より高い場合にスクロールします。ルールダイアログは追加のカスタム監視フォルダーを保持し、「別のフォルダー」をパスなしで選んだ場合はフォルダーを要求します。バックアップを復元すると、含まれない監視フォルダーが消去されます。ポップアップのサムネイルは EXIF の向きに従います。元に戻す通知は追加フォルダーのバッチで元のフォルダーを示します。「ロックされたファイルを再試行」は再試行可能なファイルだけを数えます。移動履歴は全体で時刻順に並びます。履歴の検索コマンドは正しい名前を使い、ダイアログを前面に開きます。
+- **インストーラー:** 公式 Windhawk 2.0.0-beta.1 同梱の `DesktopAppGroupsPlus-Setup-1.4.1.exe` として再ビルドしました。
 
 ### v1.4.0 — 2026-12-28
 

@@ -7,7 +7,7 @@
   "og_locale": "ja_JP",
   "og_tagline": "散らかったデスクトップ アイコンを、整ったカスタマイズ可能なタイルに。無料・オープンソース・15 言語・MIT ライセンス・テレメトリなし。",
   "hero": {
-    "eyebrow": "Windhawk MOD · オープンソース · v1.4.0",
+    "eyebrow": "Windhawk MOD · オープンソース · v1.4.1",
     "title": "Windows 11 向けの無料 Fences 代替",
     "lead": "Desktop App Groups Plus は、ショートカットやファイルを Windows 11 のデスクトップ上のグループにまとめ、タイルとして整えられるようにします。グループは通常のフォルダーなので、MOD の実行中はファイル エクスプローラーや開く/保存ダイアログにも表示されます。",
     "primary": "Windows 11 向けにダウンロード",
@@ -157,7 +157,7 @@
     "steps": [
       {
         "title": "インストーラーをダウンロード",
-        "text": "DesktopAppGroupsPlus-Setup-1.4.0.exe（20.9 MB）を入手します。バージョン 1.4.0 では追加の監視フォルダー、移動履歴、クイック バックアップ閲覧、グループ テンプレート、検索コマンド、画像サムネイルが加わり、公式 Windhawk 2.0.0-beta.1 が同梱されています。"
+        "text": "DesktopAppGroupsPlus-Setup-1.4.1.exe（20.9 MB）を入手します。バージョン 1.4.1 では追加の監視フォルダー、移動履歴、クイック バックアップ閲覧、グループ テンプレート、検索コマンド、画像サムネイルが加わり、公式 Windhawk 2.0.0-beta.1 が同梱されています。"
       },
       {
         "title": "ウィザードを実行",
@@ -168,9 +168,9 @@
         "text": "デスクトップを右クリック → New → App Group（または Shift+F10 → Create group）を選び、ショートカットやファイルをタイルにドラッグします。"
       }
     ],
-    "card_eyebrow": "リリース · v1.4.0",
+    "card_eyebrow": "リリース · v1.4.1",
     "meta": "Windows 11 x64 · 20.9 MB · 無料・オープンソース（MIT）",
-    "bytes": "20,928,109 バイト",
+    "bytes": "20,930,071 バイト",
     "sha_label": "SHA-256:",
     "cta": "インストーラーをダウンロード",
     "release_link": "リリース ページを開く",
@@ -209,7 +209,7 @@
   "footer": {
     "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
     "disclaimer": "Desktop App Groups Plus は、Markc719 氏の Desktop App Groups の独立したオープンソース フォーク（MIT ライセンス）です。Markc719、Ramen Software（Windhawk）、GitHub、Stardock Systems, Inc. とは関係ありません。Stardock Fences は Stardock Systems, Inc. の商標です。コードは MIT ライセンスで提供されています。",
-    "version_line": "v1.4.0 · MIT · Windows 11 x64"
+    "version_line": "v1.4.1 · MIT · Windows 11 x64"
   },
   "ui": {
     "skip": "本文へスキップ",

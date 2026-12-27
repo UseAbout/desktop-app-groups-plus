@@ -7,7 +7,7 @@
   "og_locale": "zh_CN",
   "og_tagline": "把杂乱的桌面图标变成整洁、可自定义的磁贴。免费、开源、15 种语言、MIT 许可、无遥测。",
   "hero": {
-    "eyebrow": "Windhawk 模组 · 开源 · v1.4.0",
+    "eyebrow": "Windhawk 模组 · 开源 · v1.4.1",
     "title": "适用于 Windows 11 的免费 Fences 替代方案",
     "lead": "Desktop App Groups Plus 把桌面上的快捷方式和文件整理成分组，并以磁贴形式显示在 Windows 11 桌面。分组就是普通文件夹，因此模组运行时，它们也会出现在文件资源管理器以及打开/保存对话框中。",
     "primary": "下载 Windows 11 版",
@@ -157,7 +157,7 @@
     "steps": [
       {
         "title": "下载安装程序",
-        "text": "获取 DesktopAppGroupsPlus-Setup-1.4.0.exe（20.9 MB）。1.4.0 版新增额外监视文件夹、移动历史记录、快速备份浏览器、分组模板、搜索命令和图片缩略图，并随附官方 Windhawk 2.0.0-beta.1。"
+        "text": "获取 DesktopAppGroupsPlus-Setup-1.4.1.exe（20.9 MB）。1.4.1 版新增额外监视文件夹、移动历史记录、快速备份浏览器、分组模板、搜索命令和图片缩略图，并随附官方 Windhawk 2.0.0-beta.1。"
       },
       {
         "title": "运行安装向导",
@@ -168,9 +168,9 @@
         "text": "右键单击桌面 → New → App Group（或 Shift+F10 → Create group），然后把快捷方式和文件拖到磁贴上。"
       }
     ],
-    "card_eyebrow": "版本 · v1.4.0",
+    "card_eyebrow": "版本 · v1.4.1",
     "meta": "Windows 11 x64 · 20.9 MB · 免费开源（MIT）",
-    "bytes": "20,928,109 字节",
+    "bytes": "20,930,071 字节",
     "sha_label": "SHA-256:",
     "cta": "下载安装程序",
     "release_link": "打开版本发布页",
@@ -209,7 +209,7 @@
   "footer": {
     "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
     "disclaimer": "Desktop App Groups Plus 是 Markc719 的 Desktop App Groups 的独立开源分支（MIT 许可证）。与 Markc719、Ramen Software（Windhawk）、GitHub 或 Stardock Systems, Inc. 无关。Stardock Fences 是 Stardock Systems, Inc. 的商标。代码以 MIT 许可证发布。",
-    "version_line": "v1.4.0 · MIT · Windows 11 x64"
+    "version_line": "v1.4.1 · MIT · Windows 11 x64"
   },
   "ui": {
     "skip": "跳到正文",

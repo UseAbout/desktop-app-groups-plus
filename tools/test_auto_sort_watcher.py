@@ -30,6 +30,9 @@ watch = src[watch_start:watch_end]
 undo_start = src.index("struct AutoSortUndoStats {")
 undo_end = src.index("std::wstring AutoSortUndoToastText", undo_start)
 undo_code = src[undo_start:undo_end]
+retry_start = src.index("struct AutoSortRetryStats {")
+retry_end = src.index("// ---- Move history window", retry_start)
+retry_code = src[retry_start:retry_end]
 
 harness = r'''
 #include <windows.h>
@@ -106,6 +109,7 @@ bool IsPlainAutoSortFileName(const std::wstring& name) {
            name.find_first_of(L"\\/") == std::wstring::npos;
 }
 ''' + undo_code + r'''
+''' + retry_code + r'''
 static void CreateFileWith(const std::wstring& path, const char* text) {
     HANDLE h = CreateFileW(path.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,
                            FILE_ATTRIBUTE_NORMAL, nullptr);
@@ -207,7 +211,7 @@ int main() {
     std::wstring manual = g_testRoot + L"\\Manual";
     std::wstring undoGroup = g_testRoot + L"\\UndoGroup";
     std::wstring extraGroup = g_testRoot + L"\\ExtraDocs";
-    std::wstring extraWatch = g_testRoot + L"\\WatchDir";
+    std::wstring extraWatch = g_testRoot + L"\\Watch %Dir";
     CreateDirectoryW(g_testDesktop.c_str(), nullptr);
     CreateDirectoryW(g_testRoot.c_str(), nullptr);
     CreateDirectoryW(images.c_str(), nullptr);
@@ -240,7 +244,7 @@ int main() {
     WriteAutoSortConfig(manual, Rule(false, {L"*.docx"}, 50, 1, 0, {L"draft*"}));
     WriteAutoSortConfig(undoGroup, Rule(true, {L"*.tif"}, 50));
     AutoSortRule extraRule;
-    extraRule.enabled = true;
+    extraRule.enabled = false;
     extraRule.priority = 90;
     extraRule.patterns = {L"*.xpdf"};
     extraRule.folders = {extraWatch};
@@ -263,6 +267,12 @@ int main() {
     CreateFileWith(extraWatch + L"\\extra-old.xpdf", "old in watched folder");
     StartAutoSortWatcher();
     Sleep(350);
+    // Enable the extra-folder rule while the watcher is already running: the
+    // watcher must notice the rule change, snapshot existing files once and
+    // then sort only files created afterwards.
+    extraRule.enabled = true;
+    WriteAutoSortConfig(extraGroup, extraRule);
+    Sleep(450);
 
     CreateFileWith(Desktop(L"photo.jpg"), "photo");
     Check(WaitForMs(6000, [] {
@@ -518,8 +528,53 @@ int main() {
         Check(Exists(extraWatch + L"\\extra-new.xpdf"),
               "restored extra-folder file is not bounced back");
     }
+    // A locked file recorded for retry can be moved later, and its move is
+    // journaled with the extra source folder so undo still knows where to put it.
+    RecordAutoSortFailure(extraGroup, extraWatch, L"locked.xpdf");
+    RecordAutoSortFailure(extraGroup, extraWatch, L"locked.xpdf");
+    std::vector<AutoSortFailedEntry> failedEntries = ReadAutoSortFailed(extraGroup);
+    Check(failedEntries.size() == 1 && !failedEntries[0].sourceFolder.empty() &&
+              failedEntries[0].name == L"locked.xpdf",
+          "locked failure recorded once with source folder");
+    CreateFileWith(extraWatch + L"\\locked.xpdf", "locked retry");
+    AutoSortRetryStats retryStats = RetryAutoSortFailures();
+    Check(retryStats.total == 1 && retryStats.moved == 1,
+          "retry moves locked file");
+    Check(Exists(Group(L"ExtraDocs", L"locked.xpdf")) &&
+              !Exists(extraWatch + L"\\locked.xpdf"),
+          "retried file moved into target group");
+    Check(ReadAutoSortFailed(extraGroup).empty(),
+          "successful retry clears the failed entry");
+    std::vector<AutoSortJournalBatch> retryJournal = ReadAutoSortJournal(extraGroup);
+    Check(!retryJournal.empty() && !retryJournal.back().sourceFolder.empty(),
+          "retried extra-folder move journaled with source folder");
+    Sleep(1000);
+    Check(Exists(Group(L"ExtraDocs", L"locked.xpdf")),
+          "retried extra-folder file is not bounced back");
 
     StopAutoSortWatcher();
+
+    // Desktop locked-file failures have an empty source folder in the stored
+    // list ("|name"). They must round-trip and be retryable too, while stale
+    // entries are dropped without inflating the retry count.
+    RecordAutoSortFailure(docs, L"", L"desk-locked.pdf");
+    RecordAutoSortFailure(docs, L"", L"desk-locked.pdf");
+    RecordAutoSortFailure(docs, L"", L"stale-missing.pdf");
+    std::vector<AutoSortFailedEntry> desktopFailed = ReadAutoSortFailed(docs);
+    bool sawDesktopFailure = false;
+    for (const AutoSortFailedEntry& e : desktopFailed) {
+        if (e.sourceFolder.empty() && e.name == L"desk-locked.pdf") sawDesktopFailure = true;
+    }
+    Check(desktopFailed.size() == 2 && sawDesktopFailure,
+          "desktop locked failure round-trips with empty source");
+    CreateFileWith(g_testDesktop + L"\\desk-locked.pdf", "desktop retry");
+    AutoSortRetryStats desktopRetry = RetryAutoSortFailures();
+    Check(desktopRetry.total == 1 && desktopRetry.moved == 1,
+          "desktop retry counts only retryable failures");
+    Check(Exists(Group(L"Docs", L"desk-locked.pdf")) &&
+              !Exists(g_testDesktop + L"\\desk-locked.pdf"),
+          "desktop locked file retried into its group");
+    Check(ReadAutoSortFailed(docs).empty(), "desktop retry clears stale and moved entries");
     std::printf(failures ? "FAILED %d\n" : "ALL OK\n", failures);
     return failures ? 1 : 0;
 }

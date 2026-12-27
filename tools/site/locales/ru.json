@@ -7,7 +7,7 @@
   "og_locale": "ru_RU",
   "og_tagline": "Разбросанные иконки рабочего стола — в аккуратные настраиваемые плитки. Бесплатно, open source, 15 языков, MIT, без телеметрии.",
   "hero": {
-    "eyebrow": "Мод Windhawk · Open source · v1.4.0",
+    "eyebrow": "Мод Windhawk · Open source · v1.4.1",
     "title": "Бесплатная альтернатива Fences для Windows 11",
     "lead": "Desktop App Groups Plus превращает ярлыки и файлы в группы на рабочем столе Windows 11 и оформляет их как плитки. Группы — это обычные папки, поэтому, пока мод включён, они также видны в Проводнике и диалогах открытия и сохранения файлов.",
     "primary": "Скачать для Windows 11",
@@ -157,7 +157,7 @@
     "steps": [
       {
         "title": "Скачайте установщик",
-        "text": "Файл DesktopAppGroupsPlus-Setup-1.4.0.exe (20,9 МБ). В версии 1.4.0 появились дополнительные наблюдаемые папки, история перемещений, просмотр быстрых резервных копий, шаблоны групп, команды в поиске и миниатюры изображений; приложен официальный Windhawk 2.0.0-beta.1."
+        "text": "Файл DesktopAppGroupsPlus-Setup-1.4.1.exe (20,9 МБ). В версии 1.4.1 появились дополнительные наблюдаемые папки, история перемещений, просмотр быстрых резервных копий, шаблоны групп, команды в поиске и миниатюры изображений; приложен официальный Windhawk 2.0.0-beta.1."
       },
       {
         "title": "Запустите мастер",
@@ -168,9 +168,9 @@
         "text": "Правый клик по рабочему столу → «Создать» → «Группа приложений» (или Shift+F10 → «Создать группу»), затем перетащите ярлыки и файлы на плитку."
       }
     ],
-    "card_eyebrow": "Релиз · v1.4.0",
+    "card_eyebrow": "Релиз · v1.4.1",
     "meta": "Windows 11 x64 · 20,9 МБ · Бесплатно, open source (MIT)",
-    "bytes": "20 928 109 байт",
+    "bytes": "20 930 071 байт",
     "sha_label": "SHA-256:",
     "cta": "Скачать установщик",
     "release_link": "Открыть страницу релиза",
@@ -209,7 +209,7 @@
   "footer": {
     "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
     "disclaimer": "Desktop App Groups Plus — независимый open-source форк Desktop App Groups от Markc719 (лицензия MIT). Не связан с Markc719, Ramen Software (Windhawk), GitHub или Stardock Systems, Inc. Stardock Fences — товарный знак Stardock Systems, Inc. Код распространяется по лицензии MIT.",
-    "version_line": "v1.4.0 · MIT · Windows 11 x64"
+    "version_line": "v1.4.1 · MIT · Windows 11 x64"
   },
   "ui": {
     "skip": "Перейти к содержимому",

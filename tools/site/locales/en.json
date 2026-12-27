@@ -7,7 +7,7 @@
   "og_locale": "en_US",
   "og_tagline": "Turn scattered desktop icons into tidy, customizable tiles. Free, open source, 15 UI languages, MIT license, no telemetry.",
   "hero": {
-    "eyebrow": "Windhawk mod · Open source · v1.4.0",
+    "eyebrow": "Windhawk mod · Open source · v1.4.1",
     "title": "Free Fences alternative for Windows 11",
     "lead": "Desktop App Groups Plus turns shortcuts and files into groups on your Windows 11 desktop and styles them as tiles. Groups are ordinary folders, so they also appear in File Explorer and Open/Save dialogs while the mod runs.",
     "primary": "Download for Windows 11",
@@ -157,7 +157,7 @@
     "steps": [
       {
         "title": "Download the installer",
-        "text": "Get DesktopAppGroupsPlus-Setup-1.4.0.exe (20.9 MB). Version 1.4.0 adds extra watched folders, Move history, quick backup browser, group templates, search commands and image thumbnails, and bundles official Windhawk 2.0.0-beta.1."
+        "text": "Get DesktopAppGroupsPlus-Setup-1.4.1.exe (20.9 MB). Version 1.4.1 adds extra watched folders, Move history, quick backup browser, group templates, search commands and image thumbnails, and bundles official Windhawk 2.0.0-beta.1."
       },
       {
         "title": "Run the wizard",
@@ -168,9 +168,9 @@
         "text": "Right-click the desktop → New → App Group (or Shift+F10 → Create group), then drag shortcuts and files onto the tile."
       }
     ],
-    "card_eyebrow": "Release · v1.4.0",
+    "card_eyebrow": "Release · v1.4.1",
     "meta": "Windows 11 x64 · 20.9 MB · Free and open source (MIT)",
-    "bytes": "20,928,109 bytes",
+    "bytes": "20,930,071 bytes",
     "sha_label": "SHA-256:",
     "cta": "Download installer",
     "release_link": "Open the release page",
@@ -209,7 +209,7 @@
   "footer": {
     "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
     "disclaimer": "Desktop App Groups Plus is an independent open-source fork of Desktop App Groups by Markc719 (MIT License). Not affiliated with Markc719, Ramen Software (Windhawk), GitHub or Stardock Systems, Inc. Stardock Fences is a trademark of Stardock Systems, Inc. Code is available under the MIT License.",
-    "version_line": "v1.4.0 · MIT · Windows 11 x64"
+    "version_line": "v1.4.1 · MIT · Windows 11 x64"
   },
   "ui": {
     "skip": "Skip to content",

@@ -7,7 +7,7 @@
   "og_locale": "fr_FR",
   "og_tagline": "Transformez des icônes de bureau éparpillées en tuiles soignées et personnalisables. Gratuit, open source, 15 langues, licence MIT, sans télémétrie.",
   "hero": {
-    "eyebrow": "Mod Windhawk · Open source · v1.4.0",
+    "eyebrow": "Mod Windhawk · Open source · v1.4.1",
     "title": "L’alternative gratuite à Fences pour Windows 11",
     "lead": "Desktop App Groups Plus transforme vos raccourcis et fichiers en groupes sur le bureau Windows 11 et les habille en tuiles. Les groupes sont de simples dossiers : tant que le mod est actif, ils apparaissent aussi dans l’Explorateur de fichiers et dans les boîtes de dialogue Ouvrir/Enregistrer.",
     "primary": "Télécharger pour Windows 11",
@@ -157,7 +157,7 @@
     "steps": [
       {
         "title": "Téléchargez l’installateur",
-        "text": "Récupérez DesktopAppGroupsPlus-Setup-1.4.0.exe (20,9 Mo). La version 1.4.0 ajoute les dossiers surveillés supplémentaires, l’historique des déplacements, le navigateur de sauvegardes rapides, les modèles de groupe, les commandes de recherche et les miniatures d’images, avec le Windhawk officiel 2.0.0-beta.1."
+        "text": "Récupérez DesktopAppGroupsPlus-Setup-1.4.1.exe (20,9 Mo). La version 1.4.1 ajoute les dossiers surveillés supplémentaires, l’historique des déplacements, le navigateur de sauvegardes rapides, les modèles de groupe, les commandes de recherche et les miniatures d’images, avec le Windhawk officiel 2.0.0-beta.1."
       },
       {
         "title": "Lancez l’assistant",
@@ -168,9 +168,9 @@
         "text": "Clic droit sur le bureau → New → App Group (ou Maj+F10 → Create group), puis glissez raccourcis et fichiers sur la tuile."
       }
     ],
-    "card_eyebrow": "Version · v1.4.0",
+    "card_eyebrow": "Version · v1.4.1",
     "meta": "Windows 11 x64 · 20,9 Mo · Gratuit et open source (MIT)",
-    "bytes": "20 928 109 octets",
+    "bytes": "20 930 071 octets",
     "sha_label": "SHA-256:",
     "cta": "Télécharger l’installateur",
     "release_link": "Ouvrir la page de la version",
@@ -209,7 +209,7 @@
   "footer": {
     "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
     "disclaimer": "Desktop App Groups Plus est un fork open source indépendant de Desktop App Groups par Markc719 (licence MIT). Sans lien avec Markc719, Ramen Software (Windhawk), GitHub ou Stardock Systems, Inc. Stardock Fences est une marque de Stardock Systems, Inc. Le code est disponible sous licence MIT.",
-    "version_line": "v1.4.0 · MIT · Windows 11 x64"
+    "version_line": "v1.4.1 · MIT · Windows 11 x64"
   },
   "ui": {
     "skip": "Aller au contenu",

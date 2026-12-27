@@ -27,6 +27,9 @@ pure = src[pure_start:pure_end]
 watch_start = src.index("constexpr PCWSTR kAutoSortEnabledKey =")
 watch_end = src.index("void StartGroupWatcher()")
 watch = src[watch_start:watch_end]
+undo_start = src.index("struct AutoSortUndoStats {")
+undo_end = src.index("std::wstring AutoSortUndoToastText", undo_start)
+undo_code = src[undo_start:undo_end]
 
 harness = r'''
 #include <windows.h>
@@ -98,6 +101,11 @@ static std::atomic<HWND> g_desktopDefView{nullptr};
 static UINT g_msgAutoSortToast = 0;
 ''' + pure + r'''
 ''' + watch + r'''
+bool IsPlainAutoSortFileName(const std::wstring& name) {
+    return !name.empty() && name != L"." && name != L".." &&
+           name.find_first_of(L"\\/") == std::wstring::npos;
+}
+''' + undo_code + r'''
 static void CreateFileWith(const std::wstring& path, const char* text) {
     HANDLE h = CreateFileW(path.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,
                            FILE_ATTRIBUTE_NORMAL, nullptr);
@@ -198,6 +206,8 @@ int main() {
     std::wstring exFallback = g_testRoot + L"\\ExFallback";
     std::wstring manual = g_testRoot + L"\\Manual";
     std::wstring undoGroup = g_testRoot + L"\\UndoGroup";
+    std::wstring extraGroup = g_testRoot + L"\\ExtraDocs";
+    std::wstring extraWatch = g_testRoot + L"\\WatchDir";
     CreateDirectoryW(g_testDesktop.c_str(), nullptr);
     CreateDirectoryW(g_testRoot.c_str(), nullptr);
     CreateDirectoryW(images.c_str(), nullptr);
@@ -213,6 +223,8 @@ int main() {
     CreateDirectoryW(exFallback.c_str(), nullptr);
     CreateDirectoryW(manual.c_str(), nullptr);
     CreateDirectoryW(undoGroup.c_str(), nullptr);
+    CreateDirectoryW(extraGroup.c_str(), nullptr);
+    CreateDirectoryW(extraWatch.c_str(), nullptr);
 
     WriteAutoSortConfig(images, Rule(true, {L"*.jpg", L"*.png"}));
     WriteAutoSortConfig(docs, Rule(true, {L"*.pdf"}));
@@ -227,6 +239,15 @@ int main() {
     WriteAutoSortConfig(exFallback, Rule(true, {L"*.gif"}, 50));
     WriteAutoSortConfig(manual, Rule(false, {L"*.docx"}, 50, 1, 0, {L"draft*"}));
     WriteAutoSortConfig(undoGroup, Rule(true, {L"*.tif"}, 50));
+    AutoSortRule extraRule;
+    extraRule.enabled = true;
+    extraRule.priority = 90;
+    extraRule.patterns = {L"*.xpdf"};
+    extraRule.folders = {extraWatch};
+    WriteAutoSortConfig(extraGroup, extraRule);
+    AutoSortRule extraRead = ReadAutoSortConfig(extraGroup);
+    Check(extraRead.folders.size() == 1 && extraRead.folders[0] == extraWatch,
+          "watched folders round-trip");
 
     AutoSortRule slowRule = ReadAutoSortConfig(slow);
     Check(slowRule.enabled && slowRule.priority == 50 && slowRule.maxSizeMb == 0 &&
@@ -239,6 +260,7 @@ int main() {
 
     CreateFileWith(Desktop(L"old.jpg"), "old");
     CreateFileWith(Desktop(L"oldkeep.png"), "old");
+    CreateFileWith(extraWatch + L"\\extra-old.xpdf", "old in watched folder");
     StartAutoSortWatcher();
     Sleep(350);
 
@@ -469,6 +491,33 @@ int main() {
     Sleep(2000);
     Check(Exists(Desktop(L"restore.tif")), "restored file stays on desktop");
     Check(!Exists(Group(L"UndoGroup", L"restore.tif")), "restored file is not bounced back");
+
+    // Extra watched folder: existing files stay, new files are sorted, undo
+    // returns them to that folder and the watcher does not bounce them back.
+    Check(Exists(extraWatch + L"\\extra-old.xpdf"), "existing extra-folder file left alone");
+    Check(!Exists(Group(L"ExtraDocs", L"extra-old.xpdf")), "existing extra-folder file not moved");
+    CreateFileWith(extraWatch + L"\\extra-new.xpdf", "new in watched folder");
+    Check(WaitForMs(6000, [&] {
+              return Exists(Group(L"ExtraDocs", L"extra-new.xpdf"));
+          }),
+          "new file in extra watched folder moved");
+    Check(!Exists(extraWatch + L"\\extra-new.xpdf"), "extra watched source removed after move");
+    Check(WaitForMs(3000, [&] {
+              std::vector<AutoSortJournalBatch> j = ReadAutoSortJournal(extraGroup);
+              return !j.empty() && !j.back().sourceFolder.empty();
+          }),
+          "extra-folder move records source folder");
+    std::vector<AutoSortJournalBatch> extraJournal = ReadAutoSortJournal(extraGroup);
+    if (!extraJournal.empty()) {
+        AutoSortUndoStats extraUndo =
+            UndoAutoSortBatchAt(extraGroup, extraJournal.back().time);
+        Check(extraUndo.restored == 1 && Exists(extraWatch + L"\\extra-new.xpdf") &&
+                  !Exists(Group(L"ExtraDocs", L"extra-new.xpdf")),
+              "undo returns extra-folder file to its watched folder");
+        Sleep(1200);
+        Check(Exists(extraWatch + L"\\extra-new.xpdf"),
+              "restored extra-folder file is not bounced back");
+    }
 
     StopAutoSortWatcher();
     std::printf(failures ? "FAILED %d\n" : "ALL OK\n", failures);

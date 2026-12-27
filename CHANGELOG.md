@@ -13,6 +13,14 @@
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.4.0 — 2026-12-28
+
+- **Auto-sort from more folders:** each group can also watch Downloads, Pictures\Screenshots or a custom folder in addition to the Desktop. Existing files are left alone; only new files are sorted. Undo returns files to their original folder, and locked files are remembered for retry.
+- **Move history window:** see move batches across all groups, filter by group, undo any selected batch, retry locked files and open the group folder — available from Settings → Sorting, the tile menu and search.
+- **Quick backups and group templates:** browse and restore the five quick backups from Settings, and create ready-made Screenshots, Documents, Archives, Installers and Work groups with rules, colours and watched folders from the new Group templates window.
+- **Commands in search and image thumbnails:** search now runs commands such as Sort Desktop, Open settings, Create backup, Undo last move, Move history, Quick backups and Group templates (type `>` to list only commands). Image files show previews in group popups.
+- **Docs:** the website (7 languages), README and changelog are updated; the installer is `DesktopAppGroupsPlus-Setup-1.4.0.exe` with bundled official Windhawk 2.0.0-beta.1.
+
 ### v1.3.0 — 2026-12-27
 
 - **Sort the whole Desktop:** the tile menu’s new “Sort Desktop files…” command applies the enabled sorting rules of all groups at once — in the same priority order as auto-sort — and shows which group will receive each file in a single preview before moving. Open or locked files are skipped, related files left behind are reported, and clicking “Move” records one manual journal batch per receiving group.
@@ -135,6 +143,14 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 
 История выпусков Desktop App Groups Plus. Полные описания и установщики — на [странице релизов](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.4.0 — 2026-12-28
+
+- **Автосортировка из дополнительных папок:** каждая группа может дополнительно наблюдать «Загрузки», `Pictures\Screenshots` или свою папку, помимо рабочего стола. Существующие файлы не трогаются — сортируются только новые. Отмена возвращает файлы в исходную папку, а заблокированные файлы запоминаются для повтора.
+- **Окно истории перемещений:** все пакеты перемещений по группам, фильтр по группе, отмена выбранного пакета, повтор для заблокированных файлов и открытие папки группы — из «Настройки → Сортировка», меню плитки и поиска.
+- **Быстрые резервные копии и шаблоны групп:** просмотр и восстановление пяти быстрых копий в настройках; готовые группы «Снимки экрана», «Документы», «Архивы», «Установщики» и «Работа» с правилами, цветами и наблюдаемыми папками в новом окне шаблонов.
+- **Команды в поиске и миниатюры изображений:** поиск выполняет команды «Сортировать файлы рабочего стола», «Открыть настройки», «Создать резервную копию», «Отменить последнее перемещение», «Журнал перемещений», «Быстрые резервные копии» и «Шаблоны групп» (введите `>`, чтобы показать только команды). Изображения показывают миниатюры во всплывающем окне группы.
+- **Документация:** сайт (7 языков), README и список изменений обновлены; установщик — `DesktopAppGroupsPlus-Setup-1.4.0.exe` со встроенным официальным Windhawk 2.0.0-beta.1.
 
 ### v1.3.0 — 2026-12-27
 
@@ -259,6 +275,14 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Installer stehen auf der [Releases-Seite](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.4.0 — 2026-12-28
+
+- **Auto-Sortierung aus weiteren Ordnern:** Jede Gruppe kann zusätzlich zum Desktop auch „Downloads“, `Pictures\Screenshots` oder einen eigenen Ordner überwachen. Vorhandene Dateien bleiben unberührt; nur neue Dateien werden sortiert. Rückgängig bringt Dateien in ihren ursprünglichen Ordner zurück, und blockierte Dateien werden für einen erneuten Versuch gemerkt.
+- **Fenster „Verschiebungsverlauf“:** Verschiebungen aller Gruppen anzeigen, nach Gruppe filtern, jeden ausgewählten Stapel rückgängig machen, blockierte Dateien erneut versuchen und den Gruppenordner öffnen — über Einstellungen → Sortierung, das Kachelmenü und die Suche.
+- **Schnellsicherungen und Gruppenvorlagen:** die fünf Schnellsicherungen in den Einstellungen durchsuchen und wiederherstellen sowie fertige Gruppen für Screenshots, Dokumente, Archive, Installationsprogramme und Arbeit mit Regeln, Farben und überwachten Ordnern im neuen Vorlagenfenster erstellen.
+- **Befehle in der Suche und Bildvorschauen:** Die Suche führt Befehle wie „Desktop-Dateien sortieren“, „Einstellungen öffnen“, „Sicherung erstellen“, „Letzte Verschiebung rückgängig“, „Verschiebungsverlauf“, „Schnellsicherungen“ und „Gruppenvorlagen“ aus (`>` zeigt nur Befehle). Bilddateien zeigen Vorschauen in Gruppen-Popups.
+- **Dokumentation:** Website (7 Sprachen), README und Änderungsprotokoll aktualisiert; Installer ist `DesktopAppGroupsPlus-Setup-1.4.0.exe` mit mitgeliefertem offiziellen Windhawk 2.0.0-beta.1.
+
 ### v1.3.0 — 2026-12-27
 
 - **Den ganzen Desktop sortieren:** Der neue Kachelmenü-Befehl „Desktop-Dateien sortieren…“ wendet die aktivierten Sortierregeln aller Gruppen auf einmal an – in derselben Prioritätsreihenfolge wie die Auto-Sortierung – und zeigt vor dem Verschieben in einer Vorschau, welche Gruppe jede Datei erhält. Geöffnete oder gesperrte Dateien werden übersprungen, zurückbleibende verknüpfte Dateien gemeldet, und „Verschieben“ protokolliert pro empfangender Gruppe einen manuellen Stapel.
@@ -381,6 +405,14 @@ Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Insta
 
 Historique des versions de Desktop App Groups Plus. Les notes complètes et les installateurs sont sur la [page des releases](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.4.0 — 2026-12-28
+
+- **Tri automatique depuis d’autres dossiers :** chaque groupe peut aussi surveiller Téléchargements, `Pictures\Screenshots` ou un dossier personnalisé en plus du Bureau. Les fichiers existants restent intacts ; seuls les nouveaux fichiers sont triés. Annuler replace les fichiers dans leur dossier d’origine et les fichiers verrouillés sont mémorisés pour une nouvelle tentative.
+- **Fenêtre d’historique des déplacements :** voir les lots de déplacements de tous les groupes, filtrer par groupe, annuler le lot sélectionné, réessayer les fichiers verrouillés et ouvrir le dossier du groupe — depuis Paramètres → Tri, le menu de tuile et la recherche.
+- **Sauvegardes rapides et modèles de groupe :** parcourir et restaurer les cinq sauvegardes rapides dans Paramètres et créer des groupes prêts à l’emploi Captures d’écran, Documents, Archives, Programmes d’installation et Travail avec règles, couleurs et dossiers surveillés dans la nouvelle fenêtre de modèles.
+- **Commandes dans la recherche et miniatures d’images :** la recherche exécute des commandes comme Trier les fichiers du bureau, Ouvrir les paramètres, Créer une sauvegarde, Annuler le dernier déplacement, Historique des déplacements, Sauvegardes rapides et Modèles de groupe (tapez `>` pour n’afficher que les commandes). Les images affichent des miniatures dans les popups de groupe.
+- **Documentation :** site (7 langues), README et journal des modifications mis à jour ; l’installateur est `DesktopAppGroupsPlus-Setup-1.4.0.exe` avec Windhawk officiel 2.0.0-beta.1 intégré.
 
 ### v1.3.0 — 2026-12-27
 
@@ -505,6 +537,14 @@ Historique des versions de Desktop App Groups Plus. Les notes complètes et les 
 Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releases 页面](https://github.com/UseAbout/desktop-app-groups-plus/releases)。
 
 
+### v1.4.0 — 2026-12-28
+
+- **从更多文件夹自动整理：** 除桌面外，每个分组还可监视“下载”、`Pictures\Screenshots` 或自定义文件夹。已有文件不受影响，只整理新文件。撤销会将文件送回原文件夹，锁定的文件会被记住以便重试。
+- **移动历史记录窗口：** 查看所有分组的移动批次、按分组筛选、撤销所选批次、重试锁定文件并打开分组文件夹——可从“设置 → 整理”、磁贴菜单和搜索中打开。
+- **快速备份与分组模板：** 在设置中浏览并恢复最近五个快速备份；在新的分组模板窗口中一键创建屏幕截图、文档、压缩包、安装程序和工作分组，自带规则、颜色和监视文件夹。
+- **搜索命令与图片缩略图：** 搜索可执行“整理桌面文件”“打开设置”“创建备份”“撤销上次移动”“移动历史记录”“快速备份”和“分组模板”等命令（输入 `>` 仅显示命令）。图片文件会在分组弹出窗口中显示缩略图。
+- **文档：** 网站（7 种语言）、README 和更新日志已更新；安装程序为 `DesktopAppGroupsPlus-Setup-1.4.0.exe`，随附官方 Windhawk 2.0.0-beta.1。
+
 ### v1.3.0 — 2026-12-27
 
 - **整理整个桌面：** 磁贴菜单新增的“整理桌面文件…”命令会一次应用所有分组已启用的排序规则（顺序与自动整理的优先级相同），并在移动前通过一个预览显示每个文件将进入哪个分组。已打开或锁定的文件会被跳过，留下的相关文件会给出提示；点击“移动”会为每个接收分组各记录一批手动移动日志。
@@ -628,6 +668,14 @@ Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releas
 Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 설치 프로그램은 [Releases 페이지](https://github.com/UseAbout/desktop-app-groups-plus/releases)에서 확인할 수 있습니다.
 
 
+### v1.4.0 — 2026-12-28
+
+- **추가 폴더에서 자동 정리:** 각 그룹은 바탕 화면 외에도 다운로드, `Pictures\Screenshots` 또는 사용자 지정 폴더를 감시할 수 있습니다. 기존 파일은 그대로 두고 새 파일만 정리합니다. 실행 취소는 파일을 원래 폴더로 돌려보내며, 잠긴 파일은 다시 시도할 수 있도록 기억합니다.
+- **이동 기록 창:** 모든 그룹의 이동 배치를 보고 그룹별로 필터링하며 선택한 배치를 되돌리고 잠긴 파일을 재시도하며 그룹 폴더를 엽니다. 설정 → 정리, 타일 메뉴, 검색에서 열 수 있습니다.
+- **빠른 백업과 그룹 템플릿:** 설정에서 빠른 백업 다섯 개를 확인하고 복원하며, 새 그룹 템플릿 창에서 규칙·색상·감시 폴더가 포함된 스크린샷, 문서, 압축 파일, 설치 프로그램, 업무 그룹을 만듭니다.
+- **검색 명령과 이미지 미리 보기:** 검색에서 바탕 화면 파일 정리, 설정 열기, 백업 만들기, 마지막 이동 되돌리기, 이동 기록, 빠른 백업, 그룹 템플릿 같은 명령을 실행합니다(`>`를 입력하면 명령만 표시). 이미지 파일은 그룹 팝업에서 미리 보기를 표시합니다.
+- **문서:** 웹사이트(7개 언어), README, 변경 내역을 업데이트했으며 설치 관리자는 공식 Windhawk 2.0.0-beta.1이 포함된 `DesktopAppGroupsPlus-Setup-1.4.0.exe`입니다.
+
 ### v1.3.0 — 2026-12-27
 
 - **바탕 화면 전체 정리:** 타일 메뉴에 새로 추가된 “바탕 화면 파일 정리…” 명령은 활성화된 모든 그룹의 정렬 규칙을 한 번에 적용하며(자동 정리와 같은 우선순위 순서), 이동 전에 한 미리 보기에서 각 파일이 어느 그룹으로 갈지 보여 줍니다. 열려 있거나 잠긴 파일은 건너뛰고 남은 관련 파일을 알려 주며, “이동”을 누르면 받는 그룹마다 별도의 수동 기록이 남습니다.
@@ -750,6 +798,14 @@ Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 �
 
 Desktop App Groups Plus のリリース履歴です。詳細なリリース ノートとインストーラーは [Releases ページ](https://github.com/UseAbout/desktop-app-groups-plus/releases)にあります。
 
+
+### v1.4.0 — 2026-12-28
+
+- **追加フォルダーからの自動整理:** 各グループはデスクトップに加えて、ダウンロード、`Pictures\Screenshots`、または任意のフォルダーを監視できます。既存のファイルはそのままで、新しいファイルだけを整理します。元に戻すと元のフォルダーへ戻り、ロックされたファイルは再試行用に記憶されます。
+- **移動履歴ウィンドウ:** すべてのグループの移動バッチを表示し、グループで絞り込み、選択したバッチを元に戻し、ロックされたファイルを再試行し、グループ フォルダーを開けます。設定 → 整理、タイル メニュー、検索から利用できます。
+- **クイック バックアップとグループ テンプレート:** 設定で 5 つのクイック バックアップを閲覧・復元し、新しいグループ テンプレート ウィンドウから、ルール・色・監視フォルダー付きのスクリーンショット、ドキュメント、アーカイブ、インストーラー、仕事グループを作成できます。
+- **検索コマンドと画像のサムネイル:** 検索で「デスクトップのファイルを整理」「設定を開く」「バックアップを作成」「最後の移動を元に戻す」「移動履歴」「クイック バックアップ」「グループ テンプレート」などを実行できます（`>` でコマンドのみ表示）。画像ファイルはグループのポップアップにサムネイルを表示します。
+- **ドキュメント:** ウェブサイト（7 言語）、README、変更履歴を更新しました。インストーラーは公式 Windhawk 2.0.0-beta.1 同梱の `DesktopAppGroupsPlus-Setup-1.4.0.exe` です。
 
 ### v1.3.0 — 2026-12-27
 

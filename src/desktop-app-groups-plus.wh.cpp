@@ -16,7 +16,7 @@
 // @description:uk-UA  Об'єднуйте значки робочого столу в папки, як у меню «Пуск», перетягуючи один значок на інший
 // @description:zh-CN  将一个桌面图标拖到另一个上，即可像“开始”菜单那样把它们归入文件夹
 // @description:zh-TW  將一個桌面圖示拖曳到另一個上，即可像「開始」功能表一樣將它們歸入資料夾
-// @version         1.3.0
+// @version         1.4.0
 // @author          UseAbout
 // @github          https://github.com/UseAbout
 // @homepage        https://github.com/UseAbout/desktop-app-groups-plus
@@ -1361,6 +1361,8 @@ struct AutoSortJournalEntry {
 struct AutoSortJournalBatch {
     unsigned long long time = 0;
     bool manual = false;
+    // Empty means the Desktop; extra watched folders are stored as a path.
+    std::wstring sourceFolder;
     std::vector<AutoSortJournalEntry> entries;
 };
 
@@ -1424,6 +1426,10 @@ std::wstring AutoSortSerializeJournal(const std::vector<AutoSortJournalBatch>& j
         out += std::to_wstring(batch.time);
         out.push_back(L'|');
         out.push_back(batch.manual ? L'1' : L'0');
+        if (!batch.sourceFolder.empty()) {
+            out.push_back(L'|');
+            out += AutoSortEscapeJournalField(batch.sourceFolder);
+        }
         for (const AutoSortJournalEntry& entry : batch.entries) {
             if (entry.sourceName.empty() || entry.destinationName.empty()) {
                 continue;
@@ -1444,9 +1450,12 @@ std::vector<AutoSortJournalBatch> AutoSortDeserializeJournal(const std::wstring&
             continue;
         }
         std::vector<std::wstring> fields = AutoSortSplit(part, L'|');
-        if (fields.size() < 4 || (fields.size() % 2) != 0) {
+        if (fields.size() < 4) {
             continue;
         }
+        // Old batches have an even number of fields (time, manual, pairs);
+        // batches from a watched folder carry one extra field after manual.
+        bool hasSourceFolder = ((fields.size() - 2) % 2) != 0;
         unsigned long long time = 0;
         bool validTime = !fields[0].empty();
         for (wchar_t ch : fields[0]) {
@@ -1465,7 +1474,15 @@ std::vector<AutoSortJournalBatch> AutoSortDeserializeJournal(const std::wstring&
         AutoSortJournalBatch batch;
         batch.time = time;
         batch.manual = fields[1] == L"1";
-        for (size_t i = 2; i + 1 < fields.size(); i += 2) {
+        size_t pairStart = 2;
+        if (hasSourceFolder) {
+            batch.sourceFolder = AutoSortUnescapeJournalField(fields[2]);
+            pairStart = 3;
+            if (batch.sourceFolder.empty()) {
+                continue;
+            }
+        }
+        for (size_t i = pairStart; i + 1 < fields.size(); i += 2) {
             AutoSortJournalEntry entry;
             entry.sourceName = AutoSortUnescapeJournalField(fields[i]);
             entry.destinationName = AutoSortUnescapeJournalField(fields[i + 1]);
@@ -1821,6 +1838,40 @@ TileMenuSortDesktop,
 AutoSortGlobalTitle,
 AutoSortGlobalNone,
 AutoSortToastUndo,
+AutoSortWatchFolders,
+AutoSortWatchDownloads,
+AutoSortWatchScreenshots,
+AutoSortWatchCustom,
+AutoSortWatchBrowse,
+AutoSortWatchHint,
+AutoSortWatchPickTitle,
+AutoSortHistory,
+AutoSortHistoryUndoSelected,
+AutoSortHistoryRetry,
+AutoSortHistoryRetryDone,
+AutoSortHistoryRetryNone,
+AutoSortHistoryFiles,
+AutoSortQuickBackups,
+AutoSortQuickBackupEmpty,
+AutoSortQuickBackupGroups,
+AutoSortQuickBackupCreated,
+AutoSortQuickBackupFailed,
+AutoSortTemplates,
+AutoSortTemplateCreate,
+AutoSortTemplateDone,
+AutoSortOpenSettings,
+SearchCommandBadge,
+TemplateScreenshotsName,
+TemplateScreenshotsDesc,
+TemplateDocumentsName,
+TemplateDocumentsDesc,
+TemplateArchivesName,
+TemplateArchivesDesc,
+TemplateInstallersName,
+TemplateInstallersDesc,
+TemplateWorkName,
+TemplateWorkDesc,
+AutoSortQuickBackupRestore,
 Count,
 };
 constexpr int kTextCount = (int)Text::Count;
@@ -2037,6 +2088,41 @@ const Translation kTranslations[] = {
          L"Sort Desktop files",
          L"No Desktop files match the enabled sorting rules.",
          L"Undo",
+
+         L"Also watch folders",
+         L"Downloads",
+         L"Screenshots",
+         L"Another folder",
+         L"Browse…",
+         L"New files in these folders are sorted by this group too.",
+         L"Choose a folder to watch",
+         L"All move history",
+         L"Undo selected",
+         L"Retry locked",
+         L"Moved %d of %d locked files.",
+         L"No locked files to retry.",
+         L"files",
+         L"Quick backups",
+         L"No quick backups yet.",
+         L"groups",
+         L"Backup created.",
+         L"Couldn't create the backup.",
+         L"Group templates",
+         L"Create group",
+         L"Created: %d, skipped: %d",
+         L"Open settings",
+         L"Command",
+         L"Screenshots",
+         L"Collects new pictures from the Desktop, Downloads and Pictures\\Screenshots.",
+         L"Documents",
+         L"Collects documents and office files from the Desktop.",
+         L"Archives",
+         L"Collects ZIP, RAR, 7z and other archives from the Desktop.",
+         L"Installers",
+         L"Collects new setup programs, MSI and disc images from the Desktop.",
+         L"Work",
+         L"A tidy colour-coded group for project files; auto-sort is off.",
+         L"Restore",
      }},
     {L"de",
      {
@@ -2244,6 +2330,41 @@ const Translation kTranslations[] = {
          L"Desktop-Dateien sortieren",
          L"Keine Desktop-Dateien entsprechen den aktivierten Sortierregeln.",
          L"Rückgängig",
+
+         L"Diese Ordner ebenfalls überwachen",
+         L"Downloads",
+         L"Screenshots",
+         L"Anderer Ordner",
+         L"Durchsuchen…",
+         L"Neue Dateien in diesen Ordnern werden ebenfalls von dieser Gruppe sortiert.",
+         L"Zu überwachenden Ordner wählen",
+         L"Gesamter Verschiebungsverlauf",
+         L"Ausgewählte rückgängig",
+         L"Blockierte erneut versuchen",
+         L"%d von %d blockierten Dateien verschoben.",
+         L"Keine blockierten Dateien zum Wiederholen.",
+         L"Dateien",
+         L"Schnellsicherungen",
+         L"Noch keine Schnellsicherungen.",
+         L"Gruppen",
+         L"Sicherung erstellt.",
+         L"Sicherung konnte nicht erstellt werden.",
+         L"Gruppenvorlagen",
+         L"Gruppe erstellen",
+         L"Erstellt: %d, übersprungen: %d",
+         L"Einstellungen öffnen",
+         L"Befehl",
+         L"Screenshots",
+         L"Sammelt neue Bilder vom Desktop, aus Downloads und Pictures\\Screenshots.",
+         L"Dokumente",
+         L"Sammelt Dokumente und Office-Dateien vom Desktop.",
+         L"Archive",
+         L"Sammelt ZIP-, RAR-, 7z- und andere Archive vom Desktop.",
+         L"Installationsprogramme",
+         L"Sammelt neue Setup-Programme, MSI- und Datenträgerabbilder vom Desktop.",
+         L"Arbeit",
+         L"Eine aufgeräumte farbcodierte Gruppe für Projektdateien; Auto-Sortierung ist aus.",
+         L"Wiederherstellen",
      }},
     {L"es",
      {
@@ -2451,6 +2572,41 @@ const Translation kTranslations[] = {
          L"Ordenar archivos del escritorio",
          L"Ningún archivo del escritorio coincide con las reglas de ordenación activadas.",
          L"Deshacer",
+
+         L"Vigilar también estas carpetas",
+         L"Descargas",
+         L"Capturas de pantalla",
+         L"Otra carpeta",
+         L"Examinar…",
+         L"Los archivos nuevos de estas carpetas también los ordena este grupo.",
+         L"Elige una carpeta para vigilar",
+         L"Todo el historial de movimientos",
+         L"Deshacer selección",
+         L"Reintentar bloqueados",
+         L"Se movieron %d de %d archivos bloqueados.",
+         L"No hay archivos bloqueados para reintentar.",
+         L"archivos",
+         L"Copias rápidas",
+         L"Aún no hay copias rápidas.",
+         L"grupos",
+         L"Copia creada.",
+         L"No se pudo crear la copia.",
+         L"Plantillas de grupo",
+         L"Crear grupo",
+         L"Creados: %d, omitidos: %d",
+         L"Abrir ajustes",
+         L"Comando",
+         L"Capturas de pantalla",
+         L"Recopila imágenes nuevas del escritorio, Descargas y Pictures\\Screenshots.",
+         L"Documentos",
+         L"Recopila documentos y archivos de oficina del escritorio.",
+         L"Archivos comprimidos",
+         L"Recopila archivos ZIP, RAR, 7z y otros del escritorio.",
+         L"Instaladores",
+         L"Recopila programas de instalación, MSI e imágenes de disco nuevos del escritorio.",
+         L"Trabajo",
+         L"Un grupo ordenado y con color para archivos de proyecto; la clasificación automática está desactivada.",
+         L"Restaurar",
      }},
     {L"fr",
      {
@@ -2658,6 +2814,41 @@ const Translation kTranslations[] = {
          L"Trier les fichiers du bureau",
          L"Aucun fichier du bureau ne correspond aux règles de tri activées.",
          L"Annuler",
+
+         L"Surveiller aussi ces dossiers",
+         L"Téléchargements",
+         L"Captures d’écran",
+         L"Autre dossier",
+         L"Parcourir…",
+         L"Les nouveaux fichiers de ces dossiers sont aussi triés par ce groupe.",
+         L"Choisir un dossier à surveiller",
+         L"Tout l’historique des déplacements",
+         L"Annuler la sélection",
+         L"Réessayer les fichiers bloqués",
+         L"%d fichiers bloqués déplacés sur %d.",
+         L"Aucun fichier bloqué à réessayer.",
+         L"fichiers",
+         L"Sauvegardes rapides",
+         L"Aucune sauvegarde rapide pour l’instant.",
+         L"groupes",
+         L"Sauvegarde créée.",
+         L"Impossible de créer la sauvegarde.",
+         L"Modèles de groupe",
+         L"Créer le groupe",
+         L"Créés : %d, ignorés : %d",
+         L"Ouvrir les paramètres",
+         L"Commande",
+         L"Captures d’écran",
+         L"Regroupe les nouvelles images du bureau, de Téléchargements et de Pictures\\Screenshots.",
+         L"Documents",
+         L"Regroupe les documents et fichiers bureautiques du bureau.",
+         L"Archives",
+         L"Regroupe les archives ZIP, RAR, 7z et autres du bureau.",
+         L"Programmes d’installation",
+         L"Regroupe les nouveaux programmes d’installation, MSI et images disque du bureau.",
+         L"Travail",
+         L"Un groupe rangé et coloré pour les fichiers de projet ; le tri automatique est désactivé.",
+         L"Restaurer",
      }},
     {L"it",
      {
@@ -2865,6 +3056,41 @@ const Translation kTranslations[] = {
          L"Ordina i file del desktop",
          L"Nessun file del desktop corrisponde alle regole di ordinamento attivate.",
          L"Annulla",
+
+         L"Controlla anche queste cartelle",
+         L"Download",
+         L"Screenshot",
+         L"Altra cartella",
+         L"Sfoglia…",
+         L"I nuovi file in queste cartelle vengono ordinati anche da questo gruppo.",
+         L"Scegli una cartella da controllare",
+         L"Cronologia completa degli spostamenti",
+         L"Annulla selezionato",
+         L"Riprova bloccati",
+         L"Spostati %d file bloccati su %d.",
+         L"Nessun file bloccato da riprovare.",
+         L"file",
+         L"Backup rapidi",
+         L"Ancora nessun backup rapido.",
+         L"gruppi",
+         L"Backup creato.",
+         L"Impossibile creare il backup.",
+         L"Modelli di gruppo",
+         L"Crea gruppo",
+         L"Creati: %d, saltati: %d",
+         L"Apri impostazioni",
+         L"Comando",
+         L"Screenshot",
+         L"Raccoglie nuove immagini da Desktop, Download e Pictures\\Screenshots.",
+         L"Documenti",
+         L"Raccoglie documenti e file di Office dal Desktop.",
+         L"Archivi",
+         L"Raccoglie archivi ZIP, RAR, 7z e altri dal Desktop.",
+         L"Programmi di installazione",
+         L"Raccoglie nuovi programmi di setup, MSI e immagini disco dal Desktop.",
+         L"Lavoro",
+         L"Un gruppo ordinato e colorato per i file di progetto; l’ordinamento automatico è disattivato.",
+         L"Ripristina",
      }},
     {L"ja",
      {
@@ -3072,6 +3298,41 @@ const Translation kTranslations[] = {
          L"デスクトップのファイルを整理",
          L"有効な並べ替えルールに一致するデスクトップのファイルはありません。",
          L"元に戻す",
+
+         L"このフォルダーも監視",
+         L"ダウンロード",
+         L"スクリーンショット",
+         L"別のフォルダー",
+         L"参照…",
+         L"これらのフォルダーに作成された新しいファイルもこのグループで整理します。",
+         L"監視するフォルダーを選択",
+         L"すべての移動履歴",
+         L"選択を元に戻す",
+         L"ロックされたファイルを再試行",
+         L"ロックされたファイルを移動: %d / %d",
+         L"再試行するロックされたファイルはありません。",
+         L"ファイル",
+         L"クイックバックアップ",
+         L"クイックバックアップはまだありません。",
+         L"グループ",
+         L"バックアップを作成しました。",
+         L"バックアップを作成できませんでした。",
+         L"グループ テンプレート",
+         L"グループを作成",
+         L"作成: %d、スキップ: %d",
+         L"設定を開く",
+         L"コマンド",
+         L"スクリーンショット",
+         L"デスクトップ、ダウンロード、Pictures\\Screenshots の新しい画像を集めます。",
+         L"ドキュメント",
+         L"デスクトップのドキュメントと Office ファイルを集めます。",
+         L"アーカイブ",
+         L"デスクトップの ZIP、RAR、7z などのアーカイブを集めます。",
+         L"インストーラー",
+         L"デスクトップの新しいセットアップ プログラム、MSI、ディスク イメージを集めます。",
+         L"仕事",
+         L"プロジェクト ファイル用の整った色分けグループ。自動整理はオフです。",
+         L"復元",
      }},
     {L"ko",
      {
@@ -3279,6 +3540,41 @@ const Translation kTranslations[] = {
          L"바탕 화면 파일 정리",
          L"활성화된 정렬 규칙과 일치하는 바탕 화면 파일이 없습니다.",
          L"실행 취소",
+
+         L"이 폴더도 감시",
+         L"다운로드",
+         L"스크린샷",
+         L"다른 폴더",
+         L"찾아보기…",
+         L"이 폴더에 새로 생긴 파일도 이 그룹이 정리합니다.",
+         L"감시할 폴더 선택",
+         L"전체 이동 기록",
+         L"선택 항목 되돌리기",
+         L"잠긴 파일 재시도",
+         L"잠긴 파일 이동: %d / %d",
+         L"다시 시도할 잠긴 파일이 없습니다.",
+         L"파일",
+         L"빠른 백업",
+         L"아직 빠른 백업이 없습니다.",
+         L"그룹",
+         L"백업을 만들었습니다.",
+         L"백업을 만들지 못했습니다.",
+         L"그룹 템플릿",
+         L"그룹 만들기",
+         L"만듦: %d, 건너뜀: %d",
+         L"설정 열기",
+         L"명령",
+         L"스크린샷",
+         L"바탕 화면, 다운로드, Pictures\\Screenshots의 새 그림을 모읍니다.",
+         L"문서",
+         L"바탕 화면의 문서와 Office 파일을 모읍니다.",
+         L"압축 파일",
+         L"바탕 화면의 ZIP, RAR, 7z 및 기타 압축 파일을 모읍니다.",
+         L"설치 프로그램",
+         L"바탕 화면의 새 설치 프로그램, MSI, 디스크 이미지를 모읍니다.",
+         L"업무",
+         L"프로젝트 파일을 위한 깔끔한 색상 그룹입니다. 자동 정리는 꺼져 있습니다.",
+         L"복원",
      }},
     {L"nl",
      {
@@ -3486,6 +3782,41 @@ const Translation kTranslations[] = {
          L"Bureaubladbestanden sorteren",
          L"Er zijn geen bureaubladbestanden die overeenkomen met de ingeschakelde sorteerregels.",
          L"Ongedaan maken",
+
+         L"Deze mappen ook volgen",
+         L"Downloads",
+         L"Schermafbeeldingen",
+         L"Andere map",
+         L"Bladeren…",
+         L"Nieuwe bestanden in deze mappen worden ook door deze groep gesorteerd.",
+         L"Kies een map om te volgen",
+         L"Alle verplaatsingsgeschiedenis",
+         L"Selectie ongedaan maken",
+         L"Vergrendelde opnieuw proberen",
+         L"%d van %d vergrendelde bestanden verplaatst.",
+         L"Geen vergrendelde bestanden om opnieuw te proberen.",
+         L"bestanden",
+         L"Snelle back-ups",
+         L"Nog geen snelle back-ups.",
+         L"groepen",
+         L"Back-up gemaakt.",
+         L"Kan de back-up niet maken.",
+         L"Groepssjablonen",
+         L"Groep maken",
+         L"Gemaakt: %d, overgeslagen: %d",
+         L"Instellingen openen",
+         L"Opdracht",
+         L"Schermafbeeldingen",
+         L"Verzamelt nieuwe afbeeldingen van Bureaublad, Downloads en Pictures\\Screenshots.",
+         L"Documenten",
+         L"Verzamelt documenten en Office-bestanden van het Bureaublad.",
+         L"Archieven",
+         L"Verzamelt ZIP-, RAR-, 7z- en andere archieven van het Bureaublad.",
+         L"Installatieprogramma’s",
+         L"Verzamelt nieuwe setup-programma’s, MSI- en schijfimages van het Bureaublad.",
+         L"Werk",
+         L"Een opgeruimde, gekleurde groep voor projectbestanden; automatisch sorteren staat uit.",
+         L"Herstellen",
      }},
     {L"pl",
      {
@@ -3693,6 +4024,41 @@ const Translation kTranslations[] = {
          L"Sortuj pliki pulpitu",
          L"Żadne pliki na pulpicie nie pasują do włączonych reguł sortowania.",
          L"Cofnij",
+
+         L"Obserwuj też te foldery",
+         L"Pobrane",
+         L"Zrzuty ekranu",
+         L"Inny folder",
+         L"Przeglądaj…",
+         L"Nowe pliki w tych folderach są również sortowane przez tę grupę.",
+         L"Wybierz folder do obserwowania",
+         L"Cała historia przenoszenia",
+         L"Cofnij zaznaczone",
+         L"Ponów zablokowane",
+         L"Przeniesiono %d z %d zablokowanych plików.",
+         L"Brak zablokowanych plików do ponowienia.",
+         L"pliki",
+         L"Szybkie kopie zapasowe",
+         L"Brak szybkich kopii zapasowych.",
+         L"grupy",
+         L"Utworzono kopię zapasową.",
+         L"Nie udało się utworzyć kopii zapasowej.",
+         L"Szablony grup",
+         L"Utwórz grupę",
+         L"Utworzono: %d, pominięto: %d",
+         L"Otwórz ustawienia",
+         L"Polecenie",
+         L"Zrzuty ekranu",
+         L"Zbiera nowe obrazy z pulpitu, Pobranych i Pictures\\Screenshots.",
+         L"Dokumenty",
+         L"Zbiera dokumenty i pliki Office z pulpitu.",
+         L"Archiwa",
+         L"Zbiera archiwa ZIP, RAR, 7z i inne z pulpitu.",
+         L"Instalatory",
+         L"Zbiera nowe programy instalacyjne, MSI i obrazy dysków z pulpitu.",
+         L"Praca",
+         L"Uporządkowana, kolorowa grupa na pliki projektów; automatyczne sortowanie jest wyłączone.",
+         L"Przywróć",
      }},
     {L"pt",
      {
@@ -3900,6 +4266,41 @@ const Translation kTranslations[] = {
          L"Classificar arquivos da área de trabalho",
          L"Nenhum arquivo da área de trabalho corresponde às regras de classificação ativadas.",
          L"Desfazer",
+
+         L"Também monitorar estas pastas",
+         L"Downloads",
+         L"Capturas de tela",
+         L"Outra pasta",
+         L"Procurar…",
+         L"Novos arquivos nestas pastas também são organizados por este grupo.",
+         L"Escolha uma pasta para monitorar",
+         L"Todo o histórico de movimentações",
+         L"Desfazer seleção",
+         L"Tentar bloqueados novamente",
+         L"%d de %d arquivos bloqueados movidos.",
+         L"Nenhum arquivo bloqueado para tentar novamente.",
+         L"arquivos",
+         L"Backups rápidos",
+         L"Ainda não há backups rápidos.",
+         L"grupos",
+         L"Backup criado.",
+         L"Não foi possível criar o backup.",
+         L"Modelos de grupo",
+         L"Criar grupo",
+         L"Criados: %d, ignorados: %d",
+         L"Abrir configurações",
+         L"Comando",
+         L"Capturas de tela",
+         L"Reúne novas imagens da Área de Trabalho, Downloads e Pictures\\Screenshots.",
+         L"Documentos",
+         L"Reúne documentos e arquivos do Office da Área de Trabalho.",
+         L"Arquivos compactados",
+         L"Reúne arquivos ZIP, RAR, 7z e outros da Área de Trabalho.",
+         L"Instaladores",
+         L"Reúne novos programas de instalação, MSI e imagens de disco da Área de Trabalho.",
+         L"Trabalho",
+         L"Um grupo organizado e colorido para arquivos de projetos; a organização automática está desativada.",
+         L"Restaurar",
      }},
     {L"ru",
      {
@@ -4107,6 +4508,41 @@ const Translation kTranslations[] = {
          L"Разобрать рабочий стол",
          L"Нет файлов на рабочем столе, подходящих под включённые правила сортировки.",
          L"Отменить",
+
+         L"Также наблюдать папки",
+         L"Загрузки",
+         L"Снимки экрана",
+         L"Другая папка",
+         L"Обзор…",
+         L"Новые файлы в этих папках тоже сортируются этой группой.",
+         L"Выберите папку для наблюдения",
+         L"Вся история перемещений",
+         L"Отменить выбранное",
+         L"Повторить заблокированные",
+         L"Перемещено %d из %d заблокированных файлов.",
+         L"Нет заблокированных файлов для повтора.",
+         L"файлов",
+         L"Быстрые резервные копии",
+         L"Быстрых резервных копий пока нет.",
+         L"групп",
+         L"Резервная копия создана.",
+         L"Не удалось создать резервную копию.",
+         L"Шаблоны групп",
+         L"Создать группу",
+         L"Создано: %d, пропущено: %d",
+         L"Открыть настройки",
+         L"Команда",
+         L"Снимки экрана",
+         L"Собирает новые изображения с рабочего стола, из Загрузок и Pictures\\Screenshots.",
+         L"Документы",
+         L"Собирает документы и файлы Office с рабочего стола.",
+         L"Архивы",
+         L"Собирает архивы ZIP, RAR, 7z и другие с рабочего стола.",
+         L"Установщики",
+         L"Собирает новые установщики, MSI и образы дисков с рабочего стола.",
+         L"Работа",
+         L"Аккуратная цветная группа для файлов проектов; автосортировка выключена.",
+         L"Восстановить",
      }},
     {L"tr",
      {
@@ -4314,6 +4750,41 @@ const Translation kTranslations[] = {
          L"Masaüstü dosyalarını düzenle",
          L"Etkin sıralama kurallarıyla eşleşen masaüstü dosyası yok.",
          L"Geri al",
+
+         L"Bu klasörleri de izle",
+         L"İndirilenler",
+         L"Ekran görüntüleri",
+         L"Başka klasör",
+         L"Gözat…",
+         L"Bu klasörlerdeki yeni dosyalar da bu grup tarafından düzenlenir.",
+         L"İzlenecek klasörü seçin",
+         L"Tüm taşıma geçmişi",
+         L"Seçileni geri al",
+         L"Kilitlileri yeniden dene",
+         L"Kilitli dosyalar taşındı: %d / %d",
+         L"Yeniden denenecek kilitli dosya yok.",
+         L"dosya",
+         L"Hızlı yedekler",
+         L"Henüz hızlı yedek yok.",
+         L"grup",
+         L"Yedek oluşturuldu.",
+         L"Yedek oluşturulamadı.",
+         L"Grup şablonları",
+         L"Grup oluştur",
+         L"Oluşturulan: %d, atlanan: %d",
+         L"Ayarları aç",
+         L"Komut",
+         L"Ekran görüntüleri",
+         L"Masaüstü, İndirilenler ve Pictures\\Screenshots klasörlerinden yeni resimleri toplar.",
+         L"Belgeler",
+         L"Masaüstündeki belgeleri ve Office dosyalarını toplar.",
+         L"Arşivler",
+         L"Masaüstündeki ZIP, RAR, 7z ve diğer arşivleri toplar.",
+         L"Yükleyiciler",
+         L"Masaüstündeki yeni kurulum programlarını, MSI ve disk kalıplarını toplar.",
+         L"İş",
+         L"Proje dosyaları için düzenli, renk kodlu bir grup; otomatik sıralama kapalı.",
+         L"Geri yükle",
      }},
     {L"uk",
      {
@@ -4521,6 +4992,41 @@ const Translation kTranslations[] = {
          L"Розібрати робочий стіл",
          L"Немає файлів на робочому столі, що відповідають увімкненим правилам сортування.",
          L"Скасувати",
+
+         L"Також стежити за папками",
+         L"Завантаження",
+         L"Знімки екрана",
+         L"Інша папка",
+         L"Огляд…",
+         L"Нові файли в цих папках також сортує ця група.",
+         L"Виберіть папку для спостереження",
+         L"Уся історія переміщень",
+         L"Скасувати вибране",
+         L"Повторити заблоковані",
+         L"Переміщено %d із %d заблокованих файлів.",
+         L"Немає заблокованих файлів для повтору.",
+         L"файлів",
+         L"Швидкі резервні копії",
+         L"Швидких резервних копій ще немає.",
+         L"груп",
+         L"Резервну копію створено.",
+         L"Не вдалося створити резервну копію.",
+         L"Шаблони груп",
+         L"Створити групу",
+         L"Створено: %d, пропущено: %d",
+         L"Відкрити налаштування",
+         L"Команда",
+         L"Знімки екрана",
+         L"Збирає нові зображення з робочого столу, Завантажень і Pictures\\Screenshots.",
+         L"Документи",
+         L"Збирає документи та файли Office з робочого столу.",
+         L"Архіви",
+         L"Збирає архіви ZIP, RAR, 7z та інші з робочого столу.",
+         L"Інсталятори",
+         L"Збирає нові інсталятори, MSI та образи дисків з робочого столу.",
+         L"Робота",
+         L"Охайна кольорова група для файлів проєктів; автосортування вимкнено.",
+         L"Відновити",
      }},
     {L"zh-CN",
      {
@@ -4728,6 +5234,41 @@ const Translation kTranslations[] = {
          L"整理桌面文件",
          L"没有符合已启用排序规则的桌面文件。",
          L"撤销",
+
+         L"同时监视这些文件夹",
+         L"下载",
+         L"屏幕截图",
+         L"其他文件夹",
+         L"浏览…",
+         L"这些文件夹中的新文件也会由此分组整理。",
+         L"选择要监视的文件夹",
+         L"全部移动历史",
+         L"撤销所选",
+         L"重试锁定的文件",
+         L"已移动锁定文件: %d / %d",
+         L"没有可重试的锁定文件。",
+         L"个文件",
+         L"快速备份",
+         L"还没有快速备份。",
+         L"个分组",
+         L"已创建备份。",
+         L"无法创建备份。",
+         L"分组模板",
+         L"创建分组",
+         L"已创建：%d，已跳过：%d",
+         L"打开设置",
+         L"命令",
+         L"屏幕截图",
+         L"收集桌面、下载和 Pictures\\Screenshots 中的新图片。",
+         L"文档",
+         L"收集桌面上的文档和 Office 文件。",
+         L"压缩包",
+         L"收集桌面上的 ZIP、RAR、7z 等压缩包。",
+         L"安装程序",
+         L"收集桌面上的新安装程序、MSI 和光盘映像。",
+         L"工作",
+         L"用于项目文件的整洁彩色分组；自动整理已关闭。",
+         L"恢复",
      }},
     {L"zh-TW",
      {
@@ -4935,6 +5476,41 @@ const Translation kTranslations[] = {
          L"整理桌面檔案",
          L"沒有符合已啟用排序規則的桌面檔案。",
          L"復原",
+
+         L"同時監視這些資料夾",
+         L"下載",
+         L"螢幕擷取畫面",
+         L"其他資料夾",
+         L"瀏覽…",
+         L"這些資料夾中的新檔案也會由此群組整理。",
+         L"選擇要監視的資料夾",
+         L"全部移動記錄",
+         L"復原所選項目",
+         L"重試鎖定的檔案",
+         L"已移動鎖定檔案: %d / %d",
+         L"沒有可重試的鎖定檔案。",
+         L"個檔案",
+         L"快速備份",
+         L"還沒有快速備份。",
+         L"個群組",
+         L"已建立備份。",
+         L"無法建立備份。",
+         L"群組範本",
+         L"建立群組",
+         L"已建立：%d，已略過：%d",
+         L"開啟設定",
+         L"命令",
+         L"螢幕擷取畫面",
+         L"收集桌面、下載與 Pictures\\Screenshots 中的新圖片。",
+         L"文件",
+         L"收集桌面上的文件與 Office 檔案。",
+         L"壓縮檔",
+         L"收集桌面上的 ZIP、RAR、7z 等壓縮檔。",
+         L"安裝程式",
+         L"收集桌面上的新安裝程式、MSI 與光碟映像。",
+         L"工作",
+         L"用於專案檔案的整齊彩色群組；自動整理已關閉。",
+         L"還原",
      }},
 };
 
@@ -9858,7 +10434,9 @@ constexpr PCWSTR kAutoSortPriorityKey = L"AutoSortPriority";
 constexpr PCWSTR kAutoSortMaxSizeMbKey = L"AutoSortMaxSizeMb";
 constexpr PCWSTR kAutoSortDelaySecKey = L"AutoSortDelaySec";
 constexpr PCWSTR kAutoSortExclusionsKey = L"AutoSortExclusions";
+constexpr PCWSTR kAutoSortFoldersKey = L"AutoSortFolders";
 constexpr PCWSTR kAutoSortJournalKey = L"AutoSortJournal";
+constexpr PCWSTR kAutoSortFailedKey = L"AutoSortFailed";
 constexpr size_t kAutoSortJournalMaxBatches = 20;
 constexpr size_t kAutoSortJournalMaxEntries = 200;
 constexpr ULONGLONG kAutoSortStableMs = 700;
@@ -9873,7 +10451,65 @@ struct AutoSortRule {
     int delaySec = 0;
     std::vector<std::wstring> patterns;
     std::vector<std::wstring> exclusions;
+    std::vector<std::wstring> folders;  // Extra watched folders besides the Desktop.
 };
+
+std::wstring AutoSortNormalizeFolder(const std::wstring& folder) {
+    std::wstring path = AutoSortTrim(folder);
+    while (path.size() > 3 && (path.back() == L'\\' || path.back() == L'/')) {
+        path.pop_back();
+    }
+    return path;
+}
+
+bool AutoSortSameFolder(const std::wstring& a, const std::wstring& b) {
+    std::wstring na = AutoSortNormalizeFolder(a);
+    std::wstring nb = AutoSortNormalizeFolder(b);
+    return !na.empty() && !nb.empty() && _wcsicmp(na.c_str(), nb.c_str()) == 0;
+}
+
+std::wstring AutoSortFolderKey(const std::wstring& folder) {
+    return AutoSortLower(AutoSortNormalizeFolder(folder));
+}
+
+std::wstring AutoSortEncodeFolders(const std::vector<std::wstring>& folders) {
+    std::wstring out;
+    for (const std::wstring& folder : folders) {
+        std::wstring normalized = AutoSortNormalizeFolder(folder);
+        if (normalized.empty()) {
+            continue;
+        }
+        if (!out.empty()) {
+            out.push_back(L'|');
+        }
+        out += AutoSortEscapeJournalField(normalized);
+    }
+    return out;
+}
+
+std::vector<std::wstring> AutoSortDecodeFolders(const std::wstring& stored) {
+    std::vector<std::wstring> folders;
+    if (stored.empty()) {
+        return folders;
+    }
+    for (const std::wstring& field : AutoSortSplit(stored, L'|')) {
+        std::wstring folder = AutoSortNormalizeFolder(AutoSortUnescapeJournalField(field));
+        if (folder.empty()) {
+            continue;
+        }
+        bool duplicate = false;
+        for (const std::wstring& existing : folders) {
+            if (AutoSortSameFolder(existing, folder)) {
+                duplicate = true;
+                break;
+            }
+        }
+        if (!duplicate) {
+            folders.push_back(std::move(folder));
+        }
+    }
+    return folders;
+}
 
 int AutoSortStoredInt(const std::wstring& text, int defaultValue, int minValue,
                       int maxValue) {
@@ -9907,6 +10543,7 @@ AutoSortRule ReadAutoSortConfig(const std::wstring& folderPath) {
     rule.patterns = AutoSortDecodePatterns(ReadGroupValue(folderPath, kAutoSortPatternsKey));
     rule.exclusions =
         AutoSortDecodePatterns(ReadGroupValue(folderPath, kAutoSortExclusionsKey), true);
+    rule.folders = AutoSortDecodeFolders(ReadGroupValue(folderPath, kAutoSortFoldersKey));
     return rule;
 }
 
@@ -9928,10 +10565,14 @@ void WriteAutoSortConfig(const std::wstring& folderPath, const AutoSortRule& rul
     std::wstring exclusions = AutoSortEncodePatterns(rule.exclusions, true);
     WriteGroupValue(folderPath, kAutoSortExclusionsKey,
                     exclusions.empty() ? nullptr : exclusions.c_str());
+    std::wstring folders = AutoSortEncodeFolders(rule.folders);
+    WriteGroupValue(folderPath, kAutoSortFoldersKey,
+                    folders.empty() ? nullptr : folders.c_str());
     Wh_Log(L"Auto-sort for \"%s\": %s, %d pattern(s), priority %d, max size %d MB, "
-           L"delay %d s, %d exclusion(s)",
+           L"delay %d s, %d exclusion(s), %d extra folder(s)",
            folderPath.c_str(), rule.enabled ? L"on" : L"off", (int)rule.patterns.size(),
-           rule.priority, rule.maxSizeMb, rule.delaySec, (int)rule.exclusions.size());
+           rule.priority, rule.maxSizeMb, rule.delaySec, (int)rule.exclusions.size(),
+           (int)rule.folders.size());
 }
 
 ULONGLONG AutoSortNowFileTime() {
@@ -9961,8 +10602,107 @@ void WriteAutoSortJournal(const std::wstring& folderPath,
            (int)journal.size(), (int)entries);
 }
 
+struct AutoSortFailedEntry {
+    std::wstring sourceFolder;  // Empty means the Desktop.
+    std::wstring name;
+};
+
+std::vector<AutoSortFailedEntry> ReadAutoSortFailed(const std::wstring& groupPath) {
+    std::lock_guard<std::recursive_mutex> lock(g_autoSortJournalMutex);
+    std::vector<AutoSortFailedEntry> entries;
+    std::wstring stored = ReadGroupValue(groupPath, kAutoSortFailedKey);
+    for (const std::wstring& part : AutoSortSplit(stored, L';')) {
+        std::vector<std::wstring> fields = AutoSortSplit(part, L'|');
+        if (fields.size() != 2) {
+            continue;
+        }
+        AutoSortFailedEntry entry;
+        entry.sourceFolder = AutoSortNormalizeFolder(AutoSortUnescapeJournalField(fields[0]));
+        entry.name = AutoSortUnescapeJournalField(fields[1]);
+        if (entry.name.empty() || entry.name == L"." || entry.name == L".." ||
+            entry.name.find_first_of(L"\\/") != std::wstring::npos) {
+            continue;
+        }
+        if (!entry.sourceFolder.empty() &&
+            AutoSortSameFolder(entry.sourceFolder, GetDesktopFolderPath())) {
+            entry.sourceFolder.clear();
+        }
+        entries.push_back(std::move(entry));
+    }
+    return entries;
+}
+
+void WriteAutoSortFailed(const std::wstring& groupPath,
+                         const std::vector<AutoSortFailedEntry>& entries) {
+    std::lock_guard<std::recursive_mutex> lock(g_autoSortJournalMutex);
+    std::wstring stored;
+    for (const AutoSortFailedEntry& entry : entries) {
+        if (entry.name.empty()) {
+            continue;
+        }
+        if (!stored.empty()) {
+            stored.push_back(L';');
+        }
+        stored += AutoSortEscapeJournalField(entry.sourceFolder);
+        stored.push_back(L'|');
+        stored += AutoSortEscapeJournalField(entry.name);
+    }
+    WriteGroupValue(groupPath, kAutoSortFailedKey, stored.empty() ? nullptr : stored.c_str());
+}
+
+void RecordAutoSortFailure(const std::wstring& groupPath, const std::wstring& sourceFolder,
+                           const std::wstring& name) {
+    if (groupPath.empty() || name.empty()) {
+        return;
+    }
+    std::wstring source = AutoSortNormalizeFolder(sourceFolder);
+    if (!source.empty() && AutoSortSameFolder(source, GetDesktopFolderPath())) {
+        source.clear();
+    }
+    std::vector<AutoSortFailedEntry> entries = ReadAutoSortFailed(groupPath);
+    for (const AutoSortFailedEntry& entry : entries) {
+        if (entry.name == name &&
+            ((source.empty() && entry.sourceFolder.empty()) ||
+             (!source.empty() && AutoSortSameFolder(entry.sourceFolder, source)))) {
+            return;
+        }
+    }
+    entries.push_back({source, name});
+    if (entries.size() > 50) {
+        entries.erase(entries.begin(), entries.end() - 50);
+    }
+    WriteAutoSortFailed(groupPath, entries);
+}
+
+void RemoveAutoSortFailure(const std::wstring& groupPath, const std::wstring& sourceFolder,
+                           const std::wstring& name) {
+    if (groupPath.empty() || name.empty()) {
+        return;
+    }
+    std::wstring source = AutoSortNormalizeFolder(sourceFolder);
+    if (!source.empty() && AutoSortSameFolder(source, GetDesktopFolderPath())) {
+        source.clear();
+    }
+    std::vector<AutoSortFailedEntry> entries = ReadAutoSortFailed(groupPath);
+    size_t before = entries.size();
+    entries.erase(
+        std::remove_if(entries.begin(), entries.end(), [&](const AutoSortFailedEntry& entry) {
+            if (entry.name != name) {
+                return false;
+            }
+            return (source.empty() && entry.sourceFolder.empty()) ||
+                   (!source.empty() && !entry.sourceFolder.empty() &&
+                    AutoSortSameFolder(entry.sourceFolder, source));
+        }),
+        entries.end());
+    if (entries.size() != before) {
+        WriteAutoSortFailed(groupPath, entries);
+    }
+}
+
 unsigned long long AppendAutoSortJournal(const std::wstring& folderPath, bool manual,
-                                         const std::vector<AutoSortJournalEntry>& entries) {
+                                         const std::vector<AutoSortJournalEntry>& entries,
+                                         const std::wstring& sourceFolder = std::wstring()) {
     if (entries.empty()) {
         return 0;
     }
@@ -9976,6 +10716,7 @@ unsigned long long AppendAutoSortJournal(const std::wstring& folderPath, bool ma
         batch.time = journal.back().time + 1;
     }
     batch.manual = manual;
+    batch.sourceFolder = AutoSortNormalizeFolder(sourceFolder);
     batch.entries = entries;
     unsigned long long batchTime = batch.time;
     journal.push_back(std::move(batch));
@@ -10008,8 +10749,8 @@ void UpdateAutoSortJournalAfterUndo(const std::wstring& folderPath,
 // matches. Lower priority numbers win; equal priorities use alphabetical group
 // name order. A group's exclusions and maximum size skip that group only, so
 // another matching group can still take the file.
-std::wstring FindAutoSortTarget(const std::wstring& fileName, ULONGLONG fileSize = 0,
-                                bool hasFileSize = false) {
+std::wstring FindAutoSortTargetInFolder(const std::wstring& fileName, ULONGLONG fileSize,
+                                        bool hasFileSize, const std::wstring& sourceFolder) {
     if (AutoSortIsHardExcludedName(fileName)) {
         return L"";
     }
@@ -10017,6 +10758,8 @@ std::wstring FindAutoSortTarget(const std::wstring& fileName, ULONGLONG fileSize
     if (groupsRoot.empty()) {
         return L"";
     }
+    std::wstring desktop = AutoSortNormalizeFolder(GetDesktopFolderPath());
+    bool fromDesktop = sourceFolder.empty() || AutoSortSameFolder(sourceFolder, desktop);
     std::vector<std::wstring> groups = FindAllGroups(groupsRoot);
     struct AutoSortCandidate {
         std::wstring folderPath;
@@ -10029,6 +10772,18 @@ std::wstring FindAutoSortTarget(const std::wstring& fileName, ULONGLONG fileSize
         AutoSortRule rule = ReadAutoSortConfig(folderPath);
         if (!rule.enabled || rule.patterns.empty()) {
             continue;
+        }
+        if (!fromDesktop) {
+            bool watchesSource = false;
+            for (const std::wstring& folder : rule.folders) {
+                if (AutoSortSameFolder(folder, sourceFolder)) {
+                    watchesSource = true;
+                    break;
+                }
+            }
+            if (!watchesSource) {
+                continue;
+            }
         }
         candidates.push_back({folderPath, group, std::move(rule)});
     }
@@ -10063,8 +10818,14 @@ std::wstring FindAutoSortTarget(const std::wstring& fileName, ULONGLONG fileSize
     return L"";
 }
 
+std::wstring FindAutoSortTarget(const std::wstring& fileName, ULONGLONG fileSize = 0,
+                                bool hasFileSize = false) {
+    return FindAutoSortTargetInFolder(fileName, fileSize, hasFileSize, std::wstring());
+}
+
 struct AutoSortPending {
     std::wstring name;
+    std::wstring folderPath;  // Empty = Desktop; otherwise an extra watched folder.
     bool seen = false;
     ULONGLONG size = 0;
     FILETIME writeTime = {};
@@ -10088,6 +10849,12 @@ struct AutoSortWatcherState {
     std::vector<AutoSortRecent> recent;   // Files just moved into a group.
     bool hasRenameOld = false;
     bool renameOldWasNew = false;
+    // Extra watched folders, keyed by AutoSortFolderKey(folder).
+    std::set<std::wstring> extraInitialized;
+    std::map<std::wstring, std::set<std::wstring>> extraInitial;
+    std::map<std::wstring, std::set<std::wstring>> extraKnown;
+    std::map<std::wstring, std::set<std::wstring>> extraSession;
+    ULONGLONG nextExtraScan = 0;
 };
 
 std::wstring AutoSortRecentNameKey(const std::wstring& name, ULONGLONG size,
@@ -10197,19 +10964,36 @@ bool IsAutoSortRecent(AutoSortWatcherState& state, const std::wstring& idKey,
     return false;
 }
 
-void QueueAutoSortCandidate(AutoSortWatcherState& state, const std::wstring& fileName) {
-    std::wstring key = AutoSortLower(fileName);
-    if (state.initialNames.count(key) || AutoSortIsHardExcludedName(fileName) ||
-        state.pending.count(key)) {
+void QueueAutoSortCandidateForFolder(AutoSortWatcherState& state, const std::wstring& fileName,
+                                     const std::wstring& folderPath) {
+    std::wstring source = AutoSortNormalizeFolder(folderPath);
+    std::wstring lowerName = AutoSortLower(fileName);
+    std::wstring key = lowerName;
+    if (!source.empty()) {
+        std::wstring folderKey = AutoSortFolderKey(source);
+        auto initial = state.extraInitial.find(folderKey);
+        if (initial != state.extraInitial.end() && initial->second.count(lowerName)) {
+            return;
+        }
+        key = folderKey + L"|" + lowerName;
+    } else if (state.initialNames.count(lowerName)) {
         return;
     }
-    if (FindAutoSortTarget(fileName, 0, false).empty()) {
+    if (AutoSortIsHardExcludedName(fileName) || state.pending.count(key)) {
+        return;
+    }
+    if (FindAutoSortTargetInFolder(fileName, 0, false, source).empty()) {
         return;
     }
     AutoSortPending pending;
     pending.name = fileName;
+    pending.folderPath = source;
     pending.nextCheck = GetTickCount64() + 300;
     state.pending[key] = std::move(pending);
+}
+
+void QueueAutoSortCandidate(AutoSortWatcherState& state, const std::wstring& fileName) {
+    QueueAutoSortCandidateForFolder(state, fileName, std::wstring());
 }
 
 std::wstring AutoSortBasename(const std::wstring& path) {
@@ -10591,7 +11375,9 @@ bool AutoSortResultIsSharing(HRESULT result) {
 // Returns true when `pending` is finished with (moved, skipped or gone).
 bool ProcessAutoSortPending(AutoSortWatcherState& state, const std::wstring& key,
                             AutoSortPending& pending, ULONGLONG now) {
-    std::wstring path = state.desktopPath + L"\\" + pending.name;
+    bool extraSource = !pending.folderPath.empty();
+    std::wstring sourceFolder = extraSource ? pending.folderPath : state.desktopPath;
+    std::wstring path = sourceFolder + L"\\" + pending.name;
     WIN32_FILE_ATTRIBUTE_DATA data = {};
     if (!GetFileAttributesExW(path.c_str(), GetFileExInfoStandard, &data)) {
         return true;  // Deleted or gone.
@@ -10604,7 +11390,7 @@ bool ProcessAutoSortPending(AutoSortWatcherState& state, const std::wstring& key
         return true;
     }
     ULONGLONG size = ((ULONGLONG)data.nFileSizeHigh << 32) | data.nFileSizeLow;
-    std::wstring target = FindAutoSortTarget(pending.name, size, true);
+    std::wstring target = FindAutoSortTargetInFolder(pending.name, size, true, sourceFolder);
     if (target.empty()) {
         return true;  // Rule was disabled/removed (or no rule accepts it); leave it alone.
     }
@@ -10648,12 +11434,14 @@ bool ProcessAutoSortPending(AutoSortWatcherState& state, const std::wstring& key
                 pending.nextCheck = now + kAutoSortPollMs;
                 return false;
             }
-            Wh_Log(L"Auto-sort: left \"%s\" on the Desktop (still open)", pending.name.c_str());
+            Wh_Log(L"Auto-sort: left \"%s\" in \"%s\" (still open)", pending.name.c_str(),
+                   sourceFolder.c_str());
+            RecordAutoSortFailure(target, extraSource ? sourceFolder : L"", pending.name);
             RequestAutoSortToast(std::wstring(Tr(Text::AutoSortNotifyLocked)) + pending.name);
             return true;
         }
-        Wh_Log(L"Auto-sort: left \"%s\" on the Desktop (open error %u)", pending.name.c_str(),
-               (unsigned)error);
+        Wh_Log(L"Auto-sort: left \"%s\" in \"%s\" (open error %u)", pending.name.c_str(),
+               sourceFolder.c_str(), (unsigned)error);
         return true;
     }
 
@@ -10697,17 +11485,33 @@ bool ProcessAutoSortPending(AutoSortWatcherState& state, const std::wstring& key
         recent.when = now;
         state.recent.push_back(std::move(recent));
         AutoSortAddRecentKeys(idKey, nameKey, now);
-        state.known.erase(key);
-        state.sessionNew.erase(key);
-        Wh_Log(L"Auto-sorted \"%s\" into \"%s\" as \"%s\"", pending.name.c_str(),
-               target.c_str(), movedName.c_str());
+        if (extraSource) {
+            std::wstring folderKey = AutoSortFolderKey(sourceFolder);
+            std::wstring nameKeyLower = AutoSortLower(pending.name);
+            auto known = state.extraKnown.find(folderKey);
+            if (known != state.extraKnown.end()) {
+                known->second.erase(nameKeyLower);
+            }
+            auto session = state.extraSession.find(folderKey);
+            if (session != state.extraSession.end()) {
+                session->second.erase(nameKeyLower);
+            }
+        } else {
+            state.known.erase(key);
+            state.sessionNew.erase(key);
+        }
+        RemoveAutoSortFailure(target, extraSource ? sourceFolder : L"", pending.name);
+        Wh_Log(L"Auto-sorted \"%s\" from \"%s\" into \"%s\" as \"%s\"", pending.name.c_str(),
+               sourceFolder.c_str(), target.c_str(), movedName.c_str());
         AutoSortJournalEntry journalEntry;
         journalEntry.sourceName = pending.name;
         journalEntry.destinationName = movedName;
-        unsigned long long batchTime =
-            AppendAutoSortJournal(target, false, {journalEntry});
-        std::vector<std::wstring> related =
-            AutoSortRelatedRemainingForAuto(state, pending.name, target);
+        unsigned long long batchTime = AppendAutoSortJournal(
+            target, false, {journalEntry}, extraSource ? sourceFolder : L"");
+        std::vector<std::wstring> related;
+        if (!extraSource) {
+            related = AutoSortRelatedRemainingForAuto(state, pending.name, target);
+        }
         std::wstring toast = std::wstring(Tr(Text::AutoSortNotifyMoved)) + L"«" + pending.name +
                              L"» → «" + AutoSortBasename(target) + L"»";
         if (!related.empty()) {
@@ -10731,8 +11535,9 @@ bool ProcessAutoSortPending(AutoSortWatcherState& state, const std::wstring& key
             pending.nextCheck = now + kAutoSortPollMs;
             return false;
         }
-        Wh_Log(L"Auto-sort: left \"%s\" on the Desktop (move sharing error 0x%08X)",
-               pending.name.c_str(), (unsigned)result);
+        Wh_Log(L"Auto-sort: left \"%s\" in \"%s\" (move sharing error 0x%08X)",
+               pending.name.c_str(), sourceFolder.c_str(), (unsigned)result);
+        RecordAutoSortFailure(target, extraSource ? sourceFolder : L"", pending.name);
         RequestAutoSortToast(std::wstring(Tr(Text::AutoSortNotifyLocked)) + pending.name);
         return true;
     }
@@ -10788,6 +11593,131 @@ void HandleAutoSortChange(AutoSortWatcherState& state, DWORD action,
             break;
         default:
             break;
+    }
+}
+
+// Folders currently watched by at least one enabled group rule, apart from the
+// Desktop. Paths are normalised and de-duplicated case-insensitively.
+std::vector<std::wstring> AutoSortCollectWatchFolders() {
+    std::vector<std::wstring> folders;
+    std::wstring groupsRoot = GetGroupsRootPath();
+    if (groupsRoot.empty()) {
+        return folders;
+    }
+    std::wstring desktop = AutoSortNormalizeFolder(GetDesktopFolderPath());
+    for (const std::wstring& group : FindAllGroups(groupsRoot)) {
+        std::wstring folderPath = groupsRoot + L"\\" + group;
+        AutoSortRule rule = ReadAutoSortConfig(folderPath);
+        if (!rule.enabled) {
+            continue;
+        }
+        for (const std::wstring& rawFolder : rule.folders) {
+            std::wstring folder = AutoSortNormalizeFolder(rawFolder);
+            if (folder.empty() || AutoSortSameFolder(folder, desktop)) {
+                continue;
+            }
+            DWORD attributes = GetFileAttributesW(folder.c_str());
+            if (attributes == INVALID_FILE_ATTRIBUTES ||
+                !(attributes & FILE_ATTRIBUTE_DIRECTORY) ||
+                (attributes & FILE_ATTRIBUTE_REPARSE_POINT)) {
+                continue;
+            }
+            bool duplicate = false;
+            for (const std::wstring& existing : folders) {
+                if (AutoSortSameFolder(existing, folder)) {
+                    duplicate = true;
+                    break;
+                }
+            }
+            if (!duplicate) {
+                folders.push_back(folder);
+            }
+        }
+    }
+    return folders;
+}
+
+// Polls extra watched folders. A folder is never scanned destructively: the
+// first time it is seen its contents become the baseline, and only files that
+// appear afterwards are queued, just like new files on the Desktop.
+void ScanAutoSortExtraFolders(AutoSortWatcherState& state, ULONGLONG now) {
+    if (now < state.nextExtraScan) {
+        return;
+    }
+    state.nextExtraScan = now + kAutoSortPollMs;
+    std::vector<std::wstring> folders = AutoSortCollectWatchFolders();
+    std::set<std::wstring> activeKeys;
+    for (const std::wstring& folder : folders) {
+        activeKeys.insert(AutoSortFolderKey(folder));
+    }
+
+    // Drop tracking for folders that are no longer watched.
+    for (auto it = state.extraInitialized.begin(); it != state.extraInitialized.end();) {
+        if (!activeKeys.count(*it)) {
+            state.extraInitial.erase(*it);
+            state.extraKnown.erase(*it);
+            state.extraSession.erase(*it);
+            it = state.extraInitialized.erase(it);
+        } else {
+            ++it;
+        }
+    }
+    for (auto it = state.pending.begin(); it != state.pending.end();) {
+        if (!it->second.folderPath.empty() &&
+            !activeKeys.count(AutoSortFolderKey(it->second.folderPath))) {
+            it = state.pending.erase(it);
+        } else {
+            ++it;
+        }
+    }
+
+    for (const std::wstring& folder : folders) {
+        std::wstring folderKey = AutoSortFolderKey(folder);
+        WIN32_FIND_DATAW probe = {};
+        HANDLE probeSearch = FindFirstFileW((folder + L"\\*").c_str(), &probe);
+        if (probeSearch == INVALID_HANDLE_VALUE) {
+            continue;  // Temporarily unavailable (removable drive, permissions): keep state.
+        }
+        FindClose(probeSearch);
+
+        std::vector<AutoSortDesktopEntry> entries = AutoSortListDesktopEntries(folder);
+        bool firstSight = state.extraInitialized.count(folderKey) == 0;
+        if (firstSight) {
+            state.extraInitialized.insert(folderKey);
+            std::set<std::wstring>& initial = state.extraInitial[folderKey];
+            std::set<std::wstring>& known = state.extraKnown[folderKey];
+            state.extraSession[folderKey];
+            for (const AutoSortDesktopEntry& entry : entries) {
+                std::wstring key = AutoSortLower(entry.name);
+                initial.insert(key);
+                known.insert(key);
+            }
+            continue;
+        }
+
+        std::set<std::wstring>& initial = state.extraInitial[folderKey];
+        std::set<std::wstring>& known = state.extraKnown[folderKey];
+        std::set<std::wstring>& session = state.extraSession[folderKey];
+        std::set<std::wstring> current;
+        for (const AutoSortDesktopEntry& entry : entries) {
+            std::wstring key = AutoSortLower(entry.name);
+            current.insert(key);
+            if (known.insert(key).second) {
+                if (!initial.count(key)) {
+                    session.insert(key);
+                    QueueAutoSortCandidateForFolder(state, entry.name, folder);
+                }
+            }
+        }
+        for (auto it = known.begin(); it != known.end();) {
+            if (!current.count(*it)) {
+                session.erase(*it);
+                state.pending.erase(folderKey + L"|" + *it);
+                it = known.erase(it);
+            } else {
+                ++it;
+            }
+        }
     }
 }
 
@@ -10854,7 +11784,9 @@ DWORD WINAPI AutoSortWatcherThread(LPVOID) {
             reading = true;
         }
 
-        DWORD timeout = INFINITE;
+        // Wake regularly even when the Desktop is quiet so extra watched
+        // folders are polled for new files.
+        DWORD timeout = (DWORD)kAutoSortPollMs;
         ULONGLONG now = GetTickCount64();
         if (!state.pending.empty()) {
             ULONGLONG earliest = MAXULONGLONG;
@@ -10897,11 +11829,12 @@ DWORD WINAPI AutoSortWatcherThread(LPVOID) {
                     position += change->NextEntryOffset;
                 }
             }
-            continue;
         }
 
-        // Timeout: check pending files that are due.
+        // On every wake (Desktop change or timeout): poll extra watched
+        // folders, then check pending files that are due.
         now = GetTickCount64();
+        ScanAutoSortExtraFolders(state, now);
         for (auto it = state.pending.begin(); it != state.pending.end();) {
             if (it->second.nextCheck > now) {
                 ++it;
@@ -11293,6 +12226,7 @@ struct PopupItem {
     std::wstring name;
     std::wstring path;
     std::wstring detail;      // For the list view: its size, or "Folder".
+    bool isImage = false;     // Raster image: show a thumbnail instead of a shell icon.
     IconImage icon;
     bool iconLoaded = false;  // Icons are fetched when first shown (see
                               // DrawPopupApp), so big folders open quickly.
@@ -11730,6 +12664,17 @@ std::wstring ItemDetail(const GroupEntry& entry) {
     return size;
 }
 
+bool IsPopupImageFile(const std::wstring& path) {
+    PCWSTR extension = PathFindExtensionW(path.c_str());
+    for (PCWSTR imageExtension : {L".png", L".jpg", L".jpeg", L".bmp", L".gif", L".webp",
+                                  L".tif", L".tiff", L".ico", L".heic", L".heif", L".avif"}) {
+        if (_wcsicmp(extension, imageExtension) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
 // Reads the group's apps (see ListGroupFiles in section 5), in the same order
 // as the group's icon. Their icons are fetched later, when first shown.
 void LoadGroupItems(const std::wstring& folderPath) {
@@ -11738,6 +12683,7 @@ void LoadGroupItems(const std::wstring& folderPath) {
         item.name = entry.name;
         item.path = entry.path;
         item.detail = ItemDetail(entry);
+        item.isImage = !entry.isFolder && IsPopupImageFile(entry.path);
         g_popup.items.push_back(item);
     }
 }
@@ -12014,7 +12960,8 @@ void DrawPopupApp(IconCanvas& canvas, PopupItem& item, const RECT& cell,
 
     int iconPixels = Px(ItemIconSize());
     if (!item.iconLoaded) {
-        item.icon = LoadItemIcon(item.path, iconPixels);
+        item.icon = item.isImage ? LoadPictureFile(item.path, iconPixels)
+                                 : LoadItemIcon(item.path, iconPixels);
         item.iconLoaded = true;
     }
 
@@ -13800,8 +14747,14 @@ enum class PanelAction {
     ShowNames, Tint, Sort, RemoveWhenOneLeft, Reset, ResetStyle, AutoSort,
     AutoSortEnable, AutoSortCategoryToggle, AutoSortCategoryOpen, AutoSortFormat,
     AutoSortCustom, AutoSortExclusions, AutoSortPriority, AutoSortMaxSize, AutoSortDelay,
-    AutoSortExisting, AutoSortJournal
+    AutoSortExisting, AutoSortJournal, AutoSortFolders, AutoSortHistory,
+    AutoSortQuickBackups, AutoSortTemplates
 };
+
+void OpenAutoSortHistoryDialog(HWND owner);
+void OpenAutoSortHistoryOwned(HWND owner);
+void OpenQuickBackupDialog(HWND owner);
+void OpenGroupTemplateDialog(HWND owner);
 
 // Something you can click: one option of a choice, a toggle switch, or the
 // reset button.
@@ -14355,10 +15308,41 @@ PanelLayout BuildPanelLayoutAt(int width, int* neededWidth) {
                        summarize(rule.exclusions), Text::HelpAutoSortExclusions);
         addAutoSortRow(PanelAction::AutoSortCustom, Tr(Text::AutoSortCustom),
                        summarize(customPatterns), Text::HelpAutoSortCustom);
+        addAutoSortRow(PanelAction::AutoSortFolders, Tr(Text::AutoSortWatchFolders),
+                       [&]() {
+                           if (rule.folders.empty()) {
+                               return std::wstring(Tr(Text::AutoSortNone));
+                           }
+                           std::wstring text;
+                           for (size_t i = 0; i < rule.folders.size() && i < 2; i++) {
+                               if (i) {
+                                   text += L", ";
+                               }
+                               std::wstring label = AutoSortBasename(rule.folders[i]);
+                               if (label.empty()) {
+                                   label = rule.folders[i];
+                               }
+                               if (label.size() > 18) {
+                                   label = label.substr(0, 17) + L"…";
+                               }
+                               text += label;
+                           }
+                           if (rule.folders.size() > 2) {
+                               text += L"…";
+                           }
+                           return text;
+                       }(),
+                       Text::Count);
         addAutoSortRow(PanelAction::AutoSortJournal, Tr(Text::AutoSortJournal),
                        journalEntries == 0 ? Tr(Text::AutoSortNone)
                                            : std::to_wstring(journalEntries),
                        Text::HelpAutoSortJournal);
+        addAutoSortRow(PanelAction::AutoSortHistory, Tr(Text::AutoSortHistory), L"",
+                       Text::Count);
+        addAutoSortRow(PanelAction::AutoSortQuickBackups, Tr(Text::AutoSortQuickBackups), L"",
+                       Text::Count);
+        addAutoSortRow(PanelAction::AutoSortTemplates, Tr(Text::AutoSortTemplates), L"",
+                       Text::Count);
     } else if (!advanced) {
         // --- Basic page: the popup's and the tile's main look. -------------
         addText(Tr(Text::GroupWindow), {padding, y, right, y + Px(22)},
@@ -14694,7 +15678,11 @@ void PaintPanel(HWND window, HDC screen) {
                            control.action == PanelAction::AutoSortMaxSize ||
                            control.action == PanelAction::AutoSortDelay ||
                            control.action == PanelAction::AutoSortExisting ||
-                           control.action == PanelAction::AutoSortJournal;
+                           control.action == PanelAction::AutoSortJournal ||
+                           control.action == PanelAction::AutoSortFolders ||
+                           control.action == PanelAction::AutoSortHistory ||
+                           control.action == PanelAction::AutoSortQuickBackups ||
+                           control.action == PanelAction::AutoSortTemplates;
         if (autoSortRow) {
             if (hovered) {
                 canvas.FillRoundedRect((float)r.left + Px(2), (float)r.top + Px(2),
@@ -15207,11 +16195,53 @@ constexpr WORD kAutoSortIdPriority = 1111;
 constexpr WORD kAutoSortIdMaxSize = 1112;
 constexpr WORD kAutoSortIdDelay = 1113;
 constexpr WORD kAutoSortIdExclusions = 1114;
+constexpr WORD kAutoSortIdFolderDownloads = 1120;
+constexpr WORD kAutoSortIdFolderScreenshots = 1121;
+constexpr WORD kAutoSortIdFolderCustom = 1122;
+constexpr WORD kAutoSortIdFolderBrowse = 1123;
+constexpr WORD kAutoSortIdFolderPath = 1124;
+
+bool PickFolderDialog(HWND owner, const std::wstring& title, std::wstring* folderOut);
 
 struct AutoSortDialogState {
     std::wstring groupPath;
     std::wstring groupTitle;
+    std::wstring customFolder;
 };
+
+std::wstring AutoSortKnownFolderPath(REFKNOWNFOLDERID id) {
+    PWSTR path = nullptr;
+    std::wstring result;
+    if (SUCCEEDED(SHGetKnownFolderPath(id, 0, nullptr, &path)) && path) {
+        result = path;
+    }
+    CoTaskMemFree(path);
+    return AutoSortNormalizeFolder(result);
+}
+
+// 0 = Downloads, 1 = Screenshots (Pictures\Screenshots).
+std::wstring AutoSortWatchFolderPath(int which) {
+    if (which == 0) {
+        std::wstring downloads = AutoSortKnownFolderPath(FOLDERID_Downloads);
+        if (!downloads.empty()) {
+            return downloads;
+        }
+        WCHAR profile[MAX_PATH] = L"";
+        if (GetEnvironmentVariableW(L"USERPROFILE", profile, ARRAYSIZE(profile))) {
+            return AutoSortNormalizeFolder(std::wstring(profile) + L"\\Downloads");
+        }
+        return L"";
+    }
+    std::wstring pictures = AutoSortKnownFolderPath(FOLDERID_Pictures);
+    if (!pictures.empty()) {
+        return AutoSortNormalizeFolder(pictures + L"\\Screenshots");
+    }
+    WCHAR profile[MAX_PATH] = L"";
+    if (GetEnvironmentVariableW(L"USERPROFILE", profile, ARRAYSIZE(profile))) {
+        return AutoSortNormalizeFolder(std::wstring(profile) + L"\\Pictures\\Screenshots");
+    }
+    return L"";
+}
 
 struct AutoSortDialogItem {
     DWORD style = 0;
@@ -15276,30 +16306,53 @@ std::vector<BYTE> BuildAutoSortDialogTemplate() {
     items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, 94, 316, 27, 0, kStatic,
                      Tr(Text::AutoSortOtherHint)});
 
+    // Additional folders watched in addition to the Desktop.
     items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, 126, 316, 9, 0, kStatic,
-                     Tr(Text::AutoSortExtra)});
-    items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, 142, 228, 10, 0, kStatic,
-                     Tr(Text::AutoSortPriority)});
-    items.push_back({kEditStyle, WS_EX_CLIENTEDGE, 242, 139, 82, 13, kAutoSortIdPriority, kEdit,
-                     L""});
-    items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, 158, 228, 10, 0, kStatic,
-                     Tr(Text::AutoSortMaxSize)});
-    items.push_back({kEditStyle, WS_EX_CLIENTEDGE, 242, 155, 82, 13, kAutoSortIdMaxSize, kEdit,
-                     L""});
-    items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, 174, 228, 10, 0, kStatic,
-                     Tr(Text::AutoSortDelay)});
-    items.push_back({kEditStyle, WS_EX_CLIENTEDGE, 242, 171, 82, 13, kAutoSortIdDelay, kEdit, L""});
-    items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, 190, 316, 10, 0, kStatic,
-                     Tr(Text::AutoSortExclusions)});
-    items.push_back({kEditStyle, WS_EX_CLIENTEDGE, 8, 201, 316, 13, kAutoSortIdExclusions, kEdit,
-                     L""});
-    items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, 217, 316, 22, 0, kStatic,
-                     Tr(Text::AutoSortExclusionsHint)});
+                     Tr(Text::AutoSortWatchFolders)});
+    items.push_back({BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0,
+                     12, 137, 152, 11, kAutoSortIdFolderDownloads, kButton,
+                     Tr(Text::AutoSortWatchDownloads)});
+    items.push_back({BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0,
+                     168, 137, 152, 11, kAutoSortIdFolderScreenshots, kButton,
+                     Tr(Text::AutoSortWatchScreenshots)});
+    items.push_back({BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0,
+                     12, 151, 96, 11, kAutoSortIdFolderCustom, kButton,
+                     Tr(Text::AutoSortWatchCustom)});
+    items.push_back({BS_PUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0,
+                     112, 149, 58, 14, kAutoSortIdFolderBrowse, kButton,
+                     Tr(Text::AutoSortWatchBrowse)});
+    items.push_back({SS_LEFT | SS_NOPREFIX | SS_PATHELLIPSIS | WS_CHILD | WS_VISIBLE, 0,
+                     176, 150, 152, 16, kAutoSortIdFolderPath, kStatic, L""});
+    items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, 166, 316, 20, 0, kStatic,
+                     Tr(Text::AutoSortWatchHint)});
 
-    items.push_back({BS_DEFPUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 198, 246, 58, 15,
-                     IDOK, kButton, Tr(Text::AutoSortOk)});
-    items.push_back({BS_PUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 262, 246, 62, 15,
-                     IDCANCEL, kButton, Tr(Text::AutoSortCancel)});
+    constexpr short kShift = 70;
+    items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, (short)(126 + kShift), 316, 9, 0,
+                     kStatic, Tr(Text::AutoSortExtra)});
+    items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, (short)(142 + kShift), 228, 10, 0,
+                     kStatic, Tr(Text::AutoSortPriority)});
+    items.push_back({kEditStyle, WS_EX_CLIENTEDGE, 242, (short)(139 + kShift), 82, 13,
+                     kAutoSortIdPriority, kEdit, L""});
+    items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, (short)(158 + kShift), 228, 10, 0,
+                     kStatic, Tr(Text::AutoSortMaxSize)});
+    items.push_back({kEditStyle, WS_EX_CLIENTEDGE, 242, (short)(155 + kShift), 82, 13,
+                     kAutoSortIdMaxSize, kEdit, L""});
+    items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, (short)(174 + kShift), 228, 10, 0,
+                     kStatic, Tr(Text::AutoSortDelay)});
+    items.push_back({kEditStyle, WS_EX_CLIENTEDGE, 242, (short)(171 + kShift), 82, 13,
+                     kAutoSortIdDelay, kEdit, L""});
+    items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, (short)(190 + kShift), 316, 10, 0,
+                     kStatic, Tr(Text::AutoSortExclusions)});
+    items.push_back({kEditStyle, WS_EX_CLIENTEDGE, 8, (short)(201 + kShift), 316, 13,
+                     kAutoSortIdExclusions, kEdit, L""});
+    items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, (short)(217 + kShift), 316, 22, 0,
+                     kStatic, Tr(Text::AutoSortExclusionsHint)});
+
+    items.push_back({BS_DEFPUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 198,
+                     (short)(246 + kShift), 58, 15, IDOK, kButton, Tr(Text::AutoSortOk)});
+    items.push_back({BS_PUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 262,
+                     (short)(246 + kShift), 62, 15, IDCANCEL, kButton,
+                     Tr(Text::AutoSortCancel)});
 
     std::vector<BYTE> bytes;
     // WS_POPUP | WS_CAPTION | WS_SYSMENU | DS_MODALFRAME | DS_SETFONT
@@ -15309,7 +16362,7 @@ std::vector<BYTE> BuildAutoSortDialogTemplate() {
     AutoSortPutShort(bytes, 0);
     AutoSortPutShort(bytes, 0);
     AutoSortPutShort(bytes, 332);
-    AutoSortPutShort(bytes, 270);
+    AutoSortPutShort(bytes, 340);
     AutoSortPutWord(bytes, 0);  // No menu.
     AutoSortPutWord(bytes, 0);  // Default dialog window class (#32770).
     AutoSortPutString(bytes, L"");  // Title is set in WM_INITDIALOG.
@@ -15427,6 +16480,27 @@ INT_PTR CALLBACK AutoSortDialogProc(HWND dialog, UINT message, WPARAM wParam, LP
             }
             SetDlgItemTextW(dialog, kAutoSortIdExclusions, exclusions.c_str());
             SendDlgItemMessageW(dialog, kAutoSortIdExclusions, EM_SETLIMITTEXT, 4096, 0);
+
+            std::wstring downloads = AutoSortWatchFolderPath(0);
+            std::wstring screenshots = AutoSortWatchFolderPath(1);
+            bool watchDownloads = false, watchScreenshots = false;
+            state->customFolder.clear();
+            for (const std::wstring& folder : rule.folders) {
+                if (!downloads.empty() && AutoSortSameFolder(folder, downloads)) {
+                    watchDownloads = true;
+                } else if (!screenshots.empty() && AutoSortSameFolder(folder, screenshots)) {
+                    watchScreenshots = true;
+                } else if (state->customFolder.empty()) {
+                    state->customFolder = AutoSortNormalizeFolder(folder);
+                }
+            }
+            CheckDlgButton(dialog, kAutoSortIdFolderDownloads,
+                           watchDownloads ? BST_CHECKED : BST_UNCHECKED);
+            CheckDlgButton(dialog, kAutoSortIdFolderScreenshots,
+                           watchScreenshots ? BST_CHECKED : BST_UNCHECKED);
+            CheckDlgButton(dialog, kAutoSortIdFolderCustom,
+                           state->customFolder.empty() ? BST_UNCHECKED : BST_CHECKED);
+            SetDlgItemTextW(dialog, kAutoSortIdFolderPath, state->customFolder.c_str());
             CenterAutoSortDialog(dialog);
             SetFocus(GetDlgItem(dialog, kAutoSortIdEnable));
             return FALSE;
@@ -15434,6 +16508,19 @@ INT_PTR CALLBACK AutoSortDialogProc(HWND dialog, UINT message, WPARAM wParam, LP
 
         case WM_COMMAND: {
             WORD id = LOWORD(wParam);
+            if (id == kAutoSortIdFolderBrowse && HIWORD(wParam) == BN_CLICKED) {
+                if (!state) {
+                    return TRUE;
+                }
+                std::wstring chosen;
+                if (PickFolderDialog(dialog, Tr(Text::AutoSortWatchPickTitle), &chosen) &&
+                    !chosen.empty()) {
+                    state->customFolder = AutoSortNormalizeFolder(chosen);
+                    CheckDlgButton(dialog, kAutoSortIdFolderCustom, BST_CHECKED);
+                    SetDlgItemTextW(dialog, kAutoSortIdFolderPath, state->customFolder.c_str());
+                }
+                return TRUE;
+            }
             if (id == IDOK && HIWORD(wParam) == BN_CLICKED) {
                 if (!state) {
                     EndDialog(dialog, IDCANCEL);
@@ -15537,6 +16624,28 @@ INT_PTR CALLBACK AutoSortDialogProc(HWND dialog, UINT message, WPARAM wParam, LP
                                 MB_OK | MB_ICONINFORMATION);
                     SetFocus(GetDlgItem(dialog, kAutoSortIdCustom));
                     return TRUE;
+                }
+                auto addWatchFolder = [&](const std::wstring& raw) {
+                    std::wstring folder = AutoSortNormalizeFolder(raw);
+                    if (folder.empty()) {
+                        return;
+                    }
+                    for (const std::wstring& existing : rule.folders) {
+                        if (AutoSortSameFolder(existing, folder)) {
+                            return;
+                        }
+                    }
+                    rule.folders.push_back(folder);
+                };
+                if (IsDlgButtonChecked(dialog, kAutoSortIdFolderDownloads) == BST_CHECKED) {
+                    addWatchFolder(AutoSortWatchFolderPath(0));
+                }
+                if (IsDlgButtonChecked(dialog, kAutoSortIdFolderScreenshots) == BST_CHECKED) {
+                    addWatchFolder(AutoSortWatchFolderPath(1));
+                }
+                if (IsDlgButtonChecked(dialog, kAutoSortIdFolderCustom) == BST_CHECKED &&
+                    state && !state->customFolder.empty()) {
+                    addWatchFolder(state->customFolder);
                 }
                 if (!IsGroupFolder(state->groupPath)) {
                     Wh_Log(L"Auto-sort: group \"%s\" is no longer there",
@@ -16330,10 +17439,21 @@ AutoSortUndoStats UndoAutoSortBatchAt(const std::wstring& groupPath,
     AutoSortJournalBatch batch = *found;
     stats.hadBatch = true;
     std::wstring desktop = GetDesktopFolderPath();
+    std::wstring restoreFolder =
+        batch.sourceFolder.empty() ? desktop : AutoSortNormalizeFolder(batch.sourceFolder);
+    DWORD restoreAttributes = GetFileAttributesW(restoreFolder.c_str());
+    bool restoreFolderOk = restoreAttributes != INVALID_FILE_ATTRIBUTES &&
+                           (restoreAttributes & FILE_ATTRIBUTE_DIRECTORY) &&
+                           !(restoreAttributes & FILE_ATTRIBUTE_REPARSE_POINT);
     std::vector<AutoSortJournalEntry> remaining;
     for (const AutoSortJournalEntry& entry : batch.entries) {
         if (!IsPlainAutoSortFileName(entry.sourceName) ||
             !IsPlainAutoSortFileName(entry.destinationName)) {
+            remaining.push_back(entry);
+            stats.failedNames.push_back(entry.sourceName);
+            continue;
+        }
+        if (!restoreFolderOk) {
             remaining.push_back(entry);
             stats.failedNames.push_back(entry.sourceName);
             continue;
@@ -16357,10 +17477,11 @@ AutoSortUndoStats UndoAutoSortBatchAt(const std::wstring& groupPath,
         }
         CloseHandle(handle);
         std::wstring restoredName;
-        HRESULT result = AutoSortMoveToGroup(sourcePath, desktop, entry.sourceName, &restoredName);
+        HRESULT result =
+            AutoSortMoveToGroup(sourcePath, restoreFolder, entry.sourceName, &restoredName);
         if (SUCCEEDED(result)) {
             stats.restored++;
-            AutoSortRememberFile(desktop + L"\\" + restoredName, restoredName);
+            AutoSortRememberFile(restoreFolder + L"\\" + restoredName, restoredName);
         } else {
             remaining.push_back(entry);
             stats.failedNames.push_back(entry.sourceName);
@@ -17359,7 +18480,11 @@ void ActivatePanelControl(const PanelControl& control) {
         case PanelAction::AutoSortMaxSize:
         case PanelAction::AutoSortDelay:
         case PanelAction::AutoSortExisting:
-        case PanelAction::AutoSortJournal: {
+        case PanelAction::AutoSortJournal:
+        case PanelAction::AutoSortFolders:
+        case PanelAction::AutoSortHistory:
+        case PanelAction::AutoSortQuickBackups:
+        case PanelAction::AutoSortTemplates: {
             if (g_panel.allGroups || !g_popup.isGroup) {
                 break;
             }
@@ -17369,6 +18494,26 @@ void ActivatePanelControl(const PanelControl& control) {
             }
             if (control.action == PanelAction::AutoSortJournal) {
                 OpenAutoSortJournalModal();
+                break;
+            }
+            if (control.action == PanelAction::AutoSortFolders) {
+                OpenAutoSortDialog(g_panel.window ? g_panel.window : g_popupWindow.load(),
+                                   g_popup.folderPath, g_popup.title);
+                if (g_panel.window) {
+                    PositionSettingsPanel();
+                }
+                break;
+            }
+            if (control.action == PanelAction::AutoSortHistory) {
+                OpenAutoSortHistoryDialog(g_panel.window ? g_panel.window : g_popupWindow.load());
+                break;
+            }
+            if (control.action == PanelAction::AutoSortQuickBackups) {
+                OpenQuickBackupDialog(g_panel.window ? g_panel.window : g_popupWindow.load());
+                break;
+            }
+            if (control.action == PanelAction::AutoSortTemplates) {
+                OpenGroupTemplateDialog(g_panel.window ? g_panel.window : g_popupWindow.load());
                 break;
             }
             if (control.action == PanelAction::AutoSortCustom ||
@@ -17656,11 +18801,23 @@ void ToggleSettingsPanel(HWND popup) {
 // what you type, and launches the chosen one with Enter or a click. Like the
 // popup, it is drawn on a canvas so it can blur the desktop behind it.
 
+enum SearchCommand {
+    kSearchCommandNone = 0,
+    kSearchCommandSortDesktop = 1,
+    kSearchCommandOpenSettings = 2,
+    kSearchCommandCreateBackup = 3,
+    kSearchCommandUndoLast = 4,
+    kSearchCommandHistory = 5,
+    kSearchCommandQuickBackups = 6,
+    kSearchCommandTemplates = 7,
+};
+
 struct SearchHit {
     std::wstring name;
     std::wstring path;
     std::wstring group;
     bool isGroup = false;
+    int command = kSearchCommandNone;
     IconImage icon;
     bool iconLoaded = false;
 };
@@ -17840,6 +18997,27 @@ void ResizeSearchWindow() {
     InvalidateRect(g_search.window, nullptr, FALSE);
 }
 
+const wchar_t* SearchCommandName(int command) {
+    switch (command) {
+        case kSearchCommandSortDesktop:
+            return Tr(Text::TileMenuSortDesktop);
+        case kSearchCommandOpenSettings:
+            return Tr(Text::AutoSortOpenSettings);
+        case kSearchCommandCreateBackup:
+            return Tr(Text::TileMenuBackup);
+        case kSearchCommandUndoLast:
+            return Tr(Text::AutoSortJournalUndo);
+        case kSearchCommandHistory:
+            return Tr(Text::AutoSortJournalTitle);
+        case kSearchCommandQuickBackups:
+            return Tr(Text::AutoSortQuickBackups);
+        case kSearchCommandTemplates:
+            return Tr(Text::AutoSortTemplates);
+        default:
+            return L"";
+    }
+}
+
 void RefreshSearchIndexCopy() {
     std::vector<SearchHit> items;
     std::wstring groupBadge = Tr(Text::SearchGroupBadge);
@@ -17863,6 +19041,15 @@ void RefreshSearchIndexCopy() {
             items.push_back(std::move(hit));
         }
     }
+    std::wstring commandBadge = Tr(Text::SearchCommandBadge);
+    for (int command = kSearchCommandSortDesktop; command <= kSearchCommandTemplates; command++) {
+        SearchHit hit;
+        hit.name = SearchCommandName(command);
+        hit.path = L"command:" + std::to_wstring(command);
+        hit.group = commandBadge;
+        hit.command = command;
+        items.push_back(std::move(hit));
+    }
     g_search.index = std::move(items);
 }
 
@@ -17875,7 +19062,7 @@ void RecomputeSearchMatches() {
         // Empty query: show recently launched apps that are still in a group.
         for (const std::wstring& path : GetRecentApps()) {
             for (int i = 0; i < (int)g_search.index.size(); i++) {
-                if (!g_search.index[i].isGroup &&
+                if (!g_search.index[i].isGroup && g_search.index[i].command == 0 &&
                     _wcsicmp(g_search.index[i].path.c_str(), path.c_str()) == 0) {
                     g_search.matches.push_back(i);
                     break;
@@ -17884,6 +19071,37 @@ void RecomputeSearchMatches() {
             if (g_search.matches.size() >= kMaxRecentApps) {
                 break;
             }
+        }
+        ResizeSearchWindow();
+        return;
+    }
+
+    // A leading '>' lists only commands; the rest filters them.
+    if (g_search.query[0] == L'>') {
+        std::wstring filter = g_search.query.substr(1);
+        CharLowerBuffW(filter.data(), (DWORD)filter.size());
+        filter = AutoSortTrim(filter);
+        std::vector<std::pair<int, int>> found;
+        for (int i = 0; i < (int)g_search.index.size(); i++) {
+            const SearchHit& item = g_search.index[i];
+            if (item.command == 0) {
+                continue;
+            }
+            if (filter.empty()) {
+                found.push_back({item.command, i});
+                continue;
+            }
+            std::wstring haystack = item.name + L" " + item.group;
+            CharLowerBuffW(haystack.data(), (DWORD)haystack.size());
+            size_t position = haystack.find(filter);
+            if (position != std::wstring::npos) {
+                found.push_back({(int)position, i});
+            }
+        }
+        std::stable_sort(found.begin(), found.end(),
+                         [](const auto& a, const auto& b) { return a.first < b.first; });
+        for (const auto& item : found) {
+            g_search.matches.push_back(item.second);
         }
         ResizeSearchWindow();
         return;
@@ -17979,11 +19197,106 @@ void OpenSearchLocationPath(std::wstring path, bool isGroup) {
     }
 }
 
+void CreateQuickBackup(HWND owner);
+
+void UndoAutoSortLastMoveFromSearch() {
+    std::wstring groupsRoot = GetGroupsRootPath();
+    if (groupsRoot.empty()) {
+        RequestAutoSortToast(Tr(Text::AutoSortNotifyUndoEmpty));
+        return;
+    }
+    std::wstring latestGroup;
+    unsigned long long latestTime = 0;
+    for (const std::wstring& group : FindAllGroups(groupsRoot)) {
+        std::wstring folderPath = groupsRoot + L"\\" + group;
+        if (!IsGroupFolder(folderPath)) {
+            continue;
+        }
+        std::vector<AutoSortJournalBatch> journal = ReadAutoSortJournal(folderPath);
+        if (!journal.empty() && journal.back().time > latestTime) {
+            latestTime = journal.back().time;
+            latestGroup = folderPath;
+        }
+    }
+    if (latestGroup.empty()) {
+        RequestAutoSortToast(Tr(Text::AutoSortNotifyUndoEmpty));
+        return;
+    }
+    AutoSortUndoStats stats = UndoAutoSortBatchAt(latestGroup, latestTime);
+    RequestAutoSortToast(AutoSortUndoToastText(stats));
+    RequestGroupCheck(latestGroup);
+    RequestTilesSync();
+}
+
+void RunSearchCommand(int command, HWND owner) {
+    if (!owner) {
+        owner = g_desktopDefView.load();
+    }
+    if (!owner) {
+        owner = g_desktopList.load();
+    }
+    if (!owner) {
+        owner = GetShellWindow();
+    }
+    switch (command) {
+        case kSearchCommandSortDesktop:
+            OpenAutoSortGlobalModal();
+            break;
+        case kSearchCommandOpenSettings: {
+            std::wstring groupsRoot = GetGroupsRootPath();
+            if (groupsRoot.empty()) {
+                OpenGroupTemplateDialog(owner);
+                break;
+            }
+            std::vector<std::wstring> groups = FindAllGroups(groupsRoot);
+            if (groups.empty()) {
+                OpenGroupTemplateDialog(owner);
+                break;
+            }
+            OpenGroupPopupByFolder(groupsRoot + L"\\" + groups.front());
+            if (g_popupWindow && IsWindow(g_popupWindow)) {
+                OpenSettingsPanel(g_popupWindow, 0);
+            }
+            break;
+        }
+        case kSearchCommandCreateBackup:
+            CreateQuickBackup(owner);
+            break;
+        case kSearchCommandUndoLast:
+            UndoAutoSortLastMoveFromSearch();
+            break;
+        case kSearchCommandHistory:
+            OpenAutoSortHistoryDialog(owner);
+            break;
+        case kSearchCommandQuickBackups:
+            OpenQuickBackupDialog(owner);
+            break;
+        case kSearchCommandTemplates:
+            OpenGroupTemplateDialog(owner);
+            break;
+    }
+}
+
 void LaunchSearchHit(int index) {
     if (index < 0 || index >= (int)g_search.matches.size()) {
         return;
     }
     const SearchHit hit = g_search.index[g_search.matches[index]];
+    if (hit.command != kSearchCommandNone) {
+        int command = hit.command;
+        HWND owner = g_desktopDefView.load();
+        if (!owner) {
+            owner = g_desktopList.load();
+        }
+        if (!owner) {
+            owner = GetShellWindow();
+        }
+        if (HWND window = g_search.window) {
+            DestroyWindow(window);
+        }
+        RunSearchCommand(command, owner);
+        return;
+    }
     LaunchSearchPath(hit.path, hit.isGroup);
 }
 
@@ -17992,6 +19305,9 @@ void OpenSearchHitLocation(int index) {
         return;
     }
     const SearchHit hit = g_search.index[g_search.matches[index]];
+    if (hit.command != kSearchCommandNone) {
+        return;
+    }
     OpenSearchLocationPath(hit.path, hit.isGroup);
 }
 
@@ -18109,12 +19425,22 @@ void PaintSearch(HWND window, HDC screen) {
             int iconSide = SPx(28);
             int iconLeft = cell.left + SPx(10);
             int iconTop = cell.top + (rowHeight - iconSide) / 2;
-            if (!hit.iconLoaded) {
-                hit.icon = LoadItemIcon(hit.path, iconSide);
-                hit.iconLoaded = true;
-            }
-            if (hit.icon.size > 0) {
-                canvas.DrawImage(hit.icon, iconLeft, iconTop);
+            if (hit.command != kSearchCommandNone) {
+                canvas.FillRoundedRect((float)iconLeft, (float)iconTop,
+                                       (float)(iconLeft + iconSide), (float)(iconTop + iconSide),
+                                       (float)SPx(6), colors.accent, 0.18f);
+                TextMask glyph = RenderTextMask(g_search.symbolFont, L"\xE76C", iconSide,
+                                                iconSide, DT_CENTER | DT_VCENTER |
+                                                              DT_SINGLELINE);
+                canvas.BlendMask(glyph, iconLeft, iconTop, colors.accent);
+            } else {
+                if (!hit.iconLoaded) {
+                    hit.icon = LoadItemIcon(hit.path, iconSide);
+                    hit.iconLoaded = true;
+                }
+                if (hit.icon.size > 0) {
+                    canvas.DrawImage(hit.icon, iconLeft, iconTop);
+                }
             }
             int nameLeft = iconLeft + iconSide + SPx(10);
             int groupWidth = std::min(TextWidth(g_search.labelFont, hit.group) + SPx(12),
@@ -18220,6 +19546,10 @@ LRESULT CALLBACK SearchWindowProc(HWND window, UINT message, WPARAM wParam, LPAR
             // Capture the hit before the menu runs: if the background index
             // refreshes meanwhile, row numbers could point at another item.
             const SearchHit& clicked = g_search.index[g_search.matches[row]];
+            if (clicked.command != kSearchCommandNone) {
+                g_search.selected = row;
+                return 0;
+            }
             std::wstring clickedPath = clicked.path;
             bool clickedIsGroup = clicked.isGroup;
             g_search.selected = row;
@@ -18327,20 +19657,24 @@ LRESULT CALLBACK SearchWindowProc(HWND window, UINT message, WPARAM wParam, LPAR
             // Keep the selected row on the same item across re-indexing.
             std::wstring selectedPath;
             bool selectedIsGroup = false;
+            int selectedCommand = kSearchCommandNone;
             int selectedOffset = std::max(0, g_search.selected - g_search.scroll);
             if (g_search.selected >= 0 && g_search.selected < (int)g_search.matches.size()) {
                 const SearchHit& selected =
                     g_search.index[g_search.matches[g_search.selected]];
                 selectedPath = selected.path;
                 selectedIsGroup = selected.isGroup;
+                selectedCommand = selected.command;
             }
             RefreshSearchIndexCopy();
             RecomputeSearchMatches();
             if (!selectedPath.empty()) {
                 for (int i = 0; i < (int)g_search.matches.size(); i++) {
                     const SearchHit& hit = g_search.index[g_search.matches[i]];
-                    if (hit.isGroup == selectedIsGroup &&
-                        _wcsicmp(hit.path.c_str(), selectedPath.c_str()) == 0) {
+                    if (hit.command == selectedCommand &&
+                        (selectedCommand != kSearchCommandNone ||
+                         (hit.isGroup == selectedIsGroup &&
+                          _wcsicmp(hit.path.c_str(), selectedPath.c_str()) == 0))) {
                         g_search.selected = i;
                         g_search.scroll = std::clamp(
                             std::max(0, i - selectedOffset), 0,
@@ -19804,6 +21138,9 @@ enum TileMenuCommand : UINT {
     kTileMenuBackup = 15,
     kTileMenuAutoSort = 16,
     kTileMenuSortDesktop = 17,
+    kTileMenuHistory = 18,
+    kTileMenuQuickBackups = 19,
+    kTileMenuTemplates = 20,
 };
 
 constexpr UINT kMsgTileMenuCommand = WM_APP + 20;  // wParam = tile menu command.
@@ -20220,7 +21557,8 @@ bool CreateBackupInParent(HWND owner, const std::wstring& parent, PCWSTR namePre
             for (PCWSTR key : {L"TilePos", L"TileLayouts", L"TileIconPath", L"Order",
                                kAutoSortEnabledKey, kAutoSortPatternsKey,
                                kAutoSortPriorityKey, kAutoSortMaxSizeMbKey,
-                               kAutoSortDelaySecKey, kAutoSortExclusionsKey}) {
+                               kAutoSortDelaySecKey, kAutoSortExclusionsKey,
+                               kAutoSortFoldersKey}) {
                 std::wstring value = ReadGroupValue(folderPath, key);
                 if (!value.empty()) {
                     WriteBackupIniValue(iniPath, section.c_str(), key, value);
@@ -20342,62 +21680,66 @@ void PruneQuickBackups(const std::wstring& root, size_t keep) {
     }
 }
 
-void CreateQuickBackup(HWND owner) {
+// Creates a quick backup without showing UI. On success (even a partial copy is
+// considered "some files were saved"), destinationOut receives the new folder.
+bool CreateQuickBackupCore(HWND owner, std::wstring* destinationOut) {
+    if (destinationOut) {
+        destinationOut->clear();
+    }
     std::wstring groupsRoot = GetGroupsRootPath();
     if (groupsRoot.empty()) {
-        MessageBoxW(owner, Tr(Text::BackupExportFailed), Tr(Text::TileMenuBackup),
-                    MB_OK | MB_ICONWARNING);
-        return;
+        return false;
     }
     std::wstring root = GetQuickBackupRoot();
     if (root.empty()) {
-        MessageBoxW(owner, Tr(Text::BackupExportFailed), Tr(Text::TileMenuBackup),
-                    MB_OK | MB_ICONWARNING);
         Wh_Log(L"Quick backup: couldn't create the backups folder");
-        return;
+        return false;
     }
     std::wstring destination;
     bool allOk = CreateBackupInParent(owner, root, kQuickBackupPrefix, &destination);
+    if (destination.empty()) {
+        return false;
+    }
+    PruneQuickBackups(root, 5);
+    if (destinationOut) {
+        *destinationOut = destination;
+    }
+    Wh_Log(L"Quick backup to \"%s\" (ok=%d)", destination.c_str(), allOk ? 1 : 0);
+    return allOk;
+}
+
+void CreateQuickBackup(HWND owner) {
+    std::wstring destination;
+    bool allOk = CreateQuickBackupCore(owner, &destination);
     if (destination.empty()) {
         MessageBoxW(owner, Tr(Text::BackupExportFailed), Tr(Text::TileMenuBackup),
                     MB_OK | MB_ICONWARNING);
         return;
     }
-    PruneQuickBackups(root, 5);
     std::wstring message =
         std::wstring(Tr(allOk ? Text::BackupExportDone : Text::BackupExportFailed)) +
         L"\n\n" + destination;
     MessageBoxW(owner, message.c_str(), Tr(Text::TileMenuBackup),
                 MB_OK | (allOk ? MB_ICONINFORMATION : MB_ICONWARNING));
-    Wh_Log(L"Quick backup to \"%s\" (ok=%d)", destination.c_str(), allOk ? 1 : 0);
 }
 
-void ImportGroupsAndSettings(HWND owner) {
+// Applies one backup folder (manual or quick) over the current groups and
+// settings. Returns how many group sections were restored; anyFailedOut is set
+// when at least one group couldn't be restored or was skipped.
+int RestoreBackupFolder(HWND owner, const std::wstring& source, bool* anyFailedOut) {
+    if (anyFailedOut) {
+        *anyFailedOut = false;
+    }
     std::wstring groupsRoot = GetGroupsRootPath();
-    if (groupsRoot.empty() || !EnsureGroupsRootExists()) {
-        MessageBoxW(owner, Tr(Text::BackupImportFailed), Tr(Text::BackupImportTitle),
-                    MB_OK | MB_ICONWARNING);
-        return;
-    }
-    std::wstring source;
-    if (!PickFolderDialog(owner, Tr(Text::BackupImportTitle), &source) || g_stopping) {
-        return;  // Cancelled.
-    }
     std::wstring iniPath = source + L"\\" + kBackupIniName;
-    if (GetFileAttributesW(iniPath.c_str()) == INVALID_FILE_ATTRIBUTES ||
+    if (groupsRoot.empty() || !EnsureGroupsRootExists() ||
+        GetFileAttributesW(iniPath.c_str()) == INVALID_FILE_ATTRIBUTES ||
         ReadBackupIniValue(iniPath, L"Backup", L"Version").empty()) {
-        MessageBoxW(owner, Tr(Text::BackupNotFound), Tr(Text::BackupImportTitle),
-                    MB_OK | MB_ICONWARNING);
-        return;
+        if (anyFailedOut) {
+            *anyFailedOut = true;
+        }
+        return 0;
     }
-    if (MessageBoxW(owner, Tr(Text::BackupImportConfirm), Tr(Text::BackupImportTitle),
-                    MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) != IDYES ||
-        g_stopping) {
-        return;
-    }
-
-    // The all-groups settings first: these are the defaults every group uses
-    // unless it has its own value.
     for (int id = 0; id < kGroupSettingCount; id++) {
         std::wstring value = ReadBackupIniValue(iniPath, L"AllGroups", kGroupSettings[id].key);
         int parsed;
@@ -20456,7 +21798,7 @@ void ImportGroupsAndSettings(HWND owner) {
         for (PCWSTR key : {L"TilePos", L"TileLayouts", L"TileIconPath", L"Order",
                            kAutoSortEnabledKey, kAutoSortPatternsKey,
                            kAutoSortPriorityKey, kAutoSortMaxSizeMbKey,
-                           kAutoSortDelaySecKey, kAutoSortExclusionsKey}) {
+                           kAutoSortDelaySecKey, kAutoSortExclusionsKey, kAutoSortFoldersKey}) {
             std::wstring value = ReadBackupIniValue(iniPath, sectionName.c_str(), key);
             if (!value.empty() && IsValidBackupStringValue(key, value)) {
                 WriteGroupValue(target, key, value.c_str());
@@ -20472,13 +21814,933 @@ void ImportGroupsAndSettings(HWND owner) {
         restored++;
     }
     RequestTilesSync();
-    Wh_Log(L"Imported backup from \"%s\" (%d groups, failed=%d)", source.c_str(), restored,
+    Wh_Log(L"Restored backup from \"%s\" (%d groups, failed=%d)", source.c_str(), restored,
            anyFailed ? 1 : 0);
+    if (anyFailedOut) {
+        *anyFailedOut = anyFailed;
+    }
+    return restored;
+}
+
+void ImportGroupsAndSettings(HWND owner) {
+    std::wstring groupsRoot = GetGroupsRootPath();
+    if (groupsRoot.empty() || !EnsureGroupsRootExists()) {
+        MessageBoxW(owner, Tr(Text::BackupImportFailed), Tr(Text::BackupImportTitle),
+                    MB_OK | MB_ICONWARNING);
+        return;
+    }
+    std::wstring source;
+    if (!PickFolderDialog(owner, Tr(Text::BackupImportTitle), &source) || g_stopping) {
+        return;  // Cancelled.
+    }
+    std::wstring iniPath = source + L"\\" + kBackupIniName;
+    if (GetFileAttributesW(iniPath.c_str()) == INVALID_FILE_ATTRIBUTES ||
+        ReadBackupIniValue(iniPath, L"Backup", L"Version").empty()) {
+        MessageBoxW(owner, Tr(Text::BackupNotFound), Tr(Text::BackupImportTitle),
+                    MB_OK | MB_ICONWARNING);
+        return;
+    }
+    if (MessageBoxW(owner, Tr(Text::BackupImportConfirm), Tr(Text::BackupImportTitle),
+                    MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) != IDYES ||
+        g_stopping) {
+        return;
+    }
+
+    bool anyFailed = false;
+    RestoreBackupFolder(owner, source, &anyFailed);
     std::wstring message =
         std::wstring(Tr(anyFailed ? Text::BackupImportFailed : Text::BackupImportDone)) +
         L"\n\n" + source;
     MessageBoxW(owner, message.c_str(), Tr(Text::BackupImportTitle),
                 MB_OK | (anyFailed ? MB_ICONWARNING : MB_ICONINFORMATION));
+}
+
+// --- Move history, quick backups and group templates windows -----------------
+//
+// These three management windows use standard Win32 dialog controls inside a
+// DIALOGEX template built in memory (like the auto-sort rules dialog). That
+// keeps them keyboard-accessible, screen-reader friendly and independent of
+// the popup's custom drawing state.
+
+std::vector<BYTE> BuildSimpleDialogTemplate(const std::vector<AutoSortDialogItem>& items,
+                                            short width, short height) {
+    std::vector<BYTE> bytes;
+    AutoSortPutDword(bytes, WS_POPUP | WS_CAPTION | WS_SYSMENU | DS_MODALFRAME | DS_SETFONT);
+    AutoSortPutDword(bytes, WS_EX_DLGMODALFRAME | WS_EX_CONTROLPARENT);
+    AutoSortPutWord(bytes, (WORD)items.size());
+    AutoSortPutShort(bytes, 0);
+    AutoSortPutShort(bytes, 0);
+    AutoSortPutShort(bytes, width);
+    AutoSortPutShort(bytes, height);
+    AutoSortPutWord(bytes, 0);
+    AutoSortPutWord(bytes, 0);
+    AutoSortPutString(bytes, L"");
+    AutoSortPutWord(bytes, 9);
+    AutoSortPutString(bytes, L"Segoe UI");
+    for (const AutoSortDialogItem& item : items) {
+        while (bytes.size() % 4 != 0) {
+            bytes.push_back(0);
+        }
+        AutoSortPutDword(bytes, item.style);
+        AutoSortPutDword(bytes, item.exStyle);
+        AutoSortPutShort(bytes, item.x);
+        AutoSortPutShort(bytes, item.y);
+        AutoSortPutShort(bytes, item.cx);
+        AutoSortPutShort(bytes, item.cy);
+        AutoSortPutWord(bytes, item.id);
+        AutoSortPutWord(bytes, 0xFFFF);
+        AutoSortPutWord(bytes, item.classOrdinal);
+        AutoSortPutString(bytes, item.text);
+        AutoSortPutWord(bytes, 0);
+    }
+    return bytes;
+}
+
+void StdDialogAddString(HWND dialog, int id, const std::wstring& text) {
+    SendDlgItemMessageW(dialog, id, LB_ADDSTRING, 0, (LPARAM)text.c_str());
+}
+
+int StdDialogSelected(HWND dialog, int id) {
+    LRESULT result = SendDlgItemMessageW(dialog, id, LB_GETCURSEL, 0, 0);
+    return result == LB_ERR ? -1 : (int)result;
+}
+
+void ShowFolderInExplorer(HWND owner, const std::wstring& folder) {
+    SHELLEXECUTEINFOW info = {};
+    info.cbSize = sizeof(info);
+    info.hwnd = owner;
+    info.lpVerb = L"open";
+    info.lpFile = folder.c_str();
+    info.nShow = SW_SHOWNORMAL;
+    if (!ShellExecuteExW(&info)) {
+        Wh_Log(L"Couldn't open folder \"%s\" (error %u)", folder.c_str(),
+               (unsigned)GetLastError());
+    }
+}
+
+// Tries to move every file recorded as locked in kAutoSortFailedKey. Files
+// that no longer exist or no longer match any rule are dropped; files that are
+// still locked remain in the list for a later retry.
+struct AutoSortRetryStats {
+    int total = 0;
+    int moved = 0;
+};
+
+AutoSortRetryStats RetryAutoSortFailures() {
+    AutoSortRetryStats stats;
+    std::wstring groupsRoot = GetGroupsRootPath();
+    if (groupsRoot.empty()) {
+        return stats;
+    }
+    std::wstring desktop = GetDesktopFolderPath();
+    for (const std::wstring& group : FindAllGroups(groupsRoot)) {
+        std::wstring groupPath = groupsRoot + L"\\" + group;
+        std::vector<AutoSortFailedEntry> entries = ReadAutoSortFailed(groupPath);
+        if (entries.empty()) {
+            continue;
+        }
+        std::vector<AutoSortFailedEntry> remaining;
+        bool changed = false;
+        for (const AutoSortFailedEntry& entry : entries) {
+            stats.total++;
+            std::wstring sourceFolder =
+                entry.sourceFolder.empty() ? desktop : entry.sourceFolder;
+            std::wstring path = sourceFolder + L"\\" + entry.name;
+            WIN32_FILE_ATTRIBUTE_DATA data = {};
+            if (!GetFileAttributesExW(path.c_str(), GetFileExInfoStandard, &data) ||
+                (data.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY |
+                                          FILE_ATTRIBUTE_REPARSE_POINT))) {
+                changed = true;  // Gone already: forget it.
+                continue;
+            }
+            ULONGLONG size = ((ULONGLONG)data.nFileSizeHigh << 32) | data.nFileSizeLow;
+            std::wstring target =
+                FindAutoSortTargetInFolder(entry.name, size, true, sourceFolder);
+            if (target.empty() || !IsGroupFolder(target)) {
+                changed = true;  // Rule disabled or changed: nothing to retry into.
+                continue;
+            }
+            std::wstring movedName;
+            HRESULT result = AutoSortMoveToGroup(path, target, entry.name, &movedName);
+            if (FAILED(result)) {
+                remaining.push_back(entry);
+                continue;
+            }
+            changed = true;
+            stats.moved++;
+            AutoSortRememberFile(target + L"\\" + movedName, movedName);
+            AutoSortJournalEntry journalEntry;
+            journalEntry.sourceName = entry.name;
+            journalEntry.destinationName = movedName;
+            AppendAutoSortJournal(target, false, {journalEntry},
+                                  entry.sourceFolder.empty() ? L"" : sourceFolder);
+            RequestGroupCheck(target);
+        }
+        if (changed) {
+            WriteAutoSortFailed(groupPath, remaining);
+        }
+    }
+    if (stats.moved > 0) {
+        RequestTilesSync();
+    }
+    return stats;
+}
+
+// ---- Move history window ----------------------------------------------------
+
+constexpr WORD kHistoryIdFilter = 1200;
+constexpr WORD kHistoryIdList = 1201;
+constexpr WORD kHistoryIdDetails = 1202;
+constexpr WORD kHistoryIdUndo = 1203;
+constexpr WORD kHistoryIdRetry = 1204;
+constexpr WORD kHistoryIdOpenFolder = 1205;
+
+struct AutoSortHistoryRow {
+    std::wstring groupPath;
+    std::wstring groupName;
+    unsigned long long time = 0;
+    AutoSortJournalBatch batch;
+};
+
+struct AutoSortHistoryDialogState {
+    std::vector<std::wstring> filterPaths;  // Empty path = all groups.
+    std::vector<std::wstring> filterNames;
+    std::vector<AutoSortHistoryRow> rows;
+};
+
+void AutoSortHistoryUpdateDetails(HWND dialog, AutoSortHistoryDialogState* state) {
+    int selected = StdDialogSelected(dialog, kHistoryIdList);
+    if (!state || selected < 0 || selected >= (int)state->rows.size()) {
+        SetDlgItemTextW(dialog, kHistoryIdDetails, Tr(Text::AutoSortJournalEmpty));
+        return;
+    }
+    const AutoSortHistoryRow& row = state->rows[(size_t)selected];
+    std::wstring source = row.batch.sourceFolder.empty() ? GetDesktopFolderPath()
+                                                         : row.batch.sourceFolder;
+    std::wstring text = row.groupName + L"\r\n" + source + L"\r\n" +
+                        AutoSortFormatJournalTime(row.batch.time);
+    if (row.batch.manual) {
+        text += std::wstring(L"  ·  ") + Tr(Text::AutoSortJournalManual);
+    }
+    text += L"\r\n\r\n";
+    for (const AutoSortJournalEntry& entry : row.batch.entries) {
+        text += entry.sourceName + L"  →  " + entry.destinationName + L"\r\n";
+    }
+    SetDlgItemTextW(dialog, kHistoryIdDetails, text.c_str());
+}
+
+void AutoSortHistoryFillList(HWND dialog, AutoSortHistoryDialogState* state) {
+    if (!state) {
+        return;
+    }
+    SendDlgItemMessageW(dialog, kHistoryIdList, LB_RESETCONTENT, 0, 0);
+    state->rows.clear();
+    LRESULT filterSel = SendDlgItemMessageW(dialog, kHistoryIdFilter, CB_GETCURSEL, 0, 0);
+    std::wstring onlyGroup;
+    if (filterSel != CB_ERR && filterSel >= 0 &&
+        filterSel < (LRESULT)state->filterPaths.size()) {
+        onlyGroup = state->filterPaths[(size_t)filterSel];
+    }
+    std::vector<std::wstring> groups;
+    std::wstring groupsRoot = GetGroupsRootPath();
+    if (!onlyGroup.empty()) {
+        groups.push_back(onlyGroup);
+    } else if (!groupsRoot.empty()) {
+        for (const std::wstring& name : FindAllGroups(groupsRoot)) {
+            std::wstring path = groupsRoot + L"\\" + name;
+            if (IsGroupFolder(path)) {
+                groups.push_back(path);
+            }
+        }
+    }
+    for (const std::wstring& groupPath : groups) {
+        std::vector<AutoSortJournalBatch> journal = ReadAutoSortJournal(groupPath);
+        std::wstring groupName = AutoSortBasename(groupPath);
+        for (int i = (int)journal.size() - 1; i >= 0; i--) {
+            AutoSortHistoryRow row;
+            row.groupPath = groupPath;
+            row.groupName = groupName;
+            row.time = journal[(size_t)i].time;
+            row.batch = journal[(size_t)i];
+            state->rows.push_back(row);
+            std::wstring line = AutoSortFormatJournalTime(row.time) + L"  ·  " + groupName +
+                                L"  ·  " + std::to_wstring(row.batch.entries.size()) + L" " +
+                                Tr(Text::AutoSortHistoryFiles);
+            if (row.batch.manual) {
+                line += std::wstring(L"  ·  ") + Tr(Text::AutoSortJournalManual);
+            }
+            StdDialogAddString(dialog, kHistoryIdList, line);
+        }
+    }
+    if (!state->rows.empty()) {
+        SendDlgItemMessageW(dialog, kHistoryIdList, LB_SETCURSEL, 0, 0);
+    }
+    AutoSortHistoryUpdateDetails(dialog, state);
+}
+
+INT_PTR CALLBACK AutoSortHistoryDialogProc(HWND dialog, UINT message, WPARAM wParam,
+                                           LPARAM lParam) {
+    auto* state = (AutoSortHistoryDialogState*)GetWindowLongPtrW(dialog, DWLP_USER);
+    switch (message) {
+        case WM_INITDIALOG: {
+            state = (AutoSortHistoryDialogState*)lParam;
+            SetWindowLongPtrW(dialog, DWLP_USER, (LONG_PTR)state);
+            SetWindowTextW(dialog, Tr(Text::AutoSortJournalTitle));
+            state->filterPaths.clear();
+            state->filterNames.clear();
+            state->filterPaths.push_back(L"");
+            state->filterNames.push_back(Tr(Text::AllGroups));
+            std::wstring groupsRoot = GetGroupsRootPath();
+            if (!groupsRoot.empty()) {
+                for (const std::wstring& name : FindAllGroups(groupsRoot)) {
+                    std::wstring path = groupsRoot + L"\\" + name;
+                    if (IsGroupFolder(path)) {
+                        state->filterPaths.push_back(path);
+                        state->filterNames.push_back(name);
+                    }
+                }
+            }
+            for (const std::wstring& name : state->filterNames) {
+                SendDlgItemMessageW(dialog, kHistoryIdFilter, CB_ADDSTRING, 0,
+                                    (LPARAM)name.c_str());
+            }
+            SendDlgItemMessageW(dialog, kHistoryIdFilter, CB_SETCURSEL, 0, 0);
+            AutoSortHistoryFillList(dialog, state);
+            CenterAutoSortDialog(dialog);
+            SetFocus(GetDlgItem(dialog, kHistoryIdList));
+            return FALSE;
+        }
+        case WM_COMMAND: {
+            WORD id = LOWORD(wParam);
+            WORD code = HIWORD(wParam);
+            if (id == kHistoryIdFilter && code == CBN_SELCHANGE) {
+                AutoSortHistoryFillList(dialog, state);
+                return TRUE;
+            }
+            if (id == kHistoryIdList && code == LBN_SELCHANGE) {
+                AutoSortHistoryUpdateDetails(dialog, state);
+                return TRUE;
+            }
+            if (id == kHistoryIdUndo && code == BN_CLICKED) {
+                int selected = StdDialogSelected(dialog, kHistoryIdList);
+                if (state && selected >= 0 && selected < (int)state->rows.size()) {
+                    AutoSortHistoryRow row = state->rows[(size_t)selected];
+                    if (IsGroupFolder(row.groupPath)) {
+                        AutoSortUndoStats stats =
+                            UndoAutoSortBatchAt(row.groupPath, row.time);
+                        RequestAutoSortToast(AutoSortUndoToastText(stats));
+                        RequestGroupCheck(row.groupPath);
+                        RequestTilesSync();
+                        AutoSortHistoryFillList(dialog, state);
+                    }
+                }
+                return TRUE;
+            }
+            if (id == kHistoryIdRetry && code == BN_CLICKED) {
+                AutoSortRetryStats stats = RetryAutoSortFailures();
+                std::wstring message;
+                if (stats.total == 0) {
+                    message = Tr(Text::AutoSortHistoryRetryNone);
+                } else {
+                    WCHAR buffer[256] = L"";
+                    swprintf_s(buffer, Tr(Text::AutoSortHistoryRetryDone), stats.moved,
+                               stats.total);
+                    message = buffer;
+                }
+                MessageBoxW(dialog, message.c_str(), Tr(Text::AutoSortJournalTitle),
+                            MB_OK | MB_ICONINFORMATION);
+                AutoSortHistoryFillList(dialog, state);
+                return TRUE;
+            }
+            if (id == kHistoryIdOpenFolder && code == BN_CLICKED) {
+                int selected = StdDialogSelected(dialog, kHistoryIdList);
+                if (state && selected >= 0 && selected < (int)state->rows.size()) {
+                    ShowFolderInExplorer(dialog, state->rows[(size_t)selected].groupPath);
+                }
+                return TRUE;
+            }
+            if (id == IDCANCEL) {
+                EndDialog(dialog, IDCANCEL);
+                return TRUE;
+            }
+            break;
+        }
+        case WM_CLOSE:
+            EndDialog(dialog, IDCANCEL);
+            return TRUE;
+        case WM_NCDESTROY:
+            SetWindowLongPtrW(dialog, DWLP_USER, 0);
+            break;
+    }
+    return FALSE;
+}
+
+std::vector<BYTE> BuildAutoSortHistoryTemplate() {
+    constexpr WORD kButton = 0x0080;
+    constexpr WORD kEdit = 0x0081;
+    constexpr WORD kStatic = 0x0082;
+    constexpr WORD kListBox = 0x0083;
+    constexpr WORD kComboBox = 0x0085;
+    constexpr DWORD kButtonStyle = BS_PUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP;
+    std::vector<AutoSortDialogItem> items;
+    items.push_back({CBS_DROPDOWNLIST | WS_CHILD | WS_VISIBLE | WS_VSCROLL | WS_TABSTOP, 0,
+                     8, 8, 150, 80, kHistoryIdFilter, kComboBox,
+                     Tr(Text::AllGroups)});
+    items.push_back({LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | WS_CHILD | WS_VISIBLE | WS_BORDER |
+                         WS_VSCROLL | WS_TABSTOP,
+                     0, 8, 30, 414, 122, kHistoryIdList, kListBox, L""});
+    items.push_back({ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_CHILD | WS_VISIBLE |
+                         WS_BORDER | WS_VSCROLL | WS_TABSTOP,
+                     WS_EX_CLIENTEDGE, 8, 158, 414, 112, kHistoryIdDetails, kEdit, L""});
+    items.push_back({kButtonStyle, 0, 8, 278, 72, 15, kHistoryIdUndo, kButton,
+                     Tr(Text::AutoSortHistoryUndoSelected)});
+    items.push_back({kButtonStyle, 0, 86, 278, 78, 15, kHistoryIdRetry, kButton,
+                     Tr(Text::AutoSortHistoryRetry)});
+    items.push_back({kButtonStyle, 0, 170, 278, 78, 15, kHistoryIdOpenFolder, kButton,
+                     Tr(Text::TileMenuOpenFolder)});
+    items.push_back({BS_DEFPUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 346, 278, 76, 15,
+                     IDCANCEL, kButton, Tr(Text::AutoSortJournalClose)});
+    return BuildSimpleDialogTemplate(items, 430, 302);
+}
+
+void OpenAutoSortHistoryDialog(HWND owner) {
+    if (!g_module || g_stopping) {
+        return;
+    }
+    if (!owner) {
+        owner = g_desktopDefView.load();
+    }
+    if (!owner) {
+        owner = GetShellWindow();
+    }
+    if (!owner) {
+        return;
+    }
+    AutoSortHistoryDialogState state;
+    std::vector<BYTE> dialogTemplate = BuildAutoSortHistoryTemplate();
+    HWND popup = g_popupWindow;
+    bool wasMenuOpen = g_popup.menuOpen;
+    if (popup) {
+        g_popup.menuOpen = true;
+    }
+    bool panelDisabled = false;
+    if (g_panel.window && g_panel.window != owner) {
+        EnableWindow(g_panel.window, FALSE);
+        panelDisabled = true;
+    }
+    DialogBoxIndirectParamW(g_module, (LPCDLGTEMPLATEW)dialogTemplate.data(), owner,
+                            AutoSortHistoryDialogProc, (LPARAM)&state);
+    if (panelDisabled && g_panel.window && IsWindow(g_panel.window)) {
+        EnableWindow(g_panel.window, TRUE);
+    }
+    if (popup) {
+        g_popup.menuOpen = wasMenuOpen;
+        if (IsWindow(popup)) {
+            SetForegroundWindow(popup);
+        }
+    }
+    if (g_panel.window && IsWindow(g_panel.window)) {
+        PositionSettingsPanel();
+        InvalidateRect(g_panel.window, nullptr, FALSE);
+    }
+}
+
+// ---- Quick backup browser ---------------------------------------------------
+
+constexpr WORD kQuickBackupIdList = 1210;
+constexpr WORD kQuickBackupIdDetails = 1211;
+constexpr WORD kQuickBackupIdRestore = 1212;
+constexpr WORD kQuickBackupIdCreate = 1213;
+constexpr WORD kQuickBackupIdOpenFolder = 1214;
+
+struct QuickBackupEntry {
+    std::wstring name;
+    std::wstring path;
+    int groups = 0;
+};
+
+struct QuickBackupDialogState {
+    std::vector<QuickBackupEntry> entries;
+};
+
+void QuickBackupUpdateDetails(HWND dialog, QuickBackupDialogState* state) {
+    int selected = StdDialogSelected(dialog, kQuickBackupIdList);
+    if (!state || selected < 0 || selected >= (int)state->entries.size()) {
+        SetDlgItemTextW(dialog, kQuickBackupIdDetails, Tr(Text::AutoSortQuickBackupEmpty));
+        return;
+    }
+    const QuickBackupEntry& entry = state->entries[(size_t)selected];
+    std::wstring text = entry.path + L"\r\n\r\n" + std::to_wstring(entry.groups) + L" " +
+                        Tr(Text::AutoSortQuickBackupGroups);
+    SetDlgItemTextW(dialog, kQuickBackupIdDetails, text.c_str());
+}
+
+void QuickBackupFillList(HWND dialog, QuickBackupDialogState* state, bool selectFirst) {
+    if (!state) {
+        return;
+    }
+    SendDlgItemMessageW(dialog, kQuickBackupIdList, LB_RESETCONTENT, 0, 0);
+    state->entries.clear();
+    std::wstring root = GetQuickBackupRoot();
+    if (!root.empty()) {
+        const std::wstring prefix = kQuickBackupPrefix;
+        WIN32_FIND_DATAW found = {};
+        HANDLE search = FindFirstFileW((root + L"\\*").c_str(), &found);
+        if (search != INVALID_HANDLE_VALUE) {
+            std::vector<QuickBackupEntry> foundEntries;
+            do {
+                std::wstring name = found.cFileName;
+                if (!(found.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) ||
+                    _wcsnicmp(name.c_str(), prefix.c_str(), prefix.size()) != 0) {
+                    continue;
+                }
+                std::wstring path = root + L"\\" + name;
+                std::wstring iniPath = path + L"\\" + kBackupIniName;
+                if (GetFileAttributesW(iniPath.c_str()) == INVALID_FILE_ATTRIBUTES) {
+                    continue;
+                }
+                QuickBackupEntry entry;
+                entry.name = name;
+                entry.path = path;
+                std::vector<WCHAR> sections(65536, L'\0');
+                GetPrivateProfileSectionNamesW(sections.data(), (DWORD)sections.size(),
+                                               iniPath.c_str());
+                const std::wstring groupPrefix = L"Group:";
+                for (const WCHAR* section = sections.data(); *section;
+                     section += wcslen(section) + 1) {
+                    std::wstring sectionName = section;
+                    if (sectionName.compare(0, groupPrefix.size(), groupPrefix) == 0) {
+                        entry.groups++;
+                    }
+                }
+                foundEntries.push_back(std::move(entry));
+            } while (FindNextFileW(search, &found));
+            FindClose(search);
+            std::sort(foundEntries.begin(), foundEntries.end(),
+                      [](const QuickBackupEntry& a, const QuickBackupEntry& b) {
+                          return a.name > b.name;
+                      });
+            state->entries = std::move(foundEntries);
+        }
+    }
+    for (const QuickBackupEntry& entry : state->entries) {
+        std::wstring line = entry.name + L"  —  " + std::to_wstring(entry.groups) + L" " +
+                            Tr(Text::AutoSortQuickBackupGroups);
+        StdDialogAddString(dialog, kQuickBackupIdList, line);
+    }
+    if (selectFirst && !state->entries.empty()) {
+        SendDlgItemMessageW(dialog, kQuickBackupIdList, LB_SETCURSEL, 0, 0);
+    }
+    QuickBackupUpdateDetails(dialog, state);
+}
+
+INT_PTR CALLBACK QuickBackupDialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam) {
+    auto* state = (QuickBackupDialogState*)GetWindowLongPtrW(dialog, DWLP_USER);
+    switch (message) {
+        case WM_INITDIALOG: {
+            state = (QuickBackupDialogState*)lParam;
+            SetWindowLongPtrW(dialog, DWLP_USER, (LONG_PTR)state);
+            SetWindowTextW(dialog, Tr(Text::AutoSortQuickBackups));
+            QuickBackupFillList(dialog, state, true);
+            CenterAutoSortDialog(dialog);
+            SetFocus(GetDlgItem(dialog, kQuickBackupIdList));
+            return FALSE;
+        }
+        case WM_COMMAND: {
+            WORD id = LOWORD(wParam);
+            WORD code = HIWORD(wParam);
+            if (id == kQuickBackupIdList && code == LBN_SELCHANGE) {
+                QuickBackupUpdateDetails(dialog, state);
+                return TRUE;
+            }
+            if (id == kQuickBackupIdRestore && code == BN_CLICKED) {
+                int selected = StdDialogSelected(dialog, kQuickBackupIdList);
+                if (state && selected >= 0 && selected < (int)state->entries.size()) {
+                    std::wstring path = state->entries[(size_t)selected].path;
+                    if (MessageBoxW(dialog, Tr(Text::BackupImportConfirm),
+                                    Tr(Text::BackupImportTitle),
+                                    MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) != IDYES) {
+                        return TRUE;
+                    }
+                    bool failed = false;
+                    RestoreBackupFolder(dialog, path, &failed);
+                    std::wstring text =
+                        std::wstring(Tr(failed ? Text::BackupImportFailed : Text::BackupImportDone)) +
+                        L"\n\n" + path;
+                    MessageBoxW(dialog, text.c_str(), Tr(Text::BackupImportTitle),
+                                MB_OK | (failed ? MB_ICONWARNING : MB_ICONINFORMATION));
+                }
+                return TRUE;
+            }
+            if (id == kQuickBackupIdCreate && code == BN_CLICKED) {
+                std::wstring destination;
+                bool allOk = CreateQuickBackupCore(dialog, &destination);
+                if (destination.empty() || !allOk) {
+                    MessageBoxW(dialog, Tr(Text::AutoSortQuickBackupFailed),
+                                Tr(Text::AutoSortQuickBackups), MB_OK | MB_ICONWARNING);
+                }
+                QuickBackupFillList(dialog, state, true);
+                if (!destination.empty() && allOk) {
+                    SetDlgItemTextW(dialog, kQuickBackupIdDetails,
+                                    (std::wstring(Tr(Text::AutoSortQuickBackupCreated)) +
+                                     L"\r\n\r\n" + destination)
+                                        .c_str());
+                }
+                return TRUE;
+            }
+            if (id == kQuickBackupIdOpenFolder && code == BN_CLICKED) {
+                std::wstring root = GetQuickBackupRoot();
+                if (!root.empty()) {
+                    ShowFolderInExplorer(dialog, root);
+                }
+                return TRUE;
+            }
+            if (id == IDCANCEL) {
+                EndDialog(dialog, IDCANCEL);
+                return TRUE;
+            }
+            break;
+        }
+        case WM_CLOSE:
+            EndDialog(dialog, IDCANCEL);
+            return TRUE;
+        case WM_NCDESTROY:
+            SetWindowLongPtrW(dialog, DWLP_USER, 0);
+            break;
+    }
+    return FALSE;
+}
+
+std::vector<BYTE> BuildQuickBackupTemplate() {
+    constexpr WORD kButton = 0x0080;
+    constexpr WORD kEdit = 0x0081;
+    constexpr WORD kListBox = 0x0083;
+    constexpr DWORD kButtonStyle = BS_PUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP;
+    std::vector<AutoSortDialogItem> items;
+    items.push_back({LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | WS_CHILD | WS_VISIBLE | WS_BORDER |
+                         WS_VSCROLL | WS_TABSTOP,
+                     0, 8, 8, 414, 104, kQuickBackupIdList, kListBox, L""});
+    items.push_back({ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_CHILD | WS_VISIBLE |
+                         WS_BORDER | WS_VSCROLL | WS_TABSTOP,
+                     WS_EX_CLIENTEDGE, 8, 118, 414, 88, kQuickBackupIdDetails, kEdit, L""});
+    items.push_back({kButtonStyle, 0, 8, 216, 76, 15, kQuickBackupIdRestore, kButton,
+                     Tr(Text::AutoSortQuickBackupRestore)});
+    items.push_back({kButtonStyle, 0, 90, 216, 92, 15, kQuickBackupIdCreate, kButton,
+                     Tr(Text::TileMenuBackup)});
+    items.push_back({kButtonStyle, 0, 188, 216, 78, 15, kQuickBackupIdOpenFolder, kButton,
+                     Tr(Text::TileMenuOpenFolder)});
+    items.push_back({BS_DEFPUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 346, 216, 76, 15,
+                     IDCANCEL, kButton, Tr(Text::AutoSortJournalClose)});
+    return BuildSimpleDialogTemplate(items, 430, 240);
+}
+
+void OpenQuickBackupDialog(HWND owner) {
+    if (!g_module || g_stopping) {
+        return;
+    }
+    if (!owner) {
+        owner = g_desktopDefView.load();
+    }
+    if (!owner) {
+        owner = GetShellWindow();
+    }
+    if (!owner) {
+        return;
+    }
+    QuickBackupDialogState state;
+    std::vector<BYTE> dialogTemplate = BuildQuickBackupTemplate();
+    HWND popup = g_popupWindow;
+    bool wasMenuOpen = g_popup.menuOpen;
+    if (popup) {
+        g_popup.menuOpen = true;
+    }
+    bool panelDisabled = false;
+    if (g_panel.window && g_panel.window != owner) {
+        EnableWindow(g_panel.window, FALSE);
+        panelDisabled = true;
+    }
+    DialogBoxIndirectParamW(g_module, (LPCDLGTEMPLATEW)dialogTemplate.data(), owner,
+                            QuickBackupDialogProc, (LPARAM)&state);
+    if (panelDisabled && g_panel.window && IsWindow(g_panel.window)) {
+        EnableWindow(g_panel.window, TRUE);
+    }
+    if (popup) {
+        g_popup.menuOpen = wasMenuOpen;
+        if (IsWindow(popup)) {
+            SetForegroundWindow(popup);
+        }
+    }
+    if (g_panel.window && IsWindow(g_panel.window)) {
+        PositionSettingsPanel();
+        InvalidateRect(g_panel.window, nullptr, FALSE);
+    }
+}
+
+// ---- Group templates --------------------------------------------------------
+
+constexpr WORD kTemplateIdList = 1220;
+constexpr WORD kTemplateIdDetails = 1221;
+constexpr WORD kTemplateIdCreate = 1222;
+
+struct GroupTemplateDef {
+    Text nameText;
+    Text descText;
+    std::vector<std::wstring> patterns;
+    std::vector<std::wstring> folders;
+    bool enabled = true;
+    int delaySec = 0;
+    int tint = kNoTint;
+};
+
+std::vector<GroupTemplateDef> GroupTemplateDefinitions() {
+    std::vector<GroupTemplateDef> defs;
+    GroupTemplateDef screenshots;
+    screenshots.nameText = Text::TemplateScreenshotsName;
+    screenshots.descText = Text::TemplateScreenshotsDesc;
+    screenshots.patterns = {L"*.png", L"*.jpg", L"*.jpeg", L"*.webp", L"*.bmp", L"*.gif"};
+    std::wstring downloads = AutoSortWatchFolderPath(0);
+    std::wstring screenshotsFolder = AutoSortWatchFolderPath(1);
+    if (!downloads.empty()) {
+        screenshots.folders.push_back(downloads);
+    }
+    if (!screenshotsFolder.empty()) {
+        screenshots.folders.push_back(screenshotsFolder);
+    }
+    screenshots.enabled = true;
+    screenshots.delaySec = 1;
+    screenshots.tint = (int)kTintPresets[7];
+    defs.push_back(std::move(screenshots));
+
+    GroupTemplateDef documents;
+    documents.nameText = Text::TemplateDocumentsName;
+    documents.descText = Text::TemplateDocumentsDesc;
+    documents.patterns = {L"*.doc", L"*.docx", L"*.odt", L"*.pdf", L"*.rtf", L"*.txt",
+                          L"*.xls", L"*.xlsx", L"*.ods", L"*.ppt", L"*.pptx", L"*.odp"};
+    documents.enabled = true;
+    documents.delaySec = 2;
+    documents.tint = (int)kTintPresets[5];
+    defs.push_back(std::move(documents));
+
+    GroupTemplateDef archives;
+    archives.nameText = Text::TemplateArchivesName;
+    archives.descText = Text::TemplateArchivesDesc;
+    archives.patterns = {L"*.zip", L"*.rar", L"*.7z", L"*.tar", L"*.gz", L"*.bz2", L"*.xz"};
+    archives.enabled = true;
+    archives.delaySec = 2;
+    archives.tint = (int)kTintPresets[1];
+    defs.push_back(std::move(archives));
+
+    GroupTemplateDef installers;
+    installers.nameText = Text::TemplateInstallersName;
+    installers.descText = Text::TemplateInstallersDesc;
+    installers.patterns = {L"*.exe", L"*.msi", L"*.msix", L"*.appx", L"*.iso", L"*.img"};
+    installers.enabled = true;
+    installers.delaySec = 3;
+    installers.tint = (int)kTintPresets[3];
+    defs.push_back(std::move(installers));
+
+    GroupTemplateDef work;
+    work.nameText = Text::TemplateWorkName;
+    work.descText = Text::TemplateWorkDesc;
+    work.enabled = false;
+    work.tint = (int)kTintPresets[4];
+    defs.push_back(std::move(work));
+    return defs;
+}
+
+struct GroupTemplateDialogState {
+    std::vector<GroupTemplateDef> defs;
+};
+
+void TemplateUpdateDetails(HWND dialog, GroupTemplateDialogState* state) {
+    int selected = StdDialogSelected(dialog, kTemplateIdList);
+    if (!state || selected < 0 || selected >= (int)state->defs.size()) {
+        SetDlgItemTextW(dialog, kTemplateIdDetails, L"");
+        return;
+    }
+    const GroupTemplateDef& def = state->defs[(size_t)selected];
+    std::wstring text = Tr(def.descText);
+    if (!def.patterns.empty()) {
+        text += L"\r\n\r\n";
+        text += AutoSortJoinNames(def.patterns, 12);
+    }
+    if (!def.folders.empty()) {
+        text += L"\r\n\r\n";
+        for (const std::wstring& folder : def.folders) {
+            text += folder + L"\r\n";
+        }
+    }
+    SetDlgItemTextW(dialog, kTemplateIdDetails, text.c_str());
+}
+
+bool CreateGroupFromTemplate(const GroupTemplateDef& def, std::wstring* pathOut) {
+    if (pathOut) {
+        pathOut->clear();
+    }
+    std::wstring groupsRoot = GetGroupsRootPath();
+    if (groupsRoot.empty() || !EnsureGroupsRootExists()) {
+        return false;
+    }
+    std::wstring name = Tr(def.nameText);
+    if (name.empty() || !IsSafeBackupGroupName(name)) {
+        return false;
+    }
+    std::wstring path = groupsRoot + L"\\" + name;
+    if (GetFileAttributesW(path.c_str()) != INVALID_FILE_ATTRIBUTES) {
+        return false;  // Name already taken: skip rather than overwrite user's group.
+    }
+    if (!CreateDirectoryW(path.c_str(), nullptr)) {
+        return false;
+    }
+    MarkAsGroup(path);
+    WriteGroupValue(path, L"KeepWhileSingle", L"1");
+    if (def.tint != kNoTint) {
+        SetGroupOwnSetting(path, kSettingTint, def.tint);
+    }
+    AutoSortRule rule;
+    rule.enabled = def.enabled && !def.patterns.empty();
+    rule.priority = kAutoSortPriorityDefault;
+    rule.delaySec = def.delaySec;
+    rule.patterns = def.patterns;
+    for (const std::wstring& folder : def.folders) {
+        std::wstring normalized = AutoSortNormalizeFolder(folder);
+        if (!normalized.empty()) {
+            rule.folders.push_back(normalized);
+        }
+    }
+    WriteAutoSortConfig(path, rule);
+    std::vector<GroupEntry> noApps;
+    ApplyGroupIcon(path, noApps);
+    RefreshGroupIcon(path, ListGroupFiles(path));
+    MarkAsGroup(path);
+    SHChangeNotify(SHCNE_UPDATEITEM, SHCNF_PATHW | SHCNF_FLUSHNOWAIT, path.c_str(), nullptr);
+    RequestGroupCheck(path);
+    RequestTilesSync();
+    Wh_Log(L"Created group \"%s\" from template", path.c_str());
+    if (pathOut) {
+        *pathOut = path;
+    }
+    return true;
+}
+
+INT_PTR CALLBACK TemplateDialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam) {
+    auto* state = (GroupTemplateDialogState*)GetWindowLongPtrW(dialog, DWLP_USER);
+    switch (message) {
+        case WM_INITDIALOG: {
+            state = (GroupTemplateDialogState*)lParam;
+            SetWindowLongPtrW(dialog, DWLP_USER, (LONG_PTR)state);
+            SetWindowTextW(dialog, Tr(Text::AutoSortTemplates));
+            state->defs = GroupTemplateDefinitions();
+            for (const GroupTemplateDef& def : state->defs) {
+                StdDialogAddString(dialog, kTemplateIdList, Tr(def.nameText));
+            }
+            if (!state->defs.empty()) {
+                SendDlgItemMessageW(dialog, kTemplateIdList, LB_SETCURSEL, 0, 0);
+            }
+            TemplateUpdateDetails(dialog, state);
+            CenterAutoSortDialog(dialog);
+            SetFocus(GetDlgItem(dialog, kTemplateIdList));
+            return FALSE;
+        }
+        case WM_COMMAND: {
+            WORD id = LOWORD(wParam);
+            WORD code = HIWORD(wParam);
+            if (id == kTemplateIdList && code == LBN_SELCHANGE) {
+                TemplateUpdateDetails(dialog, state);
+                return TRUE;
+            }
+            if (id == kTemplateIdCreate && code == BN_CLICKED) {
+                int selected = StdDialogSelected(dialog, kTemplateIdList);
+                int created = 0, skipped = 0;
+                if (state && selected >= 0 && selected < (int)state->defs.size()) {
+                    std::wstring path;
+                    if (CreateGroupFromTemplate(state->defs[(size_t)selected], &path)) {
+                        created = 1;
+                    } else {
+                        skipped = 1;
+                    }
+                    WCHAR buffer[256] = L"";
+                    swprintf_s(buffer, Tr(Text::AutoSortTemplateDone), created, skipped);
+                    MessageBoxW(dialog, buffer, Tr(Text::AutoSortTemplates),
+                                MB_OK | (created ? MB_ICONINFORMATION : MB_ICONWARNING));
+                }
+                return TRUE;
+            }
+            if (id == IDCANCEL) {
+                EndDialog(dialog, IDCANCEL);
+                return TRUE;
+            }
+            break;
+        }
+        case WM_CLOSE:
+            EndDialog(dialog, IDCANCEL);
+            return TRUE;
+        case WM_NCDESTROY:
+            SetWindowLongPtrW(dialog, DWLP_USER, 0);
+            break;
+    }
+    return FALSE;
+}
+
+std::vector<BYTE> BuildGroupTemplateDialogTemplate() {
+    constexpr WORD kButton = 0x0080;
+    constexpr WORD kEdit = 0x0081;
+    constexpr WORD kListBox = 0x0083;
+    constexpr DWORD kButtonStyle = BS_PUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP;
+    std::vector<AutoSortDialogItem> items;
+    items.push_back({LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | WS_CHILD | WS_VISIBLE | WS_BORDER |
+                         WS_VSCROLL | WS_TABSTOP,
+                     0, 8, 8, 414, 88, kTemplateIdList, kListBox, L""});
+    items.push_back({ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_CHILD | WS_VISIBLE |
+                         WS_BORDER | WS_VSCROLL | WS_TABSTOP,
+                     WS_EX_CLIENTEDGE, 8, 102, 414, 102, kTemplateIdDetails, kEdit, L""});
+    items.push_back({kButtonStyle, 0, 8, 214, 92, 15, kTemplateIdCreate, kButton,
+                     Tr(Text::AutoSortTemplateCreate)});
+    items.push_back({BS_DEFPUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 346, 214, 76, 15,
+                     IDCANCEL, kButton, Tr(Text::AutoSortJournalClose)});
+    return BuildSimpleDialogTemplate(items, 430, 238);
+}
+
+void OpenGroupTemplateDialog(HWND owner) {
+    if (!g_module || g_stopping) {
+        return;
+    }
+    if (!owner) {
+        owner = g_desktopDefView.load();
+    }
+    if (!owner) {
+        owner = GetShellWindow();
+    }
+    if (!owner) {
+        return;
+    }
+    GroupTemplateDialogState state;
+    std::vector<BYTE> dialogTemplate = BuildGroupTemplateDialogTemplate();
+    HWND popup = g_popupWindow;
+    bool wasMenuOpen = g_popup.menuOpen;
+    if (popup) {
+        g_popup.menuOpen = true;
+    }
+    bool panelDisabled = false;
+    if (g_panel.window && g_panel.window != owner) {
+        EnableWindow(g_panel.window, FALSE);
+        panelDisabled = true;
+    }
+    DialogBoxIndirectParamW(g_module, (LPCDLGTEMPLATEW)dialogTemplate.data(), owner,
+                            TemplateDialogProc, (LPARAM)&state);
+    if (panelDisabled && g_panel.window && IsWindow(g_panel.window)) {
+        EnableWindow(g_panel.window, TRUE);
+    }
+    if (popup) {
+        g_popup.menuOpen = wasMenuOpen;
+        if (IsWindow(popup)) {
+            SetForegroundWindow(popup);
+        }
+    }
+    if (g_panel.window && IsWindow(g_panel.window)) {
+        PositionSettingsPanel();
+        InvalidateRect(g_panel.window, nullptr, FALSE);
+    }
 }
 
 bool PickFilesDialog(HWND owner, const std::wstring& title,
@@ -20597,6 +22859,9 @@ UINT ShowTileContextMenu(HWND window, POINT screenPoint, bool hasCustomIcon) {
     AppendMenuW(menu, MF_STRING, kTileMenuAddFiles, Tr(Text::TileMenuAddFiles));
     AppendMenuW(menu, MF_STRING, kTileMenuAutoSort, Tr(Text::AutoSortButton));
     AppendMenuW(menu, MF_STRING, kTileMenuSortDesktop, Tr(Text::TileMenuSortDesktop));
+    AppendMenuW(menu, MF_STRING, kTileMenuHistory, Tr(Text::AutoSortHistory));
+    AppendMenuW(menu, MF_STRING, kTileMenuQuickBackups, Tr(Text::AutoSortQuickBackups));
+    AppendMenuW(menu, MF_STRING, kTileMenuTemplates, Tr(Text::AutoSortTemplates));
     AppendMenuW(menu, MF_STRING, kTileMenuDuplicate, Tr(Text::TileMenuDuplicate));
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(menu, MF_STRING, kTileMenuCustomIcon, Tr(Text::TileMenuCustomIcon));
@@ -20879,6 +23144,15 @@ void RunTileMenuCommand(std::wstring folderPath, UINT command) {
             break;
         case kTileMenuSortDesktop:
             OpenAutoSortGlobalModal();
+            break;
+        case kTileMenuHistory:
+            OpenAutoSortHistoryDialog(owner);
+            break;
+        case kTileMenuQuickBackups:
+            OpenQuickBackupDialog(owner);
+            break;
+        case kTileMenuTemplates:
+            OpenGroupTemplateDialog(owner);
             break;
         case kTileMenuDuplicate:
             DuplicateGroup(owner, tile);

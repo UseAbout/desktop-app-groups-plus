@@ -7,7 +7,7 @@
   "og_locale": "de_DE",
   "og_tagline": "Verstreute Desktop-Symbole werden zu aufgeräumten, anpassbaren Kacheln. Kostenlos, Open Source, 15 Sprachen, MIT-Lizenz, keine Telemetrie.",
   "hero": {
-    "eyebrow": "Windhawk-Mod · Open Source · v1.3.0",
+    "eyebrow": "Windhawk-Mod · Open Source · v1.4.0",
     "title": "Kostenlose Fences-Alternative für Windows 11",
     "lead": "Desktop App Groups Plus macht aus Verknüpfungen und Dateien Gruppen auf deinem Windows-11-Desktop und gestaltet sie als Kacheln. Gruppen sind ganz normale Ordner – solange der Mod läuft, erscheinen sie deshalb auch im Datei-Explorer und in Öffnen-/Speichern-Dialogen.",
     "primary": "Für Windows 11 herunterladen",
@@ -44,7 +44,7 @@
   "features": [
     {
       "title": "Kachelformen & Stile",
-      "text": "Quadratische, horizontale oder vertikale Kacheln in 4:3, 3:2, 2:1 oder 16:9. Der Hintergrund ist aus Glas, einfarbig oder nur als Kontur möglich – hell, normal oder dicht; die Ecken reichen von leicht bis vollständig rund."
+      "text": "Quadratische, horizontale oder vertikale Kacheln in 4:3, 3:2, 2:1 oder 16:9. Der Hintergrund ist aus Glas, einfarbig oder nur als Kontur möglich – hell, normal oder dicht; die Ecken reichen von leicht bis vollständig rund. Bilddateien in Gruppen-Popups zeigen jetzt Vorschaubilder statt allgemeiner Symbole."
     },
     {
       "title": "Beschriftung, Symbole & Zähler",
@@ -56,11 +56,11 @@
     },
     {
       "title": "Auto-Sortierung & Rückgängig",
-      "text": "Jede Gruppe sammelt neue Desktop-Dateien nach Typ – Bilder, Dokumente, Video und Audio – oder nach eigenen Masken. Lege Prioritäten, Größenlimits und Verzögerungen fest, sieh dir die Vorschau an und mache einen oder mehrere letzte Stapel aus der Benachrichtigung oder dem Protokoll rückgängig."
+      "text": "Jede Gruppe sammelt neue Dateien vom Desktop und aus weiteren Ordnern — Downloads, Pictures\\Screenshots oder ein eigener Ordner — nach Typ oder eigenen Masken. Prioritäten, Größenlimits und Verzögerungen sind einstellbar; im Fenster „Verschiebungsverlauf“ filtern Sie alle Verschiebungen, machen jeden Stapel rückgängig, wiederholen blockierte Dateien und bringen Dateien in ihren ursprünglichen Ordner zurück. Schnellsicherungen und fertige Gruppenvorlagen sind nur einen Klick entfernt."
     },
     {
       "title": "Suche, Explorer & Dialoge",
-      "text": "Drücke Strg+F, um vom Desktop aus alle Gruppen zu durchsuchen, oder lege einen optionalen globalen Hotkey fest (standardmäßig Ctrl+Alt+Space). Die Suche akzeptiert Wörter in beliebiger Reihenfolge und merkt sich zuletzt gestartete Apps. Solange der Mod läuft, erscheinen Gruppen auch im Datei-Explorer und in Öffnen-/Speichern-Dialogen anderer Apps."
+      "text": "Drücke Ctrl+F, um alle Gruppen vom Desktop aus zu durchsuchen, oder lege einen globalen Hotkey fest (standardmäßig Ctrl+Alt+Space). Ergebnisse akzeptieren Wörter in beliebiger Reihenfolge, merken sich zuletzt verwendete Apps und führen Befehle wie „Desktop-Dateien sortieren“, „Sicherung erstellen“ oder „Verschiebungsverlauf“ aus (> zeigt nur Befehle). Gruppen erscheinen auch im Explorer und in Öffnen/Speichern-Dialogen."
     }
   ],
   "shortcuts": [
@@ -100,21 +100,21 @@
   "sorting": {
     "eyebrow": "Sortierung",
     "title": "Der Desktop bleibt von selbst aufgeräumt",
-    "lead": "Regeln sortieren neue Desktop-Dateien in die passende Gruppe. In 1.3.0 räumen dieselben Regeln auch das auf, was schon da liegt.",
+    "lead": "Regeln sortieren neue Dateien vom Desktop und aus zusätzlichen Ordnern in die passende Gruppe; der Verschiebungsverlauf hilft beim Rückgängigmachen einzelner Stapel und beim erneuten Versuch blockierter Dateien.",
     "demo_alt": "Animierte Demo: Gruppe öffnen, Kachel umgestalten, Kachelmenü öffnen, gruppenübergreifend suchen und eine Kachel ziehen.",
     "demo_caption": "Kurze Demo des Mods unter Windows 11.",
     "points": [
       {
-        "title": "Neue Dateien automatisch sortieren",
-        "text": "Jede Gruppe beobachtet den Desktop auf neue, fertige Dateien, die zu ihren Kategorien oder eigenen Masken passen. Verknüpfungen, Ordner und unvollständige Downloads werden übersprungen, und jede Verschiebung landet im Protokoll der Gruppe."
+        "title": "Auto-Sortierung aus mehreren Ordnern",
+        "text": "Jede Gruppe überwacht den Desktop und ausgewählte Zusatzordner — Downloads, Pictures\\Screenshots oder einen eigenen Ordner. Neue passende Dateien werden automatisch verschoben, vorhandene bleiben liegen."
       },
       {
-        "title": "Bestehende Dateien aufräumen",
-        "text": "Neu in 1.3.0: „Desktop-Dateien sortieren…“ im Kachelmenü zeigt eine Vorschau und sortiert bereits vorhandene Desktop-Dateien über alle aktivierten Gruppen hinweg in derselben Prioritätsreihenfolge. „Vorhandene Dateien sortieren…“ pro Gruppe bleibt weiterhin verfügbar."
+        "title": "Verlauf, Wiederholen & Rückgängig",
+        "text": "Das neue Fenster „Verschiebungsverlauf“ zeigt Stapel aller Gruppen, filtert nach Gruppe, macht jeden ausgewählten Stapel rückgängig und versucht blockierte Dateien erneut. Rückgängig bringt Dateien in ihren Ursprungsordner zurück; dort werden sie nicht erneut sortiert."
       },
       {
-        "title": "Mehrfach rückgängig machen",
-        "text": "Mache eine Verschiebung über „Rückgängig“ in der Desktop-Benachrichtigung rückgängig oder mehrere letzte Stapel nacheinander im Verschiebungsprotokoll. Geöffnete oder gesperrte Dateien werden mit einem Hinweis auf zurückbleibende verknüpfte Dateien übersprungen."
+        "title": "Sicherungen & Vorlagen",
+        "text": "Schnellsicherungen in den Einstellungen durchsuchen und wiederherstellen oder mit fertigen Gruppen für Screenshots, Dokumente, Archive, Installationsprogramme und Arbeit mit Regeln, Farben und überwachten Ordnern starten. Die Suche führt auch Befehle aus — > listet sie auf."
       }
     ]
   },
@@ -157,7 +157,7 @@
     "steps": [
       {
         "title": "Installer herunterladen",
-        "text": "Lade DesktopAppGroupsPlus-Setup-1.3.0.exe herunter (20,9 MB). Version 1.3.0 ergänzt das Sortieren des gesamten Desktops mit mehrfachem Rückgängig und liefert offizielles Windhawk 2.0.0-beta.1 mit."
+        "text": "Lade DesktopAppGroupsPlus-Setup-1.4.0.exe herunter (20,9 MB). Version 1.4.0 bringt zusätzliche überwachte Ordner, Verschiebungsverlauf, Schnellsicherungs-Browser, Gruppenvorlagen, Suchbefehle und Bildvorschauen mit und enthält offizielles Windhawk 2.0.0-beta.1."
       },
       {
         "title": "Assistenten ausführen",
@@ -168,9 +168,9 @@
         "text": "Rechtsklick auf den Desktop → New → App Group (oder Umschalt+F10 → Create group), dann Verknüpfungen und Dateien auf die Kachel ziehen."
       }
     ],
-    "card_eyebrow": "Release · v1.3.0",
+    "card_eyebrow": "Release · v1.4.0",
     "meta": "Windows 11 x64 · 20,9 MB · Kostenlos & Open Source (MIT)",
-    "bytes": "20.916.436 Bytes",
+    "bytes": "20.928.109 Bytes",
     "sha_label": "SHA-256:",
     "cta": "Installer herunterladen",
     "release_link": "Release-Seite öffnen",
@@ -209,7 +209,7 @@
   "footer": {
     "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
     "disclaimer": "Desktop App Groups Plus ist ein unabhängiger Open-Source-Fork von Desktop App Groups von Markc719 (MIT-Lizenz). Keine Verbindung zu Markc719, Ramen Software (Windhawk), GitHub oder Stardock Systems, Inc. Stardock Fences ist eine Marke von Stardock Systems, Inc. Der Code ist unter der MIT-Lizenz verfügbar.",
-    "version_line": "v1.3.0 · MIT · Windows 11 x64"
+    "version_line": "v1.4.0 · MIT · Windows 11 x64"
   },
   "ui": {
     "skip": "Zum Inhalt springen",

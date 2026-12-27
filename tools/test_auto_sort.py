@@ -216,6 +216,31 @@ int main() {
     CHECK(roundTripJournal[0].entries[0].destinationName == L"photo.jpg");
     CHECK(roundTripJournal[0].entries[1].sourceName == L"a|b;c%d*.txt");
     CHECK(roundTripJournal[0].entries[1].destinationName == L"weird|name;%.txt");
+    CHECK(roundTripJournal[0].sourceFolder.empty());
+    // Batches moved from an extra watched folder keep that folder; old
+    // Desktop-only journals keep decoding with an empty source folder.
+    AutoSortJournalBatch extraFolderBatch;
+    extraFolderBatch.time = 23456;
+    extraFolderBatch.manual = false;
+    extraFolderBatch.sourceFolder = L"C:\\Users\\Me\\Downloads|in;box%1";
+    extraFolderBatch.entries = {{L"shot.png", L"shot (2).png"}};
+    std::vector<AutoSortJournalBatch> extraJournal = {batch, extraFolderBatch};
+    std::wstring storedExtra = AutoSortSerializeJournal(extraJournal);
+    auto extraRoundTrip = AutoSortDeserializeJournal(storedExtra);
+    CHECK(extraRoundTrip.size() == 2);
+    CHECK(extraRoundTrip[0].sourceFolder.empty() && extraRoundTrip[0].entries.size() == 2);
+    CHECK(extraRoundTrip[1].sourceFolder == L"C:\\Users\\Me\\Downloads|in;box%1");
+    CHECK(extraRoundTrip[1].entries.size() == 1);
+    CHECK(extraRoundTrip[1].entries[0].sourceName == L"shot.png");
+    CHECK(extraRoundTrip[1].entries[0].destinationName == L"shot (2).png");
+    CHECK(storedExtra.find(L'*') == std::wstring::npos);
+    auto legacyJournal = AutoSortDeserializeJournal(L"123|0|a|b");
+    CHECK(legacyJournal.size() == 1 && legacyJournal[0].sourceFolder.empty());
+    // Two entries in an extra-folder batch still round-trip.
+    extraFolderBatch.entries.push_back({L"two.png", L"two.png"});
+    auto extraTwo = AutoSortDeserializeJournal(AutoSortSerializeJournal({extraFolderBatch}));
+    CHECK(extraTwo.size() == 1 && extraTwo[0].sourceFolder == extraFolderBatch.sourceFolder);
+    CHECK(extraTwo[0].entries.size() == 2);
     // Empty batches and broken entries are dropped on serialization.
     std::vector<AutoSortJournalBatch> withEmpty = journal;
     AutoSortJournalBatch emptyBatch;
@@ -228,11 +253,17 @@ int main() {
     CHECK(cleanRoundTrip[0].entries.size() == 2);
     // Decoding is defensive: malformed batches are ignored.
     auto defensiveJournal = AutoSortDeserializeJournal(
-        L"bad|1|a|b;123|2|a|b;456|1|only;789|0|x|y;790|1|a|b|extra");
+        L"bad|1|a|b;123|2|a|b;456|1|only;789|0|x|y;790|1|a");
     CHECK(defensiveJournal.size() == 1);
     CHECK(defensiveJournal[0].time == 789 && !defensiveJournal[0].manual);
     CHECK(defensiveJournal[0].entries.size() == 1);
     CHECK(defensiveJournal[0].entries[0].sourceName == L"x");
+    // Odd field counts >= 5 are valid source-folder batches.
+    auto sourceFolderJournal = AutoSortDeserializeJournal(L"790|1|C%003A%005Cdir|a|b");
+    CHECK(sourceFolderJournal.size() == 1);
+    CHECK(sourceFolderJournal[0].sourceFolder == L"C:\\dir");
+    CHECK(sourceFolderJournal[0].entries.size() == 1);
+    CHECK(sourceFolderJournal[0].entries[0].sourceName == L"a");
     CHECK(AutoSortDeserializeJournal(L"").empty());
     CHECK(AutoSortDeserializeJournal(L"123|0|a|b").size() == 1);
 

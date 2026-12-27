@@ -7,7 +7,7 @@
   "og_locale": "en_US",
   "og_tagline": "Turn scattered desktop icons into tidy, customizable tiles. Free, open source, 15 UI languages, MIT license, no telemetry.",
   "hero": {
-    "eyebrow": "Windhawk mod · Open source · v1.3.0",
+    "eyebrow": "Windhawk mod · Open source · v1.4.0",
     "title": "Free Fences alternative for Windows 11",
     "lead": "Desktop App Groups Plus turns shortcuts and files into groups on your Windows 11 desktop and styles them as tiles. Groups are ordinary folders, so they also appear in File Explorer and Open/Save dialogs while the mod runs.",
     "primary": "Download for Windows 11",
@@ -44,7 +44,7 @@
   "features": [
     {
       "title": "Tile shapes & styles",
-      "text": "Choose square, horizontal or vertical tiles in 4:3, 3:2, 2:1 or 16:9 proportions. Backgrounds can be glass, solid colour or outline-only, with light, normal or dense fill and corners from small to fully round."
+      "text": "Choose square, horizontal or vertical tiles in 4:3, 3:2, 2:1 or 16:9 proportions. Backgrounds can be glass, solid colour or outline-only, with light, normal or dense fill and corners from small to fully round. Image files in group popups now show thumbnail previews instead of generic icons."
     },
     {
       "title": "Labels, icons & app counter",
@@ -56,11 +56,11 @@
     },
     {
       "title": "Auto-sort & undo",
-      "text": "Each group can collect new Desktop files by type — images, documents, video and audio — or by custom masks. Set priorities, size limits and delays, preview what will move, and undo one or several recent batches from the notification or the move journal."
+      "text": "Each group can collect new files from the Desktop and extra folders — Downloads, Pictures\\Screenshots or a custom folder — by type or custom masks. Set priorities, size limits and delays; filter all moves in the Move history window, undo any batch, retry locked files and return files to their original folder. Quick backups and ready-made group templates are one click away."
     },
     {
       "title": "Search, Explorer & dialogs",
-      "text": "Press Ctrl+F to search every group from the desktop, or set an optional global hotkey (Ctrl+Alt+Space by default). Results accept words in any order and remember recent apps. While the mod runs, groups also appear in File Explorer and other apps’ Open/Save dialogs."
+      "text": "Press Ctrl+F to search every group from the desktop or set an optional global hotkey (Ctrl+Alt+Space by default). Results accept words in any order, remember recent apps, and run commands such as Sort Desktop, Create backup or Move history (type > to list commands). Groups also appear in File Explorer and Open/Save dialogs."
     }
   ],
   "shortcuts": [
@@ -100,21 +100,21 @@
   "sorting": {
     "eyebrow": "Sorting",
     "title": "Keep the desktop tidy automatically",
-    "lead": "Rules sort new Desktop files into the right group. In 1.3.0 the same rules can tidy up files that are already there.",
+    "lead": "Rules sort new files from the Desktop and extra watched folders into the right group, while the Move history window lets you undo any batch and retry locked files.",
     "demo_alt": "Animated demo: open a group, restyle a tile, open the tile menu, search across groups and drag a tile.",
     "demo_caption": "A short demo of the mod running on Windows 11.",
     "points": [
       {
-        "title": "Auto-sort new files",
-        "text": "Each group watches the Desktop for new, finished files that match its categories or custom masks. Shortcuts, folders and partial downloads are skipped, and every move is written to the group’s journal."
+        "title": "Auto-sort from more folders",
+        "text": "Each group watches the Desktop plus any extra folders you pick — Downloads, Pictures\\Screenshots or a custom folder. New matching files are moved automatically; existing files stay put."
       },
       {
-        "title": "Tidy what is already there",
-        "text": "New in 1.3.0: “Sort Desktop files…” in the tile menu previews and sorts existing Desktop files across all enabled groups at once, in the same priority order. The per-group “Sort existing files…” button is still there."
+        "title": "History, retry & undo",
+        "text": "The new Move history window lists batches across all groups, filters by group, undoes any selected batch and retries locked files. Undo returns files to the folder they came from, and restored files are not sorted again."
       },
       {
-        "title": "Multi-step undo",
-        "text": "Undo a move from the desktop notification, or undo several recent batches one after another from the move journal. Open or locked files are skipped with a warning about related files left behind."
+        "title": "Backups & templates",
+        "text": "Browse and restore quick backups in Settings, or start from ready-made Screenshots, Documents, Archives, Installers and Work groups with rules, colours and watched folders. Search also runs commands — type > to list them."
       }
     ]
   },
@@ -157,7 +157,7 @@
     "steps": [
       {
         "title": "Download the installer",
-        "text": "Get DesktopAppGroupsPlus-Setup-1.3.0.exe (20.9 MB). Version 1.3.0 adds Desktop-wide sorting with multi-step undo and bundles official Windhawk 2.0.0-beta.1."
+        "text": "Get DesktopAppGroupsPlus-Setup-1.4.0.exe (20.9 MB). Version 1.4.0 adds extra watched folders, Move history, quick backup browser, group templates, search commands and image thumbnails, and bundles official Windhawk 2.0.0-beta.1."
       },
       {
         "title": "Run the wizard",
@@ -168,9 +168,9 @@
         "text": "Right-click the desktop → New → App Group (or Shift+F10 → Create group), then drag shortcuts and files onto the tile."
       }
     ],
-    "card_eyebrow": "Release · v1.3.0",
+    "card_eyebrow": "Release · v1.4.0",
     "meta": "Windows 11 x64 · 20.9 MB · Free and open source (MIT)",
-    "bytes": "20,916,436 bytes",
+    "bytes": "20,928,109 bytes",
     "sha_label": "SHA-256:",
     "cta": "Download installer",
     "release_link": "Open the release page",
@@ -209,7 +209,7 @@
   "footer": {
     "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
     "disclaimer": "Desktop App Groups Plus is an independent open-source fork of Desktop App Groups by Markc719 (MIT License). Not affiliated with Markc719, Ramen Software (Windhawk), GitHub or Stardock Systems, Inc. Stardock Fences is a trademark of Stardock Systems, Inc. Code is available under the MIT License.",
-    "version_line": "v1.3.0 · MIT · Windows 11 x64"
+    "version_line": "v1.4.0 · MIT · Windows 11 x64"
   },
   "ui": {
     "skip": "Skip to content",

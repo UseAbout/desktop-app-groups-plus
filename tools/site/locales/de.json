@@ -1,0 +1,260 @@
+{
+  "code": "de",
+  "html_lang": "de",
+  "title": "Desktop App Groups Plus — kostenlose Fences-Alternative für Windows 11 (Open Source)",
+  "meta_description": "Kostenlose Open-Source-Alternative zu Fences für Windows 11: Desktop-Symbole werden zu anpassbaren Kacheln. Windhawk-Mod, 15 Sprachen, MIT, keine Telemetrie.",
+  "meta_keywords": "Fences Alternative, kostenlose Fences Alternative, Fences alternative, Windows 11 Desktop organisieren, Desktop-Symbole gruppieren, Desktop-Symbolgruppen, Desktop-Kacheln, Windhawk Mod, Desktop-Anpassung, Desktop App Groups Plus",
+  "og_locale": "de_DE",
+  "og_tagline": "Verstreute Desktop-Symbole werden zu aufgeräumten, anpassbaren Kacheln. Kostenlos, Open Source, 15 Sprachen, MIT-Lizenz, keine Telemetrie.",
+  "hero": {
+    "eyebrow": "Windhawk-Mod · Open Source · v1.3.0",
+    "title": "Kostenlose Fences-Alternative für Windows 11",
+    "lead": "Desktop App Groups Plus macht aus Verknüpfungen und Dateien Gruppen auf deinem Windows-11-Desktop und gestaltet sie als Kacheln. Gruppen sind ganz normale Ordner – solange der Mod läuft, erscheinen sie deshalb auch im Datei-Explorer und in Öffnen-/Speichern-Dialogen.",
+    "primary": "Für Windows 11 herunterladen",
+    "secondary": "Auf GitHub ansehen",
+    "shot_alt": "Desktop App Groups Plus auf einem Windows-11-Desktop: die Gruppen Tools, System und Dienstprogramme als gestaltete Kacheln mit App-Symbolen.",
+    "shot_caption": "Die Gruppen Tools, System und Dienstprogramme als anpassbare Kacheln auf einem Windows-11-Desktop."
+  },
+  "specs": [
+    {
+      "value": "15 Sprachen",
+      "label": "Oberfläche + „Wie Windows“"
+    },
+    {
+      "value": "Windows 11 x64",
+      "label": "Windhawk wird mitinstalliert"
+    },
+    {
+      "value": "≈1–3 MB RAM",
+      "label": "zusätzlich in explorer.exe"
+    },
+    {
+      "value": "≈0 % CPU",
+      "label": "im Leerlauf"
+    },
+    {
+      "value": "Keine Telemetrie",
+      "label": "und keine Netzwerkanfragen"
+    },
+    {
+      "value": "MIT-Lizenz",
+      "label": "kostenlos & Open Source"
+    }
+  ],
+  "features": [
+    {
+      "title": "Kachelformen & Stile",
+      "text": "Quadratische, horizontale oder vertikale Kacheln in 4:3, 3:2, 2:1 oder 16:9. Der Hintergrund ist aus Glas, einfarbig oder nur als Kontur möglich – hell, normal oder dicht; die Ecken reichen von leicht bis vollständig rund."
+    },
+    {
+      "title": "Beschriftung, Symbole & Zähler",
+      "text": "Beschriftung ein- oder ausblenden, Größe und Farbe wählen oder den einzeiligen Modus mit Auslassungspunkten nutzen. Ersetze das Kachelbild durch eine eigene PNG-, JPG-, GIF-, BMP- oder ICO-Datei, ändere die Symbolgröße und zeige die App-Anzahl als Eck-Badge, in der Beschriftung oder gar nicht."
+    },
+    {
+      "title": "Gruppen & Anordnung",
+      "text": "Kacheln rasten am Desktop-Raster und an Bildschirmrändern ein, richten sich an Nachbarkacheln mit Hilfslinien aus und lassen sich fixieren. Speichere Anordnungen pro Monitor und öffne jede Gruppe in einem eigenen Fenster. Rechtsklick auf eine Kachel: Dateien hinzufügen, duplizieren, auflösen, anordnen, Sicherung erstellen, exportieren oder importieren."
+    },
+    {
+      "title": "Auto-Sortierung & Rückgängig",
+      "text": "Jede Gruppe sammelt neue Desktop-Dateien nach Typ – Bilder, Dokumente, Video und Audio – oder nach eigenen Masken. Lege Prioritäten, Größenlimits und Verzögerungen fest, sieh dir die Vorschau an und mache einen oder mehrere letzte Stapel aus der Benachrichtigung oder dem Protokoll rückgängig."
+    },
+    {
+      "title": "Suche, Explorer & Dialoge",
+      "text": "Drücke Strg+F, um vom Desktop aus alle Gruppen zu durchsuchen, oder lege einen optionalen globalen Hotkey fest (standardmäßig Ctrl+Alt+Space). Die Suche akzeptiert Wörter in beliebiger Reihenfolge und merkt sich zuletzt gestartete Apps. Solange der Mod läuft, erscheinen Gruppen auch im Datei-Explorer und in Öffnen-/Speichern-Dialogen anderer Apps."
+    }
+  ],
+  "shortcuts": [
+    {
+      "keys": "Tab / Shift+Tab",
+      "action": "Erste oder letzte Kachel auf dem Desktop auswählen"
+    },
+    {
+      "keys": "← ↑ ↓ →",
+      "action": "Zwischen Kacheln wechseln; Home und End springen zur ersten oder letzten"
+    },
+    {
+      "keys": "Enter",
+      "action": "Ausgewählte Gruppe öffnen"
+    },
+    {
+      "keys": "F2",
+      "action": "Ausgewählte Gruppe umbenennen"
+    },
+    {
+      "keys": "Shift+F10",
+      "action": "Kachelmenü öffnen"
+    },
+    {
+      "keys": "Ctrl+F",
+      "action": "Suche in allen Gruppen vom Desktop aus öffnen"
+    },
+    {
+      "keys": "Ctrl+Alt+Space",
+      "action": "Suche aus jeder App öffnen – optionaler globaler Hotkey"
+    },
+    {
+      "keys": "Strg + Ablegen",
+      "action": "Dateien auf eine Kachel kopieren statt verschieben"
+    }
+  ],
+  "sorting": {
+    "eyebrow": "Sortierung",
+    "title": "Der Desktop bleibt von selbst aufgeräumt",
+    "lead": "Regeln sortieren neue Desktop-Dateien in die passende Gruppe. In 1.3.0 räumen dieselben Regeln auch das auf, was schon da liegt.",
+    "demo_alt": "Animierte Demo: Gruppe öffnen, Kachel umgestalten, Kachelmenü öffnen, gruppenübergreifend suchen und eine Kachel ziehen.",
+    "demo_caption": "Aufgenommen mit dem Mod unter Windows 11 auf Englisch.",
+    "points": [
+      {
+        "title": "Neue Dateien automatisch sortieren",
+        "text": "Jede Gruppe beobachtet den Desktop auf neue, fertige Dateien, die zu ihren Kategorien oder eigenen Masken passen. Verknüpfungen, Ordner und unvollständige Downloads werden übersprungen, und jede Verschiebung landet im Protokoll der Gruppe."
+      },
+      {
+        "title": "Bestehende Dateien aufräumen",
+        "text": "Neu in 1.3.0: „Desktop-Dateien sortieren…“ im Kachelmenü zeigt eine Vorschau und sortiert bereits vorhandene Desktop-Dateien über alle aktivierten Gruppen hinweg in derselben Prioritätsreihenfolge. „Vorhandene Dateien sortieren…“ pro Gruppe bleibt weiterhin verfügbar."
+      },
+      {
+        "title": "Mehrfach rückgängig machen",
+        "text": "Mache eine Verschiebung über „Rückgängig“ in der Desktop-Benachrichtigung rückgängig oder mehrere letzte Stapel nacheinander im Verschiebungsprotokoll. Geöffnete oder gesperrte Dateien werden mit einem Hinweis auf zurückbleibende verknüpfte Dateien übersprungen."
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "tiles",
+      "alt": "Desktop App Groups Plus auf einem Windows-11-Desktop: die Gruppen Tools, System und Dienstprogramme als Kacheln",
+      "caption": "Kacheln auf dem Desktop"
+    },
+    {
+      "file": "popup",
+      "alt": "Gruppen-Popup-Fenster mit App-Symbolen in Desktop App Groups Plus",
+      "caption": "Gruppenfenster"
+    },
+    {
+      "file": "settings-basic",
+      "alt": "Grundeinstellungen der Kachel: Ansicht, Symbolgröße, Form, Proportionen, Stil, Ecken und Farbe",
+      "caption": "Grundeinstellungen"
+    },
+    {
+      "file": "settings-advanced",
+      "alt": "Erweiterte Kacheleinstellungen: Raster, Hintergrunddichte, Symbolgröße, Beschriftung, Beschriftungsfarbe, App-Zähler, Schatten, Hervorhebung und Einrasten",
+      "caption": "Erweiterte Einstellungen"
+    },
+    {
+      "file": "menu",
+      "alt": "Kontextmenü der Kachel mit Öffnen, Umbenennen, Ordner öffnen, Dateien zur Gruppe hinzufügen, Gruppe duplizieren, Eigenes Kachelsymbol, Gruppe auflösen, Kacheln anordnen, Suche in allen Gruppen, Sicherung erstellen, Export/Import und Löschen",
+      "caption": "Kachelmenü"
+    },
+    {
+      "file": "search",
+      "alt": "Suchfenster mit dem Rechner aus der Gruppe Tools",
+      "caption": "Suche in allen Gruppen"
+    }
+  ],
+  "install": {
+    "eyebrow": "Installation",
+    "title": "In weniger als einer Minute installiert",
+    "lead": "Ein Installer kümmert sich um Windhawk, den Mod und die Desktop-Menüeinträge. Windows 11 x64 und Administratorrechte sind erforderlich.",
+    "steps": [
+      {
+        "title": "Installer herunterladen",
+        "text": "Lade DesktopAppGroupsPlus-Setup-1.3.0.exe herunter (20,9 MB). Version 1.3.0 ergänzt das Sortieren des gesamten Desktops mit mehrfachem Rückgängig und liefert offizielles Windhawk 2.0.0-beta.1 mit."
+      },
+      {
+        "title": "Assistenten ausführen",
+        "text": "Das Setup installiert offizielles Windhawk 2.0.0-beta.1 still, falls es fehlt, installiert und aktiviert den Mod und registriert die Desktop-Menüeinträge. Wenn das ursprüngliche Desktop App Groups installiert ist, werden Einstellungen und Gruppen automatisch übernommen."
+      },
+      {
+        "title": "Erste Gruppe anlegen",
+        "text": "Rechtsklick auf den Desktop → New → App Group (oder Umschalt+F10 → Create group), dann Verknüpfungen und Dateien auf die Kachel ziehen."
+      }
+    ],
+    "card_eyebrow": "Release · v1.3.0",
+    "meta": "Windows 11 x64 · 20,9 MB · Kostenlos & Open Source (MIT)",
+    "bytes": "20.916.436 Bytes",
+    "sha_label": "SHA-256:",
+    "cta": "Installer herunterladen",
+    "release_link": "Release-Seite öffnen",
+    "note": "Installer und Mod sind noch nicht codesigniert, daher kann SmartScreen „Windows hat den PC geschützt“ anzeigen. Klicke auf Weitere Informationen → Trotzdem ausführen. Der Quellcode ist öffentlich und der Mod stellt keine Netzwerkanfragen."
+  },
+  "faq": [
+    {
+      "q": "Ist Desktop App Groups Plus eine kostenlose Fences-Alternative?",
+      "a": "Ja. Es ist eine kostenlose Open-Source-Alternative zu Stardock Fences für Windows 11: Desktop-Verknüpfungen und Dateien werden zu Gruppen, die du als Kacheln gestalten kannst. Alle Funktionen des ursprünglichen Desktop App Groups von Markc719 bleiben erhalten, dazu kommt mehr Anpassung für die Kacheln."
+    },
+    {
+      "q": "Muss ich Windhawk separat installieren?",
+      "a": "Nein. Der Installer prüft, ob Windhawk vorhanden ist, und installiert still das mitgelieferte offizielle Windhawk 2.0.0-beta.1, falls es fehlt. Danach installiert und aktiviert er den Mod. Vorhandene Windhawk-Mods funktionieren weiter."
+    },
+    {
+      "q": "Warum warnt SmartScreen vor einem unbekannten Herausgeber?",
+      "a": "Installer und Mod sind nicht codesigniert, deshalb kann Microsoft Defender SmartScreen beim ersten Start „Windows hat den PC geschützt“ anzeigen. Klicke auf Weitere Informationen und dann auf Trotzdem ausführen. Manche Antivirenprogramme melden auch Windhawk selbst, da jeder Windhawk-Mod in explorer.exe geladen wird. Der Quellcode ist auf GitHub öffentlich; der Mod sammelt keine Telemetrie und stellt keine Netzwerkanfragen."
+    },
+    {
+      "q": "Wie gruppiere ich Desktop-Symbole in Windows 11?",
+      "a": "Klicke nach der Installation mit der rechten Maustaste auf den Desktop und wähle New → App Group (oder Umschalt+F10 → Create group). Ziehe dann Verknüpfungen und Dateien auf die neue Gruppenkachel."
+    },
+    {
+      "q": "Wie viel Arbeitsspeicher und CPU verbraucht der Mod?",
+      "a": "Im Durchschnitt fügt der Mod explorer.exe etwa 1–3 MB RAM hinzu, nutzt im Leerlauf etwa 0 % CPU, belegt ohne Windhawk rund 6,6 MB auf der Festplatte und startet keine Hintergrundprozesse oder Dienste."
+    },
+    {
+      "q": "Wo werden Gruppen und Sicherungen gespeichert, und sendet der Mod Daten?",
+      "a": "Gruppen sind normale Ordner in %LOCALAPPDATA%\\DesktopAppGroups\\Groups. Gruppenliste, Kachelpositionen und Einstellungen werden dort in group-data-backup.reg und group-settings-backup.reg gesichert. Schnellsicherungen mit einem Klick liegen in Dokumente\\DesktopAppGroupsPlus Backups (die letzten 5 bleiben erhalten); Export/Import überträgt dein Setup auf andere PCs. Es gibt keine Telemetrie, keine Konten und keine Netzwerkanfragen: Alles läuft lokal in explorer.exe als einzelner Windhawk-Mod, den du in Windhawk jederzeit deaktivieren kannst."
+    },
+    {
+      "q": "Wie deinstalliere ich Desktop App Groups Plus?",
+      "a": "Öffne Einstellungen → Apps → Installierte Apps, wähle Desktop App Groups Plus und klicke auf Deinstallieren. Mod, Desktop-Menüeinträge und Helfer werden entfernt. Gruppenordner bleiben in %LOCALAPPDATA%\\DesktopAppGroups\\Groups erhalten, und Gruppenliste, Kachelpositionen und Einstellungen werden dort in group-data-backup.reg und group-settings-backup.reg gesichert, sodass eine Neuinstallation sie automatisch wiederherstellt. Um alle Daten zu entfernen, lösche nach der Deinstallation den Ordner %LOCALAPPDATA%\\DesktopAppGroups."
+    }
+  ],
+  "footer": {
+    "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
+    "disclaimer": "Desktop App Groups Plus ist ein unabhängiger Open-Source-Fork von Desktop App Groups von Markc719 (MIT-Lizenz). Keine Verbindung zu Markc719, Ramen Software (Windhawk), GitHub oder Stardock Systems, Inc. Stardock Fences ist eine Marke von Stardock Systems, Inc. Der Code ist unter der MIT-Lizenz verfügbar.",
+    "version_line": "v1.3.0 · MIT · Windows 11 x64"
+  },
+  "ui": {
+    "skip": "Zum Inhalt springen",
+    "open_nav": "Navigation öffnen",
+    "close": "Schließen",
+    "download": "Herunterladen",
+    "nav_label": "Seitenleiste",
+    "nav_sections_title": "Bereiche",
+    "nav_project_title": "Projekt",
+    "nav_overview": "Übersicht",
+    "nav_features": "Funktionen",
+    "nav_sorting": "Sortierung",
+    "nav_screenshots": "Screenshots",
+    "nav_install": "Installation",
+    "nav_faq": "FAQ",
+    "language": "Sprache",
+    "specs_label": "Auf einen Blick",
+    "features_eyebrow": "Funktionen",
+    "features_title": "Alles, was der Mod dem Desktop hinzufügt",
+    "features_lead": "Ein Fork von Desktop App Groups von Markc719: alle Funktionen des Originals plus tiefere Kachelgestaltung, Einrasten, automatische Sortierung und Suche.",
+    "shortcuts_title": "Tastaturkürzel",
+    "shortcuts_hint": "Die meisten Aktionen funktionieren auch über die Tastatur. Der globale Such-Hotkey ist optional und lässt sich in den Windhawk-Einstellungen ändern oder löschen.",
+    "screenshots_eyebrow": "Screenshots",
+    "screenshots_title": "So sieht es unter Windows 11 aus",
+    "screenshots_lead": "Echte Aufnahmen des Mods auf Deutsch: Kacheln auf dem Desktop, Gruppenfenster, Grundeinstellungen und erweiterte Einstellungen, Kachelmenü und Suche.",
+    "gallery_label": "Screenshot-Ansicht",
+    "gallery_thumbs_label": "Alle Screenshots",
+    "gallery_open": "Screenshot öffnen",
+    "gallery_prev": "Vorheriger Screenshot",
+    "gallery_next": "Nächster Screenshot",
+    "gallery_close": "Screenshot-Ansicht schließen",
+    "copy_sha": "Kopieren",
+    "copied_sha": "Kopiert",
+    "faq_eyebrow": "FAQ",
+    "faq_title": "Häufige Fragen",
+    "faq_lead": "Kurze Antworten zu Installation, Privatsphäre, Speicherung und Deinstallation.",
+    "pause_demo": "Animation pausieren",
+    "play_demo": "Animation abspielen",
+    "footer_nav_label": "Projektlinks",
+    "footer_languages": "Sprachen",
+    "nav_github": "GitHub",
+    "nav_releases": "Releases",
+    "nav_changelog": "Änderungsprotokoll",
+    "footer_readme": "README",
+    "footer_license": "MIT-Lizenz",
+    "footer_issues": "Issues"
+  }
+}

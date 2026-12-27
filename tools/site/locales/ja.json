@@ -1,0 +1,260 @@
+{
+  "code": "ja",
+  "html_lang": "ja",
+  "title": "Desktop App Groups Plus — Windows 11 向け無料 Fences 代替（オープンソース）",
+  "meta_description": "Windows 11 向けの無料オープンソース Fences 代替アプリ：デスクトップのアイコンをカスタマイズ可能なタイルに変えます。Windhawk MOD、15 言語、MIT ライセンス、テレメトリなし。",
+  "meta_keywords": "Fences 代替, 無料 Fences 代替, Fences alternative, Windows 11 デスクトップ 整理, デスクトップ アイコン グループ化, アイコン 整理, デスクトップ タイル, Windhawk MOD, Windows 11 カスタマイズ, Desktop App Groups Plus",
+  "og_locale": "ja_JP",
+  "og_tagline": "散らかったデスクトップ アイコンを、整ったカスタマイズ可能なタイルに。無料・オープンソース・15 言語・MIT ライセンス・テレメトリなし。",
+  "hero": {
+    "eyebrow": "Windhawk MOD · オープンソース · v1.3.0",
+    "title": "Windows 11 向けの無料 Fences 代替",
+    "lead": "Desktop App Groups Plus は、ショートカットやファイルを Windows 11 のデスクトップ上のグループにまとめ、タイルとして整えられるようにします。グループは通常のフォルダーなので、MOD の実行中はファイル エクスプローラーや開く/保存ダイアログにも表示されます。",
+    "primary": "Windows 11 向けにダウンロード",
+    "secondary": "GitHub で見る",
+    "shot_alt": "Windows 11 デスクトップ上の Desktop App Groups Plus：「ツール」「システム」「ユーティリティ」のグループがアプリ アイコン入りのカスタム タイルとして表示されています。",
+    "shot_caption": "Windows 11 デスクトップに並ぶ「ツール」「システム」「ユーティリティ」のカスタマイズ可能なタイル。"
+  },
+  "specs": [
+    {
+      "value": "15 言語の UI",
+      "label": "＋「Windows と同じ」"
+    },
+    {
+      "value": "Windows 11 x64",
+      "label": "Windhawk も自動でインストール"
+    },
+    {
+      "value": "約 1–3 MB のメモリ",
+      "label": "explorer.exe に追加"
+    },
+    {
+      "value": "CPU 約 0%",
+      "label": "アイドル時"
+    },
+    {
+      "value": "テレメトリなし",
+      "label": "ネットワーク通信もなし"
+    },
+    {
+      "value": "MIT ライセンス",
+      "label": "無料・オープンソース"
+    }
+  ],
+  "features": [
+    {
+      "title": "タイルの形とスタイル",
+      "text": "正方形・横長・縦長のタイルを 4:3、3:2、2:1、16:9 の比率で選べます。背景はガラス、単色、枠線のみの 3 種類。濃度は薄め・標準・濃いめから選び、角丸は小さめから完全な丸まで調整できます。"
+    },
+    {
+      "title": "ラベル、アイコン、アプリ数",
+      "text": "ラベルの表示/非表示、サイズや色の変更、省略記号付きの 1 行表示に対応。タイル画像は PNG、JPG、GIF、BMP、ICO のカスタム ファイルに差し替えられ、アイコン サイズも変更可能です。アプリ数は隅のバッジ、ラベル内、非表示から選べます。"
+    },
+    {
+      "title": "グループとレイアウト",
+      "text": "タイルをデスクトップのグリッドや画面の端にスナップし、ガイド線付きで隣のタイルに吸着させ、位置を固定できます。モニターごとに配置を保存でき、各グループは専用ウィンドウで開けます。タイルを右クリックすると、ファイルの追加、複製、解散、整列、バックアップの作成、エクスポート、インポートができます。"
+    },
+    {
+      "title": "自動整理と元に戻す",
+      "text": "各グループは、画像・ドキュメント・動画・音声の種類別、または独自のマスクで新しいデスクトップ ファイルを集めます。優先度、最大サイズ、遅延を設定し、移動内容をプレビューしてから、通知や移動履歴で直近のバッチを 1 つまたは複数まとめて元に戻せます。"
+    },
+    {
+      "title": "検索、エクスプローラー、ダイアログ",
+      "text": "Ctrl+F でデスクトップからすべてのグループを検索するか、任意のグローバル ホットキー（既定は Ctrl+Alt+Space）を設定できます。検索は複数の語を任意の順序で受け付け、最近使ったアプリを記憶します。MOD の実行中は、グループがファイル エクスプローラーや他のアプリの開く/保存ダイアログにも表示されます。"
+    }
+  ],
+  "shortcuts": [
+    {
+      "keys": "Tab / Shift+Tab",
+      "action": "デスクトップの最初または最後のタイルを選択"
+    },
+    {
+      "keys": "← ↑ ↓ →",
+      "action": "タイル間を移動。Home / End で最初または最後へ"
+    },
+    {
+      "keys": "Enter",
+      "action": "選択したグループを開く"
+    },
+    {
+      "keys": "F2",
+      "action": "選択したグループの名前を変更"
+    },
+    {
+      "keys": "Shift+F10",
+      "action": "タイル メニューを開く"
+    },
+    {
+      "keys": "Ctrl+F",
+      "action": "デスクトップからすべてのグループを検索"
+    },
+    {
+      "keys": "Ctrl+Alt+Space",
+      "action": "どのアプリからでも検索を開く — 任意のグローバル ホットキー"
+    },
+    {
+      "keys": "Ctrl + ドロップ",
+      "action": "ファイルを移動せずコピーしてタイルに追加"
+    }
+  ],
+  "sorting": {
+    "eyebrow": "並べ替え",
+    "title": "デスクトップを自動で片付ける",
+    "lead": "ルールが新しいデスクトップ ファイルを適切なグループへ整理します。1.3.0 では、同じルールで既にあるファイルも片付けられます。",
+    "demo_alt": "アニメーション デモ：グループを開き、タイルのスタイルを変え、タイル メニューを開き、すべてのグループを検索してタイルをドラッグします。",
+    "demo_caption": "英語版の MOD を Windows 11 で録画したものです。",
+    "points": [
+      {
+        "title": "新しいファイルを自動整理",
+        "text": "各グループは、分類やカスタム マスクに合う新しいデスクトップ ファイル（書き込み完了済みのみ）を監視します。ショートカット、フォルダー、未完了のダウンロードはスキップされ、移動はすべてグループの履歴に記録されます。"
+      },
+      {
+        "title": "既存のファイルを整理",
+        "text": "1.3.0 の新機能：タイル メニューの「デスクトップのファイルを整理…」は、プレビュー後にデスクトップ上の既存ファイルを有効なすべてのグループのルールで一括整理します。優先順位は自動整理と同じです。グループごとの「既存のファイルを整理…」ボタンも残っています。"
+      },
+      {
+        "title": "多段階の元に戻す",
+        "text": "デスクトップ通知の「元に戻す」で移動を取り消すか、移動履歴から直近の複数バッチを続けて取り消せます。開かれているファイルやロックされたファイルはスキップされ、残った関連ファイルが警告されます。"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "tiles",
+      "alt": "Windows 11 デスクトップ上の Desktop App Groups Plus：「ツール」「システム」「ユーティリティ」のグループ タイル",
+      "caption": "デスクトップのタイル"
+    },
+    {
+      "file": "popup",
+      "alt": "Desktop App Groups Plus のアプリ アイコンが並ぶグループ ウィンドウ",
+      "caption": "グループ ウィンドウ"
+    },
+    {
+      "file": "settings-basic",
+      "alt": "タイルの基本設定：表示、アイコン サイズ、形、比率、スタイル、角丸、色",
+      "caption": "基本設定"
+    },
+    {
+      "file": "settings-advanced",
+      "alt": "タイルの詳細設定：グリッド、背景の濃度、タイルのアイコン サイズ、ラベル、ラベルの色、アプリ数、影、ハイライト、スナップ",
+      "caption": "詳細設定"
+    },
+    {
+      "file": "menu",
+      "alt": "タイルの右クリック メニュー：開く、名前の変更、フォルダーを開く、グループにファイルを追加、グループを複製、カスタム タイル アイコン、グループを解散、タイルを整列、すべてのグループを検索、バックアップを作成、エクスポート/インポート、削除",
+      "caption": "タイル メニュー"
+    },
+    {
+      "file": "search",
+      "alt": "「ツール」グループの電卓が表示された検索ウィンドウ",
+      "caption": "すべてのグループを検索"
+    }
+  ],
+  "install": {
+    "eyebrow": "インストール",
+    "title": "1 分以内でインストール完了",
+    "lead": "インストーラー 1 つで Windhawk、MOD、デスクトップ メニュー項目をまとめて処理します。Windows 11 x64 と管理者権限が必要です。",
+    "steps": [
+      {
+        "title": "インストーラーをダウンロード",
+        "text": "DesktopAppGroupsPlus-Setup-1.3.0.exe（20.9 MB）を入手します。バージョン 1.3.0 ではデスクトップ全体の整理と多段階の元に戻す機能が加わり、公式 Windhawk 2.0.0-beta.1 が同梱されています。"
+      },
+      {
+        "title": "ウィザードを実行",
+        "text": "Windhawk 2.0.0-beta.1 がなければサイレント インストールし、MOD をインストールして有効化し、デスクトップ メニュー項目を登録します。オリジナルの Desktop App Groups がインストールされている場合は、設定とグループが自動的に移行されます。"
+      },
+      {
+        "title": "最初のグループを作成",
+        "text": "デスクトップを右クリック → New → App Group（または Shift+F10 → Create group）を選び、ショートカットやファイルをタイルにドラッグします。"
+      }
+    ],
+    "card_eyebrow": "リリース · v1.3.0",
+    "meta": "Windows 11 x64 · 20.9 MB · 無料・オープンソース（MIT）",
+    "bytes": "20,916,436 バイト",
+    "sha_label": "SHA-256:",
+    "cta": "インストーラーをダウンロード",
+    "release_link": "リリース ページを開く",
+    "note": "インストーラーと MOD はまだデジタル署名されていないため、SmartScreen に「Windows によって PC が保護されました」と表示されることがあります。「詳細情報」→「実行」をクリックしてください。ソースコードは公開されており、MOD はネットワーク通信を行いません。"
+  },
+  "faq": [
+    {
+      "q": "Desktop App Groups Plus は無料の Fences 代替ですか？",
+      "a": "はい。Windows 11 向けの無料オープンソースの Stardock Fences 代替です。デスクトップのショートカットやファイルがグループになり、カスタマイズ可能なタイルとして整えられます。Markc719 氏のオリジナル Desktop App Groups の機能をすべて残し、タイルのカスタマイズをさらに充実させています。"
+    },
+    {
+      "q": "Windhawk を別途インストールする必要はありますか？",
+      "a": "いいえ。インストーラーが Windhawk の有無を確認し、なければ同梱の公式 Windhawk 2.0.0-beta.1 をサイレント インストールしてから、MOD をインストールして有効化します。既存の Windhawk MOD もそのまま動作します。"
+    },
+    {
+      "q": "Windows SmartScreen が不明な発行元と警告するのはなぜですか？",
+      "a": "インストーラーと MOD がデジタル署名されていないためです。Microsoft Defender SmartScreen が初回起動時に「Windows によって PC が保護されました」と表示することがあります。「詳細情報」をクリックし、「実行」を選択してください。ほかの Windhawk MOD と同様に explorer.exe に読み込まれるため、ウイルス対策ソフトが Windhawk 自体を警告する場合もあります。ソースコードは GitHub で公開されており、MOD はテレメトリを収集せず、ネットワーク通信も行いません。"
+    },
+    {
+      "q": "Windows 11 でデスクトップ アイコンをグループ化するには？",
+      "a": "インストール後、デスクトップを右クリックして New → App Group（または Shift+F10 → Create group）を選びます。次にショートカットやファイルを新しいグループ タイルにドラッグします。"
+    },
+    {
+      "q": "メモリや CPU はどれくらい使用しますか？",
+      "a": "平均すると、MOD が explorer.exe に追加するメモリは約 1–3 MB、アイドル時の CPU 使用率は約 0% で、バックグラウンド プロセスやサービスは実行しません。Windhawk を除くディスク使用量は約 6.6 MB です。"
+    },
+    {
+      "q": "グループとバックアップはどこに保存され、データは送信されますか？",
+      "a": "グループは %LOCALAPPDATA%\\DesktopAppGroups\\Groups にある通常のフォルダーです。グループ一覧、タイルの位置、設定は同フォルダーの group-data-backup.reg と group-settings-backup.reg にバックアップされます。ワンクリックのクイック バックアップは Documents\\DesktopAppGroupsPlus Backups に保存され（最新 5 件を保持）、エクスポート/インポートで PC 間を移行できます。テレメトリ、アカウント、ネットワーク通信は一切ありません。すべてが explorer.exe 内の単一の Windhawk MOD としてローカルに動作し、Windhawk でいつでも無効にできます。"
+    },
+    {
+      "q": "Desktop App Groups Plus をアンインストールするには？",
+      "a": "設定 → アプリ → インストールされているアプリ を開き、Desktop App Groups Plus を選んで「アンインストール」をクリックします。MOD、デスクトップ メニュー項目、ヘルパーが削除されます。グループ フォルダーは %LOCALAPPDATA%\\DesktopAppGroups\\Groups に残り、グループ一覧、タイルの位置、設定も同フォルダーの group-data-backup.reg と group-settings-backup.reg にバックアップされるため、再インストールすると自動的に復元されます。すべてのデータを削除するには、アンインストール後に %LOCALAPPDATA%\\DesktopAppGroups フォルダーを削除してください。"
+    }
+  ],
+  "footer": {
+    "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
+    "disclaimer": "Desktop App Groups Plus は、Markc719 氏の Desktop App Groups の独立したオープンソース フォーク（MIT ライセンス）です。Markc719、Ramen Software（Windhawk）、GitHub、Stardock Systems, Inc. とは関係ありません。Stardock Fences は Stardock Systems, Inc. の商標です。コードは MIT ライセンスで提供されています。",
+    "version_line": "v1.3.0 · MIT · Windows 11 x64"
+  },
+  "ui": {
+    "skip": "本文へスキップ",
+    "open_nav": "ナビゲーションを開く",
+    "close": "閉じる",
+    "download": "ダウンロード",
+    "nav_label": "サイドバー",
+    "nav_sections_title": "セクション",
+    "nav_project_title": "プロジェクト",
+    "nav_overview": "概要",
+    "nav_features": "機能",
+    "nav_sorting": "並べ替え",
+    "nav_screenshots": "スクリーンショット",
+    "nav_install": "インストール",
+    "nav_faq": "FAQ",
+    "language": "言語",
+    "specs_label": "主なポイント",
+    "features_eyebrow": "機能",
+    "features_title": "MOD がデスクトップに加えるもの",
+    "features_lead": "Markc719 氏の Desktop App Groups のフォーク。オリジナルの全機能に加え、タイルの詳細なカスタマイズ、ドラッグ時のスナップ、自動整理、検索を備えています。",
+    "shortcuts_title": "キーボード ショートカット",
+    "shortcuts_hint": "ほとんどの操作はキーボードでも行えます。グローバルの検索ホットキーは任意で、Windhawk の設定から変更または解除できます。",
+    "screenshots_eyebrow": "スクリーンショット",
+    "screenshots_title": "Windows 11 での実際の画面",
+    "screenshots_lead": "日本語版 MOD の実際の画面：デスクトップのタイル、グループ ウィンドウ、基本設定と詳細設定、タイル メニュー、検索。",
+    "gallery_label": "スクリーンショット ビューアー",
+    "gallery_thumbs_label": "すべてのスクリーンショット",
+    "gallery_open": "スクリーンショットを開く",
+    "gallery_prev": "前のスクリーンショット",
+    "gallery_next": "次のスクリーンショット",
+    "gallery_close": "スクリーンショット ビューアーを閉じる",
+    "copy_sha": "コピー",
+    "copied_sha": "コピーしました",
+    "faq_eyebrow": "FAQ",
+    "faq_title": "よくある質問",
+    "faq_lead": "インストール、プライバシー、保存場所、アンインストールについての簡潔な回答です。",
+    "pause_demo": "アニメーションを一時停止",
+    "play_demo": "アニメーションを再生",
+    "footer_nav_label": "プロジェクトのリンク",
+    "footer_languages": "言語",
+    "nav_github": "GitHub",
+    "nav_releases": "リリース",
+    "nav_changelog": "変更履歴",
+    "footer_readme": "README",
+    "footer_license": "MIT ライセンス",
+    "footer_issues": "Issues"
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "code": "fr",
+  "html_lang": "fr",
+  "title": "Desktop App Groups Plus — alternative gratuite à Fences pour Windows 11 (open source)",
+  "meta_description": "Alternative open source gratuite à Fences pour Windows 11 : transformez vos icônes de bureau en tuiles personnalisables. Mod Windhawk, 15 langues, licence MIT, sans télémétrie.",
+  "meta_keywords": "alternative Fences, alternative gratuite à Fences, Fences alternative, organiser le bureau Windows 11, regrouper les icônes du bureau, groupes d’icônes, tuiles de bureau, mod Windhawk, personnalisation Windows 11, Desktop App Groups Plus",
+  "og_locale": "fr_FR",
+  "og_tagline": "Transformez des icônes de bureau éparpillées en tuiles soignées et personnalisables. Gratuit, open source, 15 langues, licence MIT, sans télémétrie.",
+  "hero": {
+    "eyebrow": "Mod Windhawk · Open source · v1.3.0",
+    "title": "L’alternative gratuite à Fences pour Windows 11",
+    "lead": "Desktop App Groups Plus transforme vos raccourcis et fichiers en groupes sur le bureau Windows 11 et les habille en tuiles. Les groupes sont de simples dossiers : tant que le mod est actif, ils apparaissent aussi dans l’Explorateur de fichiers et dans les boîtes de dialogue Ouvrir/Enregistrer.",
+    "primary": "Télécharger pour Windows 11",
+    "secondary": "Voir sur GitHub",
+    "shot_alt": "Desktop App Groups Plus sur un bureau Windows 11 : les groupes Outils, Système et Utilitaires en tuiles personnalisables avec icônes d’applis.",
+    "shot_caption": "Les groupes Outils, Système et Utilitaires en tuiles personnalisables sur un bureau Windows 11."
+  },
+  "specs": [
+    {
+      "value": "15 langues",
+      "label": "d’interface + « Comme Windows »"
+    },
+    {
+      "value": "Windows 11 x64",
+      "label": "Windhawk s’installe tout seul"
+    },
+    {
+      "value": "≈1–3 Mo de RAM",
+      "label": "ajoutés à explorer.exe"
+    },
+    {
+      "value": "≈0 % de CPU",
+      "label": "au repos"
+    },
+    {
+      "value": "Aucune télémétrie",
+      "label": "ni requête réseau"
+    },
+    {
+      "value": "Licence MIT",
+      "label": "gratuit et open source"
+    }
+  ],
+  "features": [
+    {
+      "title": "Formes et styles des tuiles",
+      "text": "Des tuiles carrées, horizontales ou verticales aux proportions 4:3, 3:2, 2:1 ou 16:9. Le fond peut être verre, uni ou contour seul, léger, normal ou dense ; les coins vont du léger au complètement arrondi."
+    },
+    {
+      "title": "Libellés, icônes et compteur",
+      "text": "Affichez ou masquez le libellé, réglez sa taille et sa couleur, ou activez le mode une ligne avec points de suspension. Remplacez l’image de la tuile par votre propre fichier PNG, JPG, GIF, BMP ou ICO, changez la taille des icônes et affichez le nombre d’applis en badge d’angle, dans le libellé ou pas du tout."
+    },
+    {
+      "title": "Groupes et disposition",
+      "text": "Aimantez les tuiles à la grille du bureau et aux bords de l’écran, alignez-les sur leurs voisines grâce aux guides et verrouillez-les. Mémorisez une disposition par écran et ouvrez chaque groupe dans sa propre fenêtre. Clic droit sur une tuile : ajouter des fichiers, dupliquer, dissoudre, aligner, créer une sauvegarde, exporter ou importer."
+    },
+    {
+      "title": "Tri automatique et annulation",
+      "text": "Chaque groupe peut collecter les nouveaux fichiers du bureau par type — images, documents, vidéo et audio — ou selon vos propres masques. Définissez priorités, taille maximale et délais, prévisualisez les déplacements et annulez un ou plusieurs derniers lots depuis la notification ou le journal."
+    },
+    {
+      "title": "Recherche, Explorateur et dialogues",
+      "text": "Appuyez sur Ctrl+F pour chercher dans tous les groupes depuis le bureau, ou définissez un raccourci global facultatif (Ctrl+Alt+Space par défaut). La recherche accepte les mots dans n’importe quel ordre et se souvient des applis récentes. Tant que le mod est actif, les groupes apparaissent aussi dans l’Explorateur de fichiers et les dialogues Ouvrir/Enregistrer."
+    }
+  ],
+  "shortcuts": [
+    {
+      "keys": "Tab / Maj+Tab",
+      "action": "Sélectionner la première ou la dernière tuile du bureau"
+    },
+    {
+      "keys": "← ↑ ↓ →",
+      "action": "Passer d’une tuile à l’autre ; Home et End vont à la première ou la dernière"
+    },
+    {
+      "keys": "Entrée",
+      "action": "Ouvrir le groupe sélectionné"
+    },
+    {
+      "keys": "F2",
+      "action": "Renommer le groupe sélectionné"
+    },
+    {
+      "keys": "Maj+F10",
+      "action": "Ouvrir le menu de la tuile"
+    },
+    {
+      "keys": "Ctrl+F",
+      "action": "Rechercher dans tous les groupes depuis le bureau"
+    },
+    {
+      "keys": "Ctrl+Alt+Space",
+      "action": "Ouvrir la recherche depuis n’importe quelle appli — raccourci global facultatif"
+    },
+    {
+      "keys": "Ctrl + glisser-déposer",
+      "action": "Copier les fichiers sur une tuile au lieu de les déplacer"
+    }
+  ],
+  "sorting": {
+    "eyebrow": "Tri",
+    "title": "Un bureau rangé tout seul",
+    "lead": "Des règles classent les nouveaux fichiers du bureau dans le bon groupe. En 1.3.0, les mêmes règles rangent aussi ce qui s’y trouve déjà.",
+    "demo_alt": "Démo animée : ouvrir un groupe, modifier le style d’une tuile, ouvrir le menu de la tuile, chercher dans tous les groupes et faire glisser une tuile.",
+    "demo_caption": "Enregistré avec le mod sous Windows 11 en anglais.",
+    "points": [
+      {
+        "title": "Tri automatique des nouveaux fichiers",
+        "text": "Chaque groupe surveille le bureau et y prend les nouveaux fichiers terminés correspondant à ses catégories ou à ses masques. Les raccourcis, dossiers et téléchargements partiels sont ignorés, et chaque déplacement est inscrit dans le journal du groupe."
+      },
+      {
+        "title": "Ranger les fichiers existants",
+        "text": "Nouveau en 1.3.0 : « Trier les fichiers du bureau… » dans le menu de la tuile affiche un aperçu et trie les fichiers déjà présents sur le bureau selon tous les groupes activés à la fois, dans le même ordre de priorité. Le bouton « Trier les fichiers existants… » par groupe reste disponible."
+      },
+      {
+        "title": "Annulation multi-étapes",
+        "text": "Annulez un déplacement depuis la notification sur le bureau, ou annulez plusieurs derniers lots l’un après l’autre depuis le journal des déplacements. Les fichiers ouverts ou verrouillés sont ignorés avec un avertissement sur les fichiers liés laissés sur place."
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "tiles",
+      "alt": "Desktop App Groups Plus sur un bureau Windows 11 : les groupes Outils, Système et Utilitaires en tuiles",
+      "caption": "Tuiles sur le bureau"
+    },
+    {
+      "file": "popup",
+      "alt": "Fenêtre de groupe avec les icônes d’applis dans Desktop App Groups Plus",
+      "caption": "Fenêtre de groupe"
+    },
+    {
+      "file": "settings-basic",
+      "alt": "Réglages de base de la tuile : affichage, taille des icônes, forme, proportions, style, coins et couleur",
+      "caption": "Réglages de base"
+    },
+    {
+      "file": "settings-advanced",
+      "alt": "Réglages avancés de la tuile : grille, densité du fond, taille des icônes, libellé, couleur du libellé, compteur, ombre, surlignage et aimantation",
+      "caption": "Réglages avancés"
+    },
+    {
+      "file": "menu",
+      "alt": "Menu contextuel de la tuile : Ouvrir, Renommer, Ouvrir le dossier, Ajouter des fichiers au groupe, Dupliquer le groupe, Icône de tuile personnalisée, Dissoudre le groupe, Aligner les tuiles, Rechercher dans tous les groupes, Créer une sauvegarde, Exporter/Importer et Supprimer",
+      "caption": "Menu de la tuile"
+    },
+    {
+      "file": "search",
+      "alt": "Fenêtre de recherche affichant la Calculatrice du groupe Outils",
+      "caption": "Recherche dans tous les groupes"
+    }
+  ],
+  "install": {
+    "eyebrow": "Installation",
+    "title": "Installé en moins d’une minute",
+    "lead": "Un seul installateur s’occupe de Windhawk, du mod et des entrées du menu du bureau. Windows 11 x64 et les droits administrateur sont requis.",
+    "steps": [
+      {
+        "title": "Téléchargez l’installateur",
+        "text": "Récupérez DesktopAppGroupsPlus-Setup-1.3.0.exe (20,9 Mo). La version 1.3.0 ajoute le tri de tout le bureau avec annulation multi-étapes et fournit le Windhawk officiel 2.0.0-beta.1."
+      },
+      {
+        "title": "Lancez l’assistant",
+        "text": "Le programme installe silencieusement Windhawk 2.0.0-beta.1 s’il manque, installe et active le mod, puis enregistre les entrées du menu du bureau. Si le Desktop App Groups d’origine est installé, ses réglages et ses groupes sont migrés automatiquement."
+      },
+      {
+        "title": "Créez votre premier groupe",
+        "text": "Clic droit sur le bureau → New → App Group (ou Maj+F10 → Create group), puis glissez raccourcis et fichiers sur la tuile."
+      }
+    ],
+    "card_eyebrow": "Version · v1.3.0",
+    "meta": "Windows 11 x64 · 20,9 Mo · Gratuit et open source (MIT)",
+    "bytes": "20 916 436 octets",
+    "sha_label": "SHA-256:",
+    "cta": "Télécharger l’installateur",
+    "release_link": "Ouvrir la page de la version",
+    "note": "L’installateur et le mod ne sont pas encore signés numériquement : SmartScreen peut afficher « Windows a protégé votre PC ». Cliquez sur Plus d’infos → Exécuter quand même. Le code source est public et le mod n’effectue aucune requête réseau."
+  },
+  "faq": [
+    {
+      "q": "Desktop App Groups Plus est-il une alternative gratuite à Fences ?",
+      "a": "Oui. C’est une alternative open source gratuite à Stardock Fences pour Windows 11 : les raccourcis et fichiers du bureau deviennent des groupes que vous pouvez habiller en tuiles. Toutes les fonctions d’origine de Desktop App Groups de Markc719 sont conservées, avec une personnalisation plus poussée des tuiles."
+    },
+    {
+      "q": "Dois-je installer Windhawk séparément ?",
+      "a": "Non. L’installateur vérifie la présence de Windhawk et installe silencieusement le Windhawk officiel 2.0.0-beta.1 fourni s’il manque, puis installe et active le mod. Les mods Windhawk existants continuent de fonctionner."
+    },
+    {
+      "q": "Pourquoi Windows SmartScreen signale-t-il un éditeur inconnu ?",
+      "a": "L’installateur et le mod ne sont pas signés numériquement : Microsoft Defender SmartScreen peut donc afficher « Windows a protégé votre PC » au premier lancement. Cliquez sur Plus d’infos, puis sur Exécuter quand même. Certains antivirus signalent aussi Windhawk lui-même, car tout mod Windhawk se charge dans explorer.exe. Le code source est public sur GitHub, et le mod ne collecte aucune télémétrie et n’effectue aucune requête réseau."
+    },
+    {
+      "q": "Comment regrouper les icônes du bureau dans Windows 11 ?",
+      "a": "Après l’installation, faites un clic droit sur le bureau et choisissez New → App Group (ou Maj+F10 → Create group). Glissez ensuite raccourcis et fichiers sur la nouvelle tuile de groupe."
+    },
+    {
+      "q": "Combien de mémoire et de processeur consomme-t-il ?",
+      "a": "En moyenne, le mod ajoute environ 1–3 Mo de RAM à explorer.exe, utilise environ 0 % de CPU au repos, occupe environ 6,6 Mo sur le disque hors Windhawk et ne lance aucun processus ni service en arrière-plan."
+    },
+    {
+      "q": "Où sont stockés les groupes et les sauvegardes, et le mod envoie-t-il des données ?",
+      "a": "Les groupes sont de simples dossiers dans %LOCALAPPDATA%\\DesktopAppGroups\\Groups. La liste des groupes, la position des tuiles et les réglages y sont sauvegardés dans group-data-backup.reg et group-settings-backup.reg. Les sauvegardes rapides en un clic sont rangées dans Documents\\DesktopAppGroupsPlus Backups (les 5 dernières sont conservées) ; exporter/importer transfère votre configuration d’un PC à l’autre. Aucune télémétrie, aucun compte et aucune requête réseau : tout fonctionne localement dans explorer.exe via un seul mod Windhawk, que vous pouvez désactiver dans Windhawk à tout moment."
+    },
+    {
+      "q": "Comment désinstaller Desktop App Groups Plus ?",
+      "a": "Ouvrez Paramètres → Applications → Applications installées, sélectionnez Desktop App Groups Plus et cliquez sur Désinstaller. Le mod, les entrées du menu du bureau et l’assistant sont supprimés. Les dossiers de groupes sont conservés dans %LOCALAPPDATA%\\DesktopAppGroups\\Groups, et la liste des groupes, la position des tuiles et les réglages y sont sauvegardés dans group-data-backup.reg et group-settings-backup.reg : une réinstallation les restaure automatiquement. Pour supprimer toutes les données, supprimez le dossier %LOCALAPPDATA%\\DesktopAppGroups après la désinstallation."
+    }
+  ],
+  "footer": {
+    "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
+    "disclaimer": "Desktop App Groups Plus est un fork open source indépendant de Desktop App Groups par Markc719 (licence MIT). Sans lien avec Markc719, Ramen Software (Windhawk), GitHub ou Stardock Systems, Inc. Stardock Fences est une marque de Stardock Systems, Inc. Le code est disponible sous licence MIT.",
+    "version_line": "v1.3.0 · MIT · Windows 11 x64"
+  },
+  "ui": {
+    "skip": "Aller au contenu",
+    "open_nav": "Ouvrir la navigation",
+    "close": "Fermer",
+    "download": "Télécharger",
+    "nav_label": "Barre latérale",
+    "nav_sections_title": "Sections",
+    "nav_project_title": "Projet",
+    "nav_overview": "Aperçu",
+    "nav_features": "Fonctionnalités",
+    "nav_sorting": "Tri",
+    "nav_screenshots": "Captures",
+    "nav_install": "Installation",
+    "nav_faq": "FAQ",
+    "language": "Langue",
+    "specs_label": "L’essentiel",
+    "features_eyebrow": "Fonctionnalités",
+    "features_title": "Tout ce que le mod apporte au bureau",
+    "features_lead": "Un fork de Desktop App Groups de Markc719 : toutes les fonctions d’origine, plus la personnalisation poussée des tuiles, l’aimantation, le tri automatique et la recherche.",
+    "shortcuts_title": "Raccourcis clavier",
+    "shortcuts_hint": "La plupart des actions passent aussi par le clavier. Le raccourci global de recherche est facultatif et se modifie ou se supprime dans les réglages de Windhawk.",
+    "screenshots_eyebrow": "Captures d’écran",
+    "screenshots_title": "En situation sous Windows 11",
+    "screenshots_lead": "De vraies captures du mod en français : tuiles sur le bureau, fenêtre de groupe, réglages de base et avancés, menu de la tuile et recherche.",
+    "gallery_label": "Visionneuse de captures",
+    "gallery_thumbs_label": "Toutes les captures",
+    "gallery_open": "Ouvrir la capture",
+    "gallery_prev": "Capture précédente",
+    "gallery_next": "Capture suivante",
+    "gallery_close": "Fermer la visionneuse",
+    "copy_sha": "Copier",
+    "copied_sha": "Copié",
+    "faq_eyebrow": "FAQ",
+    "faq_title": "Questions fréquentes",
+    "faq_lead": "Réponses courtes sur l’installation, la confidentialité, le stockage et la désinstallation.",
+    "pause_demo": "Mettre l’animation en pause",
+    "play_demo": "Lire l’animation",
+    "footer_nav_label": "Liens du projet",
+    "footer_languages": "Langues",
+    "nav_github": "GitHub",
+    "nav_releases": "Versions",
+    "nav_changelog": "Journal des modifications",
+    "footer_readme": "README",
+    "footer_license": "Licence MIT",
+    "footer_issues": "Problèmes"
+  }
+}

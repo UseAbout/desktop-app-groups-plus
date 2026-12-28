@@ -4,3 +4,5 @@
 /installer/vendor/*.exe
 *.log
 *.tmp
+__pycache__/
+*.pyc

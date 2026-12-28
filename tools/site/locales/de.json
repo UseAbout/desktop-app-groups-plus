@@ -1,16 +1,16 @@
 {
   "code": "de",
   "html_lang": "de",
-  "title": "Desktop App Groups Plus — kostenlose Fences-Alternative für Windows 11 (Open Source)",
-  "meta_description": "Kostenlose Open-Source-Alternative zu Fences für Windows 11: Desktop-Symbole werden zu anpassbaren Kacheln. Windhawk-Mod, 15 Sprachen, MIT, keine Telemetrie.",
-  "meta_keywords": "Fences Alternative, kostenlose Fences Alternative, Fences alternative, Windows 11 Desktop organisieren, Desktop-Symbole gruppieren, Desktop-Symbolgruppen, Desktop-Kacheln, Windhawk Mod, Desktop-Anpassung, Desktop App Groups Plus",
+  "title": "Desktop App Groups Plus — kostenlose Fences-Alternative für Windows 10/11 (Open Source)",
+  "meta_description": "Kostenlose Open-Source-Alternative zu Fences für Windows 10/11: Desktop-Symbole werden zu anpassbaren Kacheln. Windhawk-Mod, 15 Sprachen, MIT, keine Telemetrie.",
+  "meta_keywords": "Fences Alternative, kostenlose Fences Alternative, Fences alternative, Windows 10/11 Desktop organisieren, Desktop-Symbole gruppieren, Desktop-Symbolgruppen, Desktop-Kacheln, Windhawk Mod, Desktop-Anpassung, Desktop App Groups Plus",
   "og_locale": "de_DE",
   "og_tagline": "Verstreute Desktop-Symbole werden zu aufgeräumten, anpassbaren Kacheln. Kostenlos, Open Source, 15 Sprachen, MIT-Lizenz, keine Telemetrie.",
   "hero": {
-    "eyebrow": "Windhawk-Mod · Open Source · v1.5.0",
-    "title": "Kostenlose Fences-Alternative für Windows 11",
+    "eyebrow": "Windhawk-Mod · Open Source · v1.5.1",
+    "title": "Kostenlose Fences-Alternative für Windows 10/11",
     "lead": "Desktop App Groups Plus macht aus Verknüpfungen und Dateien Gruppen auf deinem Windows-11-Desktop und gestaltet sie als Kacheln. Gruppen sind ganz normale Ordner – solange der Mod läuft, erscheinen sie deshalb auch im Datei-Explorer und in Öffnen-/Speichern-Dialogen.",
-    "primary": "Für Windows 11 herunterladen",
+    "primary": "Für Windows 10/11 herunterladen",
     "secondary": "Auf GitHub ansehen",
     "shot_alt": "Desktop App Groups Plus auf einem Windows-11-Desktop: die Gruppen Tools, System und Dienstprogramme als gestaltete Kacheln mit App-Symbolen.",
     "shot_caption": "Die Gruppen Tools, System und Dienstprogramme als anpassbare Kacheln auf einem Windows-11-Desktop."
@@ -21,7 +21,7 @@
       "label": "Oberfläche + „Wie Windows“"
     },
     {
-      "value": "Windows 11 x64",
+      "value": "Windows 10/11 x64",
       "label": "Windhawk wird mitinstalliert"
     },
     {
@@ -102,7 +102,7 @@
     "title": "Der Desktop bleibt von selbst aufgeräumt",
     "lead": "Regeln sortieren neue Dateien vom Desktop und aus zusätzlichen überwachten Ordnern nach Typ, Größe oder Alter in die passende Gruppe; der Verschiebungsverlauf hilft beim Rückgängigmachen einzelner Stapel und beim erneuten Versuch blockierter Dateien.",
     "demo_alt": "Animierte Demo: Gruppe öffnen, Kachel umgestalten, Kachelmenü öffnen, gruppenübergreifend suchen und eine Kachel ziehen.",
-    "demo_caption": "Kurze Demo des Mods unter Windows 11.",
+    "demo_caption": "Kurze Demo des Mods unter Windows 10/11.",
     "points": [
       {
         "title": "Intelligente Auto-Sortierung 2.0",
@@ -153,11 +153,11 @@
   "install": {
     "eyebrow": "Installation",
     "title": "In weniger als einer Minute installiert",
-    "lead": "Ein Installer kümmert sich um Windhawk, den Mod und die Desktop-Menüeinträge. Windows 11 x64 und Administratorrechte sind erforderlich.",
+    "lead": "Ein Installer kümmert sich um Windhawk, den Mod und die Desktop-Menüeinträge. Windows 10/11 x64 und Administratorrechte sind erforderlich.",
     "steps": [
       {
         "title": "Installer herunterladen",
-        "text": "Lade DesktopAppGroupsPlus-Setup-1.5.0.exe herunter (20,9 MB). Version 1.5.0 bringt „In Gruppe verschieben…“ im Explorer, Drag-and-drop in Gruppen-Popups, intelligente Auto-Sortierung 2.0 mit Größen-/Altersfiltern, Regex, Kopiermodus und Auffangregel, einen begrenzten Vorschaubild-Cache, eine erste Begrüßung und „Nach Updates suchen“ mit und enthält offizielles Windhawk 2.0.0-beta.1."
+        "text": "Lade DesktopAppGroupsPlus-Setup-1.5.1.exe herunter (20,9 MB). Version 1.5.1 bringt „In Gruppe verschieben…“ im Explorer, Drag-and-drop in Gruppen-Popups, intelligente Auto-Sortierung 2.0 mit Größen-/Altersfiltern, Regex, Kopiermodus und Auffangregel, einen begrenzten Vorschaubild-Cache, eine erste Begrüßung und „Nach Updates suchen“ mit und enthält offizielles Windhawk 2.0.0-beta.1. Unterstützt jetzt Windows 10 und Windows 11 x64; fehlt Windhawks Mod-Compiler, installiert der Installer ihn automatisch."
       },
       {
         "title": "Assistenten ausführen",
@@ -168,9 +168,9 @@
         "text": "Rechtsklick auf den Desktop → New → App Group (oder Umschalt+F10 → Create group), dann Verknüpfungen und Dateien auf die Kachel ziehen."
       }
     ],
-    "card_eyebrow": "Release · v1.5.0",
-    "meta": "Windows 11 x64 · 20,9 MB · Kostenlos & Open Source (MIT)",
-    "bytes": "20.941.389 Bytes",
+    "card_eyebrow": "Release · v1.5.1",
+    "meta": "Windows 10/11 x64 · 20,9 MB · Kostenlos & Open Source (MIT)",
+    "bytes": "20.941.400 Bytes",
     "sha_label": "SHA-256:",
     "cta": "Installer herunterladen",
     "release_link": "Release-Seite öffnen",
@@ -179,7 +179,7 @@
   "faq": [
     {
       "q": "Ist Desktop App Groups Plus eine kostenlose Fences-Alternative?",
-      "a": "Ja. Es ist eine kostenlose Open-Source-Alternative zu Stardock Fences für Windows 11: Desktop-Verknüpfungen und Dateien werden zu Gruppen, die du als Kacheln gestalten kannst. Alle Funktionen des ursprünglichen Desktop App Groups von Markc719 bleiben erhalten, dazu kommt mehr Anpassung für die Kacheln."
+      "a": "Ja. Es ist eine kostenlose Open-Source-Alternative zu Stardock Fences für Windows 10/11: Desktop-Verknüpfungen und Dateien werden zu Gruppen, die du als Kacheln gestalten kannst. Alle Funktionen des ursprünglichen Desktop App Groups von Markc719 bleiben erhalten, dazu kommt mehr Anpassung für die Kacheln."
     },
     {
       "q": "Muss ich Windhawk separat installieren?",
@@ -190,7 +190,7 @@
       "a": "Installer und Mod sind nicht codesigniert, deshalb kann Microsoft Defender SmartScreen beim ersten Start „Windows hat den PC geschützt“ anzeigen. Klicke auf Weitere Informationen und dann auf Trotzdem ausführen. Manche Antivirenprogramme melden auch Windhawk selbst, da jeder Windhawk-Mod in explorer.exe geladen wird. Der Quellcode ist auf GitHub öffentlich; der Mod sammelt keine Telemetrie und stellt keine Netzwerkanfragen."
     },
     {
-      "q": "Wie gruppiere ich Desktop-Symbole in Windows 11?",
+      "q": "Wie gruppiere ich Desktop-Symbole in Windows 10/11?",
       "a": "Klicke nach der Installation mit der rechten Maustaste auf den Desktop und wähle New → App Group (oder Umschalt+F10 → Create group). Ziehe dann Verknüpfungen und Dateien auf die neue Gruppenkachel."
     },
     {
@@ -209,7 +209,7 @@
   "footer": {
     "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
     "disclaimer": "Desktop App Groups Plus ist ein unabhängiger Open-Source-Fork von Desktop App Groups von Markc719 (MIT-Lizenz). Keine Verbindung zu Markc719, Ramen Software (Windhawk), GitHub oder Stardock Systems, Inc. Stardock Fences ist eine Marke von Stardock Systems, Inc. Der Code ist unter der MIT-Lizenz verfügbar.",
-    "version_line": "v1.5.0 · MIT · Windows 11 x64"
+    "version_line": "v1.5.1 · MIT · Windows 10/11 x64"
   },
   "ui": {
     "skip": "Zum Inhalt springen",
@@ -233,7 +233,7 @@
     "shortcuts_title": "Tastaturkürzel",
     "shortcuts_hint": "Die meisten Aktionen funktionieren auch über die Tastatur. Der globale Such-Hotkey ist optional und lässt sich in den Windhawk-Einstellungen ändern oder löschen.",
     "screenshots_eyebrow": "Screenshots",
-    "screenshots_title": "So sieht es unter Windows 11 aus",
+    "screenshots_title": "So sieht es unter Windows 10/11 aus",
     "screenshots_lead": "Echte Aufnahmen des Mods auf Deutsch: Kacheln auf dem Desktop, Gruppenfenster, Grundeinstellungen und erweiterte Einstellungen, Kachelmenü und Suche.",
     "gallery_label": "Screenshot-Ansicht",
     "gallery_thumbs_label": "Alle Screenshots",

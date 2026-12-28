@@ -53,9 +53,9 @@ OG_LOCALES = {
 BASE_URL = "https://useabout.github.io/desktop-app-groups-plus/"
 REPO_URL = "https://github.com/UseAbout/desktop-app-groups-plus"
 CHANGELOG_URL = REPO_URL + "/blob/main/CHANGELOG.md"
-VERSION = "1.5.0"
+VERSION = "1.5.1"
 EXE_NAME = f"DesktopAppGroupsPlus-Setup-{VERSION}.exe"
-INSTALLER_SHA = "a7b4661ab0328658efa2da54123423a87a8b70fb21cfd7e0532428745ab81e30"
+INSTALLER_SHA = "e9a97599ad9d4ab3938318f787dfbb49926afd8cc0c77071bb8f90d0ad33a225"
 RELEASE_URL = f"{REPO_URL}/releases/tag/v{VERSION}"
 DOWNLOAD_URL = f"{REPO_URL}/releases/download/v{VERSION}/{EXE_NAME}"
 SECTION_IDS = ["overview", "features", "sorting", "screenshots", "install", "faq"]
@@ -202,7 +202,7 @@ def _json_ld(code: str, data: dict) -> str:
         {
             "@type": "SoftwareApplication",
             "name": "Desktop App Groups Plus",
-            "operatingSystem": "Windows 11 x64",
+            "operatingSystem": "Windows 10/11 x64",
             "applicationCategory": "UtilitiesApplication",
             "softwareVersion": VERSION,
             "description": data["meta_description"],

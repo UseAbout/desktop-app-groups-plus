@@ -1,19 +1,19 @@
 {
   "code": "zh",
   "html_lang": "zh",
-  "title": "Desktop App Groups Plus — 适用于 Windows 11 的免费 Fences 替代方案（开源）",
-  "meta_description": "适用于 Windows 11 的免费开源 Fences 替代方案：把桌面图标变成可自定义的磁贴。Windhawk 模组，支持 15 种语言，MIT 许可，无遥测。",
-  "meta_keywords": "Fences 替代方案, 免费 Fences 替代, Fences alternative, Windows 11 桌面整理, 桌面图标分组, 桌面图标整理, 桌面磁贴, Windhawk 模组, Windows 11 美化, Desktop App Groups Plus",
+  "title": "Desktop App Groups Plus — 适用于 Windows 10/11 的免费 Fences 替代方案（开源）",
+  "meta_description": "适用于 Windows 10/11 的免费开源 Fences 替代方案：把桌面图标变成可自定义的磁贴。Windhawk 模组，支持 15 种语言，MIT 许可，无遥测。",
+  "meta_keywords": "Fences 替代方案, 免费 Fences 替代, Fences alternative, Windows 10/11 桌面整理, 桌面图标分组, 桌面图标整理, 桌面磁贴, Windhawk 模组, Windows 10/11 美化, Desktop App Groups Plus",
   "og_locale": "zh_CN",
   "og_tagline": "把杂乱的桌面图标变成整洁、可自定义的磁贴。免费、开源、15 种语言、MIT 许可、无遥测。",
   "hero": {
-    "eyebrow": "Windhawk 模组 · 开源 · v1.5.0",
-    "title": "适用于 Windows 11 的免费 Fences 替代方案",
-    "lead": "Desktop App Groups Plus 把桌面上的快捷方式和文件整理成分组，并以磁贴形式显示在 Windows 11 桌面。分组就是普通文件夹，因此模组运行时，它们也会出现在文件资源管理器以及打开/保存对话框中。",
-    "primary": "下载 Windows 11 版",
+    "eyebrow": "Windhawk 模组 · 开源 · v1.5.1",
+    "title": "适用于 Windows 10/11 的免费 Fences 替代方案",
+    "lead": "Desktop App Groups Plus 把桌面上的快捷方式和文件整理成分组，并以磁贴形式显示在 Windows 10/11 桌面。分组就是普通文件夹，因此模组运行时，它们也会出现在文件资源管理器以及打开/保存对话框中。",
+    "primary": "下载 Windows 10/11 版",
     "secondary": "在 GitHub 查看",
-    "shot_alt": "Windows 11 桌面上的 Desktop App Groups Plus：「工具」「系统」「实用工具」分组显示为带应用图标的自定义磁贴。",
-    "shot_caption": "Windows 11 桌面上的「工具」「系统」「实用工具」分组，以可自定义的磁贴显示。"
+    "shot_alt": "Windows 10/11 桌面上的 Desktop App Groups Plus：「工具」「系统」「实用工具」分组显示为带应用图标的自定义磁贴。",
+    "shot_caption": "Windows 10/11 桌面上的「工具」「系统」「实用工具」分组，以可自定义的磁贴显示。"
   },
   "specs": [
     {
@@ -21,7 +21,7 @@
       "label": "外加「与 Windows 相同」"
     },
     {
-      "value": "Windows 11 x64",
+      "value": "Windows 10/11 x64",
       "label": "自动安装 Windhawk"
     },
     {
@@ -102,7 +102,7 @@
     "title": "让桌面自动保持整洁",
     "lead": "规则按类型、大小或文件年龄把桌面和额外监视文件夹中的新文件归入对应分组；移动历史记录窗口可撤销任意批次并重试锁定文件。",
     "demo_alt": "动画演示：打开分组、调整磁贴样式、打开磁贴菜单、在所有分组中搜索并拖动磁贴。",
-    "demo_caption": "模组在 Windows 11 上的简短演示。",
+    "demo_caption": "模组在 Windows 10/11 上的简短演示。",
     "points": [
       {
         "title": "智能自动整理 2.0",
@@ -121,7 +121,7 @@
   "screenshots": [
     {
       "file": "tiles",
-      "alt": "Windows 11 桌面上的 Desktop App Groups Plus：「工具」「系统」「实用工具」分组磁贴",
+      "alt": "Windows 10/11 桌面上的 Desktop App Groups Plus：「工具」「系统」「实用工具」分组磁贴",
       "caption": "桌面上的磁贴"
     },
     {
@@ -153,11 +153,11 @@
   "install": {
     "eyebrow": "安装",
     "title": "不到一分钟完成安装",
-    "lead": "一个安装程序即可处理 Windhawk、模组和桌面菜单项。需要 Windows 11 x64 和管理员权限。",
+    "lead": "一个安装程序即可处理 Windhawk、模组和桌面菜单项。需要 Windows 10/11 x64 和管理员权限。",
     "steps": [
       {
         "title": "下载安装程序",
-        "text": "获取 DesktopAppGroupsPlus-Setup-1.5.0.exe（20.9 MB）。1.5.0 版新增资源管理器中的“移动到分组…”，拖放到分组弹窗，带大小/年龄筛选、正则表达式、复制模式和兜底规则的智能自动整理 2.0，有上限的缩略图缓存，首次启动引导和“检查更新”，并随附官方 Windhawk 2.0.0-beta.1。"
+        "text": "获取 DesktopAppGroupsPlus-Setup-1.5.1.exe（20.9 MB）。1.5.1 版新增资源管理器中的“移动到分组…”，拖放到分组弹窗，带大小/年龄筛选、正则表达式、复制模式和兜底规则的智能自动整理 2.0，有上限的缩略图缓存，首次启动引导和“检查更新”，并随附官方 Windhawk 2.0.0-beta.1。 现在支持 Windows 10 和 Windows 11 x64；如果缺少 Windhawk 模组编译器，安装程序会自动安装。"
       },
       {
         "title": "运行安装向导",
@@ -168,9 +168,9 @@
         "text": "右键单击桌面 → New → App Group（或 Shift+F10 → Create group），然后把快捷方式和文件拖到磁贴上。"
       }
     ],
-    "card_eyebrow": "版本 · v1.5.0",
-    "meta": "Windows 11 x64 · 20.9 MB · 免费开源（MIT）",
-    "bytes": "20,941,389 字节",
+    "card_eyebrow": "版本 · v1.5.1",
+    "meta": "Windows 10/11 x64 · 20.9 MB · 免费开源（MIT）",
+    "bytes": "20,941,400 字节",
     "sha_label": "SHA-256:",
     "cta": "下载安装程序",
     "release_link": "打开版本发布页",
@@ -179,7 +179,7 @@
   "faq": [
     {
       "q": "Desktop App Groups Plus 是免费的 Fences 替代方案吗？",
-      "a": "是的。它是适用于 Windows 11 的免费开源 Stardock Fences 替代方案：桌面快捷方式和文件会变成分组，并可以磁贴样式自定义。Markc719 原版 Desktop App Groups 的全部功能都保留下来，并增加了更丰富的磁贴自定义选项。"
+      "a": "是的。它是适用于 Windows 10/11 的免费开源 Stardock Fences 替代方案：桌面快捷方式和文件会变成分组，并可以磁贴样式自定义。Markc719 原版 Desktop App Groups 的全部功能都保留下来，并增加了更丰富的磁贴自定义选项。"
     },
     {
       "q": "我需要单独安装 Windhawk 吗？",
@@ -190,7 +190,7 @@
       "a": "安装程序和模组没有数字签名，因此 Microsoft Defender SmartScreen 首次启动时可能显示「Windows 已保护你的电脑」。请单击「更多信息」，再选择「仍要运行」。某些杀毒软件也可能对 Windhawk 本身报警，因为所有 Windhawk 模组都会加载到 explorer.exe 中。源代码已在 GitHub 公开，模组不收集遥测，也不访问网络。"
     },
     {
-      "q": "如何在 Windows 11 中把桌面图标分组？",
+      "q": "如何在 Windows 10/11 中把桌面图标分组？",
       "a": "安装后，右键单击桌面并选择 New → App Group（或按 Shift+F10 后选择 Create group）。然后把快捷方式和文件拖到新的分组磁贴上。"
     },
     {
@@ -209,7 +209,7 @@
   "footer": {
     "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
     "disclaimer": "Desktop App Groups Plus 是 Markc719 的 Desktop App Groups 的独立开源分支（MIT 许可证）。与 Markc719、Ramen Software（Windhawk）、GitHub 或 Stardock Systems, Inc. 无关。Stardock Fences 是 Stardock Systems, Inc. 的商标。代码以 MIT 许可证发布。",
-    "version_line": "v1.5.0 · MIT · Windows 11 x64"
+    "version_line": "v1.5.1 · MIT · Windows 10/11 x64"
   },
   "ui": {
     "skip": "跳到正文",
@@ -233,7 +233,7 @@
     "shortcuts_title": "键盘快捷键",
     "shortcuts_hint": "大多数操作也支持键盘。全局搜索快捷键是可选的，可在 Windhawk 设置中更改或清除。",
     "screenshots_eyebrow": "截图",
-    "screenshots_title": "在 Windows 11 上的实际效果",
+    "screenshots_title": "在 Windows 10/11 上的实际效果",
     "screenshots_lead": "模组中文界面的真实截图：桌面磁贴、分组窗口、基本设置和高级设置、磁贴菜单以及搜索。",
     "gallery_label": "截图查看器",
     "gallery_thumbs_label": "全部截图",

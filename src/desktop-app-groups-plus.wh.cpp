@@ -16,7 +16,7 @@
 // @description:uk-UA  Об'єднуйте значки робочого столу в папки, як у меню «Пуск», перетягуючи один значок на інший
 // @description:zh-CN  将一个桌面图标拖到另一个上，即可像“开始”菜单那样把它们归入文件夹
 // @description:zh-TW  將一個桌面圖示拖曳到另一個上，即可像「開始」功能表一樣將它們歸入資料夾
-// @version         1.5.0
+// @version         1.5.1
 // @author          UseAbout
 // @github          https://github.com/UseAbout
 // @homepage        https://github.com/UseAbout/desktop-app-groups-plus
@@ -30,7 +30,7 @@
 /*
 # Desktop App Groups Plus
 
-A fork of **Desktop App Groups** by Markc719 (MIT License) for Windows 11 and Windhawk. Desktop App Groups Plus turns desktop shortcuts and files into groups that live on the desktop as customizable tiles, with many extra tile options on top of the original mod.
+A fork of **Desktop App Groups** by Markc719 (MIT License) for Windows 10/11 and Windhawk. Desktop App Groups Plus turns desktop shortcuts and files into groups that live on the desktop as customizable tiles, with many extra tile options on top of the original mod.
 
 ![Desktop App Groups Plus tiles on the desktop](https://raw.githubusercontent.com/UseAbout/desktop-app-groups-plus/main/docs/screenshots/en-tiles.png)
 

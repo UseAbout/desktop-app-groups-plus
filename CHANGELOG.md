@@ -13,6 +13,12 @@
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.5.1 — 2026-12-28
+
+- **Official Windows 10 support:** Desktop App Groups Plus now officially supports both Windows 10 x64 and Windows 11 x64. The full 1.5 feature set — tiles, popups with image thumbnails, Smart Auto-Sort, Move history, Quick backups, group templates, search commands, first-run tour and Check for updates — was verified on a clean Windows 10 Enterprise 22H2 x64 virtual machine; the installer, mod and helper installed and ran without errors.
+- **Installer:** rebuilt as `DesktopAppGroupsPlus-Setup-1.5.1.exe` with bundled official Windhawk 2.0.0-beta.1; it still installs the Windhawk mod compiler automatically when missing.
+- **Docs:** README, website (7 languages) and installer now state Windows 10/11 x64 support.
+
 ### v1.5.0 — 2026-12-28
 
 - **Quick capture:** “Move to group…” in Explorer’s context menu for files and folders, dropping files into an open group popup (hold Ctrl to copy), and a “Move files to group…” command in global search.
@@ -156,6 +162,12 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 
 История выпусков Desktop App Groups Plus. Полные описания и установщики — на [странице релизов](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.5.1 — 2026-12-28
+
+- **Официальная поддержка Windows 10:** Desktop App Groups Plus теперь официально поддерживает Windows 10 x64 и Windows 11 x64. Весь набор возможностей 1.5 — плитки, попапы с миниатюрами изображений, умная автосортировка, история перемещений, быстрые бэкапы, шаблоны групп, команды поиска, приветственный тур и проверка обновлений — проверен на чистой виртуальной машине с Windows 10 Enterprise 22H2 x64: установщик, мод и помощник установились и работают без ошибок.
+- **Установщик:** пересобран как `DesktopAppGroupsPlus-Setup-1.5.1.exe` со встроенным официальным Windhawk 2.0.0-beta.1; по-прежнему автоматически ставит компилятор мода Windhawk, если его нет.
+- **Документация:** README, сайт (7 языков) и установщик теперь указывают поддержку Windows 10/11 x64.
 
 ### v1.5.0 — 2026-12-28
 
@@ -301,6 +313,12 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Installer stehen auf der [Releases-Seite](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.5.1 — 2026-12-28
+
+- **Offizielle Windows-10-Unterstützung:** Desktop App Groups Plus unterstützt jetzt offiziell sowohl Windows 10 x64 als auch Windows 11 x64. Der komplette Funktionsumfang von 1.5 — Kacheln, Popups mit Bildvorschauen, intelligente Auto-Sortierung, Verschiebungsverlauf, Schnellbackups, Gruppenvorlagen, Suchbefehle, erste Begrüßung und Updateprüfung — wurde auf einer sauberen virtuellen Maschine mit Windows 10 Enterprise 22H2 x64 geprüft; Installer, Mod und Helfer ließen sich fehlerfrei installieren und ausführen.
+- **Installer:** neu gebaut als `DesktopAppGroupsPlus-Setup-1.5.1.exe` mit gebündeltem offiziellen Windhawk 2.0.0-beta.1; installiert weiterhin automatisch den Windhawk-Mod-Compiler, wenn er fehlt.
+- **Dokumentation:** README, Website (7 Sprachen) und Installer weisen jetzt auf die Unterstützung von Windows 10/11 x64 hin.
+
 ### v1.5.0 — 2026-12-28
 
 - **Schneller Dateizugriff:** „In Gruppe verschieben…“ im Kontextmenü des Explorers für Dateien und Ordner, Dateien in ein geöffnetes Gruppenfenster ziehen (Strg kopiert) und der Befehl „Dateien in Gruppe verschieben…“ in der globalen Suche.
@@ -444,6 +462,12 @@ Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Insta
 
 Historique des versions de Desktop App Groups Plus. Les notes complètes et les installateurs sont sur la [page des releases](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.5.1 — 2026-12-28
+
+- **Prise en charge officielle de Windows 10 :** Desktop App Groups Plus prend désormais officiellement en charge Windows 10 x64 et Windows 11 x64. Toutes les fonctions de la version 1.5 — tuiles, popups avec miniatures d’images, tri auto intelligent, historique des déplacements, sauvegardes rapides, modèles de groupes, commandes de recherche, visite de bienvenue et recherche de mises à jour — ont été vérifiées sur une machine virtuelle propre sous Windows 10 Enterprise 22H2 x64 ; l’installateur, le mod et l’assistant se sont installés et fonctionnent sans erreur.
+- **Installateur :** reconstruit sous le nom `DesktopAppGroupsPlus-Setup-1.5.1.exe` avec le Windhawk officiel 2.0.0-beta.1 intégré ; il installe toujours automatiquement le compilateur de mods Windhawk s’il manque.
+- **Documentation :** le README, le site (7 langues) et l’installateur indiquent désormais la prise en charge de Windows 10/11 x64.
 
 ### v1.5.0 — 2026-12-28
 
@@ -589,6 +613,12 @@ Historique des versions de Desktop App Groups Plus. Les notes complètes et les 
 Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releases 页面](https://github.com/UseAbout/desktop-app-groups-plus/releases)。
 
 
+### v1.5.1 — 2026-12-28
+
+- **正式支持 Windows 10：** Desktop App Groups Plus 现在正式支持 Windows 10 x64 和 Windows 11 x64。1.5 的全部功能——磁贴、带图片缩略图的分组弹窗、智能自动整理、移动历史、快速备份、分组模板、搜索命令、首次引导和检查更新——已在全新的 Windows 10 Enterprise 22H2 x64 虚拟机上验证，安装程序、模组和辅助程序均安装并运行正常。
+- **安装程序：** 重新打包为 `DesktopAppGroupsPlus-Setup-1.5.1.exe`，内置官方 Windhawk 2.0.0-beta.1；缺少 Windhawk 模组编译器时仍会自动安装。
+- **文档：** README、网站（7 种语言）和安装程序现已注明支持 Windows 10/11 x64。
+
 ### v1.5.0 — 2026-12-28
 
 - **快速收纳：**资源管理器右键菜单中的“移到分组…”（支持文件和文件夹）、将文件拖入已打开的分组弹窗（按住 Ctrl 复制），以及全局搜索中的“将文件移到分组…”命令。
@@ -733,6 +763,12 @@ Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releas
 Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 설치 프로그램은 [Releases 페이지](https://github.com/UseAbout/desktop-app-groups-plus/releases)에서 확인할 수 있습니다.
 
 
+### v1.5.1 — 2026-12-28
+
+- **Windows 10 공식 지원:** Desktop App Groups Plus가 이제 Windows 10 x64와 Windows 11 x64를 모두 공식 지원합니다. 1.5의 모든 기능인 타일, 이미지 미리 보기가 있는 팝업, 스마트 자동 정리, 이동 기록, 빠른 백업, 그룹 템플릿, 검색 명령, 첫 실행 안내, 업데이트 확인을 깨끗한 Windows 10 Enterprise 22H2 x64 가상 머신에서 검증했으며 설치 관리자, 모드, 도우미가 오류 없이 설치·실행되었습니다.
+- **설치 관리자:** 공식 Windhawk 2.0.0-beta.1을 포함해 `DesktopAppGroupsPlus-Setup-1.5.1.exe`로 다시 빌드했으며, Windhawk 모드 컴파일러가 없으면 계속 자동으로 설치합니다.
+- **문서:** README, 웹사이트(7개 언어), 설치 관리자에 Windows 10/11 x64 지원이 반영되었습니다.
+
 ### v1.5.0 — 2026-12-28
 
 - **빠른 파일 정리:** 파일과 폴더를 위한 탐색기 상황에 맞는 메뉴의 '그룹으로 이동…', 열린 그룹 팝업으로 파일 끌어 놓기(Ctrl로 복사), 전역 검색의 '파일을 그룹으로 이동…' 명령.
@@ -876,6 +912,12 @@ Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 �
 
 Desktop App Groups Plus のリリース履歴です。詳細なリリース ノートとインストーラーは [Releases ページ](https://github.com/UseAbout/desktop-app-groups-plus/releases)にあります。
 
+
+### v1.5.1 — 2026-12-28
+
+- **Windows 10 の正式サポート：** Desktop App Groups Plus は Windows 10 x64 と Windows 11 x64 の両方を正式にサポートしました。1.5 の全機能 — タイル、画像サムネイル付きポップアップ、スマート自動整理、移動履歴、クイック バックアップ、グループ テンプレート、検索コマンド、初回ツアー、更新確認 — をクリーンな Windows 10 Enterprise 22H2 x64 仮想マシンで検証し、インストーラー、MOD、ヘルパーがエラーなくインストール・動作しました。
+- **インストーラー：** 公式 Windhawk 2.0.0-beta.1 を同梱した `DesktopAppGroupsPlus-Setup-1.5.1.exe` として再ビルド。Windhawk MOD コンパイラーがない場合は引き続き自動でインストールします。
+- **ドキュメント：** README、ウェブサイト（7 言語）、インストーラーに Windows 10/11 x64 対応を明記しました。
 
 ### v1.5.0 — 2026-12-28
 

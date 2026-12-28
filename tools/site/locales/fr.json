@@ -1,19 +1,19 @@
 {
   "code": "fr",
   "html_lang": "fr",
-  "title": "Desktop App Groups Plus — alternative gratuite à Fences pour Windows 11 (open source)",
-  "meta_description": "Alternative open source gratuite à Fences pour Windows 11 : transformez vos icônes de bureau en tuiles personnalisables. Mod Windhawk, 15 langues, licence MIT, sans télémétrie.",
-  "meta_keywords": "alternative Fences, alternative gratuite à Fences, Fences alternative, organiser le bureau Windows 11, regrouper les icônes du bureau, groupes d’icônes, tuiles de bureau, mod Windhawk, personnalisation Windows 11, Desktop App Groups Plus",
+  "title": "Desktop App Groups Plus — alternative gratuite à Fences pour Windows 10/11 (open source)",
+  "meta_description": "Alternative open source gratuite à Fences pour Windows 10/11 : transformez vos icônes de bureau en tuiles personnalisables. Mod Windhawk, 15 langues, licence MIT, sans télémétrie.",
+  "meta_keywords": "alternative Fences, alternative gratuite à Fences, Fences alternative, organiser le bureau Windows 10/11, regrouper les icônes du bureau, groupes d’icônes, tuiles de bureau, mod Windhawk, personnalisation Windows 10/11, Desktop App Groups Plus",
   "og_locale": "fr_FR",
   "og_tagline": "Transformez des icônes de bureau éparpillées en tuiles soignées et personnalisables. Gratuit, open source, 15 langues, licence MIT, sans télémétrie.",
   "hero": {
-    "eyebrow": "Mod Windhawk · Open source · v1.5.0",
-    "title": "L’alternative gratuite à Fences pour Windows 11",
-    "lead": "Desktop App Groups Plus transforme vos raccourcis et fichiers en groupes sur le bureau Windows 11 et les habille en tuiles. Les groupes sont de simples dossiers : tant que le mod est actif, ils apparaissent aussi dans l’Explorateur de fichiers et dans les boîtes de dialogue Ouvrir/Enregistrer.",
-    "primary": "Télécharger pour Windows 11",
+    "eyebrow": "Mod Windhawk · Open source · v1.5.1",
+    "title": "L’alternative gratuite à Fences pour Windows 10/11",
+    "lead": "Desktop App Groups Plus transforme vos raccourcis et fichiers en groupes sur le bureau Windows 10/11 et les habille en tuiles. Les groupes sont de simples dossiers : tant que le mod est actif, ils apparaissent aussi dans l’Explorateur de fichiers et dans les boîtes de dialogue Ouvrir/Enregistrer.",
+    "primary": "Télécharger pour Windows 10/11",
     "secondary": "Voir sur GitHub",
-    "shot_alt": "Desktop App Groups Plus sur un bureau Windows 11 : les groupes Outils, Système et Utilitaires en tuiles personnalisables avec icônes d’applis.",
-    "shot_caption": "Les groupes Outils, Système et Utilitaires en tuiles personnalisables sur un bureau Windows 11."
+    "shot_alt": "Desktop App Groups Plus sur un bureau Windows 10/11 : les groupes Outils, Système et Utilitaires en tuiles personnalisables avec icônes d’applis.",
+    "shot_caption": "Les groupes Outils, Système et Utilitaires en tuiles personnalisables sur un bureau Windows 10/11."
   },
   "specs": [
     {
@@ -21,7 +21,7 @@
       "label": "d’interface + « Comme Windows »"
     },
     {
-      "value": "Windows 11 x64",
+      "value": "Windows 10/11 x64",
       "label": "Windhawk s’installe tout seul"
     },
     {
@@ -102,7 +102,7 @@
     "title": "Un bureau rangé tout seul",
     "lead": "Des règles classent les nouveaux fichiers du bureau et des dossiers surveillés supplémentaires selon leur type, leur taille ou leur âge dans le bon groupe ; l’historique des déplacements permet d’annuler un lot et de réessayer les fichiers verrouillés.",
     "demo_alt": "Démo animée : ouvrir un groupe, modifier le style d’une tuile, ouvrir le menu de la tuile, chercher dans tous les groupes et faire glisser une tuile.",
-    "demo_caption": "Courte démonstration du mod sous Windows 11.",
+    "demo_caption": "Courte démonstration du mod sous Windows 10/11.",
     "points": [
       {
         "title": "Tri auto intelligent 2.0",
@@ -121,7 +121,7 @@
   "screenshots": [
     {
       "file": "tiles",
-      "alt": "Desktop App Groups Plus sur un bureau Windows 11 : les groupes Outils, Système et Utilitaires en tuiles",
+      "alt": "Desktop App Groups Plus sur un bureau Windows 10/11 : les groupes Outils, Système et Utilitaires en tuiles",
       "caption": "Tuiles sur le bureau"
     },
     {
@@ -153,11 +153,11 @@
   "install": {
     "eyebrow": "Installation",
     "title": "Installé en moins d’une minute",
-    "lead": "Un seul installateur s’occupe de Windhawk, du mod et des entrées du menu du bureau. Windows 11 x64 et les droits administrateur sont requis.",
+    "lead": "Un seul installateur s’occupe de Windhawk, du mod et des entrées du menu du bureau. Windows 10/11 x64 et les droits administrateur sont requis.",
     "steps": [
       {
         "title": "Téléchargez l’installateur",
-        "text": "Récupérez DesktopAppGroupsPlus-Setup-1.5.0.exe (20,9 Mo). La version 1.5.0 ajoute « Déplacer vers un groupe… » dans l’Explorateur, le glisser-déposer dans les popups de groupe, le tri auto intelligent 2.0 avec filtres taille/âge, regex, mode copie et règle attrape-tout, un cache de miniatures limité, une visite de premier lancement et « Rechercher des mises à jour », avec le Windhawk officiel 2.0.0-beta.1."
+        "text": "Récupérez DesktopAppGroupsPlus-Setup-1.5.1.exe (20,9 Mo). La version 1.5.1 ajoute « Déplacer vers un groupe… » dans l’Explorateur, le glisser-déposer dans les popups de groupe, le tri auto intelligent 2.0 avec filtres taille/âge, regex, mode copie et règle attrape-tout, un cache de miniatures limité, une visite de premier lancement et « Rechercher des mises à jour », avec le Windhawk officiel 2.0.0-beta.1. Prend désormais en charge Windows 10 et Windows 11 x64 ; si le compilateur de mods de Windhawk manque, l’installateur l’ajoute automatiquement."
       },
       {
         "title": "Lancez l’assistant",
@@ -168,9 +168,9 @@
         "text": "Clic droit sur le bureau → New → App Group (ou Maj+F10 → Create group), puis glissez raccourcis et fichiers sur la tuile."
       }
     ],
-    "card_eyebrow": "Version · v1.5.0",
-    "meta": "Windows 11 x64 · 20,9 Mo · Gratuit et open source (MIT)",
-    "bytes": "20 941 389 octets",
+    "card_eyebrow": "Version · v1.5.1",
+    "meta": "Windows 10/11 x64 · 20,9 Mo · Gratuit et open source (MIT)",
+    "bytes": "20 941 400 octets",
     "sha_label": "SHA-256:",
     "cta": "Télécharger l’installateur",
     "release_link": "Ouvrir la page de la version",
@@ -179,7 +179,7 @@
   "faq": [
     {
       "q": "Desktop App Groups Plus est-il une alternative gratuite à Fences ?",
-      "a": "Oui. C’est une alternative open source gratuite à Stardock Fences pour Windows 11 : les raccourcis et fichiers du bureau deviennent des groupes que vous pouvez habiller en tuiles. Toutes les fonctions d’origine de Desktop App Groups de Markc719 sont conservées, avec une personnalisation plus poussée des tuiles."
+      "a": "Oui. C’est une alternative open source gratuite à Stardock Fences pour Windows 10/11 : les raccourcis et fichiers du bureau deviennent des groupes que vous pouvez habiller en tuiles. Toutes les fonctions d’origine de Desktop App Groups de Markc719 sont conservées, avec une personnalisation plus poussée des tuiles."
     },
     {
       "q": "Dois-je installer Windhawk séparément ?",
@@ -190,7 +190,7 @@
       "a": "L’installateur et le mod ne sont pas signés numériquement : Microsoft Defender SmartScreen peut donc afficher « Windows a protégé votre PC » au premier lancement. Cliquez sur Plus d’infos, puis sur Exécuter quand même. Certains antivirus signalent aussi Windhawk lui-même, car tout mod Windhawk se charge dans explorer.exe. Le code source est public sur GitHub, et le mod ne collecte aucune télémétrie et n’effectue aucune requête réseau."
     },
     {
-      "q": "Comment regrouper les icônes du bureau dans Windows 11 ?",
+      "q": "Comment regrouper les icônes du bureau dans Windows 10/11 ?",
       "a": "Après l’installation, faites un clic droit sur le bureau et choisissez New → App Group (ou Maj+F10 → Create group). Glissez ensuite raccourcis et fichiers sur la nouvelle tuile de groupe."
     },
     {
@@ -209,7 +209,7 @@
   "footer": {
     "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
     "disclaimer": "Desktop App Groups Plus est un fork open source indépendant de Desktop App Groups par Markc719 (licence MIT). Sans lien avec Markc719, Ramen Software (Windhawk), GitHub ou Stardock Systems, Inc. Stardock Fences est une marque de Stardock Systems, Inc. Le code est disponible sous licence MIT.",
-    "version_line": "v1.5.0 · MIT · Windows 11 x64"
+    "version_line": "v1.5.1 · MIT · Windows 10/11 x64"
   },
   "ui": {
     "skip": "Aller au contenu",
@@ -233,7 +233,7 @@
     "shortcuts_title": "Raccourcis clavier",
     "shortcuts_hint": "La plupart des actions passent aussi par le clavier. Le raccourci global de recherche est facultatif et se modifie ou se supprime dans les réglages de Windhawk.",
     "screenshots_eyebrow": "Captures d’écran",
-    "screenshots_title": "En situation sous Windows 11",
+    "screenshots_title": "En situation sous Windows 10/11",
     "screenshots_lead": "De vraies captures du mod en français : tuiles sur le bureau, fenêtre de groupe, réglages de base et avancés, menu de la tuile et recherche.",
     "gallery_label": "Visionneuse de captures",
     "gallery_thumbs_label": "Toutes les captures",

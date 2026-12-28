@@ -32,7 +32,7 @@ SITE = Path(__file__).resolve().parent
 LOCALE_DIR = SITE / "locales"
 
 LOCALES = ["en", "ru", "de", "fr", "zh", "ko", "ja"]
-VERSION = "1.5.0"
+VERSION = "1.5.1"
 SIZE = (1200, 630)
 
 BG = "#0d1015"
@@ -280,7 +280,7 @@ def render_card(code: str, data: dict) -> Path:
     draw.text((LEFT_X + button_w // 2, button_y + BUTTON_H // 2 + 1), cta, font=cta_font, fill=INK, anchor="mm")
 
     # Footer facts line.
-    draw.text((LEFT_X, FOOTER_Y), f"v{VERSION} · MIT · Windows 11 x64", font=mono_font(16, False), fill=DIM)
+    draw.text((LEFT_X, FOOTER_Y), f"v{VERSION} · MIT · Windows 10/11 x64", font=mono_font(16, False), fill=DIM)
 
     # Two localized screenshot groups in flat bordered frames.
     paste_frame(draw, canvas, shot_path(code, "tiles"), TOP_FRAME_Y, TOP_H)

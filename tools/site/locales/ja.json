@@ -1,19 +1,19 @@
 {
   "code": "ja",
   "html_lang": "ja",
-  "title": "Desktop App Groups Plus — Windows 11 向け無料 Fences 代替（オープンソース）",
-  "meta_description": "Windows 11 向けの無料オープンソース Fences 代替アプリ：デスクトップのアイコンをカスタマイズ可能なタイルに変えます。Windhawk MOD、15 言語、MIT ライセンス、テレメトリなし。",
-  "meta_keywords": "Fences 代替, 無料 Fences 代替, Fences alternative, Windows 11 デスクトップ 整理, デスクトップ アイコン グループ化, アイコン 整理, デスクトップ タイル, Windhawk MOD, Windows 11 カスタマイズ, Desktop App Groups Plus",
+  "title": "Desktop App Groups Plus — Windows 10/11 向け無料 Fences 代替（オープンソース）",
+  "meta_description": "Windows 10/11 向けの無料オープンソース Fences 代替アプリ：デスクトップのアイコンをカスタマイズ可能なタイルに変えます。Windhawk MOD、15 言語、MIT ライセンス、テレメトリなし。",
+  "meta_keywords": "Fences 代替, 無料 Fences 代替, Fences alternative, Windows 10/11 デスクトップ 整理, デスクトップ アイコン グループ化, アイコン 整理, デスクトップ タイル, Windhawk MOD, Windows 10/11 カスタマイズ, Desktop App Groups Plus",
   "og_locale": "ja_JP",
   "og_tagline": "散らかったデスクトップ アイコンを、整ったカスタマイズ可能なタイルに。無料・オープンソース・15 言語・MIT ライセンス・テレメトリなし。",
   "hero": {
-    "eyebrow": "Windhawk MOD · オープンソース · v1.5.0",
-    "title": "Windows 11 向けの無料 Fences 代替",
-    "lead": "Desktop App Groups Plus は、ショートカットやファイルを Windows 11 のデスクトップ上のグループにまとめ、タイルとして整えられるようにします。グループは通常のフォルダーなので、MOD の実行中はファイル エクスプローラーや開く/保存ダイアログにも表示されます。",
-    "primary": "Windows 11 向けにダウンロード",
+    "eyebrow": "Windhawk MOD · オープンソース · v1.5.1",
+    "title": "Windows 10/11 向けの無料 Fences 代替",
+    "lead": "Desktop App Groups Plus は、ショートカットやファイルを Windows 10/11 のデスクトップ上のグループにまとめ、タイルとして整えられるようにします。グループは通常のフォルダーなので、MOD の実行中はファイル エクスプローラーや開く/保存ダイアログにも表示されます。",
+    "primary": "Windows 10/11 向けにダウンロード",
     "secondary": "GitHub で見る",
-    "shot_alt": "Windows 11 デスクトップ上の Desktop App Groups Plus：「ツール」「システム」「ユーティリティ」のグループがアプリ アイコン入りのカスタム タイルとして表示されています。",
-    "shot_caption": "Windows 11 デスクトップに並ぶ「ツール」「システム」「ユーティリティ」のカスタマイズ可能なタイル。"
+    "shot_alt": "Windows 10/11 デスクトップ上の Desktop App Groups Plus：「ツール」「システム」「ユーティリティ」のグループがアプリ アイコン入りのカスタム タイルとして表示されています。",
+    "shot_caption": "Windows 10/11 デスクトップに並ぶ「ツール」「システム」「ユーティリティ」のカスタマイズ可能なタイル。"
   },
   "specs": [
     {
@@ -21,7 +21,7 @@
       "label": "＋「Windows と同じ」"
     },
     {
-      "value": "Windows 11 x64",
+      "value": "Windows 10/11 x64",
       "label": "Windhawk も自動でインストール"
     },
     {
@@ -102,7 +102,7 @@
     "title": "デスクトップを自動で片付ける",
     "lead": "ルールがデスクトップと追加の監視フォルダーにある新しいファイルを種類・サイズ・経過時間で適切なグループへ整理し、移動履歴ウィンドウから任意のバッチを元に戻したりロックされたファイルを再試行したりできます。",
     "demo_alt": "アニメーション デモ：グループを開き、タイルのスタイルを変え、タイル メニューを開き、すべてのグループを検索してタイルをドラッグします。",
-    "demo_caption": "Windows 11 で動作する MOD の短いデモです。",
+    "demo_caption": "Windows 10/11 で動作する MOD の短いデモです。",
     "points": [
       {
         "title": "スマート自動整理 2.0",
@@ -121,7 +121,7 @@
   "screenshots": [
     {
       "file": "tiles",
-      "alt": "Windows 11 デスクトップ上の Desktop App Groups Plus：「ツール」「システム」「ユーティリティ」のグループ タイル",
+      "alt": "Windows 10/11 デスクトップ上の Desktop App Groups Plus：「ツール」「システム」「ユーティリティ」のグループ タイル",
       "caption": "デスクトップのタイル"
     },
     {
@@ -153,11 +153,11 @@
   "install": {
     "eyebrow": "インストール",
     "title": "1 分以内でインストール完了",
-    "lead": "インストーラー 1 つで Windhawk、MOD、デスクトップ メニュー項目をまとめて処理します。Windows 11 x64 と管理者権限が必要です。",
+    "lead": "インストーラー 1 つで Windhawk、MOD、デスクトップ メニュー項目をまとめて処理します。Windows 10/11 x64 と管理者権限が必要です。",
     "steps": [
       {
         "title": "インストーラーをダウンロード",
-        "text": "DesktopAppGroupsPlus-Setup-1.5.0.exe（20.9 MB）を入手します。バージョン 1.5.0 ではエクスプローラーの「グループへ移動…」、グループ ポップアップへのドラッグ＆ドロップ、サイズ/経過時間フィルター・正規表現・コピー モード・受け皿ルールを備えたスマート自動整理 2.0、上限付きサムネイル キャッシュ、初回ツアー、更新確認が加わり、公式 Windhawk 2.0.0-beta.1 が同梱されています。"
+        "text": "DesktopAppGroupsPlus-Setup-1.5.1.exe（20.9 MB）を入手します。バージョン 1.5.1 ではエクスプローラーの「グループへ移動…」、グループ ポップアップへのドラッグ＆ドロップ、サイズ/経過時間フィルター・正規表現・コピー モード・受け皿ルールを備えたスマート自動整理 2.0、上限付きサムネイル キャッシュ、初回ツアー、更新確認が加わり、公式 Windhawk 2.0.0-beta.1 が同梱されています。 Windows 10 と Windows 11 x64 に対応し、Windhawk の MOD コンパイラーがない場合はインストーラーが自動でインストールします。"
       },
       {
         "title": "ウィザードを実行",
@@ -168,9 +168,9 @@
         "text": "デスクトップを右クリック → New → App Group（または Shift+F10 → Create group）を選び、ショートカットやファイルをタイルにドラッグします。"
       }
     ],
-    "card_eyebrow": "リリース · v1.5.0",
-    "meta": "Windows 11 x64 · 20.9 MB · 無料・オープンソース（MIT）",
-    "bytes": "20,941,389 バイト",
+    "card_eyebrow": "リリース · v1.5.1",
+    "meta": "Windows 10/11 x64 · 20.9 MB · 無料・オープンソース（MIT）",
+    "bytes": "20,941,400 バイト",
     "sha_label": "SHA-256:",
     "cta": "インストーラーをダウンロード",
     "release_link": "リリース ページを開く",
@@ -179,7 +179,7 @@
   "faq": [
     {
       "q": "Desktop App Groups Plus は無料の Fences 代替ですか？",
-      "a": "はい。Windows 11 向けの無料オープンソースの Stardock Fences 代替です。デスクトップのショートカットやファイルがグループになり、カスタマイズ可能なタイルとして整えられます。Markc719 氏のオリジナル Desktop App Groups の機能をすべて残し、タイルのカスタマイズをさらに充実させています。"
+      "a": "はい。Windows 10/11 向けの無料オープンソースの Stardock Fences 代替です。デスクトップのショートカットやファイルがグループになり、カスタマイズ可能なタイルとして整えられます。Markc719 氏のオリジナル Desktop App Groups の機能をすべて残し、タイルのカスタマイズをさらに充実させています。"
     },
     {
       "q": "Windhawk を別途インストールする必要はありますか？",
@@ -190,7 +190,7 @@
       "a": "インストーラーと MOD がデジタル署名されていないためです。Microsoft Defender SmartScreen が初回起動時に「Windows によって PC が保護されました」と表示することがあります。「詳細情報」をクリックし、「実行」を選択してください。ほかの Windhawk MOD と同様に explorer.exe に読み込まれるため、ウイルス対策ソフトが Windhawk 自体を警告する場合もあります。ソースコードは GitHub で公開されており、MOD はテレメトリを収集せず、ネットワーク通信も行いません。"
     },
     {
-      "q": "Windows 11 でデスクトップ アイコンをグループ化するには？",
+      "q": "Windows 10/11 でデスクトップ アイコンをグループ化するには？",
       "a": "インストール後、デスクトップを右クリックして New → App Group（または Shift+F10 → Create group）を選びます。次にショートカットやファイルを新しいグループ タイルにドラッグします。"
     },
     {
@@ -209,7 +209,7 @@
   "footer": {
     "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
     "disclaimer": "Desktop App Groups Plus は、Markc719 氏の Desktop App Groups の独立したオープンソース フォーク（MIT ライセンス）です。Markc719、Ramen Software（Windhawk）、GitHub、Stardock Systems, Inc. とは関係ありません。Stardock Fences は Stardock Systems, Inc. の商標です。コードは MIT ライセンスで提供されています。",
-    "version_line": "v1.5.0 · MIT · Windows 11 x64"
+    "version_line": "v1.5.1 · MIT · Windows 10/11 x64"
   },
   "ui": {
     "skip": "本文へスキップ",
@@ -233,7 +233,7 @@
     "shortcuts_title": "キーボード ショートカット",
     "shortcuts_hint": "ほとんどの操作はキーボードでも行えます。グローバルの検索ホットキーは任意で、Windhawk の設定から変更または解除できます。",
     "screenshots_eyebrow": "スクリーンショット",
-    "screenshots_title": "Windows 11 での実際の画面",
+    "screenshots_title": "Windows 10/11 での実際の画面",
     "screenshots_lead": "日本語版 MOD の実際の画面：デスクトップのタイル、グループ ウィンドウ、基本設定と詳細設定、タイル メニュー、検索。",
     "gallery_label": "スクリーンショット ビューアー",
     "gallery_thumbs_label": "すべてのスクリーンショット",

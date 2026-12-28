@@ -19,7 +19,7 @@ A fork of [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) f
 ### What it is
 
 The mod turns desktop shortcuts and files into **groups** that behave like Start menu folders: each group is drawn on the desktop as its own tile, and clicking (or hovering over) it opens a neat popup. **Plus** adds flexible tile styling and drag behaviour, configurable per group or for all groups at once. It is based on [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) by Markc719 (MIT); all original features are kept.
-- **New in 1.4.1:** auto-sort from extra watched folders (Downloads, Screenshots, custom), a Move history window with per-batch undo/retry, quick backup browser, ready-made group templates, command actions in search (type `>` to list them) and image thumbnails in popups.
+- **New in 1.5.0:** “Move to group…” in Explorer’s context menu, dropping files into an open group popup and a search command to move files; smarter auto-sort with size/age filters, `re:` regular expressions, copy mode and a catch-all rule; a bounded thumbnail cache; a first-run welcome tour and Check for updates.
 
 
 ### Features
@@ -64,7 +64,7 @@ Explorer menu captions also follow the Windows display language: on non-Russian 
 
 ### Installation
 
-1. Download **`DesktopAppGroupsPlus-Setup-1.4.1.exe`** from the [Releases](../../releases/latest) page.
+1. Download **`DesktopAppGroupsPlus-Setup-1.5.0.exe`** from the [Releases](../../releases/latest) page.
 2. Run the installer (administrator rights required) and follow the wizard. The installer UI is available in English and Russian.
 3. What the installer does:
    - checks for **Windhawk**; if it is missing, silently installs the bundled official Windhawk 2.0.0-beta.1 setup (this may take a few minutes and needs internet on the first Windhawk run);
@@ -137,10 +137,10 @@ Build (Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.php) an
 # 1. Download the official Windhawk 2.0.0-beta.1 setup to installer\vendor\windhawk_setup.exe
 # 2. Compile the helper:
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ `
-  "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
+  "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "/r:System.Windows.Forms.dll" "/r:System.Drawing.dll" "helper\DesktopAppGroupsCreate.cs"
 # 3. Build the installer (ISCC.exe from Inno Setup 6):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Output: build\dist\DesktopAppGroupsPlus-Setup-1.4.1.exe
+# Output: build\dist\DesktopAppGroupsPlus-Setup-1.5.0.exe
 ```
 
 You can also install the mod manually: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` and enable it in Windhawk (local mod ID: `local@desktop-app-groups-plus`). The "New → App Group" integration needs `DesktopAppGroupsCreate.exe` and the registry entries from the `[Registry]` section of the `.iss` script.
@@ -166,7 +166,7 @@ You can also install the mod manually: `windhawk-cli.exe mod install --file src\
 Мод объединяет ярлыки и файлы в **группы**, похожие на папки меню «Пуск»: каждая группа рисуется на рабочем столе собственной плиткой, а по клику (или наведению) открывается аккуратным всплывающим окном. В отличие от оригинала, плитку можно гибко оформить и настроить её поведение — отдельно для каждой группы или сразу для всех.
 
 Основа — [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) от Markc719 (MIT). Все возможности оригинала сохранены.
-- **Новое в 1.4.1:** автосортировка из дополнительных папок (Загрузки, Снимки экрана, своя папка), окно истории перемещений с отменой и повтором по пакетам, просмотр быстрых резервных копий, готовые шаблоны групп, команды в поиске (введите `>`, чтобы увидеть список) и миниатюры изображений в окнах групп.
+- **Новое в 1.5.0:** «Переместить в группу…» в контекстном меню Проводника, перетаскивание файлов в открытое окно группы и команда поиска для перемещения файлов; умная автосортировка с фильтрами размера и возраста, регулярными выражениями `re:`, режимом копирования и захватом остатка; ограниченный кэш миниатюр; приветственный тур при первом запуске и «Проверить обновления».
 
 
 ### Возможности
@@ -211,7 +211,7 @@ You can also install the mod manually: `windhawk-cli.exe mod install --file src\
 
 ### Установка
 
-1. Скачайте **`DesktopAppGroupsPlus-Setup-1.4.1.exe`** со страницы [Releases](../../releases/latest).
+1. Скачайте **`DesktopAppGroupsPlus-Setup-1.5.0.exe`** со страницы [Releases](../../releases/latest).
 2. Запустите установщик (потребуются права администратора) и следуйте шагам мастера. Язык установщика — русский или английский.
 3. Что делает установщик:
    - проверяет наличие **Windhawk**; если его нет, тихо устанавливает приложенный официальный установщик Windhawk 2.0.0-beta.1 (может занять несколько минут и требует интернет на первом запуске Windhawk);
@@ -286,10 +286,10 @@ docs/screenshots/                    скриншоты для README
 # 1. Скачать официальный установщик Windhawk 2.0.0-beta.1 в installer\vendor\windhawk_setup.exe
 # 2. Скомпилировать помощника:
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ `
-  "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
+  "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "/r:System.Windows.Forms.dll" "/r:System.Drawing.dll" "helper\DesktopAppGroupsCreate.cs"
 # 3. Собрать установщик (ISCC.exe из папки Inno Setup 6):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Результат: build\dist\DesktopAppGroupsPlus-Setup-1.4.1.exe
+# Результат: build\dist\DesktopAppGroupsPlus-Setup-1.5.0.exe
 ```
 
 Мод также можно установить вручную в Windhawk: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled`, затем включить в Windhawk (ID локального мода — `local@desktop-app-groups-plus`). Для пункта «Создать → Группа приложений» потребуется вручную зарегистрировать `DesktopAppGroupsCreate.exe` (см. секцию `[Registry]` в `.iss`).
@@ -313,7 +313,7 @@ Ein Fork von [Desktop App Groups](https://github.com/Markc719/desktop-app-groups
 ### Was ist das?
 
 Der Mod verwandelt Desktop-Verknüpfungen und Dateien in **Gruppen**, die sich wie Ordner im Startmenü verhalten: Jede Gruppe erscheint als eigene Kachel auf dem Desktop, und per Klick (oder Daraufzeigen) öffnet sich ein aufgeräumtes Popup. **Plus** ergänzt flexible Kachelgestaltung und Zieh-Verhalten – pro Gruppe oder für alle Gruppen gleichzeitig. Grundlage ist [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) von Markc719 (MIT); alle Funktionen des Originals bleiben erhalten.
-- **Neu in 1.4.1:** Auto-Sortierung aus weiteren überwachten Ordnern (Downloads, Screenshots, eigener Ordner), Fenster „Verschiebungsverlauf“ mit Rückgängig/Wiederholen pro Stapel, Schnellsicherungs-Browser, fertige Gruppenvorlagen, Suchbefehle (`>` listet sie auf) und Bildvorschauen in Popups.
+- **Neu in 1.5.0:** „In Gruppe verschieben…“ im Explorer-Kontextmenü, Dateien in ein geöffnetes Gruppenfenster ziehen und ein Suchbefehl zum Verschieben von Dateien; klügere Auto-Sortierung mit Größen-/Altersfiltern, `re:`-Ausdrücken, Kopiermodus und Auffangregel; begrenzter Miniaturbild-Cache; Begrüßungstour beim ersten Start und „Nach Updates suchen“.
 
 
 ### Funktionen
@@ -358,7 +358,7 @@ Die Beschriftungen der Explorer-Menüs folgen ebenfalls der Windows-Anzeigesprac
 
 ### Installation
 
-1. Lade **`DesktopAppGroupsPlus-Setup-1.4.1.exe`** von der Seite [Releases](../../releases/latest) herunter.
+1. Lade **`DesktopAppGroupsPlus-Setup-1.5.0.exe`** von der Seite [Releases](../../releases/latest) herunter.
 2. Starte den Installer (Administratorrechte erforderlich) und folge dem Assistenten. Die Installer-Oberfläche ist auf Englisch und Russisch verfügbar.
 3. Was der Installer macht:
    - prüft, ob **Windhawk** vorhanden ist; falls nicht, installiert er still das mitgelieferte offizielle Windhawk-2.0.0-beta.1-Setup (kann einige Minuten dauern und benötigt beim ersten Windhawk-Start Internet);
@@ -431,10 +431,10 @@ Build (Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.php) un
 # 1. Offizielles Windhawk-2.0.0-beta.1-Setup nach installer\vendor\windhawk_setup.exe herunterladen
 # 2. Helfer kompilieren:
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ `
-  "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
+  "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "/r:System.Windows.Forms.dll" "/r:System.Drawing.dll" "helper\DesktopAppGroupsCreate.cs"
 # 3. Installer bauen (ISCC.exe aus dem Inno-Setup-6-Ordner):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Ergebnis: build\dist\DesktopAppGroupsPlus-Setup-1.4.1.exe
+# Ergebnis: build\dist\DesktopAppGroupsPlus-Setup-1.5.0.exe
 ```
 
 Du kannst den Mod auch manuell installieren: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` und ihn anschließend in Windhawk aktivieren (lokale Mod-ID: `local@desktop-app-groups-plus`). Für die Integration „New → App Group“ werden `DesktopAppGroupsCreate.exe` und die Registry-Einträge aus dem Abschnitt `[Registry]` der `.iss`-Datei benötigt.
@@ -458,7 +458,7 @@ Un fork de [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) 
 ### Ce que c’est
 
 Le mod transforme les raccourcis et fichiers du bureau en **groupes** qui se comportent comme des dossiers du menu Démarrer : chaque groupe s’affiche sur le bureau sous forme de tuile et s’ouvre au clic (ou au survol) dans une fenêtre contextuelle soignée. **Plus** ajoute une personnalisation souple des tuiles et un comportement de glisser-déposer configurable par groupe ou pour tous les groupes à la fois. Il repose sur [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) de Markc719 (MIT) ; toutes les fonctions d’origine sont conservées.
-- **Nouveau dans la 1.4.1 :** tri automatique depuis d’autres dossiers surveillés (Téléchargements, captures d’écran, dossier personnalisé), fenêtre d’historique avec annulation/nouvelle tentative par lot, navigateur de sauvegardes rapides, modèles de groupe prêts à l’emploi, commandes dans la recherche (tapez `>` pour les lister) et miniatures d’images dans les popups.
+- **Nouveau dans la 1.5.0 :** « Déplacer vers le groupe… » dans le menu contextuel de l’Explorateur, glisser-déposer dans une fenêtre de groupe ouverte et commande de recherche pour déplacer des fichiers ; tri automatique plus intelligent avec filtres taille/âge, expressions `re:`, mode copie et règle de rattrapage ; cache de miniatures borné ; visite de bienvenue au premier lancement et « Rechercher des mises à jour ».
 
 
 ### Fonctionnalités
@@ -503,7 +503,7 @@ Les libellés des menus de l’Explorateur suivent aussi la langue d’affichage
 
 ### Installation
 
-1. Téléchargez **`DesktopAppGroupsPlus-Setup-1.4.1.exe`** depuis la page [Releases](../../releases/latest).
+1. Téléchargez **`DesktopAppGroupsPlus-Setup-1.5.0.exe`** depuis la page [Releases](../../releases/latest).
 2. Lancez l’installateur (droits administrateur requis) et suivez l’assistant. L’interface de l’installateur est disponible en anglais et en russe.
 3. Ce que fait l’installateur :
    - vérifie la présence de **Windhawk** ; s’il est absent, installe silencieusement l’installateur officiel Windhawk 2.0.0-beta.1 fourni (cela peut prendre quelques minutes et nécessite Internet au premier lancement de Windhawk) ;
@@ -576,10 +576,10 @@ Compilation (Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.p
 # 1. Télécharger l’installateur officiel Windhawk 2.0.0-beta.1 dans installer\vendor\windhawk_setup.exe
 # 2. Compiler l’assistant :
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ `
-  "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
+  "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "/r:System.Windows.Forms.dll" "/r:System.Drawing.dll" "helper\DesktopAppGroupsCreate.cs"
 # 3. Générer l’installateur (ISCC.exe du dossier Inno Setup 6) :
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Résultat : build\dist\DesktopAppGroupsPlus-Setup-1.4.1.exe
+# Résultat : build\dist\DesktopAppGroupsPlus-Setup-1.5.0.exe
 ```
 
 Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled`, puis l’activer dans Windhawk (ID du mod local : `local@desktop-app-groups-plus`). L’intégration « New → App Group » nécessite `DesktopAppGroupsCreate.exe` et les entrées de registre de la section `[Registry]` du fichier `.iss`.
@@ -603,7 +603,7 @@ Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install 
 ### 这是什么
 
 该模组把桌面快捷方式和文件整理成类似「开始」菜单文件夹的**组**：每个组在桌面上显示为独立的磁贴，单击（或悬停）即可打开整洁的弹出窗口。**Plus** 增加了灵活的磁贴外观和拖拽行为，可按单个组或所有组统一设置。它基于 Markc719 的 [Desktop App Groups](https://github.com/Markc719/desktop-app-groups)（MIT 许可证）；原版的所有功能均保留。
-- **1.4.1 新增：** 从额外监视文件夹（下载、屏幕截图、自定义）自动整理，带按批次撤销/重试的移动历史记录窗口，快速备份浏览器，现成的分组模板，搜索命令（输入 `>` 查看列表）以及弹出窗口中的图片缩略图。
+- **1.5.0 新增：** 资源管理器右键菜单中的“移到分组…”，将文件拖入已打开的分组弹窗，以及用于移动文件的搜索命令；更智能的自动整理，支持大小/年龄筛选、`re:` 正则表达式、复制模式和兜底规则；有上限的缩略图缓存；首次启动欢迎导览和“检查更新”。
 
 
 ### 功能
@@ -648,7 +648,7 @@ Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install 
 
 ### 安装
 
-1. 从 [Releases](../../releases/latest) 页面下载 **`DesktopAppGroupsPlus-Setup-1.4.1.exe`**。
+1. 从 [Releases](../../releases/latest) 页面下载 **`DesktopAppGroupsPlus-Setup-1.5.0.exe`**。
 2. 运行安装程序（需要管理员权限）并按向导操作。安装程序界面提供英语和俄语。
 3. 安装程序会：
    - 检查是否已安装 **Windhawk**；若没有，则静默安装随附的官方 Windhawk 2.0.0-beta.1 安装包（可能需要几分钟，首次启动 Windhawk 需要联网）；
@@ -721,10 +721,10 @@ docs/screenshots/                       README 截图
 # 1. 下载官方 Windhawk 2.0.0-beta.1 安装包到 installer\vendor\windhawk_setup.exe
 # 2. 编译辅助程序：
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ `
-  "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
+  "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "/r:System.Windows.Forms.dll" "/r:System.Drawing.dll" "helper\DesktopAppGroupsCreate.cs"
 # 3. 构建安装程序（Inno Setup 6 目录中的 ISCC.exe）：
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# 输出：build\dist\DesktopAppGroupsPlus-Setup-1.4.1.exe
+# 输出：build\dist\DesktopAppGroupsPlus-Setup-1.5.0.exe
 ```
 
 也可以手动安装模组：`windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled`，然后在 Windhawk 中启用（本地模组 ID：`local@desktop-app-groups-plus`）。“New → App Group”集成需要 `DesktopAppGroupsCreate.exe` 以及 `.iss` 脚本 `[Registry]` 部分中的注册表项。
@@ -748,7 +748,7 @@ Windows 11 및 [Windhawk](https://windhawk.net)용 [Desktop App Groups](https://
 ### 소개
 
 이 모드는 바탕 화면의 바로 가기와 파일을 시작 메뉴 폴더처럼 동작하는 **그룹**으로 묶습니다. 각 그룹은 바탕 화면에 자체 타일로 표시되며, 클릭(또는 마우스 올리기)하면 깔끔한 팝업이 열립니다. **Plus**는 유연한 타일 스타일과 드래그 동작을 추가하며, 그룹별 또는 모든 그룹에 한 번에 설정할 수 있습니다. Markc719의 [Desktop App Groups](https://github.com/Markc719/desktop-app-groups)(MIT) 기반이며 원본의 모든 기능이 유지됩니다.
-- **1.4.1의 새로운 기능:** 추가 감시 폴더(다운로드, 스크린샷, 사용자 지정)에서 자동 정리, 배치별 되돌리기/재시도가 있는 이동 기록 창, 빠른 백업 브라우저, 바로 사용 가능한 그룹 템플릿, 검색 명령(`>` 입력 시 목록 표시), 팝업의 이미지 미리 보기.
+- **1.5.0의 새로운 기능:** 탐색기 상황에 맞는 메뉴의 '그룹으로 이동…', 열린 그룹 팝업으로 파일 끌어 놓기, 파일 이동 검색 명령; 크기/나이 필터, `re:` 정규식, 복사 모드, 마지막 처리 규칙을 갖춘 스마트 자동 정렬; 크기 제한 썸네일 캐시; 첫 실행 환영 둘러보기와 업데이트 확인.
 
 
 ### 기능
@@ -793,7 +793,7 @@ Windows 11 및 [Windhawk](https://windhawk.net)용 [Desktop App Groups](https://
 
 ### 설치
 
-1. [Releases](../../releases/latest) 페이지에서 **`DesktopAppGroupsPlus-Setup-1.4.1.exe`**를 다운로드합니다.
+1. [Releases](../../releases/latest) 페이지에서 **`DesktopAppGroupsPlus-Setup-1.5.0.exe`**를 다운로드합니다.
 2. 설치 관리자를 실행하고(관리자 권한 필요) 마법사를 따릅니다. 설치 관리자 UI는 영어와 러시아어로 제공됩니다.
 3. 설치 관리자가 하는 일:
    - **Windhawk** 설치 여부를 확인하고, 없으면 함께 제공되는 공식 Windhawk 2.0.0-beta.1 설치 프로그램을 자동으로 설치합니다(몇 분 정도 걸릴 수 있으며 첫 Windhawk 실행 시 인터넷이 필요합니다).
@@ -866,10 +866,10 @@ docs/screenshots/                       README 스크린샷
 # 1. 공식 Windhawk 2.0.0-beta.1 설치 프로그램을 installer\vendor\windhawk_setup.exe로 다운로드
 # 2. 도우미 컴파일:
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ `
-  "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
+  "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "/r:System.Windows.Forms.dll" "/r:System.Drawing.dll" "helper\DesktopAppGroupsCreate.cs"
 # 3. 설치 관리자 빌드(Inno Setup 6 폴더의 ISCC.exe):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# 결과: build\dist\DesktopAppGroupsPlus-Setup-1.4.1.exe
+# 결과: build\dist\DesktopAppGroupsPlus-Setup-1.5.0.exe
 ```
 
 모드를 수동으로 설치할 수도 있습니다: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` 후 Windhawk에서 활성화(로컬 모드 ID: `local@desktop-app-groups-plus`). "New → App Group" 통합에는 `DesktopAppGroupsCreate.exe`와 `.iss` 스크립트의 `[Registry]` 섹션에 있는 레지스트리 항목이 필요합니다.
@@ -893,7 +893,7 @@ Windows 11 と [Windhawk](https://windhawk.net) 向けの [Desktop App Groups](h
 ### 概要
 
 この MOD は、デスクトップのショートカットやファイルをスタート メニューのフォルダーのような**グループ**にまとめます。各グループはデスクトップ上に専用のタイルとして表示され、クリック（またはマウス オーバー）で洗練されたポップアップが開きます。**Plus** ではタイルの外観とドラッグ動作を柔軟に設定でき、グループごとまたは全グループ一括で適用できます。Markc719 氏の [Desktop App Groups](https://github.com/Markc719/desktop-app-groups)（MIT ライセンス）をベースにしており、オリジナルのすべての機能を備えています。
-- **1.4.1 の新機能:** 追加の監視フォルダー（ダウンロード、スクリーンショット、任意のフォルダー）からの自動整理、バッチ単位の元に戻す・再試行ができる移動履歴ウィンドウ、クイック バックアップ閲覧、すぐ使えるグループ テンプレート、検索コマンド（`>` で一覧表示）、ポップアップでの画像サムネイル。
+- **1.5.0 の新機能:** エクスプローラーの右クリック メニューの [グループへ移動…]、開いたグループ ポップアップへのドラッグ＆ドロップ、ファイル移動の検索コマンド。サイズ/経過日数フィルター、`re:` 正規表現、コピー モード、受け取りルールを備えたスマート自動仕分け。上限付きサムネイル キャッシュ、初回ウェルカム ツアー、更新の確認。
 
 
 ### 機能
@@ -938,7 +938,7 @@ Windows 11 と [Windhawk](https://windhawk.net) 向けの [Desktop App Groups](h
 
 ### インストール
 
-1. [Releases](../../releases/latest) ページから **`DesktopAppGroupsPlus-Setup-1.4.1.exe`** をダウンロードします。
+1. [Releases](../../releases/latest) ページから **`DesktopAppGroupsPlus-Setup-1.5.0.exe`** をダウンロードします。
 2. インストーラーを実行し（管理者権限が必要）、ウィザードに従います。インストーラーの UI は英語とロシア語に対応しています。
 3. インストーラーの動作:
    - **Windhawk** がインストールされているか確認し、ない場合は同梱の公式 Windhawk 2.0.0-beta.1 セットアップをサイレント インストールします（数分かかることがあり、初回の Windhawk 起動にはインターネット接続が必要です）。
@@ -1011,10 +1011,10 @@ docs/screenshots/                       README 用スクリーンショット
 # 1. 公式 Windhawk 2.0.0-beta.1 セットアップを installer\vendor\windhawk_setup.exe にダウンロード
 # 2. ヘルパーをコンパイル:
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ `
-  "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "helper\DesktopAppGroupsCreate.cs"
+  "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "/r:System.Windows.Forms.dll" "/r:System.Drawing.dll" "helper\DesktopAppGroupsCreate.cs"
 # 3. インストーラーをビルド（Inno Setup 6 フォルダーの ISCC.exe）:
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# 出力: build\dist\DesktopAppGroupsPlus-Setup-1.4.1.exe
+# 出力: build\dist\DesktopAppGroupsPlus-Setup-1.5.0.exe
 ```
 
 MOD を手動でインストールすることもできます: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` を実行し、Windhawk で有効にします（ローカル MOD ID: `local@desktop-app-groups-plus`）。「New → App Group」の統合には `DesktopAppGroupsCreate.exe` と `.iss` スクリプトの `[Registry]` セクションのレジストリ エントリが必要です。

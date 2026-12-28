@@ -7,7 +7,7 @@
   "og_locale": "fr_FR",
   "og_tagline": "Transformez des icônes de bureau éparpillées en tuiles soignées et personnalisables. Gratuit, open source, 15 langues, licence MIT, sans télémétrie.",
   "hero": {
-    "eyebrow": "Mod Windhawk · Open source · v1.4.1",
+    "eyebrow": "Mod Windhawk · Open source · v1.5.0",
     "title": "L’alternative gratuite à Fences pour Windows 11",
     "lead": "Desktop App Groups Plus transforme vos raccourcis et fichiers en groupes sur le bureau Windows 11 et les habille en tuiles. Les groupes sont de simples dossiers : tant que le mod est actif, ils apparaissent aussi dans l’Explorateur de fichiers et dans les boîtes de dialogue Ouvrir/Enregistrer.",
     "primary": "Télécharger pour Windows 11",
@@ -44,7 +44,7 @@
   "features": [
     {
       "title": "Formes et styles des tuiles",
-      "text": "Des tuiles carrées, horizontales ou verticales aux proportions 4:3, 3:2, 2:1 ou 16:9. Le fond peut être verre, uni ou contour seul, léger, normal ou dense ; les coins vont du léger au complètement arrondi. Les images des popups de groupe affichent désormais des miniatures au lieu d’icônes génériques."
+      "text": "Des tuiles carrées, horizontales ou verticales aux proportions 4:3, 3:2, 2:1 ou 16:9. Le fond peut être verre, uni ou contour seul, léger, normal ou dense ; les coins vont du léger au complètement arrondi. Les images des popups de groupe affichent désormais des miniatures au lieu d’icônes génériques. Les miniatures décodées des popups sont conservées dans un cache limité."
     },
     {
       "title": "Libellés, icônes et compteur",
@@ -56,11 +56,11 @@
     },
     {
       "title": "Tri automatique et annulation",
-      "text": "Chaque groupe collecte les nouveaux fichiers du bureau et de dossiers supplémentaires — Téléchargements, Pictures\\Screenshots ou un dossier personnalisé — par type ou masques personnalisés. Réglez priorités, limites de taille et délais ; filtrez tous les déplacements dans la fenêtre d’historique, annulez n’importe quel lot, réessayez les fichiers verrouillés et remettez-les dans leur dossier d’origine. Sauvegardes rapides et modèles de groupe prêts à l’emploi sont à un clic."
+      "text": "Chaque groupe collecte les nouveaux fichiers du bureau et de dossiers supplémentaires — Téléchargements, Pictures\\Screenshots ou un dossier personnalisé — par type ou masques personnalisés. Réglez priorités, limites de taille et délais ; filtrez tous les déplacements dans la fenêtre d’historique, annulez n’importe quel lot, réessayez les fichiers verrouillés et remettez-les dans leur dossier d’origine. Sauvegardes rapides et modèles de groupe prêts à l’emploi sont à un clic. Les règles filtrent aussi par taille et par âge, prennent en charge les expressions régulières (préfixe re:), peuvent copier au lieu de déplacer et récupérer les fichiers qu’aucune autre règle ne prend."
     },
     {
       "title": "Recherche, Explorateur et dialogues",
-      "text": "Appuyez sur Ctrl+F pour rechercher dans tous les groupes depuis le bureau ou définissez un raccourci global (Ctrl+Alt+Space par défaut). Les résultats acceptent les mots dans n’importe quel ordre, mémorisent les applications récentes et exécutent des commandes comme Trier les fichiers du bureau, Créer une sauvegarde ou Historique des déplacements (tapez > pour lister les commandes). Les groupes apparaissent aussi dans l’Explorateur et les boîtes de dialogue Ouvrir/Enregistrer."
+      "text": "Appuyez sur Ctrl+F pour rechercher dans tous les groupes depuis le bureau ou définissez un raccourci global (Ctrl+Alt+Space par défaut). Les résultats acceptent les mots dans n’importe quel ordre, mémorisent les applications récentes et exécutent des commandes comme Trier les fichiers du bureau, Créer une sauvegarde ou Historique des déplacements (tapez > pour lister les commandes). Les groupes apparaissent aussi dans l’Explorateur et les boîtes de dialogue Ouvrir/Enregistrer. « Déplacer vers un groupe… » dans le menu contextuel de l’Explorateur, le glisser-déposer dans une popup de groupe ouverte et la commande de recherche « Déplacer des fichiers vers un groupe… » accélèrent la capture ; une courte visite au premier lancement et « Rechercher des mises à jour » aident à démarrer."
     }
   ],
   "shortcuts": [
@@ -100,13 +100,13 @@
   "sorting": {
     "eyebrow": "Tri",
     "title": "Un bureau rangé tout seul",
-    "lead": "Des règles classent les nouveaux fichiers du bureau et des dossiers supplémentaires dans le bon groupe ; l’historique des déplacements permet d’annuler un lot et de réessayer les fichiers verrouillés.",
+    "lead": "Des règles classent les nouveaux fichiers du bureau et des dossiers surveillés supplémentaires selon leur type, leur taille ou leur âge dans le bon groupe ; l’historique des déplacements permet d’annuler un lot et de réessayer les fichiers verrouillés.",
     "demo_alt": "Démo animée : ouvrir un groupe, modifier le style d’une tuile, ouvrir le menu de la tuile, chercher dans tous les groupes et faire glisser une tuile.",
     "demo_caption": "Courte démonstration du mod sous Windows 11.",
     "points": [
       {
-        "title": "Tri auto depuis plusieurs dossiers",
-        "text": "Chaque groupe surveille le bureau et des dossiers supplémentaires — Téléchargements, Pictures\\Screenshots ou un dossier personnalisé. Les nouveaux fichiers correspondants sont déplacés automatiquement, les fichiers existants restent en place."
+        "title": "Tri auto intelligent 2.0",
+        "text": "Chaque groupe surveille le bureau et des dossiers supplémentaires — Téléchargements, Pictures\\Screenshots ou un dossier personnalisé. Filtrez par type, taille ou âge, utilisez des expressions régulières dans les masques et exclusions, copiez au lieu de déplacer ou récupérez les fichiers qu’aucune autre règle ne prend. Les fichiers existants restent en place."
       },
       {
         "title": "Historique, nouvelle tentative et annulation",
@@ -157,7 +157,7 @@
     "steps": [
       {
         "title": "Téléchargez l’installateur",
-        "text": "Récupérez DesktopAppGroupsPlus-Setup-1.4.1.exe (20,9 Mo). La version 1.4.1 ajoute les dossiers surveillés supplémentaires, l’historique des déplacements, le navigateur de sauvegardes rapides, les modèles de groupe, les commandes de recherche et les miniatures d’images, avec le Windhawk officiel 2.0.0-beta.1."
+        "text": "Récupérez DesktopAppGroupsPlus-Setup-1.5.0.exe (20,9 Mo). La version 1.5.0 ajoute « Déplacer vers un groupe… » dans l’Explorateur, le glisser-déposer dans les popups de groupe, le tri auto intelligent 2.0 avec filtres taille/âge, regex, mode copie et règle attrape-tout, un cache de miniatures limité, une visite de premier lancement et « Rechercher des mises à jour », avec le Windhawk officiel 2.0.0-beta.1."
       },
       {
         "title": "Lancez l’assistant",
@@ -168,9 +168,9 @@
         "text": "Clic droit sur le bureau → New → App Group (ou Maj+F10 → Create group), puis glissez raccourcis et fichiers sur la tuile."
       }
     ],
-    "card_eyebrow": "Version · v1.4.1",
+    "card_eyebrow": "Version · v1.5.0",
     "meta": "Windows 11 x64 · 20,9 Mo · Gratuit et open source (MIT)",
-    "bytes": "20 930 071 octets",
+    "bytes": "20 941 389 octets",
     "sha_label": "SHA-256:",
     "cta": "Télécharger l’installateur",
     "release_link": "Ouvrir la page de la version",
@@ -209,7 +209,7 @@
   "footer": {
     "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
     "disclaimer": "Desktop App Groups Plus est un fork open source indépendant de Desktop App Groups par Markc719 (licence MIT). Sans lien avec Markc719, Ramen Software (Windhawk), GitHub ou Stardock Systems, Inc. Stardock Fences est une marque de Stardock Systems, Inc. Le code est disponible sous licence MIT.",
-    "version_line": "v1.4.1 · MIT · Windows 11 x64"
+    "version_line": "v1.5.0 · MIT · Windows 11 x64"
   },
   "ui": {
     "skip": "Aller au contenu",

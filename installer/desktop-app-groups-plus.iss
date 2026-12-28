@@ -1,8 +1,8 @@
 ﻿; Inno Setup 6 script for Desktop App Groups Plus
-; Builds DesktopAppGroupsPlus-Setup-1.4.1.exe
+; Builds DesktopAppGroupsPlus-Setup-1.5.0.exe
 
 #define MyAppName "Desktop App Groups Plus"
-#define MyAppVersion "1.4.1"
+#define MyAppVersion "1.5.0"
 #define MyAppPublisher "UseAbout"
 #define MyAppURL "https://github.com/UseAbout/desktop-app-groups-plus"
 #define MyAppExeName "DesktopAppGroupsCreate.exe"
@@ -16,7 +16,7 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}/releases
-VersionInfoVersion=1.4.1.0
+VersionInfoVersion=1.5.0.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription={#MyAppName} Setup
 VersionInfoProductName={#MyAppName}
@@ -53,6 +53,8 @@ russian.CheckingWindhawk=Проверка Windhawk...
 english.CheckingWindhawk=Checking Windhawk...
 russian.InstallingWindhawk=Установка Windhawk (это может занять несколько минут)...
 english.InstallingWindhawk=Installing Windhawk (this may take a few minutes)...
+russian.InstallingDevTools=Установка компилятора Windhawk (загрузка, может занять несколько минут)...
+english.InstallingDevTools=Installing the Windhawk mod compiler (downloading, may take a few minutes)...
 russian.InstallingMod=Установка мода Desktop App Groups Plus (компиляция, может занять до минуты)...
 english.InstallingMod=Installing Desktop App Groups Plus mod (compiling, may take up to a minute)...
 russian.EnablingMod=Включение мода...
@@ -61,12 +63,16 @@ russian.ErrWindhawkMissing=Не удалось установить или на�
 english.ErrWindhawkMissing=Could not install or find Windhawk.%n%nPlease install Windhawk manually from https://windhawk.net and run this installer again.
 russian.ErrModInstall=Не удалось установить мод через Windhawk CLI.%nКод ошибки:
 english.ErrModInstall=Failed to install the mod via Windhawk CLI.%nError code:
+russian.ErrDevToolsMissing=Не удалось установить компилятор Windhawk (нужен для сборки мода).%n%nПроверьте подключение к интернету и запустите установщик снова.
+english.ErrDevToolsMissing=Could not install the Windhawk mod compiler needed to build the mod.%n%nCheck the internet connection and run this installer again.
 russian.ErrModEnable=Мод установлен, но не включился.%nКод ошибки:
 english.ErrModEnable=The mod was installed but could not be enabled.%nError code:
 russian.ShellAppGroup=Группа приложений
 english.ShellAppGroup=App Group
 russian.ShellCreateGroup=Создать группу
 english.ShellCreateGroup=Create group
+russian.ShellMoveToGroup=Переместить в группу…
+english.ShellMoveToGroup=Move to group…
 
 [Files]
 Source: "..\build\staging\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
@@ -91,6 +97,13 @@ Root: HKCU; Subkey: "Software\Classes\DesktopBackground\Shell\DesktopAppGroupsCr
 Root: HKCU; Subkey: "Software\Classes\DesktopBackground\Shell\DesktopAppGroupsCreate"; ValueType: string; ValueName: "MUIVerb"; ValueData: "{cm:ShellCreateGroup}"
 Root: HKCU; Subkey: "Software\Classes\DesktopBackground\Shell\DesktopAppGroupsCreate"; ValueType: string; ValueName: "Position"; ValueData: "Top"
 Root: HKCU; Subkey: "Software\Classes\DesktopBackground\Shell\DesktopAppGroupsCreate\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"""; Flags: uninsdeletekey
+; Explorer context-menu command: pick a group and move the selected file/folder into it
+Root: HKCU; Subkey: "Software\Classes\*\shell\DesktopAppGroupsMoveTo"; ValueType: string; ValueName: "MUIVerb"; ValueData: "{cm:ShellMoveToGroup}"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\*\shell\DesktopAppGroupsMoveTo"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Single"
+Root: HKCU; Subkey: "Software\Classes\*\shell\DesktopAppGroupsMoveTo\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" --move ""%1"""
+Root: HKCU; Subkey: "Software\Classes\Directory\shell\DesktopAppGroupsMoveTo"; ValueType: string; ValueName: "MUIVerb"; ValueData: "{cm:ShellMoveToGroup}"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\Directory\shell\DesktopAppGroupsMoveTo"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Single"
+Root: HKCU; Subkey: "Software\Classes\Directory\shell\DesktopAppGroupsMoveTo\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" --move ""%1"""
 
 [Code]
 const
@@ -121,7 +134,7 @@ end;
 
 procedure ApplyShellMenuLanguage();
 var
-  AppGroup, CreateGroup: String;
+  AppGroup, CreateGroup, MoveToGroup: String;
 begin
   { Shell menu captions follow the Windows display language, not the
     installer language picked in the wizard. }
@@ -129,11 +142,13 @@ begin
   begin
     AppGroup := 'Группа приложений';
     CreateGroup := 'Создать группу';
+    MoveToGroup := 'Переместить в группу…';
   end
   else
   begin
     AppGroup := 'App Group';
     CreateGroup := 'Create group';
+    MoveToGroup := 'Move to group…';
   end;
   RegWriteStringValue(HKLM, 'SOFTWARE\Classes\.dapgroup\ShellNew', 'MenuText', AppGroup);
   RegWriteStringValue(HKLM, 'SOFTWARE\Classes\.dapgroup\ShellNew', 'ItemName', AppGroup);
@@ -141,6 +156,8 @@ begin
   RegWriteStringValue(HKLM, 'SOFTWARE\Classes\DesktopAppGroupsPlus.Group', 'FriendlyTypeName', AppGroup);
   RegWriteStringValue(HKCU, 'Software\Classes\DesktopBackground\Shell\DesktopAppGroupsCreate', '', CreateGroup);
   RegWriteStringValue(HKCU, 'Software\Classes\DesktopBackground\Shell\DesktopAppGroupsCreate', 'MUIVerb', CreateGroup);
+  RegWriteStringValue(HKCU, 'Software\Classes\*\shell\DesktopAppGroupsMoveTo', 'MUIVerb', MoveToGroup);
+  RegWriteStringValue(HKCU, 'Software\Classes\Directory\shell\DesktopAppGroupsMoveTo', 'MUIVerb', MoveToGroup);
 end;
 
 function FindCli(): String;
@@ -220,7 +237,7 @@ end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
 var
-  Cli, WhSetup, ModFile, Msg, BackupData, BackupSettings: String;
+  Cli, Clang, WhSetup, ModFile, Msg, BackupData, BackupSettings: String;
   I, ResultCode: Integer;
   WasEmpty, FreshWindhawk: Boolean;
 begin
@@ -248,6 +265,31 @@ begin
   if Cli = '' then
   begin
     ReportError(CustomMessage('ErrWindhawkMissing'));
+    Abort;
+  end;
+
+  { A regular Windhawk install has no mod compiler (and a fresh windhawk.ini
+    leaves CompilerPath empty), so windhawk-cli cannot compile the mod yet.
+    Re-run the bundled setup with /DEVTOOLS to install the compiler for this
+    Windhawk version, then wait for clang++.exe before compiling the mod. }
+  Clang := ExtractFileDir(Cli) + '\Compiler\bin\clang++.exe';
+  if not FileExists(Clang) then
+  begin
+    WhSetup := ExpandConstant('{tmp}\windhawk_setup.exe');
+    if FileExists(WhSetup) then
+    begin
+      WizardForm.StatusLabel.Caption := CustomMessage('InstallingDevTools');
+      Exec(WhSetup, '/S /AUTO_REINSTALL /DEVTOOLS', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+      for I := 1 to 600 do
+      begin
+        if FileExists(Clang) then Break;
+        Sleep(1000);
+      end;
+    end;
+  end;
+  if not FileExists(Clang) then
+  begin
+    ReportError(CustomMessage('ErrDevToolsMissing'));
     Abort;
   end;
 

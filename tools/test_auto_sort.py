@@ -346,6 +346,43 @@ int main() {
     CHECK(AutoSortParseInt(L"1048576", 0, 0, 1048576, &parsedNumber) && parsedNumber == 1048576);
     CHECK(!AutoSortParseInt(L"1048577", 0, 0, 1048576, &parsedNumber));
 
+    // Smart patterns: regular expressions with re: prefix, case-insensitive.
+    CHECK(AutoSortNormalizePattern(L"re:^IMG_.*\\.png$", &out) && out == L"re:^IMG_.*\\.png$");
+    CHECK(AutoSortPatternMatches(L"re:^IMG_.*\\.png$", L"IMG_2026.PNG"));
+    CHECK(!AutoSortPatternMatches(L"re:^IMG_.*\\.png$", L"shot.jpg"));
+    CHECK(AutoSortNormalizePattern(L"re:^\\D+$", &out) && out == L"re:^\\D+$");
+    CHECK(AutoSortPatternMatches(L"re:^\\D+$", L"letters"));
+    CHECK(!AutoSortPatternMatches(L"re:^\\D+$", L"12345"));
+    CHECK(AutoSortPatternMatches(L"re:invoice-(2025|2026)\\d{3}\\.pdf", L"invoice-2026123.pdf"));
+    CHECK(!AutoSortNormalizePattern(L"re:[", &out));
+    CHECK(!AutoSortNormalizePattern(L"re:", &out));
+
+    // Copy-mode journal batches round-trip through the backwards-compatible format.
+    {
+        AutoSortJournalBatch copyBatch;
+        copyBatch.time = 4242;
+        copyBatch.manual = false;
+        copyBatch.copied = true;
+        copyBatch.entries.push_back({L"copy.txt", L"copy.txt"});
+        std::wstring stored = AutoSortSerializeJournal({copyBatch});
+        CHECK(stored == L"4242|0c|copy.txt|copy.txt");
+        std::vector<AutoSortJournalBatch> parsed = AutoSortDeserializeJournal(stored);
+        CHECK(parsed.size() == 1);
+        CHECK(parsed[0].time == 4242 && !parsed[0].manual && parsed[0].copied);
+        CHECK(parsed[0].entries.size() == 1 && parsed[0].entries[0].sourceName == L"copy.txt");
+        AutoSortJournalBatch manualCopy;
+        manualCopy.time = 4243;
+        manualCopy.manual = true;
+        manualCopy.copied = true;
+        manualCopy.entries.push_back({L"a.txt", L"a.txt"});
+        std::wstring stored2 = AutoSortSerializeJournal({manualCopy});
+        CHECK(stored2 == L"4243|1c|a.txt|a.txt");
+        std::vector<AutoSortJournalBatch> parsed2 = AutoSortDeserializeJournal(stored2);
+        CHECK(parsed2.size() == 1 && parsed2[0].manual && parsed2[0].copied);
+        std::vector<AutoSortJournalBatch> legacy = AutoSortDeserializeJournal(L"123|1|old.txt|old.txt");
+        CHECK(legacy.size() == 1 && legacy[0].manual && !legacy[0].copied);
+    }
+
     if (failures) {
         std::cout << failures << " FAILED, " << checks << " checks\n";
         return 1;
@@ -370,7 +407,7 @@ def main() -> int:
         source = temp / "test.cpp"
         exe = temp / "test.exe"
         source.write_text(
-            "#include <cwctype>\n#include <string>\n#include <vector>\n#include <algorithm>\n"
+            "#include <cwctype>\n#include <string>\n#include <vector>\n#include <algorithm>\n#include <regex>\n"
             + pure
             + "\n"
             + TEST_MAIN,

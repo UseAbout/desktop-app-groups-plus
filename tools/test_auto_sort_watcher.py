@@ -48,6 +48,7 @@ harness = r'''
 #include <functional>
 #include <map>
 #include <mutex>
+#include <regex>
 #include <set>
 #include <string>
 #include <vector>
@@ -98,7 +99,7 @@ std::wstring FileIdText(HANDLE file) {
     return buf;
 }
 void Wh_Log(PCWSTR, ...) {}
-enum class Text { AutoSortNotifyMoved, AutoSortNotifyLocked, AutoSortNotifyRelated };
+enum class Text { AutoSortNotifyMoved, AutoSortNotifyLocked, AutoSortNotifyRelated, AutoSortNotifyCopied };
 std::wstring Tr(Text) { return L""; }
 static std::atomic<HWND> g_desktopDefView{nullptr};
 static UINT g_msgAutoSortToast = 0;
@@ -212,6 +213,11 @@ int main() {
     std::wstring undoGroup = g_testRoot + L"\\UndoGroup";
     std::wstring extraGroup = g_testRoot + L"\\ExtraDocs";
     std::wstring extraWatch = g_testRoot + L"\\Watch %Dir";
+    std::wstring copyGroup = g_testRoot + L"\\CopyProbe";
+    std::wstring catchGroup = g_testRoot + L"\\CatchAll";
+    std::wstring catchWatchGroup = g_testRoot + L"\\CatchWatch";
+    std::wstring catchWatchFolder = g_testRoot + L"\\CatchWatchFolder";
+    std::wstring normalWanted = g_testRoot + L"\\NormalWanted";
     CreateDirectoryW(g_testDesktop.c_str(), nullptr);
     CreateDirectoryW(g_testRoot.c_str(), nullptr);
     CreateDirectoryW(images.c_str(), nullptr);
@@ -229,6 +235,11 @@ int main() {
     CreateDirectoryW(undoGroup.c_str(), nullptr);
     CreateDirectoryW(extraGroup.c_str(), nullptr);
     CreateDirectoryW(extraWatch.c_str(), nullptr);
+    CreateDirectoryW(copyGroup.c_str(), nullptr);
+    CreateDirectoryW(catchGroup.c_str(), nullptr);
+    CreateDirectoryW(catchWatchGroup.c_str(), nullptr);
+    CreateDirectoryW(catchWatchFolder.c_str(), nullptr);
+    CreateDirectoryW(normalWanted.c_str(), nullptr);
 
     WriteAutoSortConfig(images, Rule(true, {L"*.jpg", L"*.png"}));
     WriteAutoSortConfig(docs, Rule(true, {L"*.pdf"}));
@@ -249,6 +260,16 @@ int main() {
     extraRule.patterns = {L"*.xpdf"};
     extraRule.folders = {extraWatch};
     WriteAutoSortConfig(extraGroup, extraRule);
+    AutoSortRule copyRule = Rule(true, {L"*.copyprobe"});
+    copyRule.copyMode = true;
+    WriteAutoSortConfig(copyGroup, copyRule);
+    AutoSortRule catchRule;
+    catchRule.enabled = false;
+    catchRule.priority = 1;  // Lower number than NormalWanted, but normal rules win first.
+    catchRule.catchAll = true;
+    catchRule.patterns = {L"*.nevermatches"};
+    WriteAutoSortConfig(catchGroup, catchRule);
+    WriteAutoSortConfig(normalWanted, Rule(true, {L"*.wanted"}, 90));
     AutoSortRule extraRead = ReadAutoSortConfig(extraGroup);
     Check(extraRead.folders.size() == 1 && extraRead.folders[0] == extraWatch,
           "watched folders round-trip");
@@ -551,6 +572,103 @@ int main() {
     Sleep(1000);
     Check(Exists(Group(L"ExtraDocs", L"locked.xpdf")),
           "retried extra-folder file is not bounced back");
+
+    // Smart rules: normal patterns win over a higher-priority catch-all; the
+    // catch-all takes files no pattern matched. Copy mode keeps the source and
+    // Undo removes the copied file instead of moving it back.
+    catchRule.enabled = true;
+    WriteAutoSortConfig(catchGroup, catchRule);
+    CreateFileWith(Desktop(L"normal-probe.wanted"), "wanted");
+    CreateFileWith(Desktop(L"catch-probe.zzz"), "catchall");
+    Check(WaitForMs(6000, [] { return Exists(Group(L"NormalWanted", L"normal-probe.wanted")); }),
+          "normal pattern beats catch-all");
+    Check(!Exists(Group(L"CatchAll", L"normal-probe.wanted")),
+          "catch-all does not steal a normal match");
+    Check(WaitForMs(6000, [] { return Exists(Group(L"CatchAll", L"catch-probe.zzz")); }),
+          "catch-all takes unmatched file");
+    CreateFileWith(Desktop(L"copy-probe.copyprobe"), "copy payload");
+    Check(WaitForMs(6000, [] { return Exists(Group(L"CopyProbe", L"copy-probe.copyprobe")); }),
+          "copy-mode rule copies into group");
+    Check(Exists(Desktop(L"copy-probe.copyprobe")) &&
+              ReadAll(Desktop(L"copy-probe.copyprobe")) == "copy payload",
+          "copy-mode source stays on desktop");
+    Check(ReadAll(Group(L"CopyProbe", L"copy-probe.copyprobe")) == "copy payload",
+          "copy-mode destination has same content");
+    Check(WaitForMs(3000, [&] {
+              std::vector<AutoSortJournalBatch> journalNow = ReadAutoSortJournal(copyGroup);
+              return !journalNow.empty() && journalNow.back().copied;
+          }),
+          "copy journal marks copied batch");
+    std::vector<AutoSortJournalBatch> copyJournal = ReadAutoSortJournal(copyGroup);
+    Check(!copyJournal.empty() && copyJournal.back().copied,
+          "copy journal entry stays readable");
+    if (!copyJournal.empty()) {
+        AutoSortUndoStats undoCopy = UndoAutoSortBatchAt(copyGroup, copyJournal.back().time);
+        Check(undoCopy.hadBatch && undoCopy.deletedCopies && undoCopy.restored == 1,
+              "undo of copy reports deleted copy");
+        Check(!Exists(Group(L"CopyProbe", L"copy-probe.copyprobe")),
+              "undo of copy removes destination");
+        Check(Exists(Desktop(L"copy-probe.copyprobe")),
+              "undo of copy keeps source");
+        Sleep(1000);
+        Check(!Exists(Group(L"CopyProbe", L"copy-probe.copyprobe")),
+              "undo of copy is not repeated");
+    }
+    {
+        AutoSortRule ageRule = Rule(true, {L"*.age"});
+        ageRule.minAgeDays = 2;
+        ageRule.maxAgeDays = 10;
+        Check(!AutoSortRuleAcceptsFile(ageRule, L"x.age", 100, 86400, true),
+              "min age rejects too-new file");
+        Check(AutoSortRuleAcceptsFile(ageRule, L"x.age", 100, 5 * 86400, true),
+              "age range accepts file in range");
+        Check(!AutoSortRuleAcceptsFile(ageRule, L"x.age", 100, 20 * 86400, true),
+              "max age rejects too-old file");
+        AutoSortRule sizeRule = Rule(true, {L"*.sz"});
+        sizeRule.minSizeMb = 1;
+        sizeRule.maxSizeMb = 3;
+        Check(!AutoSortRuleAcceptsFile(sizeRule, L"x.sz", 100 * 1024ULL),
+              "min size rejects small file");
+        Check(AutoSortRuleAcceptsFile(sizeRule, L"x.sz", 2 * 1024ULL * 1024ULL),
+              "size range accepts middle size");
+        Check(!AutoSortRuleAcceptsFile(sizeRule, L"x.sz", 4 * 1024ULL * 1024ULL),
+              "max size rejects large file");
+        AutoSortRule regexRule = Rule(true, {L"re:^img_\\d+\\.png$"});
+        Check(AutoSortRuleAcceptsFile(regexRule, L"IMG_42.PNG", 100),
+              "regex rule matches case-insensitively");
+        Check(!AutoSortRuleAcceptsFile(regexRule, L"img_x.png", 100),
+              "regex rule rejects non-matching name");
+        AutoSortRule exclRegex = Rule(true, {L"*.pdf"}, 50, 0, 0, {L"re:^draft-\\d+"});
+        Check(!AutoSortRuleAcceptsFile(exclRegex, L"draft-2026.pdf", 100),
+              "regex exclusion rejects matching file");
+        Check(AutoSortRuleAcceptsFile(exclRegex, L"final.pdf", 100),
+              "regex exclusion keeps other files");
+        AutoSortRule catchOnly;
+        catchOnly.enabled = true;
+        catchOnly.catchAll = true;
+        Check(AutoSortRuleAcceptsFile(catchOnly, L"anything.zzz", 100) == false,
+              "catch-only rule is not a normal pattern match");
+        Check(AutoSortRuleAcceptsCatchAll(catchOnly, L"anything.zzz", 100),
+              "catch-only rule accepts through fallback");
+        AutoSortExistingPlan catchPlan = AutoSortScanExisting(g_testDesktop, catchOnly);
+        bool catchPlanFound = false;
+        for (const AutoSortExistingItem& item : catchPlan.items) {
+            if (item.name == L"copy-probe.copyprobe") catchPlanFound = true;
+        }
+        Check(catchPlanFound, "single-group scan includes catch-all files");
+        AutoSortRule catchWatchRule;
+        catchWatchRule.enabled = true;
+        catchWatchRule.priority = 50;
+        catchWatchRule.catchAll = true;
+        catchWatchRule.folders = {catchWatchFolder};
+        WriteAutoSortConfig(catchWatchGroup, catchWatchRule);
+        std::vector<std::wstring> collected = AutoSortCollectWatchFolders();
+        bool catchWatchFound = false;
+        for (const std::wstring& folder : collected) {
+            if (AutoSortSameFolder(folder, catchWatchFolder)) catchWatchFound = true;
+        }
+        Check(catchWatchFound, "catch-all-only rule watches extra folders");
+    }
 
     StopAutoSortWatcher();
 

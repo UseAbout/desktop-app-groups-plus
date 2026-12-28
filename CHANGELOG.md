@@ -13,6 +13,14 @@
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.5.0 — 2026-12-28
+
+- **Quick capture:** “Move to group…” in Explorer’s context menu for files and folders, dropping files into an open group popup (hold Ctrl to copy), and a “Move files to group…” command in global search.
+- **Smart Auto-Sort 2.0:** rules can filter by minimum/maximum size and age, use case-insensitive regular expressions (`re:` prefix) in patterns and exclusions, copy files instead of moving them, and catch files unmatched by any normal rule. Undo of a copy batch removes the copies; backups include the new settings.
+- **Reliability and speed:** decoded popup thumbnails are kept in a bounded cache, and automated watcher tests cover regex, size/age filters, catch-all priority and copy/undo.
+- **Onboarding and updates:** a short first-run welcome tour (also available from the tile menu and search), plus “Check for updates” in the tile menu and command palette.
+- **Installer:** rebuilt as `DesktopAppGroupsPlus-Setup-1.5.0.exe` with bundled official Windhawk 2.0.0-beta.1. The setup checks for Windhawk's mod compiler and installs it automatically when missing, so fresh installs can build the mod.
+
 ### v1.4.1 — 2026-12-28
 
 - **Audit fixes:** the Screenshots template and dialog now use the real Windows Screenshots known folder; the folder watcher caches parsed rules and only rescans when rules change, handles temporarily unavailable folders without losing its baseline, and never mistakes a read failure for an empty folder; retry records are removed only after a successful move and journal the original source folder; popup image previews fall back to the normal file icon if a format cannot be decoded; duplicated groups drop stale retry records; management-dialog buttons fit longer translations and the backup browser lists the groups inside each backup. Further fixes: locked Desktop files stay in the retry list and retry from Move history; the settings panel scrolls when it is taller than the screen; the rules dialog preserves additional custom watched folders and asks for a folder when “Another folder” is selected without one; restoring a backup clears watched folders absent from it; popup thumbnails respect EXIF orientation; undo notifications name the original folder for extra-folder batches; “Retry locked” counts only retryable files; move history is sorted globally by time; and the history search command has the right label and opens dialogs in the foreground.
@@ -148,6 +156,14 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 
 История выпусков Desktop App Groups Plus. Полные описания и установщики — на [странице релизов](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.5.0 — 2026-12-28
+
+- **Быстрый захват файлов:** пункт «Переместить в группу…» в контекстном меню Проводника для файлов и папок, перетаскивание файлов в открытое окно группы (с Ctrl — копирование) и команда «Переместить файлы в группу…» в глобальном поиске.
+- **Умная автосортировка 2.0:** правила фильтруют по минимальному/максимальному размеру и возрасту, поддерживают регулярные выражения без учёта регистра (префикс `re:`) в шаблонах и исключениях, копирование вместо перемещения и захват файлов, не подошедших ни одному обычному правилу. Отмена пакета копирования удаляет копии; новые настройки входят в резервные копии.
+- **Надёжность и скорость:** декодированные миниатюры попапа хранятся в ограниченном кэше, а автоматические тесты наблюдателя покрывают регулярные выражения, фильтры размера/возраста, приоритет захвата остатка и копирование с отменой.
+- **Знакомство и обновления:** короткий приветственный тур при первом запуске (его можно открыть из меню плитки и поиска) и «Проверить обновления» в меню плитки и командной палитре.
+- **Установщик:** пересобран как `DesktopAppGroupsPlus-Setup-1.5.0.exe` со встроенным официальным Windhawk 2.0.0-beta.1. Установщик проверяет компилятор модов Windhawk и при отсутствии устанавливает его сам, поэтому мод собирается и на чистой системе.
 
 ### v1.4.1 — 2026-12-28
 
@@ -285,6 +301,14 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Installer stehen auf der [Releases-Seite](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.5.0 — 2026-12-28
+
+- **Schneller Dateizugriff:** „In Gruppe verschieben…“ im Kontextmenü des Explorers für Dateien und Ordner, Dateien in ein geöffnetes Gruppenfenster ziehen (Strg kopiert) und der Befehl „Dateien in Gruppe verschieben…“ in der globalen Suche.
+- **Smart Auto-Sort 2.0:** Regeln filtern nach Mindest-/Maximalgröße und Alter, nutzen reguläre Ausdrücke ohne Groß-/Kleinschreibung (`re:`-Präfix) in Mustern und Ausschlüssen, kopieren statt zu verschieben und erfassen Dateien, die kein normales Muster erfüllt. Rückgängigmachen eines Kopier-Stapels entfernt die Kopien; Sicherungen enthalten die neuen Einstellungen.
+- **Zuverlässigkeit und Tempo:** dekodierte Popup-Miniaturbilder liegen in einem begrenzten Cache; automatisierte Watcher-Tests decken Regex, Größen-/Altersfilter, Catch-all-Priorität sowie Kopieren/Rückgängig ab.
+- **Einstieg und Updates:** kurze Begrüßungstour beim ersten Start (auch im Kachelmenü und in der Suche) sowie „Nach Updates suchen“ im Kachelmenü und in der Befehlspalette.
+- **Installer:** neu gebaut als `DesktopAppGroupsPlus-Setup-1.5.0.exe` mit gebündeltem offiziellem Windhawk 2.0.0-beta.1. Das Setup prüft den Windhawk-Mod-Compiler und installiert ihn bei Bedarf automatisch, damit der Mod auch auf einem frischen System gebaut wird.
+
 ### v1.4.1 — 2026-12-28
 
 - **Audit-Korrekturen:** Vorlage und Dialog „Screenshots“ verwenden jetzt den echten Windows-Ordner für Bildschirmfotos; der Ordnerüberwacher speichert geparste Regeln im Cache, liest sie nur bei Änderungen neu ein, übersteht vorübergehend nicht verfügbare Ordner und verwechselt Lesefehler nie mit einem leeren Ordner; Wiederholungseinträge werden erst nach erfolgreichem Verschieben entfernt und protokollieren den ursprünglichen Quellordner; Bildvorschauen in Popups fallen bei nicht decodierbaren Formaten auf das normale Dateisymbol zurück; duplizierte Gruppen verlieren alte Wiederholungseinträge; Dialogschaltflächen passen zu längeren Übersetzungen und der Sicherungsbrowser listet die Gruppen jeder Sicherung auf. Weitere Korrekturen: gesperrte Dateien auf dem Desktop bleiben in der Wiederholungsliste und lassen sich aus dem Verschiebungsverlauf wiederholen; das Einstellungsfenster scrollt, wenn es höher als der Bildschirm ist; der Regel-Dialog behält zusätzliche benutzerdefinierte Überwachungsordner und fragt nach einem Ordner, wenn „Anderer Ordner“ ohne Pfad gewählt ist; das Wiederherstellen einer Sicherung entfernt nicht enthaltene Überwachungsordner; Popup-Miniaturansichten beachten die EXIF-Ausrichtung; Rückgängig-Hinweise nennen bei zusätzlichen Ordnern den ursprünglichen Ordner; „Gesperrte wiederholen“ zählt nur wiederholbare Dateien; der Verschiebungsverlauf wird global nach Zeit sortiert; der Verlaufsbefehl in der Suche hat die richtige Beschriftung, und Dialoge öffnen im Vordergrund.
@@ -420,6 +444,14 @@ Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Insta
 
 Historique des versions de Desktop App Groups Plus. Les notes complètes et les installateurs sont sur la [page des releases](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.5.0 — 2026-12-28
+
+- **Capture rapide :** « Déplacer vers le groupe… » dans le menu contextuel de l’Explorateur pour les fichiers et dossiers, le glisser-déposer dans une fenêtre de groupe ouverte (Ctrl copie) et la commande « Déplacer des fichiers vers un groupe… » dans la recherche globale.
+- **Auto-Sort intelligent 2.0 :** les règles filtrent par taille et âge minimum/maximum, acceptent des expressions régulières insensibles à la casse (préfixe `re:`) dans les motifs et exclusions, copient au lieu de déplacer et prennent les fichiers qu’aucune règle normale ne retient. Annuler un lot de copies supprime les copies ; les sauvegardes incluent les nouveaux réglages.
+- **Fiabilité et vitesse :** les miniatures décodées des popups sont conservées dans un cache borné, et les tests automatisés du watcher couvrent regex, filtres de taille/âge, priorité du catch-all et copie/annulation.
+- **Premier pas et mises à jour :** courte visite de bienvenue au premier lancement (aussi dans le menu de la tuile et la recherche) et « Rechercher des mises à jour » dans le menu de la tuile et la palette de commandes.
+- **Installateur :** reconstruit en `DesktopAppGroupsPlus-Setup-1.5.0.exe` avec Windhawk officiel 2.0.0-beta.1 intégré. Le programme d’installation vérifie le compilateur de mods Windhawk et l’installe automatiquement s’il manque, afin que le mod puisse être compilé sur un système neuf.
 
 ### v1.4.1 — 2026-12-28
 
@@ -557,6 +589,14 @@ Historique des versions de Desktop App Groups Plus. Les notes complètes et les 
 Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releases 页面](https://github.com/UseAbout/desktop-app-groups-plus/releases)。
 
 
+### v1.5.0 — 2026-12-28
+
+- **快速收纳：**资源管理器右键菜单中的“移到分组…”（支持文件和文件夹）、将文件拖入已打开的分组弹窗（按住 Ctrl 复制），以及全局搜索中的“将文件移到分组…”命令。
+- **智能自动整理 2.0：**规则可按最小/最大大小和文件年龄筛选，在匹配模式和排除项中使用不区分大小写的正则表达式（`re:` 前缀），支持复制而不是移动，并可接收未被任何普通规则匹配的文件。撤销复制批次会删除副本；新设置会包含在备份中。
+- **可靠性与速度：**弹窗缩略图解码结果保存在有上限的缓存中；自动监视测试覆盖正则、大小/年龄筛选、兜底优先级以及复制/撤销。
+- **引导与更新：**首次启动时显示简短的欢迎导览（也可从磁贴菜单和搜索打开），磁贴菜单和命令面板中新增“检查更新”。
+- **安装程序：**重新构建为 `DesktopAppGroupsPlus-Setup-1.5.0.exe`，内置官方 Windhawk 2.0.0-beta.1。安装程序会检查 Windhawk 模组编译器，缺失时自动安装，确保全新系统也能编译模组。
+
 ### v1.4.1 — 2026-12-28
 
 - **审计修复：** “屏幕截图”模板和对话框改用 Windows 真实的屏幕截图已知文件夹；文件夹监视器缓存已解析规则并仅在规则变化时重读，正确处理暂时不可用的文件夹、不再把读取失败当作空文件夹；重试记录仅在成功移动后移除，并在日志中保存原始文件夹；弹出窗口中的图片预览在格式无法解码时回退到普通文件图标；复制的分组会清除旧的重试记录；管理对话框按钮可容纳较长的翻译，备份浏览器会列出每份备份中的分组。 其他修复：桌面上的锁定文件会保留在重试列表中，并可从移动历史重试；设置面板高于屏幕时会滚动；规则对话框会保留额外的自定义监视文件夹，若勾选“其他文件夹”但未选择路径则会提示选择；恢复备份会清除备份中不存在的监视文件夹；弹出窗口缩略图会遵循 EXIF 方向；撤销提示会为额外文件夹批次指出原始文件夹；“重试锁定文件”只统计仍可重试的文件；移动历史按时间全局排序；历史搜索命令使用正确标签，并在前台打开对话框。
@@ -693,6 +733,14 @@ Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releas
 Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 설치 프로그램은 [Releases 페이지](https://github.com/UseAbout/desktop-app-groups-plus/releases)에서 확인할 수 있습니다.
 
 
+### v1.5.0 — 2026-12-28
+
+- **빠른 파일 정리:** 파일과 폴더를 위한 탐색기 상황에 맞는 메뉴의 '그룹으로 이동…', 열린 그룹 팝업으로 파일 끌어 놓기(Ctrl로 복사), 전역 검색의 '파일을 그룹으로 이동…' 명령.
+- **스마트 자동 정렬 2.0:** 규칙이 최소/최대 크기와 파일 나이로 필터링하고, 패턴과 제외 항목에 대소문자를 구분하지 않는 정규식(`re:` 접두사)을 사용하며, 이동 대신 복사하고 어떤 일반 규칙에도 맞지 않는 파일을 받을 수 있습니다. 복사 배치 실행 취소는 복사본을 제거하며 새 설정은 백업에 포함됩니다.
+- **안정성과 속도:** 팝업 썸네일 디코딩 결과를 크기 제한 캐시에 보관하며, 자동 감시 테스트가 정규식, 크기/나이 필터, 마지막 처리 우선순위, 복사/실행 취소를 검증합니다.
+- **첫 실행과 업데이트:** 첫 실행 시 짧은 환영 둘러보기(타일 메뉴와 검색에서도 열 수 있음) 및 타일 메뉴와 명령 팔레트의 '업데이트 확인'.
+- **설치 관리자:** 공식 Windhawk 2.0.0-beta.1이 포함된 `DesktopAppGroupsPlus-Setup-1.5.0.exe`로 다시 빌드했습니다. 설치 관리자는 Windhawk 모드 컴파일러를 확인하고 없으면 자동으로 설치하므로 새 시스템에서도 모드를 빌드할 수 있습니다.
+
 ### v1.4.1 — 2026-12-28
 
 - **감사 수정:** 스크린샷 템플릿과 대화 상자가 Windows의 실제 스크린샷 알려진 폴더를 사용합니다. 폴더 감시기는 구문 분석한 규칙을 캐시하고 규칙이 바뀔 때만 다시 읽으며, 일시적으로 사용할 수 없는 폴더를 안전하게 처리하고 읽기 실패를 빈 폴더로 오인하지 않습니다. 재시도 항목은 성공적으로 이동한 뒤에만 제거되며 원본 폴더를 기록에 남깁니다. 팝업 이미지 미리 보기는 형식을 디코딩할 수 없으면 일반 파일 아이콘으로 대체됩니다. 복제한 그룹은 오래된 재시도 기록을 지우며, 관리 대화 상자 버튼은 긴 번역을 수용하고 백업 브라우저는 각 백업의 그룹 목록을 표시합니다. 추가 수정: 바탕 화면의 잠긴 파일이 재시도 목록에 남아 이동 기록에서 다시 시도됩니다. 설정 패널은 화면보다 길면 스크롤됩니다. 규칙 대화상자는 추가한 사용자 지정 감시 폴더를 보존하고, 경로 없이 “다른 폴더”를 선택하면 폴더를 요청합니다. 백업을 복원하면 백업에 없는 감시 폴더가 지워집니다. 팝업 미리 보기는 EXIF 방향을 따릅니다. 실행 취소 알림은 추가 폴더 배치의 원래 폴더를 표시합니다. “잠긴 파일 다시 시도”는 재시도 가능한 파일만 셉니다. 이동 기록은 전체 시간순으로 정렬됩니다. 기록 검색 명령은 올바른 이름을 사용하고 대화상자를 전경에 엽니다.
@@ -828,6 +876,14 @@ Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 �
 
 Desktop App Groups Plus のリリース履歴です。詳細なリリース ノートとインストーラーは [Releases ページ](https://github.com/UseAbout/desktop-app-groups-plus/releases)にあります。
 
+
+### v1.5.0 — 2026-12-28
+
+- **すばやいファイル取り込み:** エクスプローラーの右クリック メニューの [グループへ移動…]（ファイルとフォルダー対応）、開いているグループ ポップアップへのドラッグ＆ドロップ（Ctrl でコピー）、グローバル検索の [ファイルをグループへ移動…] コマンド。
+- **スマート自動仕分け 2.0:** ルールで最小/最大サイズと経過日数による絞り込み、パターンと除外に大文字小文字を区別しない正規表現（`re:` 接頭辞）、移動ではなくコピー、通常のどのルールにも一致しないファイルの受け取りが可能です。コピー バッチの取り消しはコピーを削除し、新しい設定はバックアップに含まれます。
+- **信頼性と速度:** ポップアップのデコード済みサムネイルを上限付きキャッシュに保存し、自動監視テストが正規表現、サイズ/経過日数フィルター、受け取りルールの優先順位、コピーと取り消しを検証します。
+- **初回案内と更新:** 初回起動時の短いウェルカム ツアー（タイル メニューと検索からも再表示可能）と、タイル メニュー／コマンド パレットの [更新を確認]。
+- **インストーラー:** 公式 Windhawk 2.0.0-beta.1 を同梱した `DesktopAppGroupsPlus-Setup-1.5.0.exe` として再ビルドしました。セットアップは Windhawk の MOD コンパイラーを確認し、無ければ自動でインストールするため、新しい環境でも MOD をビルドできます。
 
 ### v1.4.1 — 2026-12-28
 

@@ -16,7 +16,7 @@
 // @description:uk-UA  Об'єднуйте значки робочого столу в папки, як у меню «Пуск», перетягуючи один значок на інший
 // @description:zh-CN  将一个桌面图标拖到另一个上，即可像“开始”菜单那样把它们归入文件夹
 // @description:zh-TW  將一個桌面圖示拖曳到另一個上，即可像「開始」功能表一樣將它們歸入資料夾
-// @version         1.5.1
+// @version         1.5.2
 // @author          UseAbout
 // @github          https://github.com/UseAbout
 // @homepage        https://github.com/UseAbout/desktop-app-groups-plus
@@ -8065,10 +8065,25 @@ struct IconImage {
 // see-through colours, which their blurred backgrounds need.
 class IconCanvas {
 public:
+    IconCanvas() : m_width(0), m_height(0) {}
     explicit IconCanvas(int size) : IconCanvas(size, size) {}
     IconCanvas(int width, int height)
         : m_width(width), m_height(height),
           m_pixels((size_t)width * height, Pixel{0, 0, 0, 0}) {}
+
+    // Reuse the same canvas and its buffer for the next paint.
+    void Reset(int width, int height) {
+        m_width = width;
+        m_height = height;
+        m_clipped = false;
+        m_clipTop = m_clipBottom = m_fadeTop = m_fadeBottom = 0;
+        m_pixels.resize((size_t)width * height);
+    }
+
+    // Make every pixel fully transparent (for blur-backed windows).
+    void ClearTransparent() {
+        std::fill(m_pixels.begin(), m_pixels.end(), Pixel{0, 0, 0, 0});
+    }
 
     int Size() const { return m_width; }  // For square icons.
     int Width() const { return m_width; }
@@ -8153,18 +8168,37 @@ public:
         int firstY = std::max(0, (int)std::floor(top) - 1);
         int lastY = std::min(m_height - 1, (int)std::ceil(bottom) + 1);
 
+        bool hasBorder = borderOpacity > 0;
+        // Interior pixels away from the rounded edge and border are solid:
+        // skip the square root and the two blends for the bulk of the shape.
+        float solidLimit = hasBorder ? radius - borderWidth - 0.5f : radius - 0.5f;
+        BYTE fillA = fillOpacity > 0
+                         ? (BYTE)std::lround(std::clamp(fillOpacity, 0.0f, 1.0f) * 255.0f)
+                         : 0;
+        Pixel fillPixel = {(BYTE)(GetBValue(fill) * fillA / 255),
+                           (BYTE)(GetGValue(fill) * fillA / 255),
+                           (BYTE)(GetRValue(fill) * fillA / 255), fillA};
         for (int y = firstY; y <= lastY; y++) {
+            float fy = std::fabs(y + 0.5f - centerY);
+            float qy = fy - (halfHeight - radius);
             for (int x = firstX; x <= lastX; x++) {
-                float qx = std::fabs(x + 0.5f - centerX) - (halfWidth - radius);
-                float qy = std::fabs(y + 0.5f - centerY) - (halfHeight - radius);
-                float outside = std::hypot(std::max(qx, 0.0f), std::max(qy, 0.0f));
+                float fx = std::fabs(x + 0.5f - centerX);
+                float qx = fx - (halfWidth - radius);
+                if (qx <= 0.0f && qy <= 0.0f && std::max(qx, qy) <= solidLimit) {
+                    if (fillA) {
+                        BlendPixel(x, y, fillPixel);
+                    }
+                    continue;
+                }
+                float outside = std::sqrt(std::max(qx, 0.0f) * std::max(qx, 0.0f) +
+                                          std::max(qy, 0.0f) * std::max(qy, 0.0f));
                 float distance = outside + std::min(std::max(qx, qy), 0.0f) - radius;
 
                 float inShape = std::clamp(0.5f - distance, 0.0f, 1.0f);
                 float inInner = std::clamp(0.5f - (distance + borderWidth), 0.0f, 1.0f);
 
                 BlendColor(x, y, fill, fillOpacity * inShape);
-                if (borderOpacity > 0) {
+                if (hasBorder) {
                     BlendColor(x, y, border, borderOpacity * (inShape - inInner));
                 }
             }
@@ -8174,11 +8208,28 @@ public:
     // Draw text (as a coverage map) in a colour, with its top-left at
     // (left, top).
     void BlendMask(const TextMask& mask, int left, int top, COLORREF color) {
-        for (int y = 0; y < mask.height; y++) {
-            for (int x = 0; x < mask.width; x++) {
-                BYTE covered = mask.coverage[(size_t)y * mask.width + x];
-                if (covered) {
-                    BlendColor(left + x, top + y, color, covered / 255.0f);
+        if (mask.width <= 0 || mask.height <= 0) {
+            return;
+        }
+        // Coverage -> premultiplied colour, once per call instead of once per
+        // pixel per channel.
+        BYTE blue[256], green[256], red[256];
+        const int cr = GetRValue(color), cg = GetGValue(color), cb = GetBValue(color);
+        for (int a = 0; a < 256; a++) {
+            blue[a] = (BYTE)(cb * a / 255);
+            green[a] = (BYTE)(cg * a / 255);
+            red[a] = (BYTE)(cr * a / 255);
+        }
+        int minX = std::max(0, -left);
+        int minY = std::max(0, -top);
+        int maxX = std::min(mask.width, m_width - left);
+        int maxY = std::min(mask.height, m_height - top);
+        for (int y = minY; y < maxY; y++) {
+            const BYTE* coverage = mask.coverage.data() + (size_t)y * mask.width;
+            for (int x = minX; x < maxX; x++) {
+                BYTE a = coverage[x];
+                if (a) {
+                    BlendPixel(left + x, top + y, Pixel{blue[a], green[a], red[a], a});
                 }
             }
         }
@@ -8420,10 +8471,48 @@ double TotalOpacity(const std::vector<Pixel>& pixels) {
 // compare. Shrunk to the same size, the same icon covers about the same
 // amount either way; if the big one covers much less, it's a small icon in a
 // box, and we enlarge the 48x48 one smoothly instead, like the Start menu.
+// Bounded cache for shell item icons. Opening a group rebuilds its items, so
+// without this every shell icon is extracted and resized again on each open.
+struct ItemIconCacheEntry {
+    std::wstring key;
+    IconImage image;
+};
+std::mutex g_itemIconCacheMutex;
+std::vector<ItemIconCacheEntry> g_itemIconCache;
+constexpr size_t kItemIconCacheMaxEntries = 256;
+constexpr size_t kItemIconCacheMaxBytes = 16ULL * 1024ULL * 1024ULL;
+
+std::wstring ItemIconCacheKey(const std::wstring& path, int pixels) {
+    WIN32_FILE_ATTRIBUTE_DATA data = {};
+    if (!GetFileAttributesExW(path.c_str(), GetFileExInfoStandard, &data)) {
+        return L"";
+    }
+    ULONGLONG size = ((ULONGLONG)data.nFileSizeHigh << 32) | data.nFileSizeLow;
+    ULONGLONG stamp = ((ULONGLONG)data.ftLastWriteTime.dwHighDateTime << 32) |
+                      data.ftLastWriteTime.dwLowDateTime;
+    return AutoSortLower(path) + L"|icon|" + std::to_wstring(pixels) + L"|" +
+           std::to_wstring(size) + L"|" + std::to_wstring(stamp);
+}
+
 IconImage LoadItemIcon(const std::wstring& path, int pixels) {
     IconImage image;
     if (pixels <= 0) {
         return image;
+    }
+    std::wstring cacheKey = ItemIconCacheKey(path, pixels);
+    if (!cacheKey.empty()) {
+        std::lock_guard<std::mutex> lock(g_itemIconCacheMutex);
+        for (size_t i = 0; i < g_itemIconCache.size(); i++) {
+            if (g_itemIconCache[i].key == cacheKey) {
+                IconImage cached = g_itemIconCache[i].image;
+                if (i + 1 < g_itemIconCache.size()) {
+                    ItemIconCacheEntry entry = std::move(g_itemIconCache[i]);
+                    g_itemIconCache.erase(g_itemIconCache.begin() + (ptrdiff_t)i);
+                    g_itemIconCache.push_back(std::move(entry));
+                }
+                return cached;
+            }
+        }
     }
     int request = pixels <= 32 ? pixels : std::max(256, pixels);
     int side = 0;
@@ -8447,6 +8536,21 @@ IconImage LoadItemIcon(const std::wstring& path, int pixels) {
 
     image.pixels = ResizeSquare(source, side, pixels);
     image.size = pixels;
+    if (!cacheKey.empty() && !image.pixels.empty()) {
+        std::lock_guard<std::mutex> lock(g_itemIconCacheMutex);
+        size_t totalBytes = 0;
+        for (const ItemIconCacheEntry& entry : g_itemIconCache) {
+            totalBytes += entry.image.pixels.size() * sizeof(Pixel);
+        }
+        totalBytes += image.pixels.size() * sizeof(Pixel);
+        while (!g_itemIconCache.empty() &&
+               (g_itemIconCache.size() >= kItemIconCacheMaxEntries ||
+                totalBytes > kItemIconCacheMaxBytes)) {
+            totalBytes -= g_itemIconCache.front().image.pixels.size() * sizeof(Pixel);
+            g_itemIconCache.erase(g_itemIconCache.begin());
+        }
+        g_itemIconCache.push_back({cacheKey, image});
+    }
     return image;
 }
 
@@ -8538,10 +8642,10 @@ IconImage LoadPictureFile(const std::wstring& path, int pixels) {
                 exifOrientation = 1;
             }
             if (width > 0 && height > 0 && width <= 16384 && height <= 16384) {
-                // Decode at a sensible size: at most 1024 pixels on the long
-                // side, and at least twice the icon we're making.
+                // Decode at the size actually needed, not the whole photo:
+                // at least a small floor for quality, and twice the icon size.
                 int longSide = (int)std::max(width, height);
-                int limit = std::max(1024, pixels * 2);
+                int limit = std::max(128, pixels * 2);
                 double factor = longSide > limit ? (double)limit / longSide : 1.0;
                 int targetW = std::max(1, (int)std::lround(width * factor));
                 int targetH = std::max(1, (int)std::lround(height * factor));
@@ -13009,6 +13113,11 @@ struct {
     HFONT titleFont = nullptr;
     HFONT labelFont = nullptr;
     HFONT symbolFont = nullptr;   // Windows' icon font, for the pencil symbol.
+    std::vector<Pixel> frameCache;     // Last full-size picture, reused while animating.
+    std::vector<Pixel> animationBuffer;  // Scaled/faded frame for the screen.
+    int frameCacheWidth = 0;
+    int frameCacheHeight = 0;
+    bool frameCacheValid = false;
 } g_popup;
 
 // Sizes, in pixels at 100% display scaling. Px() scales them for the
@@ -13433,6 +13542,7 @@ void FreePopupResources() {
     g_popup.contextMenu3 = nullptr;
     g_popup.animation = 0;
     g_popup.contentOpacity = 1;
+    g_popup.frameCacheValid = false;
     g_popup.trackingMouse = false;
 }
 
@@ -13583,6 +13693,29 @@ TextMask RenderTextMaskWithGdi(HFONT font, const std::wstring& text, int width, 
     return mask;
 }
 
+// Rendered text masks are reused while a window scrolls, hovers or animates.
+// The cache is bounded so it cannot grow without limit as labels change.
+std::mutex g_textMaskCacheMutex;
+std::map<std::wstring, TextMask> g_textMaskCache;
+size_t g_textMaskCacheBytes = 0;
+
+std::wstring TextMaskCacheKey(HFONT font, const std::wstring& text, int width, int height,
+                              UINT format) {
+    LOGFONTW info = {};
+    if (font) {
+        GetObjectW(font, sizeof(info), &info);
+    }
+    wchar_t prefix[160];
+    swprintf_s(prefix, L"%d,%d,%d,%d,%d,%d,%u,%d,%d,%d\x1f", info.lfHeight, info.lfWidth,
+               info.lfWeight, info.lfItalic, info.lfCharSet, info.lfPitchAndFamily,
+               info.lfQuality, format, width, height);
+    std::wstring key = prefix;
+    key += info.lfFaceName;
+    key.push_back(L'\x1f');
+    key += text;
+    return key;
+}
+
 // Works out the coverage of `text` drawn in a `width` x `height` box. `font`
 // and `format` are as for GDI's DrawText (see CreateTextLayout).
 TextMask RenderTextMask(HFONT font, const std::wstring& text, int width, int height,
@@ -13590,6 +13723,14 @@ TextMask RenderTextMask(HFONT font, const std::wstring& text, int width, int hei
     TextMask mask;
     if (width <= 0 || height <= 0) {
         return mask;
+    }
+    const std::wstring cacheKey = TextMaskCacheKey(font, text, width, height, format);
+    {
+        std::lock_guard<std::mutex> lock(g_textMaskCacheMutex);
+        auto found = g_textMaskCache.find(cacheKey);
+        if (found != g_textMaskCache.end()) {
+            return found->second;
+        }
     }
 
     // A transparent picture for Direct2D to draw into.
@@ -13650,7 +13791,20 @@ TextMask RenderTextMask(HFONT font, const std::wstring& text, int width, int hei
     DeleteDC(dc);
     DeleteObject(bitmap);
 
-    return drawn ? mask : RenderTextMaskWithGdi(font, text, width, height, format);
+    TextMask result = drawn ? mask : RenderTextMaskWithGdi(font, text, width, height, format);
+    {
+        std::lock_guard<std::mutex> lock(g_textMaskCacheMutex);
+        if ((g_textMaskCache.size() >= 512 || g_textMaskCacheBytes > 16 * 1024 * 1024) &&
+            g_textMaskCache.find(cacheKey) == g_textMaskCache.end()) {
+            g_textMaskCache.clear();
+            g_textMaskCacheBytes = 0;
+        }
+        if (g_textMaskCache.find(cacheKey) == g_textMaskCache.end()) {
+            g_textMaskCacheBytes += result.coverage.size();
+            g_textMaskCache.emplace(cacheKey, result);
+        }
+    }
+    return result;
 }
 
 // Draws one app: an optional rounded background, the icon, and the name
@@ -13742,37 +13896,146 @@ RECT FloatingCellRect() {
 // For the open/close animation: resizes the finished picture to the window's
 // current size, and fades it. Each target pixel blends the four nearest
 // source pixels ("bilinear" sampling), so it looks smooth rather than blocky.
-std::vector<Pixel> ScaleAndFade(const IconCanvas& canvas, int width, int height,
-                                float opacity) {
-    std::vector<Pixel> result((size_t)width * height);
-    const std::vector<Pixel>& source = canvas.Pixels();
-    int sourceWidth = canvas.Width(), sourceHeight = canvas.Height();
+// Scales and fades a finished picture into `target`, reusing its buffer.
+// Fixed-point math avoids a per-pixel float bilinear mix for every frame.
+void ScaleAndFadeInto(const Pixel* source, int sourceWidth, int sourceHeight,
+                      std::vector<Pixel>& target, int width, int height, float opacity) {
+    if (width <= 0 || height <= 0 || sourceWidth <= 0 || sourceHeight <= 0) {
+        return;
+    }
+    target.resize((size_t)width * height);
+    opacity = std::clamp(opacity, 0.0f, 1.0f);
+    int opacityFixed = (int)std::lround(opacity * 256.0f);
+
+    // Same size: only the fade is needed.
+    if (sourceWidth == width && sourceHeight == height) {
+        if (opacityFixed >= 256) {
+            memcpy(target.data(), source, (size_t)width * height * sizeof(Pixel));
+            return;
+        }
+        const size_t total = (size_t)width * height;
+        if (opacityFixed <= 0) {
+            memset(target.data(), 0, total * sizeof(Pixel));
+            return;
+        }
+        for (size_t i = 0; i < total; i++) {
+            const Pixel& p = source[i];
+            target[i] = {(BYTE)((p.b * opacityFixed + 128) >> 8),
+                         (BYTE)((p.g * opacityFixed + 128) >> 8),
+                         (BYTE)((p.r * opacityFixed + 128) >> 8),
+                         (BYTE)((p.a * opacityFixed + 128) >> 8)};
+        }
+        return;
+    }
+
+    // Precompute the horizontal source pixels once for the whole frame.
+    std::vector<int> x0s(width), x1s(width), fxs(width);
+    for (int x = 0; x < width; x++) {
+        long long fixed = ((long long)(2 * x + 1) * sourceWidth * 32768 / width) - 32768;
+        long long maxFixed = (long long)(sourceWidth - 1) * 65536;
+        if (fixed < 0) fixed = 0;
+        if (fixed > maxFixed) fixed = maxFixed;
+        int x0 = (int)(fixed >> 16);
+        x0s[x] = x0;
+        x1s[x] = std::min(x0 + 1, sourceWidth - 1);
+        fxs[x] = (int)(fixed & 0xFFFF);
+    }
 
     for (int y = 0; y < height; y++) {
-        float sourceY = std::clamp((y + 0.5f) * sourceHeight / height - 0.5f, 0.0f,
-                                   (float)(sourceHeight - 1));
-        int y0 = (int)sourceY, y1 = std::min(y0 + 1, sourceHeight - 1);
-        float fy = sourceY - y0;
+        long long fixed = ((long long)(2 * y + 1) * sourceHeight * 32768 / height) - 32768;
+        long long maxFixed = (long long)(sourceHeight - 1) * 65536;
+        if (fixed < 0) fixed = 0;
+        if (fixed > maxFixed) fixed = maxFixed;
+        int y0 = (int)(fixed >> 16);
+        int y1 = std::min(y0 + 1, sourceHeight - 1);
+        int fy1 = (int)(fixed & 0xFFFF), fy0 = 65536 - fy1;
+        const Pixel* row0 = source + (size_t)y0 * sourceWidth;
+        const Pixel* row1 = source + (size_t)y1 * sourceWidth;
+        Pixel* out = target.data() + (size_t)y * width;
         for (int x = 0; x < width; x++) {
-            float sourceX = std::clamp((x + 0.5f) * sourceWidth / width - 0.5f, 0.0f,
-                                       (float)(sourceWidth - 1));
-            int x0 = (int)sourceX, x1 = std::min(x0 + 1, sourceWidth - 1);
-            float fx = sourceX - x0;
-
-            const Pixel& a = source[(size_t)y0 * sourceWidth + x0];
-            const Pixel& b = source[(size_t)y0 * sourceWidth + x1];
-            const Pixel& c = source[(size_t)y1 * sourceWidth + x0];
-            const Pixel& d = source[(size_t)y1 * sourceWidth + x1];
-            auto mix = [&](BYTE Pixel::*channel) {
-                float top = a.*channel + (b.*channel - a.*channel) * fx;
-                float bottom = c.*channel + (d.*channel - c.*channel) * fx;
-                return (BYTE)std::lround((top + (bottom - top) * fy) * opacity);
+            int fx1 = fxs[x], fx0 = 65536 - fx1;
+            const Pixel& a = row0[x0s[x]];
+            const Pixel& b = row0[x1s[x]];
+            const Pixel& c = row1[x0s[x]];
+            const Pixel& d = row1[x1s[x]];
+            auto channel = [&](BYTE Pixel::*member) {
+                long long top = (long long)(a.*member) * fx0 + (long long)(b.*member) * fx1;
+                long long bottom = (long long)(c.*member) * fx0 + (long long)(d.*member) * fx1;
+                long long value = (top * fy0 + bottom * fy1) >> 16;  // 0..255 * 65536
+                value = (value * opacityFixed + (1 << 23)) >> 24;
+                return (BYTE)std::min<long long>(255, std::max<long long>(0, value));
             };
-            result[(size_t)y * width + x] = {mix(&Pixel::b), mix(&Pixel::g),
-                                             mix(&Pixel::r), mix(&Pixel::a)};
+            out[x] = {channel(&Pixel::b), channel(&Pixel::g), channel(&Pixel::r),
+                      channel(&Pixel::a)};
         }
     }
+}
+
+std::vector<Pixel> ScaleAndFade(const IconCanvas& canvas, int width, int height,
+                                float opacity) {
+    std::vector<Pixel> result;
+    ScaleAndFadeInto(canvas.Pixels().data(), canvas.Width(), canvas.Height(), result, width,
+                     height, opacity);
     return result;
+}
+
+// One reusable DIB for all custom-drawn windows: no allocation per paint.
+void PresentCanvasPixels(HDC screen, const Pixel* pixels, int width, int height) {
+    if (!screen || !pixels || width <= 0 || height <= 0) {
+        return;
+    }
+    static HDC bufferDc = nullptr;
+    static HBITMAP buffer = nullptr;
+    static HGDIOBJ previousBitmap = nullptr;
+    static Pixel* bits = nullptr;
+    static int capacityWidth = 0;
+    static int capacityHeight = 0;
+    if (!bufferDc) {
+        bufferDc = CreateCompatibleDC(screen);
+        if (!bufferDc) {
+            return;
+        }
+    }
+    if (!buffer || width > capacityWidth || height > capacityHeight) {
+        int newWidth = std::max(width, capacityWidth);
+        int newHeight = std::max(height, capacityHeight);
+        if (buffer) {
+            SelectObject(bufferDc, previousBitmap);
+            DeleteObject(buffer);
+            buffer = nullptr;
+            bits = nullptr;
+        }
+        BITMAPINFO info = {};
+        info.bmiHeader.biSize = sizeof(info.bmiHeader);
+        info.bmiHeader.biWidth = newWidth;
+        info.bmiHeader.biHeight = -newHeight;
+        info.bmiHeader.biPlanes = 1;
+        info.bmiHeader.biBitCount = 32;
+        info.bmiHeader.biCompression = BI_RGB;
+        void* sectionBits = nullptr;
+        buffer = CreateDIBSection(nullptr, &info, DIB_RGB_COLORS, &sectionBits, nullptr, 0);
+        if (!buffer || !sectionBits) {
+            if (buffer) {
+                DeleteObject(buffer);
+                buffer = nullptr;
+            }
+            capacityWidth = capacityHeight = 0;
+            return;
+        }
+        bits = (Pixel*)sectionBits;
+        previousBitmap = SelectObject(bufferDc, buffer);
+        capacityWidth = newWidth;
+        capacityHeight = newHeight;
+    }
+    if (width == capacityWidth) {
+        memcpy(bits, pixels, (size_t)width * height * sizeof(Pixel));
+    } else {
+        for (int y = 0; y < height; y++) {
+            memcpy(bits + (size_t)y * capacityWidth, pixels + (size_t)y * width,
+                   (size_t)width * sizeof(Pixel));
+        }
+    }
+    BitBlt(screen, 0, 0, width, height, bufferDc, 0, 0, SRCCOPY);
 }
 
 void PaintPopup(HWND window, HDC screen) {
@@ -13786,12 +14049,28 @@ void PaintPopup(HWND window, HDC screen) {
     // Always draw the popup at its full size. While it's animating, the
     // window is smaller, and the finished picture is scaled down to fit.
     int fullWidth = g_popup.layoutSize.cx, fullHeight = g_popup.layoutSize.cy;
-    IconCanvas canvas(fullWidth, fullHeight);
+    const bool scaled = client.right != fullWidth || client.bottom != fullHeight ||
+                        g_popup.contentOpacity < 1;
+    static IconCanvas canvas;
+    const Pixel* finished = nullptr;
+    const bool reuseFrame = scaled && g_popup.frameCacheValid &&
+                            g_popup.frameCacheWidth == fullWidth &&
+                            g_popup.frameCacheHeight == fullHeight &&
+                            g_popup.frameCache.size() == (size_t)fullWidth * fullHeight;
+    if (reuseFrame) {
+        ScaleAndFadeInto(g_popup.frameCache.data(), fullWidth, fullHeight,
+                         g_popup.animationBuffer, client.right, client.bottom,
+                         g_popup.contentOpacity);
+        finished = g_popup.animationBuffer.data();
+    } else {
+    canvas.Reset(fullWidth, fullHeight);
 
     // With the blur, the background is left fully see-through, and Windows
     // shows the blurred desktop there. Otherwise, fill it in.
     if (!g_popup.glass) {
         canvas.FillAll(colors.background);
+    } else {
+        canvas.ClearTransparent();
     }
 
     // Title: the group's name. Hovering shows a highlight and a pencil, to
@@ -13936,35 +14215,23 @@ void PaintPopup(HWND window, HDC screen) {
                                colors.text, 1.0f, (float)Px(1));
     }
 
-    // Copy the canvas to the screen (scaled and faded, if animating). Its
-    // see-through pixels stay see-through, which is what lets the blur show.
-    std::vector<Pixel> scaled;
-    const Pixel* finished = canvas.Pixels().data();
-    if (client.right != fullWidth || client.bottom != fullHeight ||
-        g_popup.contentOpacity < 1) {
-        scaled = ScaleAndFade(canvas, client.right, client.bottom, g_popup.contentOpacity);
-        finished = scaled.data();
+    // Keep the finished picture for the next animation frame, then copy it to
+    // the screen (scaled and faded, if animating). Its see-through pixels stay
+    // see-through, which is what lets the blur show.
+    g_popup.frameCache.assign(canvas.Pixels().begin(), canvas.Pixels().end());
+    g_popup.frameCacheWidth = fullWidth;
+    g_popup.frameCacheHeight = fullHeight;
+    g_popup.frameCacheValid = true;
+    if (scaled) {
+        ScaleAndFadeInto(g_popup.frameCache.data(), fullWidth, fullHeight,
+                         g_popup.animationBuffer, client.right, client.bottom,
+                         g_popup.contentOpacity);
+        finished = g_popup.animationBuffer.data();
+    } else {
+        finished = g_popup.frameCache.data();
     }
-
-    BITMAPINFO info = {};
-    info.bmiHeader.biSize = sizeof(info.bmiHeader);
-    info.bmiHeader.biWidth = client.right;
-    info.bmiHeader.biHeight = -client.bottom;
-    info.bmiHeader.biPlanes = 1;
-    info.bmiHeader.biBitCount = 32;
-    info.bmiHeader.biCompression = BI_RGB;
-    void* bits = nullptr;
-    HBITMAP buffer = CreateDIBSection(screen, &info, DIB_RGB_COLORS, &bits, nullptr, 0);
-    if (!buffer || !bits) {
-        return;
-    }
-    memcpy(bits, finished, (size_t)client.right * client.bottom * sizeof(Pixel));
-    HDC dc = CreateCompatibleDC(screen);
-    HGDIOBJ previousBitmap = SelectObject(dc, buffer);
-    BitBlt(screen, 0, 0, client.right, client.bottom, dc, 0, 0, SRCCOPY);
-    SelectObject(dc, previousBitmap);
-    DeleteDC(dc);
-    DeleteObject(buffer);
+    }  // !reuseFrame
+    PresentCanvasPixels(screen, finished, client.right, client.bottom);
 }
 
 void SetPopupHovered(HWND window, int index) {
@@ -14697,17 +14964,15 @@ void StepOpenClose(HWND window) {
     int duration = OpenCloseMilliseconds(opening);
     float time = std::min(1.0f, (GetTickCount64() - g_popup.animationStart) / (float)duration);
 
-    // "Easing" curves, so the motion doesn't start and stop abruptly:
+    // "Easing" curves, so the fade doesn't start and stop abruptly:
     // opening starts fast and slows down as it settles; closing starts
     // slowly and speeds up as it disappears.
     float progress = opening ? 1 - std::pow(1 - time, 3.0f) : time * time;
-
-    RECT rect = opening ? BlendRects(g_popup.iconRect, g_popup.fullRect, progress)
-                        : BlendRects(g_popup.fullRect, g_popup.iconRect, progress);
     g_popup.contentOpacity = opening ? progress : 1 - progress;
-    SetWindowPos(window, nullptr, rect.left, rect.top,
-                 std::max(1L, rect.right - rect.left), std::max(1L, rect.bottom - rect.top),
-                 SWP_NOZORDER | SWP_NOACTIVATE);
+
+    // The window keeps its final size for the whole animation and only its
+    // cached picture fades. Resizing a blurred window frame by frame made the
+    // backdrop and the window edges flicker and cost far more per frame.
     InvalidateRect(window, nullptr, FALSE);
 
     if (time >= 1) {
@@ -14722,14 +14987,17 @@ void StepOpenClose(HWND window) {
 }
 
 void StartOpenClose(HWND window, int animation) {
+    if (animation == 1) {
+        g_popup.frameCacheValid = false;  // A new opening: capture a fresh picture.
+    }
     g_popup.animation = animation;
     g_popup.animationStart = GetTickCount64();
     SetTimer(window, kOpenCloseTimer, 15, nullptr);
     StepOpenClose(window);
 }
 
-// Closes the popup by shrinking it back into the group's icon (or straight
-// away, if animations are turned off).
+// Closes the popup by fading it out in place (or straight away, if animations
+// are turned off).
 void ClosePopupAnimated(HWND window) {
     if (g_popup.animation == 2) {
         return;  // Already closing.
@@ -15525,6 +15793,11 @@ struct {
     int slideDirection = 1;   // +1: slides out to the right; -1: to the left.
     int scrollOffset = 0;     // Vertical scroll of the settings content.
     int scrollMax = 0;
+    std::vector<Pixel> frameCache;
+    std::vector<Pixel> animationBuffer;
+    int frameCacheWidth = 0;
+    int frameCacheHeight = 0;
+    bool frameCacheValid = false;
 } g_panel;
 
 // The auto-sort text/number editor (drawn in the panel's style). It edits one
@@ -15564,6 +15837,7 @@ HWND SettingsPanelWindow() {
 
 // Redraws the panel (if it's open), e.g. after a setting changed elsewhere.
 void RefreshSettingsPanel() {
+    g_panel.frameCacheValid = false;
     if (g_panel.window) {
         InvalidateRect(g_panel.window, nullptr, FALSE);
     }
@@ -16328,9 +16602,24 @@ void PaintPanel(HWND window, HDC screen) {
     }
     PopupColors colors = GetPopupColors();
     PanelLayout layout = BuildScrolledPanelLayout();
-    IconCanvas canvas(client.right, client.bottom);
+    const bool fading = g_panel.opacity < 1;
+    static IconCanvas canvas;
+    const Pixel* finished = nullptr;
+    const bool reuseFrame = fading && g_panel.frameCacheValid &&
+                            g_panel.frameCacheWidth == client.right &&
+                            g_panel.frameCacheHeight == client.bottom &&
+                            g_panel.frameCache.size() == (size_t)client.right * client.bottom;
+    if (reuseFrame) {
+        ScaleAndFadeInto(g_panel.frameCache.data(), client.right, client.bottom,
+                         g_panel.animationBuffer, client.right, client.bottom,
+                         g_panel.opacity);
+        finished = g_panel.animationBuffer.data();
+    } else {
+    canvas.Reset(client.right, client.bottom);
     if (!g_panel.glass) {
         canvas.FillAll(colors.background);
+    } else {
+        canvas.ClearTransparent();
     }
 
     // Text: the title, section names, row names, and the note.
@@ -16536,32 +16825,23 @@ void PaintPanel(HWND window, HDC screen) {
                                colors.text, 1.0f, (float)Px(1));
     }
 
-    // Copy to the screen, faded while it slides open.
-    std::vector<Pixel> faded;
-    const Pixel* finished = canvas.Pixels().data();
-    if (g_panel.opacity < 1) {
-        faded = ScaleAndFade(canvas, client.right, client.bottom, g_panel.opacity);
-        finished = faded.data();
+    // Copy to the screen, faded while it fades in. While fading, the picture
+    // is drawn once and reused for the rest of the short animation.
+    if (fading) {
+        g_panel.frameCache.assign(canvas.Pixels().begin(), canvas.Pixels().end());
+        g_panel.frameCacheWidth = client.right;
+        g_panel.frameCacheHeight = client.bottom;
+        g_panel.frameCacheValid = true;
+        ScaleAndFadeInto(g_panel.frameCache.data(), client.right, client.bottom,
+                         g_panel.animationBuffer, client.right, client.bottom,
+                         g_panel.opacity);
+        finished = g_panel.animationBuffer.data();
+    } else {
+        g_panel.frameCacheValid = false;
+        finished = canvas.Pixels().data();
     }
-    BITMAPINFO info = {};
-    info.bmiHeader.biSize = sizeof(info.bmiHeader);
-    info.bmiHeader.biWidth = client.right;
-    info.bmiHeader.biHeight = -client.bottom;
-    info.bmiHeader.biPlanes = 1;
-    info.bmiHeader.biBitCount = 32;
-    info.bmiHeader.biCompression = BI_RGB;
-    void* bits = nullptr;
-    HBITMAP buffer = CreateDIBSection(screen, &info, DIB_RGB_COLORS, &bits, nullptr, 0);
-    if (!buffer || !bits) {
-        return;
-    }
-    memcpy(bits, finished, (size_t)client.right * client.bottom * sizeof(Pixel));
-    HDC dc = CreateCompatibleDC(screen);
-    HGDIOBJ previousBitmap = SelectObject(dc, buffer);
-    BitBlt(screen, 0, 0, client.right, client.bottom, dc, 0, 0, SRCCOPY);
-    SelectObject(dc, previousBitmap);
-    DeleteDC(dc);
-    DeleteObject(buffer);
+    }  // !reuseFrame
+    PresentCanvasPixels(screen, finished, client.right, client.bottom);
 }
 
 // ---- Setting help tooltips -------------------------------------------------
@@ -16797,6 +17077,7 @@ void PositionSettingsPanel() {
     PanelLayout layout = BuildPanelLayout();
     ClampPanelScroll(layout);
     SIZE windowSize = PanelWindowSize(layout);
+    g_panel.frameCacheValid = false;
     g_panel.finalRect = ComputePanelRect(windowSize);
     SetWindowPos(g_panel.window, nullptr, g_panel.finalRect.left, g_panel.finalRect.top,
                  windowSize.cx, windowSize.cy, SWP_NOZORDER | SWP_NOACTIVATE);
@@ -19500,15 +19781,13 @@ void PanelHitTestLayout(const PanelLayout& layout, POINT point, int* controlInde
     }
 }
 
-// The panel slides a little way out from the popup while fading in.
+// Fades the panel in place. Moving a blur-backed window every frame made DWM
+// repaint the blur on each step, which flickered on some graphics drivers.
 void StepPanelAnimation(HWND window) {
     float time = std::min(1.0f, (GetTickCount64() - g_panel.openedTime) /
                                     (float)kPanelOpenMilliseconds);
     float progress = 1 - std::pow(1 - time, 3.0f);
-    int offset = (int)std::lround((1 - progress) * Px(12)) * -g_panel.slideDirection;
     g_panel.opacity = progress;
-    SetWindowPos(window, nullptr, g_panel.finalRect.left + offset, g_panel.finalRect.top, 0, 0,
-                 SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
     InvalidateRect(window, nullptr, FALSE);
     if (time >= 1) {
         KillTimer(window, kPanelTimer);
@@ -19662,6 +19941,7 @@ void OpenSettingsPanel(HWND popup, int page = 0) {
     g_panel.pressed = -1;
     g_panel.scrollOffset = 0;
     g_panel.scrollMax = 0;
+    g_panel.frameCacheValid = false;
 
     PanelLayout layout = BuildPanelLayout();
     ClampPanelScroll(layout);
@@ -20882,9 +21162,9 @@ void ShowGroupPopup(const std::wstring& folderPath, const std::wstring& title,
     g_popup.animation = 0;
     g_popup.contentOpacity = 1;
 
-    // With the animation, the window starts out exactly over the group's
-    // icon, and grows from there.
-    RECT start = g_settings.animatePopup ? anchor : g_popup.fullRect;
+    // The window is always created at its final size; the open/close animation
+    // fades the cached picture in place, which avoids flicker and resizes.
+    RECT start = g_popup.fullRect;
 
     // WS_POPUP: no title bar or border. WS_EX_TOOLWINDOW: no taskbar button.
     HWND window = CreateWindowExW(

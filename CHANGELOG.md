@@ -13,6 +13,11 @@
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.5.2 — 2026-12-29
+
+- **Performance:** smoother, flicker-free opening, closing and scrolling for the popup and settings panel. Text masks, window frames and item icons are cached, pixel blending uses lookup tables, and the open/close animation fades the cached picture in place instead of resizing a blurred window every frame; thumbnails are decoded at the size they are shown.
+- **Installer:** rebuilt as DesktopAppGroupsPlus-Setup-1.5.2.exe with bundled official Windhawk 2.0.0-beta.1.
+
 ### v1.5.1 — 2026-12-28
 
 - **Official Windows 10 support:** Desktop App Groups Plus now officially supports both Windows 10 x64 and Windows 11 x64. The full 1.5 feature set — tiles, popups with image thumbnails, Smart Auto-Sort, Move history, Quick backups, group templates, search commands, first-run tour and Check for updates — was verified on a clean Windows 10 Enterprise 22H2 x64 virtual machine; the installer, mod and helper installed and ran without errors.
@@ -162,6 +167,11 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 
 История выпусков Desktop App Groups Plus. Полные описания и установщики — на [странице релизов](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.5.2 — 2026-12-29
+
+- **Производительность:** плавнее и без мерцания открываются, закрываются и прокручиваются всплывающее окно и панель настроек. Маски текста, кадры окон и значки элементов кэшируются, смешивание пикселей идёт по таблицам, а анимация открытия и закрытия плавно проявляет готовый кадр на месте вместо изменения размера размытого окна на каждом кадре; миниатюры декодируются в отображаемом размере.
+- **Установщик:** пересобран как DesktopAppGroupsPlus-Setup-1.5.2.exe со встроенным официальным Windhawk 2.0.0-beta.1.
 
 ### v1.5.1 — 2026-12-28
 
@@ -313,6 +323,11 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Installer stehen auf der [Releases-Seite](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.5.2 — 2026-12-29
+
+- **Leistung:** flüssigeres und flimmerfreies Öffnen, Schließen und Scrollen von Popup und Einstellungsfenster. Textmasken, Fensterbilder und Elementsymbole werden zwischengespeichert, Pixel werden über Lookup-Tabellen gemischt und die Öffnen-/Schließen-Animation blendet das zwischengespeicherte Bild an Ort und Stelle ein, statt das unscharfe Fenster in jedem Frame zu skalieren; Miniaturbilder werden in der angezeigten Größe dekodiert.
+- **Installer:** neu gebaut als DesktopAppGroupsPlus-Setup-1.5.2.exe mit gebündeltem offiziellem Windhawk 2.0.0-beta.1.
+
 ### v1.5.1 — 2026-12-28
 
 - **Offizielle Windows-10-Unterstützung:** Desktop App Groups Plus unterstützt jetzt offiziell sowohl Windows 10 x64 als auch Windows 11 x64. Der komplette Funktionsumfang von 1.5 — Kacheln, Popups mit Bildvorschauen, intelligente Auto-Sortierung, Verschiebungsverlauf, Schnellbackups, Gruppenvorlagen, Suchbefehle, erste Begrüßung und Updateprüfung — wurde auf einer sauberen virtuellen Maschine mit Windows 10 Enterprise 22H2 x64 geprüft; Installer, Mod und Helfer ließen sich fehlerfrei installieren und ausführen.
@@ -462,6 +477,11 @@ Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Insta
 
 Historique des versions de Desktop App Groups Plus. Les notes complètes et les installateurs sont sur la [page des releases](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.5.2 — 2026-12-29
+
+- **Performances :** ouverture, fermeture et défilement plus fluides et sans scintillement pour la popup et les paramètres. Les masques de texte, les images de fenêtre et les icônes d’éléments sont mis en cache, le mélange des pixels utilise des tables de correspondance et l’animation d’ouverture/fermeture fait apparaître l’image en cache sur place au lieu de redimensionner une fenêtre floutée à chaque image ; les miniatures sont décodées à la taille affichée.
+- **Installateur :** reconstruit sous le nom DesktopAppGroupsPlus-Setup-1.5.2.exe avec Windhawk 2.0.0-beta.1 officiel inclus.
 
 ### v1.5.1 — 2026-12-28
 
@@ -613,6 +633,11 @@ Historique des versions de Desktop App Groups Plus. Les notes complètes et les 
 Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releases 页面](https://github.com/UseAbout/desktop-app-groups-plus/releases)。
 
 
+### v1.5.2 — 2026-12-29
+
+- **性能：** 弹窗和设置面板的打开、关闭与滚动更流畅，不再闪烁。文本遮罩、窗口画面和项目图标均会缓存，像素混合使用查找表，打开/关闭动画改为在原位淡入淡出缓存画面，不再逐帧调整模糊窗口大小；缩略图按显示尺寸解码。
+- **安装程序：** 重新构建为 DesktopAppGroupsPlus-Setup-1.5.2.exe，内含官方 Windhawk 2.0.0-beta.1。
+
 ### v1.5.1 — 2026-12-28
 
 - **正式支持 Windows 10：** Desktop App Groups Plus 现在正式支持 Windows 10 x64 和 Windows 11 x64。1.5 的全部功能——磁贴、带图片缩略图的分组弹窗、智能自动整理、移动历史、快速备份、分组模板、搜索命令、首次引导和检查更新——已在全新的 Windows 10 Enterprise 22H2 x64 虚拟机上验证，安装程序、模组和辅助程序均安装并运行正常。
@@ -763,6 +788,11 @@ Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releas
 Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 설치 프로그램은 [Releases 페이지](https://github.com/UseAbout/desktop-app-groups-plus/releases)에서 확인할 수 있습니다.
 
 
+### v1.5.2 — 2026-12-29
+
+- **성능:** 팝업과 설정 패널의 열기, 닫기, 스크롤이 더 부드러워지고 깜빡임이 사라졌습니다. 텍스트 마스크, 창 프레임, 항목 아이콘을 캐시하고 픽셀 혼합에 조회 테이블을 사용하며, 열기/닫기 애니메이션은 흐린 창 크기를 매 프레임 바꾸는 대신 캐시된 화면을 제자리에서 페이드합니다. 썸네일은 표시 크기에 맞춰 디코딩됩니다.
+- **설치 관리자:** 공식 Windhawk 2.0.0-beta.1이 포함된 DesktopAppGroupsPlus-Setup-1.5.2.exe로 다시 빌드했습니다.
+
 ### v1.5.1 — 2026-12-28
 
 - **Windows 10 공식 지원:** Desktop App Groups Plus가 이제 Windows 10 x64와 Windows 11 x64를 모두 공식 지원합니다. 1.5의 모든 기능인 타일, 이미지 미리 보기가 있는 팝업, 스마트 자동 정리, 이동 기록, 빠른 백업, 그룹 템플릿, 검색 명령, 첫 실행 안내, 업데이트 확인을 깨끗한 Windows 10 Enterprise 22H2 x64 가상 머신에서 검증했으며 설치 관리자, 모드, 도우미가 오류 없이 설치·실행되었습니다.
@@ -912,6 +942,11 @@ Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 �
 
 Desktop App Groups Plus のリリース履歴です。詳細なリリース ノートとインストーラーは [Releases ページ](https://github.com/UseAbout/desktop-app-groups-plus/releases)にあります。
 
+
+### v1.5.2 — 2026-12-29
+
+- **パフォーマンス：** ポップアップと設定パネルの開閉・スクロールが滑らかになり、ちらつきがなくなりました。テキスト マスク、ウィンドウ フレーム、項目アイコンをキャッシュし、ピクセル合成にルックアップ テーブルを使い、開閉アニメーションはぼかしウィンドウのサイズを毎フレーム変える代わりにキャッシュした画面をその場でフェードさせます。サムネイルは表示サイズでデコードされます。
+- **インストーラー：** 公式 Windhawk 2.0.0-beta.1 同梱の DesktopAppGroupsPlus-Setup-1.5.2.exe として再ビルドしました。
 
 ### v1.5.1 — 2026-12-28
 

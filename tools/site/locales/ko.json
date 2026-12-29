@@ -7,7 +7,7 @@
   "og_locale": "ko_KR",
   "og_tagline": "어지러운 바탕 화면 아이콘을 깔끔하고 사용자 지정 가능한 타일로. 무료, 오픈 소스, 15개 언어, MIT 라이선스, 텔레메트리 없음.",
   "hero": {
-    "eyebrow": "Windhawk 모드 · 오픈 소스 · v1.5.1",
+    "eyebrow": "Windhawk 모드 · 오픈 소스 · v1.5.2",
     "title": "Windows 10/11용 무료 Fences 대체 프로그램",
     "lead": "Desktop App Groups Plus는 바로 가기와 파일을 Windows 10/11 바탕 화면의 그룹으로 묶어 타일로 꾸밀 수 있게 해 줍니다. 그룹은 일반 폴더라서 모드가 실행 중일 때 파일 탐색기와 열기/저장 대화 상자에도 나타납니다.",
     "primary": "Windows 10/11용 다운로드",
@@ -157,7 +157,7 @@
     "steps": [
       {
         "title": "설치 관리자 다운로드",
-        "text": "DesktopAppGroupsPlus-Setup-1.5.1.exe(20.9 MB)를 받으세요. 1.5.1 버전은 탐색기의 '그룹으로 이동…', 그룹 팝업으로 끌어다 놓기, 크기/나이 필터·정규식·복사 모드·포괄 규칙을 갖춘 스마트 자동 정리 2.0, 크기 제한 미리 보기 캐시, 첫 실행 안내, 업데이트 확인을 추가했고 공식 Windhawk 2.0.0-beta.1을 함께 제공합니다. 이제 Windows 10 및 Windows 11 x64를 지원하며, Windhawk 모드 컴파일러가 없으면 설치 관리자가 자동으로 설치합니다."
+        "text": "DesktopAppGroupsPlus-Setup-1.5.2.exe(20.9 MB)를 받으세요. 1.5.2 버전은 탐색기의 '그룹으로 이동…', 그룹 팝업으로 끌어다 놓기, 크기/나이 필터·정규식·복사 모드·포괄 규칙을 갖춘 스마트 자동 정리 2.0, 크기 제한 미리 보기 캐시, 첫 실행 안내, 업데이트 확인을 추가했고 공식 Windhawk 2.0.0-beta.1을 함께 제공합니다. 이제 Windows 10 및 Windows 11 x64를 지원하며, Windhawk 모드 컴파일러가 없으면 설치 관리자가 자동으로 설치합니다."
       },
       {
         "title": "마법사 실행",
@@ -168,9 +168,9 @@
         "text": "바탕 화면을 오른쪽 클릭 → New → App Group(또는 Shift+F10 → Create group)을 선택한 다음 바로 가기와 파일을 타일로 끌어다 놓으세요."
       }
     ],
-    "card_eyebrow": "릴리스 · v1.5.1",
+    "card_eyebrow": "릴리스 · v1.5.2",
     "meta": "Windows 10/11 x64 · 20.9 MB · 무료 오픈 소스(MIT)",
-    "bytes": "20,941,400 바이트",
+    "bytes": "20,943,813 바이트",
     "sha_label": "SHA-256:",
     "cta": "설치 관리자 다운로드",
     "release_link": "릴리스 페이지 열기",
@@ -209,7 +209,7 @@
   "footer": {
     "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
     "disclaimer": "Desktop App Groups Plus는 Markc719의 Desktop App Groups를 기반으로 한 독립 오픈 소스 포크(MIT 라이선스)입니다. Markc719, Ramen Software(Windhawk), GitHub 또는 Stardock Systems, Inc.와 제휴 관계가 없습니다. Stardock Fences는 Stardock Systems, Inc.의 상표입니다. 코드는 MIT 라이선스로 제공됩니다.",
-    "version_line": "v1.5.1 · MIT · Windows 10/11 x64"
+    "version_line": "v1.5.2 · MIT · Windows 10/11 x64"
   },
   "ui": {
     "skip": "본문으로 건너뛰기",

@@ -16,7 +16,7 @@
 // @description:uk-UA  Об'єднуйте значки робочого столу в папки, як у меню «Пуск», перетягуючи один значок на інший
 // @description:zh-CN  将一个桌面图标拖到另一个上，即可像“开始”菜单那样把它们归入文件夹
 // @description:zh-TW  將一個桌面圖示拖曳到另一個上，即可像「開始」功能表一樣將它們歸入資料夾
-// @version         1.5.2
+// @version         1.5.3
 // @author          UseAbout
 // @github          https://github.com/UseAbout
 // @homepage        https://github.com/UseAbout/desktop-app-groups-plus
@@ -20585,9 +20585,12 @@ void PaintSearch(HWND window, HDC screen) {
         return;
     }
     PopupColors colors = GetSearchColors();
-    IconCanvas canvas(client.right, client.bottom);
+    static IconCanvas canvas;
+    canvas.Reset(client.right, client.bottom);
     if (!g_search.glass) {
         canvas.FillAll(colors.background);
+    } else {
+        canvas.ClearTransparent();
     }
 
     int padding = SPx(12);
@@ -20708,25 +20711,7 @@ void PaintSearch(HWND window, HDC screen) {
                                0, colors.text, 1.0f, (float)SPx(1));
     }
 
-    BITMAPINFO info = {};
-    info.bmiHeader.biSize = sizeof(info.bmiHeader);
-    info.bmiHeader.biWidth = client.right;
-    info.bmiHeader.biHeight = -client.bottom;
-    info.bmiHeader.biPlanes = 1;
-    info.bmiHeader.biBitCount = 32;
-    info.bmiHeader.biCompression = BI_RGB;
-    void* bits = nullptr;
-    HBITMAP buffer = CreateDIBSection(screen, &info, DIB_RGB_COLORS, &bits, nullptr, 0);
-    if (!buffer || !bits) {
-        return;
-    }
-    memcpy(bits, canvas.Pixels().data(), (size_t)client.right * client.bottom * sizeof(Pixel));
-    HDC dc = CreateCompatibleDC(screen);
-    HGDIOBJ previousBitmap = SelectObject(dc, buffer);
-    BitBlt(screen, 0, 0, client.right, client.bottom, dc, 0, 0, SRCCOPY);
-    SelectObject(dc, previousBitmap);
-    DeleteDC(dc);
-    DeleteObject(buffer);
+    PresentCanvasPixels(screen, canvas.Pixels().data(), client.right, client.bottom);
 }
 
 LRESULT CALLBACK SearchWindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam) {
@@ -22148,11 +22133,25 @@ void RenderTile(GroupTile* tile) {
         tile->baseValid = true;
     }
 
-    std::vector<Pixel> pixels;
+    // One scratch canvas and one layered-window bitmap are reused for every
+    // hover and drag update, so moving the mouse over tiles no longer
+    // allocates and frees buffers dozens of times a second.
+    static IconCanvas canvas;
+    static std::vector<Pixel> layerPixels;
+    static HDC screenDc = nullptr;
+    static HDC memoryDc = nullptr;
+    static HBITMAP bitmap = nullptr;
+    static HGDIOBJ previousBitmap = nullptr;
+    static void* bits = nullptr;
+    static int bufferWidth = 0;
+    static int bufferHeight = 0;
+
     bool highlighted =
         (tile->hoverGlow && (tile->hovered || tile->dragging)) || tile->keyboardFocused;
+    const Pixel* source = nullptr;
     if (highlighted) {
-        IconCanvas canvas(tile->width, tile->height);
+        canvas.Reset(tile->width, tile->height);
+        canvas.ClearTransparent();
         PaintTileHalo(tile, canvas);
         for (int y = 0; y < tile->height; y++) {
             for (int x = 0; x < tile->width; x++) {
@@ -22163,50 +22162,66 @@ void RenderTile(GroupTile* tile) {
             }
         }
         PaintTileRing(tile, canvas);
-        pixels = canvas.Pixels();
+        source = canvas.Pixels().data();
     } else {
-        pixels = tile->basePixels;
+        source = tile->basePixels.data();
     }
 
     // Layered windows let the mouse through see-through (alpha 0) pixels.
     // Give the empty pixels the tiniest opacity, so the whole tile window -
     // the tile picture and the label area around it - catches clicks and
     // hovering: that whole area is the group's working area.
-    for (Pixel& pixel : pixels) {
+    layerPixels.resize(pixelCount);
+    for (size_t i = 0; i < pixelCount; i++) {
+        Pixel pixel = source[i];
         if (pixel.a == 0) {
             pixel = {0, 0, 0, 1};
         }
+        layerPixels[i] = pixel;
     }
 
-    BITMAPINFO info = {};
-    info.bmiHeader.biSize = sizeof(info.bmiHeader);
-    info.bmiHeader.biWidth = tile->width;
-    info.bmiHeader.biHeight = -tile->height;  // Top row first.
-    info.bmiHeader.biPlanes = 1;
-    info.bmiHeader.biBitCount = 32;
-    info.bmiHeader.biCompression = BI_RGB;
-
-    HDC screenDc = GetDC(nullptr);
-    HDC memoryDc = CreateCompatibleDC(screenDc);
-    void* bits = nullptr;
-    HBITMAP bitmap = CreateDIBSection(screenDc, &info, DIB_RGB_COLORS, &bits, nullptr, 0);
-    if (bitmap && bits) {
-        memcpy(bits, pixels.data(), (size_t)tile->width * tile->height * sizeof(Pixel));
-        HGDIOBJ previous = SelectObject(memoryDc, bitmap);
-        SIZE size = {tile->width, tile->height};
-        POINT source = {0, 0};
-        BLENDFUNCTION blend = {AC_SRC_OVER, 0, 255, AC_SRC_ALPHA};
-        if (!UpdateLayeredWindow(tile->hwnd, screenDc, nullptr, &size, memoryDc, &source, 0,
-                                 &blend, ULW_ALPHA)) {
-            Wh_Log(L"Couldn't show a group tile (error %u)", (unsigned)GetLastError());
+    if (!screenDc) {
+        screenDc = GetDC(nullptr);
+    }
+    if (!memoryDc) {
+        memoryDc = CreateCompatibleDC(screenDc);
+    }
+    if (!bitmap || bufferWidth != tile->width || bufferHeight != tile->height) {
+        if (bitmap) {
+            SelectObject(memoryDc, previousBitmap);
+            DeleteObject(bitmap);
+            bitmap = nullptr;
+            previousBitmap = nullptr;
+            bits = nullptr;
         }
-        SelectObject(memoryDc, previous);
+        BITMAPINFO info = {};
+        info.bmiHeader.biSize = sizeof(info.bmiHeader);
+        info.bmiHeader.biWidth = tile->width;
+        info.bmiHeader.biHeight = -tile->height;  // Top row first.
+        info.bmiHeader.biPlanes = 1;
+        info.bmiHeader.biBitCount = 32;
+        info.bmiHeader.biCompression = BI_RGB;
+        bitmap = CreateDIBSection(screenDc, &info, DIB_RGB_COLORS, &bits, nullptr, 0);
+        if (!bitmap || !bits) {
+            if (bitmap) {
+                DeleteObject(bitmap);
+                bitmap = nullptr;
+            }
+            return;
+        }
+        previousBitmap = SelectObject(memoryDc, bitmap);
+        bufferWidth = tile->width;
+        bufferHeight = tile->height;
     }
-    if (bitmap) {
-        DeleteObject(bitmap);
+
+    memcpy(bits, layerPixels.data(), pixelCount * sizeof(Pixel));
+    SIZE size = {tile->width, tile->height};
+    POINT sourcePoint = {0, 0};
+    BLENDFUNCTION blend = {AC_SRC_OVER, 0, 255, AC_SRC_ALPHA};
+    if (!UpdateLayeredWindow(tile->hwnd, screenDc, nullptr, &size, memoryDc, &sourcePoint, 0,
+                             &blend, ULW_ALPHA)) {
+        Wh_Log(L"Couldn't show a group tile (error %u)", (unsigned)GetLastError());
     }
-    DeleteDC(memoryDc);
-    ReleaseDC(nullptr, screenDc);
 }
 
 // Lets files and shortcuts be dropped onto a group's tile, like onto a

@@ -32,7 +32,7 @@ SITE = Path(__file__).resolve().parent
 LOCALE_DIR = SITE / "locales"
 
 LOCALES = ["en", "ru", "de", "fr", "zh", "ko", "ja"]
-VERSION = "1.5.2"
+VERSION = "1.5.3"
 SIZE = (1200, 630)
 
 BG = "#0d1015"

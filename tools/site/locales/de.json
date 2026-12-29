@@ -7,7 +7,7 @@
   "og_locale": "de_DE",
   "og_tagline": "Verstreute Desktop-Symbole werden zu aufgeräumten, anpassbaren Kacheln. Kostenlos, Open Source, 15 Sprachen, MIT-Lizenz, keine Telemetrie.",
   "hero": {
-    "eyebrow": "Windhawk-Mod · Open Source · v1.5.2",
+    "eyebrow": "Windhawk-Mod · Open Source · v1.5.3",
     "title": "Kostenlose Fences-Alternative für Windows 10/11",
     "lead": "Desktop App Groups Plus macht aus Verknüpfungen und Dateien Gruppen auf deinem Windows-11-Desktop und gestaltet sie als Kacheln. Gruppen sind ganz normale Ordner – solange der Mod läuft, erscheinen sie deshalb auch im Datei-Explorer und in Öffnen-/Speichern-Dialogen.",
     "primary": "Für Windows 10/11 herunterladen",
@@ -157,7 +157,7 @@
     "steps": [
       {
         "title": "Installer herunterladen",
-        "text": "Lade DesktopAppGroupsPlus-Setup-1.5.2.exe herunter (20,9 MB). Version 1.5.2 bringt „In Gruppe verschieben…“ im Explorer, Drag-and-drop in Gruppen-Popups, intelligente Auto-Sortierung 2.0 mit Größen-/Altersfiltern, Regex, Kopiermodus und Auffangregel, einen begrenzten Vorschaubild-Cache, eine erste Begrüßung und „Nach Updates suchen“ mit und enthält offizielles Windhawk 2.0.0-beta.1. Unterstützt jetzt Windows 10 und Windows 11 x64; fehlt Windhawks Mod-Compiler, installiert der Installer ihn automatisch."
+        "text": "Lade DesktopAppGroupsPlus-Setup-1.5.3.exe herunter (20,9 MB). Version 1.5.3 bringt „In Gruppe verschieben…“ im Explorer, Drag-and-drop in Gruppen-Popups, intelligente Auto-Sortierung 2.0 mit Größen-/Altersfiltern, Regex, Kopiermodus und Auffangregel, einen begrenzten Vorschaubild-Cache, eine erste Begrüßung und „Nach Updates suchen“ mit und enthält offizielles Windhawk 2.0.0-beta.1. Unterstützt jetzt Windows 10 und Windows 11 x64; fehlt Windhawks Mod-Compiler, installiert der Installer ihn automatisch."
       },
       {
         "title": "Assistenten ausführen",
@@ -168,9 +168,9 @@
         "text": "Rechtsklick auf den Desktop → New → App Group (oder Umschalt+F10 → Create group), dann Verknüpfungen und Dateien auf die Kachel ziehen."
       }
     ],
-    "card_eyebrow": "Release · v1.5.2",
+    "card_eyebrow": "Release · v1.5.3",
     "meta": "Windows 10/11 x64 · 20,9 MB · Kostenlos & Open Source (MIT)",
-    "bytes": "20.943.813 Bytes",
+    "bytes": "20.944.101 Bytes",
     "sha_label": "SHA-256:",
     "cta": "Installer herunterladen",
     "release_link": "Release-Seite öffnen",
@@ -209,7 +209,7 @@
   "footer": {
     "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
     "disclaimer": "Desktop App Groups Plus ist ein unabhängiger Open-Source-Fork von Desktop App Groups von Markc719 (MIT-Lizenz). Keine Verbindung zu Markc719, Ramen Software (Windhawk), GitHub oder Stardock Systems, Inc. Stardock Fences ist eine Marke von Stardock Systems, Inc. Der Code ist unter der MIT-Lizenz verfügbar.",
-    "version_line": "v1.5.2 · MIT · Windows 10/11 x64"
+    "version_line": "v1.5.3 · MIT · Windows 10/11 x64"
   },
   "ui": {
     "skip": "Zum Inhalt springen",

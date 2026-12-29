@@ -13,6 +13,11 @@
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.5.3 — 2026-12-29
+
+- **Performance:** search results and group tiles now reuse their drawing buffers and layered-window bitmaps, so typing in global search and hovering or dragging tiles allocate and copy less on every frame.
+- **Installer:** rebuilt as DesktopAppGroupsPlus-Setup-1.5.3.exe with bundled official Windhawk 2.0.0-beta.1.
+
 ### v1.5.2 — 2026-12-29
 
 - **Performance:** smoother, flicker-free opening, closing and scrolling for the popup and settings panel. Text masks, window frames and item icons are cached, pixel blending uses lookup tables, and the open/close animation fades the cached picture in place instead of resizing a blurred window every frame; thumbnails are decoded at the size they are shown.
@@ -167,6 +172,11 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 
 История выпусков Desktop App Groups Plus. Полные описания и установщики — на [странице релизов](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.5.3 — 2026-12-29
+
+- **Производительность:** результаты глобального поиска и плитки групп теперь переиспользуют буферы отрисовки и битмапы слоёных окон, поэтому при вводе в поиске, наведении и перетаскивании плиток на каждом кадре создаётся меньше временных буферов и копирований.
+- **Установщик:** пересобран как DesktopAppGroupsPlus-Setup-1.5.3.exe со встроенным официальным Windhawk 2.0.0-beta.1.
 
 ### v1.5.2 — 2026-12-29
 
@@ -323,6 +333,11 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Installer stehen auf der [Releases-Seite](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.5.3 — 2026-12-29
+
+- **Leistung:** Suchergebnisse und Gruppenkacheln verwenden jetzt ihre Zeichenpuffer und Bitmaps geschichteter Fenster wieder, sodass Tippen in der globalen Suche sowie Hover und Ziehen von Kacheln pro Frame weniger Speicher anfordern und kopieren.
+- **Installer:** neu gebaut als DesktopAppGroupsPlus-Setup-1.5.3.exe mit gebündeltem offiziellem Windhawk 2.0.0-beta.1.
+
 ### v1.5.2 — 2026-12-29
 
 - **Leistung:** flüssigeres und flimmerfreies Öffnen, Schließen und Scrollen von Popup und Einstellungsfenster. Textmasken, Fensterbilder und Elementsymbole werden zwischengespeichert, Pixel werden über Lookup-Tabellen gemischt und die Öffnen-/Schließen-Animation blendet das zwischengespeicherte Bild an Ort und Stelle ein, statt das unscharfe Fenster in jedem Frame zu skalieren; Miniaturbilder werden in der angezeigten Größe dekodiert.
@@ -477,6 +492,11 @@ Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Insta
 
 Historique des versions de Desktop App Groups Plus. Les notes complètes et les installateurs sont sur la [page des releases](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.5.3 — 2026-12-29
+
+- **Performances :** les résultats de la recherche globale et les vignettes de groupe réutilisent désormais leurs tampons de dessin et bitmaps de fenêtres superposées ; la saisie dans la recherche, le survol et le glisser des vignettes allouent et copient moins à chaque image.
+- **Installateur :** reconstruit sous le nom DesktopAppGroupsPlus-Setup-1.5.3.exe avec Windhawk 2.0.0-beta.1 officiel inclus.
 
 ### v1.5.2 — 2026-12-29
 
@@ -633,6 +653,11 @@ Historique des versions de Desktop App Groups Plus. Les notes complètes et les 
 Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releases 页面](https://github.com/UseAbout/desktop-app-groups-plus/releases)。
 
 
+### v1.5.3 — 2026-12-29
+
+- **性能：** 全局搜索结果和分组磁贴现在复用绘制缓冲区与分层窗口位图，在搜索框中输入、悬停或拖动磁贴时，每一帧的内存分配和复制更少。
+- **安装程序：** 重新构建为 DesktopAppGroupsPlus-Setup-1.5.3.exe，内含官方 Windhawk 2.0.0-beta.1。
+
 ### v1.5.2 — 2026-12-29
 
 - **性能：** 弹窗和设置面板的打开、关闭与滚动更流畅，不再闪烁。文本遮罩、窗口画面和项目图标均会缓存，像素混合使用查找表，打开/关闭动画改为在原位淡入淡出缓存画面，不再逐帧调整模糊窗口大小；缩略图按显示尺寸解码。
@@ -788,6 +813,11 @@ Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releas
 Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 설치 프로그램은 [Releases 페이지](https://github.com/UseAbout/desktop-app-groups-plus/releases)에서 확인할 수 있습니다.
 
 
+### v1.5.3 — 2026-12-29
+
+- **성능:** 전역 검색 결과와 그룹 타일이 그리기 버퍼와 레이어드 창 비트맵을 재사용하므로 검색 입력, 타일 위에 마우스를 올리거나 끌 때 프레임마다 할당과 복사가 줄어듭니다.
+- **설치 관리자:** 공식 Windhawk 2.0.0-beta.1이 포함된 DesktopAppGroupsPlus-Setup-1.5.3.exe로 다시 빌드했습니다.
+
 ### v1.5.2 — 2026-12-29
 
 - **성능:** 팝업과 설정 패널의 열기, 닫기, 스크롤이 더 부드러워지고 깜빡임이 사라졌습니다. 텍스트 마스크, 창 프레임, 항목 아이콘을 캐시하고 픽셀 혼합에 조회 테이블을 사용하며, 열기/닫기 애니메이션은 흐린 창 크기를 매 프레임 바꾸는 대신 캐시된 화면을 제자리에서 페이드합니다. 썸네일은 표시 크기에 맞춰 디코딩됩니다.
@@ -942,6 +972,11 @@ Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 �
 
 Desktop App Groups Plus のリリース履歴です。詳細なリリース ノートとインストーラーは [Releases ページ](https://github.com/UseAbout/desktop-app-groups-plus/releases)にあります。
 
+
+### v1.5.3 — 2026-12-29
+
+- **パフォーマンス:** グローバル検索の結果とグループ タイルが描画バッファーとレイヤード ウィンドウのビットマップを再利用するようになり、検索での入力やタイルのホバー・ドラッグ時の毎フレームの割り当てとコピーが減りました。
+- **インストーラー：** 公式 Windhawk 2.0.0-beta.1 同梱の DesktopAppGroupsPlus-Setup-1.5.3.exe として再ビルドしました。
 
 ### v1.5.2 — 2026-12-29
 

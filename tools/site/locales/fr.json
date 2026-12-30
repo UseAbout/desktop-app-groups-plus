@@ -7,7 +7,7 @@
   "og_locale": "fr_FR",
   "og_tagline": "Transformez des icônes de bureau éparpillées en tuiles soignées et personnalisables. Gratuit, open source, 15 langues, licence MIT, sans télémétrie.",
   "hero": {
-    "eyebrow": "Mod Windhawk · Open source · v1.5.3",
+    "eyebrow": "Mod Windhawk · Open source · v1.6.0",
     "title": "L’alternative gratuite à Fences pour Windows 10/11",
     "lead": "Desktop App Groups Plus transforme vos raccourcis et fichiers en groupes sur le bureau Windows 10/11 et les habille en tuiles. Les groupes sont de simples dossiers : tant que le mod est actif, ils apparaissent aussi dans l’Explorateur de fichiers et dans les boîtes de dialogue Ouvrir/Enregistrer.",
     "primary": "Télécharger pour Windows 10/11",
@@ -56,11 +56,11 @@
     },
     {
       "title": "Tri automatique et annulation",
-      "text": "Chaque groupe collecte les nouveaux fichiers du bureau et de dossiers supplémentaires — Téléchargements, Pictures\\Screenshots ou un dossier personnalisé — par type ou masques personnalisés. Réglez priorités, limites de taille et délais ; filtrez tous les déplacements dans la fenêtre d’historique, annulez n’importe quel lot, réessayez les fichiers verrouillés et remettez-les dans leur dossier d’origine. Sauvegardes rapides et modèles de groupe prêts à l’emploi sont à un clic. Les règles filtrent aussi par taille et par âge, prennent en charge les expressions régulières (préfixe re:), peuvent copier au lieu de déplacer et récupérer les fichiers qu’aucune autre règle ne prend."
+      "text": "Chaque groupe collecte les nouveaux fichiers du bureau et de dossiers supplémentaires — Téléchargements, Pictures\\Screenshots ou un dossier personnalisé — par type ou masques personnalisés. Réglez priorités, limites de taille et délais ; filtrez tous les déplacements dans la fenêtre d’historique, annulez n’importe quel lot, réessayez les fichiers verrouillés et remettez-les dans leur dossier d’origine. Sauvegardes rapides et modèles de groupe prêts à l’emploi sont à un clic. Les règles filtrent aussi par taille et par âge, prennent en charge les expressions régulières (préfixe re:), peuvent copier au lieu de déplacer et récupérer les fichiers qu’aucune autre règle ne prend. Testez la règle en cours sur le Bureau avant d’enregistrer et ouvrez les règles de tous les groupes depuis un seul écran."
     },
     {
       "title": "Recherche, Explorateur et dialogues",
-      "text": "Appuyez sur Ctrl+F pour rechercher dans tous les groupes depuis le bureau ou définissez un raccourci global (Ctrl+Alt+Space par défaut). Les résultats acceptent les mots dans n’importe quel ordre, mémorisent les applications récentes et exécutent des commandes comme Trier les fichiers du bureau, Créer une sauvegarde ou Historique des déplacements (tapez > pour lister les commandes). Les groupes apparaissent aussi dans l’Explorateur et les boîtes de dialogue Ouvrir/Enregistrer. « Déplacer vers un groupe… » dans le menu contextuel de l’Explorateur, le glisser-déposer dans une popup de groupe ouverte et la commande de recherche « Déplacer des fichiers vers un groupe… » accélèrent la capture ; une courte visite au premier lancement et « Rechercher des mises à jour » aident à démarrer."
+      "text": "Appuyez sur Ctrl+F pour rechercher dans tous les groupes depuis le bureau ou définissez un raccourci global (Ctrl+Alt+Space par défaut). Les résultats acceptent les mots dans n’importe quel ordre, mémorisent les applications récentes et exécutent des commandes comme Trier les fichiers du bureau, Créer une sauvegarde ou Historique des déplacements (tapez > pour lister les commandes). Les groupes apparaissent aussi dans l’Explorateur et les boîtes de dialogue Ouvrir/Enregistrer. « Déplacer vers un groupe… » dans le menu contextuel de l’Explorateur, le glisser-déposer dans une popup de groupe ouverte et la commande de recherche « Déplacer des fichiers vers un groupe… » accélèrent la capture ; une courte visite au premier lancement et « Rechercher des mises à jour » aident à démarrer. Les boîtes de dialogue natives suivent la palette sombre ; le diagnostic et une vraie vérification des mises à jour GitHub sont intégrés. Un raccourci global (Ctrl+Alt+G par défaut) envoie vers un groupe les fichiers sélectionnés dans l’Explorateur ou dans le presse-papiers."
     }
   ],
   "shortcuts": [
@@ -157,7 +157,7 @@
     "steps": [
       {
         "title": "Téléchargez l’installateur",
-        "text": "Récupérez DesktopAppGroupsPlus-Setup-1.5.3.exe (20,9 Mo). La version 1.5.3 ajoute « Déplacer vers un groupe… » dans l’Explorateur, le glisser-déposer dans les popups de groupe, le tri auto intelligent 2.0 avec filtres taille/âge, regex, mode copie et règle attrape-tout, un cache de miniatures limité, une visite de premier lancement et « Rechercher des mises à jour », avec le Windhawk officiel 2.0.0-beta.1. Prend désormais en charge Windows 10 et Windows 11 x64 ; si le compilateur de mods de Windhawk manque, l’installateur l’ajoute automatiquement."
+        "text": "Récupérez DesktopAppGroupsPlus-Setup-1.6.0.exe (21,0 Mo). La version 1.6.0 ajoute « Déplacer vers un groupe… » dans l’Explorateur, le glisser-déposer dans les popups de groupe, le tri auto intelligent 2.0 avec filtres taille/âge, regex, mode copie et règle attrape-tout, un cache de miniatures limité, une visite de premier lancement et « Rechercher des mises à jour », avec le Windhawk officiel 2.0.0-beta.1. Prend désormais en charge Windows 10 et Windows 11 x64 ; si le compilateur de mods de Windhawk manque, l’installateur l’ajoute automatiquement."
       },
       {
         "title": "Lancez l’assistant",
@@ -168,9 +168,9 @@
         "text": "Clic droit sur le bureau → New → App Group (ou Maj+F10 → Create group), puis glissez raccourcis et fichiers sur la tuile."
       }
     ],
-    "card_eyebrow": "Version · v1.5.3",
-    "meta": "Windows 10/11 x64 · 20,9 Mo · Gratuit et open source (MIT)",
-    "bytes": "20 944 101 octets",
+    "card_eyebrow": "Version · v1.6.0",
+    "meta": "Windows 10/11 x64 · 21,0 Mo · Gratuit et open source (MIT)",
+    "bytes": "20 956 929 octets",
     "sha_label": "SHA-256:",
     "cta": "Télécharger l’installateur",
     "release_link": "Ouvrir la page de la version",
@@ -209,7 +209,7 @@
   "footer": {
     "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
     "disclaimer": "Desktop App Groups Plus est un fork open source indépendant de Desktop App Groups par Markc719 (licence MIT). Sans lien avec Markc719, Ramen Software (Windhawk), GitHub ou Stardock Systems, Inc. Stardock Fences est une marque de Stardock Systems, Inc. Le code est disponible sous licence MIT.",
-    "version_line": "v1.5.3 · MIT · Windows 10/11 x64"
+    "version_line": "v1.6.0 · MIT · Windows 10/11 x64"
   },
   "ui": {
     "skip": "Aller au contenu",

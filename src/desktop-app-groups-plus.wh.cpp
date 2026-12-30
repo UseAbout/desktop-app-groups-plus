@@ -16,13 +16,13 @@
 // @description:uk-UA  Об'єднуйте значки робочого столу в папки, як у меню «Пуск», перетягуючи один значок на інший
 // @description:zh-CN  将一个桌面图标拖到另一个上，即可像“开始”菜单那样把它们归入文件夹
 // @description:zh-TW  將一個桌面圖示拖曳到另一個上，即可像「開始」功能表一樣將它們歸入資料夾
-// @version         1.5.3
+// @version         1.6.0
 // @author          UseAbout
 // @github          https://github.com/UseAbout
 // @homepage        https://github.com/UseAbout/desktop-app-groups-plus
 // @include         explorer.exe
 // @architecture    x86-64
-// @compilerOptions -luuid -lole32 -lshell32 -lshlwapi -lcomctl32 -lgdi32 -lmsimg32 -ldwmapi -lshcore -ladvapi32 -luser32 -lcomdlg32 -ld2d1 -ldwrite
+// @compilerOptions -luuid -lole32 -lshell32 -lshlwapi -lcomctl32 -lgdi32 -lmsimg32 -ldwmapi -lshcore -ladvapi32 -luser32 -lcomdlg32 -ld2d1 -ldwrite -lwinhttp -loleaut32 -luxtheme
 // @license         MIT
 // ==/WindhawkMod==
 
@@ -36,6 +36,7 @@ A fork of **Desktop App Groups** by Markc719 (MIT License) for Windows 10/11 and
 
 ## Features
 
+- **New in 1.6:** dark native dialogs, localized multi-file Move to group with undo, rule testing and all-groups rules, Diagnostics, real GitHub update checks, a global Send-to-group hotkey (Ctrl+Alt+G) and undoable drag-and-drop with a summary toast.
 - **Tile shapes and proportions:** square, horizontal or vertical rectangle in 4:3, 3:2, 2:1 or 16:9; the icon grid adapts automatically.
 - **Background styles:** glass, solid colour or outline; light, normal or dense background; corner roundness from small to fully round.
 - **Labels and app counter:** show or hide the label, three label sizes, single-line mode with ellipsis, label colour (presets or any custom colour); app counter as a corner badge, in the label, or off.
@@ -879,6 +880,30 @@ Source code, 7-language documentation, screenshots and the standalone installer:
   $description:uk-UA: "Сполучення клавіш, що відкриває пошук у всіх групах з будь-якої програми (наприклад, Ctrl+Alt+Space). Залиште порожнім, щоб вимкнути."
   $description:zh-CN: "从任意应用打开所有组搜索的键盘快捷键（例如 Ctrl+Alt+Space）。留空则关闭。"
   $description:zh-TW: "從任何應用程式開啟所有群組搜尋的鍵盤快速鍵（例如 Ctrl+Alt+Space）。留空即可關閉。"
+- sendToGroupHotkey: "Ctrl+Alt+G"
+  $name: "Send to group hotkey"
+  $name:de-DE: "Hotkey für „In Gruppe verschieben“"
+  $name:es-ES: "Atajo para enviar a un grupo"
+  $name:fr-FR: "Raccourci pour envoyer dans un groupe"
+  $name:it-IT: "Scorciatoia per spostare in un gruppo"
+  $name:ja-JP: "グループへ送るホットキー"
+  $name:ko-KR: "그룹으로 보내기 단축키"
+  $name:nl-NL: "Sneltoets voor naar groep sturen"
+  $name:pl-PL: "Skrót do wysyłania do grupy"
+  $name:pt-BR: "Atalho para enviar ao grupo"
+  $name:ru-RU: "Горячая клавиша «Отправить в группу»"
+  $name:tr-TR: "Gruba gönder kısayolu"
+  $name:uk-UA: "Гаряча клавіша «Надіслати до групи»"
+  $name:zh-CN: "发送到分组快捷键"
+  $name:zh-TW: "傳送到群組快速鍵"
+  $description: "Global shortcut that moves the files selected in Explorer, or file paths on the clipboard, into a group you pick (for example Ctrl+Alt+G). Leave empty to turn it off."
+  $description:de-DE: "Globaler Hotkey, der die im Explorer ausgewählten Dateien oder Dateipfade aus der Zwischenablage in eine gewählte Gruppe verschiebt (z. B. Ctrl+Alt+G). Leer lassen, um ihn auszuschalten."
+  $description:fr-FR: "Raccourci global qui déplace les fichiers sélectionnés dans l’Explorateur, ou les chemins du presse-papiers, vers le groupe choisi (par exemple Ctrl+Alt+G). Laissez vide pour le désactiver."
+  $description:ja-JP: "エクスプローラーで選択したファイル、またはクリップボードのファイル パスを選んだグループへ移動するグローバル ホットキーです (例: Ctrl+Alt+G)。空にすると無効になります。"
+  $description:ko-KR: "탐색기에서 선택한 파일 또는 클립보드의 파일 경로를 선택한 그룹으로 이동하는 전역 단축키입니다(예: Ctrl+Alt+G). 비워 두면 꺼집니다."
+  $description:ru-RU: "Глобальное сочетание клавиш, которое переносит выбранные в Проводнике файлы или пути из буфера обмена в выбранную группу (например, Ctrl+Alt+G). Оставьте пустым, чтобы отключить."
+  $description:zh-CN: "将资源管理器中选中的文件或剪贴板中的文件路径移动到所选分组的全局快捷键（例如 Ctrl+Alt+G）。留空则关闭。"
+  $description:zh-TW: "將檔案總管中選取的檔案或剪貼簿中的檔案路徑移動到所選群組的全域快速鍵（例如 Ctrl+Alt+G）。留空即可關閉。"
 - fileDialogsIntegration: true
   $name: "Show groups in File Explorer and other apps' file dialogs"
   $name:de-DE: "Gruppen im Datei-Explorer und in Dateidialogen anderer Apps anzeigen"
@@ -946,6 +971,8 @@ Source code, 7-language documentation, screenshots and the standalone installer:
 #include <d2d1.h>            // Direct2D and DirectWrite: drawing text the way
 #include <dwrite.h>          // the Start menu does (see RenderTextMask)
 #include <wincodec.h>        // WIC: saving pictures as PNG
+#include <winhttp.h>         // GitHub release check (Check for updates)
+#include <oleauto.h>         // VariantInit for IShellWindows selection lookup
 #include <wrl/client.h>      // ComPtr: releases COM objects for us automatically
 
 #include <windhawk_utils.h>  // WindhawkUtils::SetWindowSubclassFromAnyThread
@@ -1945,6 +1972,25 @@ OnboardingDone,
 TileMenuTour,
 CheckUpdates,
 SearchCommandMoveFiles,
+    AutoSortTestRules,
+    AutoSortTestTitle,
+    AutoSortTestIntro,
+    AutoSortTestNone,
+    AutoSortTestMore,
+    AutoSortAllRules,
+    AutoSortAllRulesHint,
+    AutoSortAllRulesOpen,
+    AutoSortStateOn,
+    AutoSortStateOff,
+    DiagnosticsTitle,
+    DiagnosticsCopy,
+    DiagnosticsCopied,
+    DiagnosticsRepair,
+    DiagnosticsRepairDone,
+    UpdateLatest,
+    UpdateAvailable,
+    UpdateFailed,
+    SendToGroupNoFiles,
 Count,
 };
 constexpr int kTextCount = (int)Text::Count;
@@ -2219,6 +2265,25 @@ const Translation kTranslations[] = {
          L"Show welcome tour",
          L"Check for updates",
          L"Move files to group…",
+         L"Test rules",
+         L"Rules test",
+         L"Files on the Desktop matching these rules: %d",
+         L"No Desktop files match these rules right now.",
+         L"...and %d more",
+         L"All groups' rules...",
+         L"Select a group to see its rule.",
+         L"Open rules...",
+         L"Auto-sort: on",
+         L"Auto-sort: off",
+         L"Diagnostics",
+         L"Copy report",
+         L"Diagnostics report copied to the clipboard.",
+         L"Re-register integration",
+         L"Explorer integration re-registered.",
+         L"You have the latest version (%s).",
+         L"A new version is available: %s\\n\\nYou have %s installed. Open the download page?",
+         L"Couldn't check for updates. Open the releases page?",
+         L"Select files in Explorer or copy them to the clipboard first.",
      }},
     {L"de",
      {
@@ -2484,6 +2549,25 @@ const Translation kTranslations[] = {
          L"Willkommenstour anzeigen",
          L"Nach Updates suchen",
          L"Dateien in Gruppe verschieben…",
+         L"Regeln testen",
+         L"Regel-Test",
+         L"Dateien auf dem Desktop, die zu diesen Regeln passen: %d",
+         L"Derzeit passen keine Desktop-Dateien zu diesen Regeln.",
+         L"вЂ¦und %d weitere",
+         L"Regeln aller GruppenвЂ¦",
+         L"Gruppe auswГ¤hlen, um ihre Regel zu sehen.",
+         L"Regeln Г¶ffnenвЂ¦",
+         L"Auto-Sortierung: an",
+         L"Auto-Sortierung: aus",
+         L"Diagnose",
+         L"Bericht kopieren",
+         L"Diagnosebericht in die Zwischenablage kopiert.",
+         L"Integration neu registrieren",
+         L"Explorer-Integration neu registriert.",
+         L"Sie haben die neueste Version (%s).",
+         L"Neue Version verfГјgbar: %s\\n\\nInstalliert ist %s. Downloadseite Г¶ffnen?",
+         L"Updates konnten nicht geprГјft werden. Release-Seite Г¶ffnen?",
+         L"Zuerst Dateien im Explorer auswГ¤hlen oder in die Zwischenablage kopieren.",
      }},
     {L"es",
      {
@@ -2749,6 +2833,25 @@ const Translation kTranslations[] = {
          L"Mostrar recorrido de bienvenida",
          L"Buscar actualizaciones",
          L"Mover archivos al grupo…",
+         L"Test rules",
+         L"Rules test",
+         L"Files on the Desktop matching these rules: %d",
+         L"No Desktop files match these rules right now.",
+         L"...and %d more",
+         L"All groups' rules...",
+         L"Select a group to see its rule.",
+         L"Open rules...",
+         L"Auto-sort: on",
+         L"Auto-sort: off",
+         L"Diagnostics",
+         L"Copy report",
+         L"Diagnostics report copied to the clipboard.",
+         L"Re-register integration",
+         L"Explorer integration re-registered.",
+         L"You have the latest version (%s).",
+         L"A new version is available: %s\\n\\nYou have %s installed. Open the download page?",
+         L"Couldn't check for updates. Open the releases page?",
+         L"Select files in Explorer or copy them to the clipboard first.",
      }},
     {L"fr",
      {
@@ -3014,6 +3117,25 @@ const Translation kTranslations[] = {
          L"Afficher la visite de bienvenue",
          L"Rechercher des mises à jour",
          L"Déplacer des fichiers vers un groupe…",
+         L"Tester les rГЁgles",
+         L"Test des rГЁgles",
+         L"Fichiers du bureau correspondant Г  ces rГЁgles : %d",
+         L"Aucun fichier du bureau ne correspond actuellement Г  ces rГЁgles.",
+         L"вЂ¦et %d de plus",
+         L"RГЁgles de tous les groupesвЂ¦",
+         L"SГ©lectionnez un groupe pour voir sa rГЁgle.",
+         L"Ouvrir les rГЁglesвЂ¦",
+         L"Tri auto : activГ©",
+         L"Tri auto : dГ©sactivГ©",
+         L"Diagnostic",
+         L"Copier le rapport",
+         L"Rapport de diagnostic copiГ© dans le presse-papiers.",
+         L"RГ©enregistrer lвЂ™intГ©gration",
+         L"IntГ©gration avec lвЂ™Explorateur rГ©enregistrГ©e.",
+         L"Vous avez la derniГЁre version (%s).",
+         L"Une nouvelle version est disponible : %s\\n\\nVous avez %s installГ©. Ouvrir la page de tГ©lГ©chargement ?",
+         L"Impossible de vГ©rifier les mises Г  jour. Ouvrir la page des versions ?",
+         L"SГ©lectionnez dвЂ™abord des fichiers dans lвЂ™Explorateur ou copiez-les dans le presse-papiers.",
      }},
     {L"it",
      {
@@ -3279,6 +3401,25 @@ const Translation kTranslations[] = {
          L"Mostra il tour di benvenuto",
          L"Controlla aggiornamenti",
          L"Sposta file nel gruppo…",
+         L"Test rules",
+         L"Rules test",
+         L"Files on the Desktop matching these rules: %d",
+         L"No Desktop files match these rules right now.",
+         L"...and %d more",
+         L"All groups' rules...",
+         L"Select a group to see its rule.",
+         L"Open rules...",
+         L"Auto-sort: on",
+         L"Auto-sort: off",
+         L"Diagnostics",
+         L"Copy report",
+         L"Diagnostics report copied to the clipboard.",
+         L"Re-register integration",
+         L"Explorer integration re-registered.",
+         L"You have the latest version (%s).",
+         L"A new version is available: %s\\n\\nYou have %s installed. Open the download page?",
+         L"Couldn't check for updates. Open the releases page?",
+         L"Select files in Explorer or copy them to the clipboard first.",
      }},
     {L"ja",
      {
@@ -3544,6 +3685,25 @@ const Translation kTranslations[] = {
          L"ウェルカム ツアーを表示",
          L"更新を確認",
          L"ファイルをグループへ移動…",
+         L"гѓ«гѓјгѓ«г‚’гѓ†г‚№гѓ€",
+         L"гѓ«гѓјгѓ«гЃ®гѓ†г‚№гѓ€",
+         L"гЃ“гЃ®гѓ«гѓјгѓ«гЃ«дёЂи‡ґгЃ™г‚‹гѓ‡г‚№г‚Їгѓ€гѓѓгѓ—гЃ®гѓ•г‚Ўг‚¤гѓ«ж•°: %d",
+         L"зЏѕењЁгЂЃгЃ“гЃ®гѓ«гѓјгѓ«гЃ«дёЂи‡ґгЃ™г‚‹гѓ‡г‚№г‚Їгѓ€гѓѓгѓ—гЃ®гѓ•г‚Ўг‚¤гѓ«гЃЇгЃ‚г‚ЉгЃѕгЃ›г‚“гЂ‚",
+         L"вЂ¦гЃ»гЃ‹ %d д»¶",
+         L"гЃ™гЃ№гЃ¦гЃ®г‚°гѓ«гѓјгѓ—гЃ®гѓ«гѓјгѓ«вЂ¦",
+         L"г‚°гѓ«гѓјгѓ—г‚’йЃёгЃ¶гЃЁгЂЃгЃќгЃ®гѓ«гѓјгѓ«гЃЊиЎЁз¤єгЃ•г‚ЊгЃѕгЃ™гЂ‚",
+         L"гѓ«гѓјгѓ«г‚’й–‹гЃЏвЂ¦",
+         L"и‡Єе‹•дё¦гЃ№ж›їгЃ€: г‚Єгѓі",
+         L"и‡Єе‹•дё¦гЃ№ж›їгЃ€: г‚Єгѓ•",
+         L"иЁєж–­",
+         L"гѓ¬гѓќгѓјгѓ€г‚’г‚ігѓ”гѓј",
+         L"иЁєж–­гѓ¬гѓќгѓјгѓ€г‚’г‚ЇгѓЄгѓѓгѓ—гѓњгѓјгѓ‰гЃ«г‚ігѓ”гѓјгЃ—гЃѕгЃ—гЃџгЂ‚",
+         L"зµ±еђ€г‚’е†Ќз™»йЊІ",
+         L"г‚Ёг‚Їг‚№гѓ—гѓ­гѓјгѓ©гѓјзµ±еђ€г‚’е†Ќз™»йЊІгЃ—гЃѕгЃ—гЃџгЂ‚",
+         L"жњЂж–°гѓђгѓјг‚ёгѓ§гѓі (%s) гЃ§гЃ™гЂ‚",
+         L"ж–°гЃ—гЃ„гѓђгѓјг‚ёгѓ§гѓігЃЊгЃ‚г‚ЉгЃѕгЃ™: %s\\n\\nг‚¤гѓіг‚№гѓ€гѓјгѓ«жё€гЃї: %sгЂ‚гѓЂг‚¦гѓігѓ­гѓјгѓ‰гѓљгѓјг‚ёг‚’й–‹гЃЌгЃѕгЃ™гЃ‹пјџ",
+         L"ж›ґж–°г‚’зўєиЄЌгЃ§гЃЌгЃѕгЃ›г‚“гЃ§гЃ—гЃџгЂ‚гѓЄгѓЄгѓјг‚№гѓљгѓјг‚ёг‚’й–‹гЃЌгЃѕгЃ™гЃ‹пјџ",
+         L"е…€гЃ«г‚Ёг‚Їг‚№гѓ—гѓ­гѓјгѓ©гѓјгЃ§гѓ•г‚Ўг‚¤гѓ«г‚’йЃёжЉћгЃ™г‚‹гЃ‹гЂЃг‚ЇгѓЄгѓѓгѓ—гѓњгѓјгѓ‰гЃ«г‚ігѓ”гѓјгЃ—гЃ¦гЃЏгЃ гЃ•гЃ„гЂ‚",
      }},
     {L"ko",
      {
@@ -3809,6 +3969,25 @@ const Translation kTranslations[] = {
          L"환영 둘러보기 보기",
          L"업데이트 확인",
          L"파일을 그룹으로 이동…",
+         L"к·њм№™ н…ЊмЉ¤нЉё",
+         L"к·њм№™ н…ЊмЉ¤нЉё",
+         L"мќґ к·њм№™кіј мќјм№н•лЉ” л°”нѓ• н™”л©ґ нЊЊмќј: %dк°њ",
+         L"н„мћ¬ мќґ к·њм№™кіј мќјм№н•лЉ” л°”нѓ• н™”л©ґ нЊЊмќјмќґ м—†мЉµл‹€л‹¤.",
+         L"вЂ¦м™ё %dк°њ",
+         L"лЄЁл“  к·ёлЈ№мќ к·њм№™вЂ¦",
+         L"к·ёлЈ№мќ„ м„ нѓќн•л©ґ н•ґл‹№ к·њм№™мќґ н‘њм‹њлђ©л‹€л‹¤.",
+         L"к·њм№™ м—ґкё°вЂ¦",
+         L"мћђлЏ™ м •л ¬: мј¬",
+         L"мћђлЏ™ м •л ¬: лЃ”",
+         L"м§„л‹Ё",
+         L"ліґкі м„њ ліµм‚¬",
+         L"м§„л‹Ё ліґкі м„њк°Ђ нЃґл¦Ѕліґл“њм—ђ ліµм‚¬лђм—€мЉµл‹€л‹¤.",
+         L"н†µн•© л‹¤м‹њ л“±лЎќ",
+         L"нѓђмѓ‰кё° н†µн•©мќ„ л‹¤м‹њ л“±лЎќн–€мЉµл‹€л‹¤.",
+         L"мµњм‹  лІ„м „(%s)мќ„ м‚¬мљ© м¤‘мћ…л‹€л‹¤.",
+         L"мѓ€ лІ„м „мќґ мћ€мЉµл‹€л‹¤: %s\\n\\nн„мћ¬ м„¤м№лђњ лІ„м „: %s. л‹¤мљґлЎњл“њ нЋмќґм§ЂлҐј м—¬м‹њкІ мЉµл‹€к№Њ?",
+         L"м—…лЌ°мќґнЉёлҐј н™•мќён•м§Ђ лЄ»н–€мЉµл‹€л‹¤. л¦ґл¦¬мЉ¤ нЋмќґм§ЂлҐј м—¬м‹њкІ мЉµл‹€к№Њ?",
+         L"лЁјм Ђ нѓђмѓ‰кё°м—ђм„њ нЊЊмќјмќ„ м„ нѓќн•к±°л‚ нЃґл¦Ѕліґл“њм—ђ ліµм‚¬н•м„ёмљ”.",
      }},
     {L"nl",
      {
@@ -4074,6 +4253,25 @@ const Translation kTranslations[] = {
          L"Welkomsttour tonen",
          L"Controleren op updates",
          L"Bestanden naar groep verplaatsen…",
+         L"Test rules",
+         L"Rules test",
+         L"Files on the Desktop matching these rules: %d",
+         L"No Desktop files match these rules right now.",
+         L"...and %d more",
+         L"All groups' rules...",
+         L"Select a group to see its rule.",
+         L"Open rules...",
+         L"Auto-sort: on",
+         L"Auto-sort: off",
+         L"Diagnostics",
+         L"Copy report",
+         L"Diagnostics report copied to the clipboard.",
+         L"Re-register integration",
+         L"Explorer integration re-registered.",
+         L"You have the latest version (%s).",
+         L"A new version is available: %s\\n\\nYou have %s installed. Open the download page?",
+         L"Couldn't check for updates. Open the releases page?",
+         L"Select files in Explorer or copy them to the clipboard first.",
      }},
     {L"pl",
      {
@@ -4339,6 +4537,25 @@ const Translation kTranslations[] = {
          L"Pokaż samouczek powitalny",
          L"Sprawdź aktualizacje",
          L"Przenieś pliki do grupy…",
+         L"Test rules",
+         L"Rules test",
+         L"Files on the Desktop matching these rules: %d",
+         L"No Desktop files match these rules right now.",
+         L"...and %d more",
+         L"All groups' rules...",
+         L"Select a group to see its rule.",
+         L"Open rules...",
+         L"Auto-sort: on",
+         L"Auto-sort: off",
+         L"Diagnostics",
+         L"Copy report",
+         L"Diagnostics report copied to the clipboard.",
+         L"Re-register integration",
+         L"Explorer integration re-registered.",
+         L"You have the latest version (%s).",
+         L"A new version is available: %s\\n\\nYou have %s installed. Open the download page?",
+         L"Couldn't check for updates. Open the releases page?",
+         L"Select files in Explorer or copy them to the clipboard first.",
      }},
     {L"pt",
      {
@@ -4604,6 +4821,25 @@ const Translation kTranslations[] = {
          L"Mostrar visita de boas-vindas",
          L"Procurar atualizações",
          L"Mover ficheiros para o grupo…",
+         L"Test rules",
+         L"Rules test",
+         L"Files on the Desktop matching these rules: %d",
+         L"No Desktop files match these rules right now.",
+         L"...and %d more",
+         L"All groups' rules...",
+         L"Select a group to see its rule.",
+         L"Open rules...",
+         L"Auto-sort: on",
+         L"Auto-sort: off",
+         L"Diagnostics",
+         L"Copy report",
+         L"Diagnostics report copied to the clipboard.",
+         L"Re-register integration",
+         L"Explorer integration re-registered.",
+         L"You have the latest version (%s).",
+         L"A new version is available: %s\\n\\nYou have %s installed. Open the download page?",
+         L"Couldn't check for updates. Open the releases page?",
+         L"Select files in Explorer or copy them to the clipboard first.",
      }},
     {L"ru",
      {
@@ -4869,6 +5105,25 @@ const Translation kTranslations[] = {
          L"Показать приветственный тур",
          L"Проверить обновления",
          L"Переместить файлы в группу…",
+         L"РџСЂРѕРІРµСЂРёС‚СЊ РїСЂР°РІРёР»Р°",
+         L"РџСЂРѕРІРµСЂРєР° РїСЂР°РІРёР»",
+         L"Р¤Р°Р№Р»РѕРІ РЅР° СЂР°Р±РѕС‡РµРј СЃС‚РѕР»Рµ РїРѕРґ СЌС‚Рё РїСЂР°РІРёР»Р°: %d",
+         L"РЎРµР№С‡Р°СЃ РЅРё РѕРґРёРЅ С„Р°Р№Р» РЅР° СЂР°Р±РѕС‡РµРј СЃС‚РѕР»Рµ РЅРµ РїРѕРґС…РѕРґРёС‚ РїРѕРґ СЌС‚Рё РїСЂР°РІРёР»Р°.",
+         L"вЂ¦Рё РµС‰С‘ %d",
+         L"РџСЂР°РІРёР»Р° РІСЃРµС… РіСЂСѓРїРївЂ¦",
+         L"Р’С‹Р±РµСЂРёС‚Рµ РіСЂСѓРїРїСѓ, С‡С‚РѕР±С‹ СѓРІРёРґРµС‚СЊ РµС‘ РїСЂР°РІРёР»Рѕ.",
+         L"РћС‚РєСЂС‹С‚СЊ РїСЂР°РІРёР»Р°вЂ¦",
+         L"РђРІС‚РѕСЃРѕСЂС‚РёСЂРѕРІРєР°: РІРєР»",
+         L"РђРІС‚РѕСЃРѕСЂС‚РёСЂРѕРІРєР°: РІС‹РєР»",
+         L"Р”РёР°РіРЅРѕСЃС‚РёРєР°",
+         L"РљРѕРїРёСЂРѕРІР°С‚СЊ РѕС‚С‡С‘С‚",
+         L"РћС‚С‡С‘С‚ РґРёР°РіРЅРѕСЃС‚РёРєРё СЃРєРѕРїРёСЂРѕРІР°РЅ РІ Р±СѓС„РµСЂ РѕР±РјРµРЅР°.",
+         L"РџРµСЂРµСЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊ РёРЅС‚РµРіСЂР°С†РёСЋ",
+         L"РРЅС‚РµРіСЂР°С†РёСЏ СЃ РџСЂРѕРІРѕРґРЅРёРєРѕРј РїРµСЂРµСЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅР°.",
+         L"РЈ РІР°СЃ РїРѕСЃР»РµРґРЅСЏСЏ РІРµСЂСЃРёСЏ (%s).",
+         L"Р”РѕСЃС‚СѓРїРЅР° РЅРѕРІР°СЏ РІРµСЂСЃРёСЏ: %s\\n\\nРЈСЃС‚Р°РЅРѕРІР»РµРЅР° РІРµСЂСЃРёСЏ %s. РћС‚РєСЂС‹С‚СЊ СЃС‚СЂР°РЅРёС†Сѓ Р·Р°РіСЂСѓР·РєРё?",
+         L"РќРµ СѓРґР°Р»РѕСЃСЊ РїСЂРѕРІРµСЂРёС‚СЊ РѕР±РЅРѕРІР»РµРЅРёСЏ. РћС‚РєСЂС‹С‚СЊ СЃС‚СЂР°РЅРёС†Сѓ СЂРµР»РёР·РѕРІ?",
+         L"РЎРЅР°С‡Р°Р»Р° РІС‹Р±РµСЂРёС‚Рµ С„Р°Р№Р»С‹ РІ РџСЂРѕРІРѕРґРЅРёРєРµ РёР»Рё СЃРєРѕРїРёСЂСѓР№С‚Рµ РёС… РІ Р±СѓС„РµСЂ РѕР±РјРµРЅР°.",
      }},
     {L"tr",
      {
@@ -5134,6 +5389,25 @@ const Translation kTranslations[] = {
          L"Hoş geldin turunu göster",
          L"Güncellemeleri denetle",
          L"Dosyaları gruba taşı…",
+         L"Test rules",
+         L"Rules test",
+         L"Files on the Desktop matching these rules: %d",
+         L"No Desktop files match these rules right now.",
+         L"...and %d more",
+         L"All groups' rules...",
+         L"Select a group to see its rule.",
+         L"Open rules...",
+         L"Auto-sort: on",
+         L"Auto-sort: off",
+         L"Diagnostics",
+         L"Copy report",
+         L"Diagnostics report copied to the clipboard.",
+         L"Re-register integration",
+         L"Explorer integration re-registered.",
+         L"You have the latest version (%s).",
+         L"A new version is available: %s\\n\\nYou have %s installed. Open the download page?",
+         L"Couldn't check for updates. Open the releases page?",
+         L"Select files in Explorer or copy them to the clipboard first.",
      }},
     {L"uk",
      {
@@ -5399,6 +5673,25 @@ const Translation kTranslations[] = {
          L"Показати вітальний тур",
          L"Перевірити оновлення",
          L"Перемістити файли в групу…",
+         L"Test rules",
+         L"Rules test",
+         L"Files on the Desktop matching these rules: %d",
+         L"No Desktop files match these rules right now.",
+         L"...and %d more",
+         L"All groups' rules...",
+         L"Select a group to see its rule.",
+         L"Open rules...",
+         L"Auto-sort: on",
+         L"Auto-sort: off",
+         L"Diagnostics",
+         L"Copy report",
+         L"Diagnostics report copied to the clipboard.",
+         L"Re-register integration",
+         L"Explorer integration re-registered.",
+         L"You have the latest version (%s).",
+         L"A new version is available: %s\\n\\nYou have %s installed. Open the download page?",
+         L"Couldn't check for updates. Open the releases page?",
+         L"Select files in Explorer or copy them to the clipboard first.",
      }},
     {L"zh-CN",
      {
@@ -5664,6 +5957,25 @@ const Translation kTranslations[] = {
          L"显示欢迎导览",
          L"检查更新",
          L"将文件移到分组…",
+         L"жµ‹иЇ•и§„е€™",
+         L"и§„е€™жµ‹иЇ•",
+         L"жЎЊйќўдёЉз¬¦еђ€иї™дє›и§„е€™зљ„ж–‡д»¶ж•°пјљ%d",
+         L"з›®е‰ЌжІЎжњ‰з¬¦еђ€иї™дє›и§„е€™зљ„жЎЊйќўж–‡д»¶гЂ‚",
+         L"вЂ¦вЂ¦иїжњ‰ %d дёЄ",
+         L"ж‰Ђжњ‰е€†з»„зљ„и§„е€™вЂ¦",
+         L"йЂ‰ж‹©дёЂдёЄе€†з»„д»ҐжџҐзњ‹е…¶и§„е€™гЂ‚",
+         L"ж‰“ејЂи§„е€™вЂ¦",
+         L"и‡ЄеЉЁж•ґзђ†пјљејЂ",
+         L"и‡ЄеЉЁж•ґзђ†пјље…і",
+         L"иЇЉж–­",
+         L"е¤Ќе€¶жЉҐе‘Љ",
+         L"иЇЉж–­жЉҐе‘Ље·Іе¤Ќе€¶е€°е‰ЄиґґжќїгЂ‚",
+         L"й‡Ќж–°жіЁе†Њй›†ж€ђ",
+         L"е·Ій‡Ќж–°жіЁе†Њиµ„жєђз®Ўзђ†е™Ёй›†ж€ђгЂ‚",
+         L"ж‚Ёе·Іе®‰иЈ…жњЂж–°з‰€жњ¬пј€%sпј‰гЂ‚",
+         L"жњ‰ж–°з‰€жњ¬еЏЇз”Ёпјљ%s\\n\\nж‚ЁеЅ“е‰Ќе®‰иЈ…зљ„жЇ %sгЂ‚и¦Ѓж‰“ејЂдё‹иЅЅйЎµйќўеђ—пјџ",
+         L"ж— жі•жЈЂжџҐж›ґж–°гЂ‚и¦Ѓж‰“ејЂз‰€жњ¬еЏ‘еёѓйЎµйќўеђ—пјџ",
+         L"иЇ·е…€ењЁиµ„жєђз®Ўзђ†е™Ёдё­йЂ‰ж‹©ж–‡д»¶пјЊж€–е°†е…¶е¤Ќе€¶е€°е‰ЄиґґжќїгЂ‚",
      }},
     {L"zh-TW",
      {
@@ -5929,6 +6241,25 @@ const Translation kTranslations[] = {
          L"顯示歡迎導覽",
          L"檢查更新",
          L"將檔案移至群組…",
+         L"жё¬и©¦и¦Џе‰‡",
+         L"и¦Џе‰‡жё¬и©¦",
+         L"жЎЊйќўдёЉз¬¦еђ€йЂ™дє›и¦Џе‰‡зљ„жЄ”жЎ€ж•ёпјљ%d",
+         L"з›®е‰ЌжІ’жњ‰з¬¦еђ€йЂ™дє›и¦Џе‰‡зљ„жЎЊйќўжЄ”жЎ€гЂ‚",
+         L"вЂ¦вЂ¦й‚„жњ‰ %d еЂ‹",
+         L"ж‰Ђжњ‰зѕ¤зµ„зљ„и¦Џе‰‡вЂ¦",
+         L"йЃёж“‡дёЂеЂ‹зѕ¤зµ„д»ҐжЄўи¦–е…¶и¦Џе‰‡гЂ‚",
+         L"й–‹е•џи¦Џе‰‡вЂ¦",
+         L"и‡Єе‹•ж•ґзђ†пјљй–‹",
+         L"и‡Єе‹•ж•ґзђ†пјљй—њ",
+         L"иЁєж–·",
+         L"и¤‡иЈЅе ±е‘Љ",
+         L"иЁєж–·е ±е‘Ље·Іи¤‡иЈЅе€°е‰ЄиІјз°їгЂ‚",
+         L"й‡Ќж–°иЁ»е†Љж•ґеђ€",
+         L"е·Ій‡Ќж–°иЁ»е†ЉжЄ”жЎ€зёЅз®Ўж•ґеђ€гЂ‚",
+         L"ж‚Ёе·Іе®‰иЈќжњЂж–°з‰€жњ¬пј€%sпј‰гЂ‚",
+         L"жњ‰ж–°з‰€жњ¬еЏЇз”Ёпјљ%s\\n\\nж‚Ёз›®е‰Ќе®‰иЈќзљ„жЇ %sгЂ‚и¦Ѓй–‹е•џдё‹иј‰й Ѓйќўе—Ћпјџ",
+         L"з„Ўжі•жЄўжџҐж›ґж–°гЂ‚и¦Ѓй–‹е•џз‰€жњ¬з™јдЅ€й Ѓйќўе—Ћпјџ",
+         L"и«‹е…€ењЁжЄ”жЎ€зёЅз®Ўдё­йЃёеЏ–жЄ”жЎ€пјЊж€–е°‡е…¶и¤‡иЈЅе€°е‰ЄиІјз°їгЂ‚",
      }},
 };
 
@@ -5989,6 +6320,9 @@ struct {
     bool searchHotkeyValid = false;  // A global search hotkey was configured.
     UINT searchHotkeyMods = 0;
     UINT searchHotkeyVk = 0;
+    bool sendToGroupHotkeyValid = false;
+    UINT sendToGroupHotkeyMods = 0;
+    UINT sendToGroupHotkeyVk = 0;
 } g_settings;
 
 // Whether each group's data is kept in its desktop.ini (true) or in
@@ -6100,6 +6434,28 @@ bool ParseHotkeyText(const std::wstring& text, UINT* modsOut, UINT* vkOut) {
     return true;
 }
 
+void UpdateShellMoveMenuCaption() {
+    // The helper's context-menu verb is registered by the installer. Follow the
+    // app language so the Explorer menu caption matches the mod's own strings.
+    PCWSTR caption = Tr(Text::SearchCommandMoveFiles);
+    if (!caption || !*caption) {
+        return;
+    }
+    static const PCWSTR kKeys[] = {
+        L"Software\\Classes\\*\\shell\\DesktopAppGroupsMoveTo",
+        L"Software\\Classes\\Directory\\shell\\DesktopAppGroupsMoveTo",
+    };
+    for (PCWSTR subkey : kKeys) {
+        HKEY key = nullptr;
+        if (RegOpenKeyExW(HKEY_CURRENT_USER, subkey, 0, KEY_SET_VALUE, &key) ==
+            ERROR_SUCCESS) {
+            RegSetValueExW(key, L"MUIVerb", 0, REG_SZ, (const BYTE*)caption,
+                           (DWORD)((wcslen(caption) + 1) * sizeof(wchar_t)));
+            RegCloseKey(key);
+        }
+    }
+}
+
 void LoadSettings() {
     // StringSetting frees each text setting when it goes out of scope.
     {
@@ -6149,6 +6505,7 @@ void LoadSettings() {
         auto language = WindhawkUtils::StringSetting::make(L"language");
         g_languageIndex = FindLanguage(language.get());
     }
+    UpdateShellMoveMenuCaption();
     g_settings.animatePopup = Wh_GetIntSetting(L"animatePopup") != 0;
     g_dataInFolder = Wh_GetIntSetting(L"groupDataInFolder") != 0;
     g_fileDialogsIntegration = Wh_GetIntSetting(L"fileDialogsIntegration") != 0;
@@ -6167,6 +6524,24 @@ void LoadSettings() {
                 g_settings.searchHotkeyVk = vk;
             } else {
                 Wh_Log(L"Invalid global search hotkey \"%s\"", text.c_str());
+            }
+        }
+    }
+
+    {
+        auto hotkey = WindhawkUtils::StringSetting::make(L"sendToGroupHotkey");
+        std::wstring text = hotkey.get() ? hotkey.get() : L"";
+        g_settings.sendToGroupHotkeyValid = false;
+        g_settings.sendToGroupHotkeyMods = 0;
+        g_settings.sendToGroupHotkeyVk = 0;
+        if (text.find_first_not_of(L" \t\r\n") != std::wstring::npos) {
+            UINT mods = 0, vk = 0;
+            if (ParseHotkeyText(text, &mods, &vk)) {
+                g_settings.sendToGroupHotkeyValid = true;
+                g_settings.sendToGroupHotkeyMods = mods;
+                g_settings.sendToGroupHotkeyVk = vk;
+            } else {
+                Wh_Log(L"Invalid send-to-group hotkey \"%s\"", text.c_str());
             }
         }
     }
@@ -15731,10 +16106,12 @@ enum class PanelAction {
     AutoSortEnable, AutoSortCategoryToggle, AutoSortCategoryOpen, AutoSortFormat,
     AutoSortCustom, AutoSortExclusions, AutoSortPriority, AutoSortMaxSize, AutoSortDelay,
     AutoSortExisting, AutoSortJournal, AutoSortFolders, AutoSortHistory,
-    AutoSortQuickBackups, AutoSortTemplates
+    AutoSortQuickBackups, AutoSortTemplates, AutoSortAllRules, Diagnostics
 };
 
 void OpenAutoSortHistoryDialog(HWND owner);
+void OpenAutoSortRulesDialog(HWND owner);
+void OpenDiagnosticsDialog(HWND owner);
 void OpenQuickBackupDialog(HWND owner);
 void OpenGroupTemplateDialog(HWND owner);
 
@@ -16334,6 +16711,8 @@ PanelLayout BuildPanelLayoutAt(int width, int* neededWidth) {
                        Text::Count);
         addAutoSortRow(PanelAction::AutoSortTemplates, Tr(Text::AutoSortTemplates), L"",
                        Text::Count);
+        addAutoSortRow(PanelAction::AutoSortAllRules, Tr(Text::AutoSortAllRules), L"", Text::Count);
+        addAutoSortRow(PanelAction::Diagnostics, Tr(Text::DiagnosticsTitle), L"", Text::Count);
     } else if (!advanced) {
         // --- Basic page: the popup's and the tile's main look. -------------
         addText(Tr(Text::GroupWindow), {padding, y, right, y + Px(22)},
@@ -16723,7 +17102,9 @@ void PaintPanel(HWND window, HDC screen) {
                            control.action == PanelAction::AutoSortFolders ||
                            control.action == PanelAction::AutoSortHistory ||
                            control.action == PanelAction::AutoSortQuickBackups ||
-                           control.action == PanelAction::AutoSortTemplates;
+                           control.action == PanelAction::AutoSortTemplates ||
+                           control.action == PanelAction::AutoSortAllRules ||
+                           control.action == PanelAction::Diagnostics;
         if (autoSortRow) {
             if (hovered) {
                 canvas.FillRoundedRect((float)r.left + Px(2), (float)r.top + Px(2),
@@ -17240,6 +17621,7 @@ constexpr WORD kAutoSortIdCatchAll = 1126;
 constexpr WORD kAutoSortIdMinSize = 1127;
 constexpr WORD kAutoSortIdMinAge = 1128;
 constexpr WORD kAutoSortIdMaxAge = 1129;
+constexpr WORD kAutoSortIdTest = 1130;
 
 bool PickFolderDialog(HWND owner, const std::wstring& title, std::wstring* folderOut);
 
@@ -17416,6 +17798,8 @@ std::vector<BYTE> BuildAutoSortDialogTemplate() {
     items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, (short)(kExtraY + 68), 548, 20, 0,
                      kStatic, Tr(Text::AutoSortExclusionsHint)});
 
+    items.push_back({BS_PUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 8, 311,
+                     112, 15, kAutoSortIdTest, kButton, Tr(Text::AutoSortTestRules)});
     items.push_back({BS_DEFPUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 426, 311,
                      58, 15, IDOK, kButton, Tr(Text::AutoSortOk)});
     items.push_back({BS_PUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 494, 311,
@@ -17495,11 +17879,101 @@ std::wstring AutoSortDialogTitle(const AutoSortDialogState& state) {
     return title;
 }
 
+
+// ---- Quiet dark dialog chrome ------------------------------------------------
+// Classic Win32 dialogs are white by default. Paint them with the same dark
+// palette as the app's own panels: dark title bar (DWM), dark background, light
+// text and dark edit/list fields. Push buttons keep the system theme so they
+// stay readable on every Windows build.
+
+bool IsDarkDialogsEnabled() {
+    return true;
+}
+
+HBRUSH DialogDarkSurfaceBrush() {
+    static HBRUSH brush = CreateSolidBrush(RGB(19, 24, 32));
+    return brush;
+}
+
+HBRUSH DialogDarkFieldBrush() {
+    static HBRUSH brush = CreateSolidBrush(RGB(13, 16, 21));
+    return brush;
+}
+
+void EnableDarkDialogTheme(HWND dialog) {
+    if (!dialog || !IsDarkDialogsEnabled()) {
+        return;
+    }
+    BOOL dark = TRUE;
+    // 20 = DWMWA_USE_IMMERSIVE_DARK_MODE on Win10 2004+, 19 on older builds.
+    DwmSetWindowAttribute(dialog, 20, &dark, sizeof(dark));
+    DwmSetWindowAttribute(dialog, 19, &dark, sizeof(dark));
+    SetWindowTheme(dialog, L"DarkMode_Explorer", nullptr);
+    EnumChildWindows(dialog, [](HWND child, LPARAM) -> BOOL {
+        SetWindowTheme(child, L"DarkMode_Explorer", nullptr);
+        return TRUE;
+    }, 0);
+    SetWindowPos(dialog, nullptr, 0, 0, 0, 0,
+                 SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE |
+                     SWP_FRAMECHANGED);
+    InvalidateRect(dialog, nullptr, TRUE);
+}
+
+bool HandleDarkDialogMessage(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam,
+                             INT_PTR* result) {
+    if (!IsDarkDialogsEnabled()) {
+        return false;
+    }
+    if (message == WM_ERASEBKGND) {
+        HDC dc = (HDC)wParam;
+        RECT rc;
+        GetClientRect(dialog, &rc);
+        FillRect(dc, &rc, DialogDarkSurfaceBrush());
+        if (result) {
+            *result = 1;
+        }
+        return true;
+    }
+    if (message != WM_CTLCOLORSTATIC && message != WM_CTLCOLOREDIT &&
+        message != WM_CTLCOLORLISTBOX && message != WM_CTLCOLORBTN) {
+        return false;
+    }
+    HWND control = (HWND)lParam;
+    bool isField = message == WM_CTLCOLOREDIT || message == WM_CTLCOLORLISTBOX;
+    if (!isField && control) {
+        WCHAR cls[32] = {};
+        GetClassNameW(control, cls, 32);
+        if (_wcsicmp(cls, L"Edit") == 0) {
+            isField = true;  // Read-only edit controls use WM_CTLCOLORSTATIC.
+        }
+    }
+    if (message == WM_CTLCOLORBTN) {
+        if (result) {
+            *result = (INT_PTR)DialogDarkSurfaceBrush();
+        }
+        return true;
+    }
+    HDC dc = (HDC)wParam;
+    SetTextColor(dc, RGB(232, 237, 244));
+    SetBkColor(dc, isField ? RGB(13, 16, 21) : RGB(19, 24, 32));
+    SetBkMode(dc, OPAQUE);
+    if (result) {
+        *result = (INT_PTR)(isField ? DialogDarkFieldBrush() : DialogDarkSurfaceBrush());
+    }
+    return true;
+}
+
 INT_PTR CALLBACK AutoSortDialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam) {
+    INT_PTR darkResult = 0;
+    if (HandleDarkDialogMessage(dialog, message, wParam, lParam, &darkResult)) {
+        return darkResult;
+    }
+
     AutoSortDialogState* state =
         (AutoSortDialogState*)GetWindowLongPtrW(dialog, DWLP_USER);
     switch (message) {
         case WM_INITDIALOG: {
+            EnableDarkDialogTheme(dialog);
             state = (AutoSortDialogState*)lParam;
             SetWindowLongPtrW(dialog, DWLP_USER, (LONG_PTR)state);
             std::wstring title = AutoSortDialogTitle(*state);
@@ -17621,7 +18095,7 @@ INT_PTR CALLBACK AutoSortDialogProc(HWND dialog, UINT message, WPARAM wParam, LP
                 }
                 return TRUE;
             }
-            if (id == IDOK && HIWORD(wParam) == BN_CLICKED) {
+            if ((id == IDOK || id == kAutoSortIdTest) && HIWORD(wParam) == BN_CLICKED) {
                 if (!state) {
                     EndDialog(dialog, IDCANCEL);
                     return TRUE;
@@ -17773,6 +18247,44 @@ INT_PTR CALLBACK AutoSortDialogProc(HWND dialog, UINT message, WPARAM wParam, LP
                 }
                 for (const std::wstring& folder : state->preservedFolders) {
                     addWatchFolder(folder);
+                }
+                if (id == kAutoSortIdTest) {
+                    // Dry run of the current, unsaved form values against the
+                    // Desktop. The saved rule is not changed.
+                    AutoSortExistingPlan plan = AutoSortScanExisting(GetDesktopFolderPath(), rule);
+                    std::wstring text;
+                    wchar_t line[512];
+                    if (plan.items.empty()) {
+                        text = Tr(Text::AutoSortTestNone);
+                    } else {
+                        swprintf_s(line, Tr(Text::AutoSortTestIntro), (int)plan.items.size());
+                        text = line;
+                        text += L"\r\n\r\n";
+                        int shown = 0;
+                        for (const AutoSortExistingItem& item : plan.items) {
+                            if (shown >= 12) {
+                                break;
+                            }
+                            if (shown) {
+                                text += L"\r\n";
+                            }
+                            text += item.name;
+                            shown++;
+                        }
+                        if ((int)plan.items.size() > shown) {
+                            swprintf_s(line, Tr(Text::AutoSortTestMore), (int)plan.items.size() - shown);
+                            text += L"\r\n";
+                            text += line;
+                        }
+                        if (!plan.locked.empty()) {
+                            text += L"\r\n\r\n";
+                            text += Tr(Text::AutoSortExistingLocked);
+                            text += L": " + AutoSortJoinNames(plan.locked, 6);
+                        }
+                    }
+                    MessageBoxW(dialog, text.c_str(), Tr(Text::AutoSortTestTitle),
+                                MB_OK | MB_ICONINFORMATION);
+                    return TRUE;
                 }
                 if (!IsGroupFolder(state->groupPath)) {
                     Wh_Log(L"Auto-sort: group \"%s\" is no longer there",
@@ -19664,7 +20176,9 @@ void ActivatePanelControl(const PanelControl& control) {
         case PanelAction::AutoSortFolders:
         case PanelAction::AutoSortHistory:
         case PanelAction::AutoSortQuickBackups:
-        case PanelAction::AutoSortTemplates: {
+        case PanelAction::AutoSortTemplates:
+        case PanelAction::AutoSortAllRules:
+        case PanelAction::Diagnostics: {
             if (g_panel.allGroups || !g_popup.isGroup) {
                 break;
             }
@@ -19694,6 +20208,14 @@ void ActivatePanelControl(const PanelControl& control) {
             }
             if (control.action == PanelAction::AutoSortTemplates) {
                 OpenGroupTemplateDialog(g_panel.window ? g_panel.window : g_popupWindow.load());
+                break;
+            }
+            if (control.action == PanelAction::AutoSortAllRules) {
+                OpenAutoSortRulesDialog(g_panel.window ? g_panel.window : g_popupWindow.load());
+                break;
+            }
+            if (control.action == PanelAction::Diagnostics) {
+                OpenDiagnosticsDialog(g_panel.window ? g_panel.window : g_popupWindow.load());
                 break;
             }
             if (control.action == PanelAction::AutoSortCustom ||
@@ -20017,6 +20539,8 @@ enum SearchCommand {
 
 void ShowOnboardingTour(HWND owner);
 void MoveFilesToGroupDialog(HWND owner);
+void MoveFilesToGroupDialogWithFiles(HWND owner, std::vector<std::wstring> files);
+bool PickFilesDialog(HWND owner, const std::wstring& title, std::vector<std::wstring>* pathsOut);
 
 struct SearchHit {
     std::wstring name;
@@ -20452,6 +20976,156 @@ void OpenProjectReleasesPage(HWND owner) {
     }
 }
 
+constexpr PCWSTR kCurrentAppVersion = L"1.6.0";
+
+bool FetchLatestReleaseTag(std::wstring* tagOut) {
+    tagOut->clear();
+    HINTERNET session = WinHttpOpen(L"DesktopAppGroupsPlus/1.6", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
+                                    WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+    if (!session) {
+        session = WinHttpOpen(L"DesktopAppGroupsPlus/1.6", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+                              WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+    }
+    if (!session) {
+        return false;
+    }
+    WinHttpSetTimeouts(session, 4000, 4000, 5000, 8000);
+    bool ok = false;
+    HINTERNET connect = WinHttpConnect(session, L"api.github.com", INTERNET_DEFAULT_HTTPS_PORT, 0);
+    HINTERNET request = connect ? WinHttpOpenRequest(connect, L"GET",
+                                                     L"/repos/UseAbout/desktop-app-groups-plus/releases/latest",
+                                                     nullptr, WINHTTP_NO_REFERER,
+                                                     WINHTTP_DEFAULT_ACCEPT_TYPES,
+                                                     WINHTTP_FLAG_SECURE)
+                                : nullptr;
+    if (request) {
+        const wchar_t* headers = L"User-Agent: DesktopAppGroupsPlus\r\nAccept: application/vnd.github+json\r\n";
+        if (WinHttpSendRequest(request, headers, (DWORD)-1L, WINHTTP_NO_REQUEST_DATA, 0, 0, 0) &&
+            WinHttpReceiveResponse(request, nullptr)) {
+            DWORD status = 0, size = sizeof(status);
+            WinHttpQueryHeaders(request, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
+                                WINHTTP_HEADER_NAME_BY_INDEX, &status, &size, WINHTTP_NO_HEADER_INDEX);
+            if (status == 200) {
+                std::string body;
+                DWORD available = 0;
+                while (WinHttpQueryDataAvailable(request, &available) && available > 0 &&
+                       body.size() < 1024 * 1024) {
+                    std::string chunk(available, '\0');
+                    DWORD read = 0;
+                    if (!WinHttpReadData(request, &chunk[0], available, &read) || read == 0) {
+                        break;
+                    }
+                    body.append(chunk.data(), read);
+                }
+                size_t pos = body.find("\"tag_name\"");
+                if (pos != std::string::npos) {
+                    pos = body.find(':', pos);
+                    if (pos != std::string::npos) {
+                        pos = body.find('"', pos);
+                        if (pos != std::string::npos) {
+                            size_t end = body.find('"', pos + 1);
+                            if (end != std::string::npos) {
+                                std::string tag = body.substr(pos + 1, end - pos - 1);
+                                if (!tag.empty() && (tag[0] == 'v' || tag[0] == 'V')) {
+                                    tag.erase(0, 1);
+                                }
+                                int wide = MultiByteToWideChar(CP_UTF8, 0, tag.c_str(), -1, nullptr, 0);
+                                if (wide > 0) {
+                                    std::wstring w((size_t)wide, L'\0');
+                                    MultiByteToWideChar(CP_UTF8, 0, tag.c_str(), -1, &w[0], wide);
+                                    while (!w.empty() && w.back() == L'\0') w.pop_back();
+                                    *tagOut = w;
+                                    ok = !tagOut->empty();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (request) WinHttpCloseHandle(request);
+    if (connect) WinHttpCloseHandle(connect);
+    WinHttpCloseHandle(session);
+    return ok;
+}
+
+int CompareVersionStrings(const std::wstring& a, const std::wstring& b) {
+    size_t i = 0, j = 0;
+    while (i < a.size() || j < b.size()) {
+        long va = 0, vb = 0;
+        while (i < a.size() && iswdigit(a[i])) va = va * 10 + (a[i++] - L'0');
+        while (j < b.size() && iswdigit(b[j])) vb = vb * 10 + (b[j++] - L'0');
+        if (va != vb) return va < vb ? -1 : 1;
+        while (i < a.size() && !iswdigit(a[i])) i++;
+        while (j < b.size() && !iswdigit(b[j])) j++;
+    }
+    return 0;
+}
+
+DWORD WINAPI UpdateCheckThread(LPVOID param) {
+    HWND owner = (HWND)param;
+    std::wstring latest;
+    if (!FetchLatestReleaseTag(&latest)) {
+        if (MessageBoxW(owner, Tr(Text::UpdateFailed), Tr(Text::CheckUpdates),
+                        MB_YESNO | MB_ICONWARNING | MB_TOPMOST) == IDYES) {
+            OpenProjectReleasesPage(owner);
+        }
+        return 0;
+    }
+    if (CompareVersionStrings(latest, kCurrentAppVersion) <= 0) {
+        wchar_t message[512];
+        swprintf_s(message, Tr(Text::UpdateLatest), kCurrentAppVersion);
+        MessageBoxW(owner, message, Tr(Text::CheckUpdates), MB_OK | MB_ICONINFORMATION | MB_TOPMOST);
+        return 0;
+    }
+    wchar_t message[1024];
+    swprintf_s(message, Tr(Text::UpdateAvailable), latest.c_str(), kCurrentAppVersion);
+    if (MessageBoxW(owner, message, Tr(Text::CheckUpdates),
+                    MB_YESNO | MB_ICONINFORMATION | MB_TOPMOST) == IDYES) {
+        std::wstring url = L"https://github.com/UseAbout/desktop-app-groups-plus/releases/tag/v" + latest;
+        SHELLEXECUTEINFOW info = {};
+        info.cbSize = sizeof(info);
+        info.hwnd = owner;
+        info.lpVerb = L"open";
+        info.lpFile = url.c_str();
+        info.nShow = SW_SHOWNORMAL;
+        ShellExecuteExW(&info);
+    }
+    return 0;
+}
+
+void CheckForUpdates(HWND owner) {
+    static std::atomic<bool> running{false};
+    bool expected = false;
+    if (!running.compare_exchange_strong(expected, true)) {
+        return;
+    }
+    struct ThreadData {
+        HWND owner;
+        std::atomic<bool>* flag;
+    };
+    // Keep it simple: one detached worker; the flag is cleared by a tiny wrapper.
+    // (Passing a heap object avoids any lifetime race with the thread start.)
+    struct Runner {
+        static DWORD WINAPI Proc(LPVOID p) {
+            ThreadData* data = (ThreadData*)p;
+            UpdateCheckThread(data->owner);
+            data->flag->store(false);
+            delete data;
+            return 0;
+        }
+    };
+    ThreadData* data = new ThreadData{owner ? owner : GetForegroundWindow(), &running};
+    HANDLE thread = CreateThread(nullptr, 0, Runner::Proc, data, 0, nullptr);
+    if (!thread) {
+        running.store(false);
+        delete data;
+        return;
+    }
+    CloseHandle(thread);
+}
+
 void RunSearchCommand(int command, HWND owner) {
     if (!owner) {
         owner = g_desktopDefView.load();
@@ -20502,7 +21176,7 @@ void RunSearchCommand(int command, HWND owner) {
             ShowOnboardingTour(owner);
             break;
         case kSearchCommandCheckUpdates:
-            OpenProjectReleasesPage(owner);
+            CheckForUpdates(owner);
             break;
         case kSearchCommandMoveFiles:
             MoveFilesToGroupDialog(owner);
@@ -20958,6 +21632,7 @@ void CloseGlobalSearch() {
 // registered on the desktop's DefView window, so WM_HOTKEY arrives on the
 // desktop thread and is handled by DefViewSubclassProc.
 constexpr int kSearchHotkeyId = 0xD4A1;
+constexpr int kSendToGroupHotkeyId = 0xD4A2;
 bool g_searchHotkeyRegistered = false;
 bool g_searchHotkeyAttempted = false;
 HWND g_searchHotkeyWindow = nullptr;
@@ -21012,6 +21687,185 @@ void UnregisterSearchHotkey() {
     g_searchHotkeyRegistered = false;
     g_searchHotkeyAttempted = false;
     g_searchHotkeyWindow = nullptr;
+}
+
+bool g_sendToGroupHotkeyRegistered = false;
+bool g_sendToGroupHotkeyAttempted = false;
+HWND g_sendToGroupHotkeyWindow = nullptr;
+UINT g_sendToGroupHotkeyAttemptMods = 0;
+UINT g_sendToGroupHotkeyAttemptVk = 0;
+
+void UpdateSendToGroupHotkey(HWND window) {
+    if (!window || !IsWindow(window)) {
+        return;
+    }
+    if (g_sendToGroupHotkeyRegistered && g_sendToGroupHotkeyWindow != window) {
+        g_sendToGroupHotkeyRegistered = false;
+        g_sendToGroupHotkeyAttempted = false;
+    }
+    if (g_sendToGroupHotkeyRegistered) {
+        if (g_settings.sendToGroupHotkeyValid && g_sendToGroupHotkeyWindow == window &&
+            g_settings.sendToGroupHotkeyMods == g_sendToGroupHotkeyAttemptMods &&
+            g_settings.sendToGroupHotkeyVk == g_sendToGroupHotkeyAttemptVk) {
+            return;
+        }
+        UnregisterHotKey(g_sendToGroupHotkeyWindow, kSendToGroupHotkeyId);
+        g_sendToGroupHotkeyRegistered = false;
+    }
+    if (!g_settings.sendToGroupHotkeyValid) {
+        g_sendToGroupHotkeyAttempted = false;
+        return;
+    }
+    if (g_sendToGroupHotkeyAttempted && g_sendToGroupHotkeyWindow == window &&
+        g_settings.sendToGroupHotkeyMods == g_sendToGroupHotkeyAttemptMods &&
+        g_settings.sendToGroupHotkeyVk == g_sendToGroupHotkeyAttemptVk) {
+        return;
+    }
+    g_sendToGroupHotkeyAttempted = true;
+    g_sendToGroupHotkeyWindow = window;
+    g_sendToGroupHotkeyAttemptMods = g_settings.sendToGroupHotkeyMods;
+    g_sendToGroupHotkeyAttemptVk = g_settings.sendToGroupHotkeyVk;
+    if (RegisterHotKey(window, kSendToGroupHotkeyId,
+                       g_settings.sendToGroupHotkeyMods | MOD_NOREPEAT,
+                       g_settings.sendToGroupHotkeyVk)) {
+        g_sendToGroupHotkeyRegistered = true;
+        Wh_Log(L"Registered the send-to-group hotkey");
+    } else {
+        Wh_Log(L"Couldn't register the send-to-group hotkey (error %u)",
+               (unsigned)GetLastError());
+    }
+}
+
+void UnregisterSendToGroupHotkey() {
+    if (g_sendToGroupHotkeyRegistered && g_sendToGroupHotkeyWindow) {
+        UnregisterHotKey(g_sendToGroupHotkeyWindow, kSendToGroupHotkeyId);
+    }
+    g_sendToGroupHotkeyRegistered = false;
+    g_sendToGroupHotkeyAttempted = false;
+    g_sendToGroupHotkeyWindow = nullptr;
+}
+
+bool GetForegroundExplorerSelectionFiles(std::vector<std::wstring>* out) {
+    HWND foreground = GetForegroundWindow();
+    if (!foreground) {
+        return false;
+    }
+    HWND root = GetAncestor(foreground, GA_ROOT);
+    if (!root) {
+        return false;
+    }
+    wchar_t cls[64] = {};
+    GetClassNameW(root, cls, 64);
+    if (_wcsicmp(cls, L"CabinetWClass") != 0 && _wcsicmp(cls, L"ExploreWClass") != 0) {
+        return false;
+    }
+    ComPtr<IShellWindows> windows;
+    if (FAILED(CoCreateInstance(CLSID_ShellWindows, nullptr, CLSCTX_ALL,
+                                IID_PPV_ARGS(&windows))) ||
+        !windows) {
+        return false;
+    }
+    long count = 0;
+    windows->get_Count(&count);
+    for (long i = 0; i < count; i++) {
+        VARIANT index;
+        VariantInit(&index);
+        index.vt = VT_I4;
+        index.lVal = i;
+        ComPtr<IDispatch> dispatch;
+        if (FAILED(windows->Item(index, &dispatch)) || !dispatch) {
+            continue;
+        }
+        ComPtr<IServiceProvider> provider;
+        if (FAILED(dispatch.As(&provider)) || !provider) {
+            continue;
+        }
+        ComPtr<IShellBrowser> browser;
+        if (FAILED(provider->QueryService(SID_STopLevelBrowser, IID_PPV_ARGS(&browser))) ||
+            !browser) {
+            continue;
+        }
+        HWND browserWindow = nullptr;
+        browser->GetWindow(&browserWindow);
+        if (!browserWindow || GetAncestor(browserWindow, GA_ROOT) != root) {
+            continue;
+        }
+        ComPtr<IShellView> view;
+        if (FAILED(browser->QueryActiveShellView(&view)) || !view) {
+            return false;
+        }
+        ComPtr<IFolderView2> folderView;
+        if (FAILED(view.As(&folderView)) || !folderView) {
+            return false;
+        }
+        ComPtr<IShellItemArray> selection;
+        if (FAILED(folderView->GetSelection(FALSE, &selection)) || !selection) {
+            return false;
+        }
+        DWORD itemCount = 0;
+        selection->GetCount(&itemCount);
+        for (DWORD k = 0; k < itemCount; k++) {
+            ComPtr<IShellItem> item;
+            if (FAILED(selection->GetItemAt(k, &item)) || !item) {
+                continue;
+            }
+            PWSTR path = nullptr;
+            if (SUCCEEDED(item->GetDisplayName(SIGDN_FILESYSPATH, &path)) && path) {
+                out->push_back(path);
+                CoTaskMemFree(path);
+            }
+        }
+        return !out->empty();
+    }
+    return false;
+}
+
+bool GetClipboardFiles(std::vector<std::wstring>* out) {
+    if (!OpenClipboard(nullptr)) {
+        return false;
+    }
+    HANDLE data = GetClipboardData(CF_HDROP);
+    if (!data) {
+        CloseClipboard();
+        return false;
+    }
+    HDROP drop = (HDROP)data;
+    UINT count = DragQueryFileW(drop, 0xFFFFFFFF, nullptr, 0);
+    for (UINT i = 0; i < count; i++) {
+        UINT length = DragQueryFileW(drop, i, nullptr, 0);
+        if (!length) {
+            continue;
+        }
+        std::wstring path((size_t)length + 1, L'\0');
+        DragQueryFileW(drop, i, &path[0], length + 1);
+        path.resize(wcslen(path.c_str()));
+        if (!path.empty()) {
+            out->push_back(path);
+        }
+    }
+    CloseClipboard();
+    return !out->empty();
+}
+
+void OpenSendToGroupHotkey() {
+    if (g_stopping) {
+        return;
+    }
+    HWND owner = g_desktopDefView.load();
+    if (!owner) {
+        owner = GetShellWindow();
+    }
+    if (!owner) {
+        return;
+    }
+    std::vector<std::wstring> files;
+    if (!GetForegroundExplorerSelectionFiles(&files) && !GetClipboardFiles(&files)) {
+        if (!PickFilesDialog(owner, Tr(Text::SearchCommandMoveFiles), &files) ||
+            files.empty()) {
+            return;
+        }
+    }
+    MoveFilesToGroupDialogWithFiles(owner, std::move(files));
 }
 
 void OpenGlobalSearch() {
@@ -22226,6 +23080,81 @@ void RenderTile(GroupTile* tile) {
 
 // Lets files and shortcuts be dropped onto a group's tile, like onto a
 // folder: they're moved into the group's folder.
+
+// Shared drop handler for tiles and open group popups: move/copy dropped
+// paths one by one with the same numbered-name logic as auto-sort, journal
+// manual moves so they can be undone from the toast, and show one summary
+// toast for the whole drop.
+int DropPathsToGroup(const std::wstring& folderPath, const std::vector<std::wstring>& paths,
+                     bool copy) {
+    struct SourceJournalGroup {
+        std::wstring sourceFolder;  // Empty means Desktop.
+        std::vector<AutoSortJournalEntry> entries;
+    };
+    std::vector<SourceJournalGroup> journalGroups;
+    int moved = 0;
+    for (const std::wstring& path : paths) {
+        if (g_stopping || !IsGroupFolder(folderPath)) {
+            break;
+        }
+        std::wstring name = FileNameOf(path);
+        if (name.empty()) {
+            continue;
+        }
+        size_t slash = path.find_last_of(L"\\/");
+        std::wstring sourceFolder = slash == std::wstring::npos
+                                        ? std::wstring()
+                                        : AutoSortNormalizeFolder(path.substr(0, slash));
+        if (AutoSortSameFolder(sourceFolder, folderPath)) {
+            continue;
+        }
+        if (AutoSortSameFolder(sourceFolder, GetDesktopFolderPath())) {
+            sourceFolder.clear();
+        }
+        std::wstring movedName;
+        if (FAILED(AutoSortMoveToGroup(path, folderPath, name, &movedName, copy))) {
+            continue;
+        }
+        moved++;
+        if (!copy) {
+            SourceJournalGroup* bucket = nullptr;
+            for (SourceJournalGroup& group : journalGroups) {
+                bool sameSource = (group.sourceFolder.empty() && sourceFolder.empty()) ||
+                                  (!group.sourceFolder.empty() && !sourceFolder.empty() &&
+                                   AutoSortSameFolder(group.sourceFolder, sourceFolder));
+                if (sameSource) {
+                    bucket = &group;
+                    break;
+                }
+            }
+            if (!bucket) {
+                journalGroups.push_back({sourceFolder, {}});
+                bucket = &journalGroups.back();
+            }
+            bucket->entries.push_back({name, movedName});
+        }
+    }
+    if (moved > 0) {
+        std::vector<AutoSortUndoRef> undoRefs;
+        if (!copy) {
+            for (const SourceJournalGroup& group : journalGroups) {
+                unsigned long long batchTime =
+                    AppendAutoSortJournal(folderPath, true, group.entries, group.sourceFolder);
+                if (batchTime) {
+                    undoRefs.push_back({folderPath, batchTime});
+                }
+            }
+        }
+        RequestGroupCheck(folderPath);
+        RequestTilesSync();
+        std::wstring toast =
+            std::wstring(Tr(copy ? Text::AutoSortNotifyCopied : Text::AutoSortNotifyManualDone)) +
+            std::to_wstring(moved);
+        RequestAutoSortToast(toast, undoRefs);
+    }
+    return moved;
+}
+
 class TileDropTarget : public IDropTarget {
 public:
     explicit TileDropTarget(GroupTile* tile) : m_tile(tile) {}
@@ -22307,34 +23236,10 @@ public:
         bool copy = (keyState & MK_CONTROL) != 0 ||
                     ((incomingEffect & DROPEFFECT_COPY) != 0 &&
                      (incomingEffect & DROPEFFECT_MOVE) == 0);
-        ComPtr<IFileOperation> operation;
-        ComPtr<IShellItem> destination;
-        if (FAILED(CoCreateInstance(CLSID_FileOperation, nullptr, CLSCTX_ALL,
-                                    IID_PPV_ARGS(&operation))) ||
-            FAILED(SHCreateItemFromParsingName(folderPath.c_str(), nullptr,
-                                               IID_PPV_ARGS(&destination)))) {
-            return S_OK;
-        }
-        operation->SetOperationFlags(FOF_ALLOWUNDO | FOF_NOCONFIRMMKDIR);
-        for (const std::wstring& path : paths) {
-            ComPtr<IShellItem> source;
-            if (SUCCEEDED(SHCreateItemFromParsingName(path.c_str(), nullptr,
-                                                      IID_PPV_ARGS(&source)))) {
-                if (copy) {
-                    operation->CopyItem(source.Get(), destination.Get(), nullptr, nullptr);
-                } else {
-                    operation->MoveItem(source.Get(), destination.Get(), nullptr, nullptr);
-                }
-            }
-        }
-        HRESULT result = operation->PerformOperations();
-        BOOL aborted = FALSE;
-        operation->GetAnyOperationsAborted(&aborted);
-        if (SUCCEEDED(result) && !aborted) {
+        int moved = DropPathsToGroup(folderPath, paths, copy);
+        if (moved > 0) {
             SHChangeNotify(0, SHCNF_FLUSHNOWAIT, nullptr, nullptr);
             *effect = copy ? DROPEFFECT_COPY : DROPEFFECT_MOVE;
-            RequestGroupCheck(folderPath);
-            RequestTilesSync();
         }
         return S_OK;
     }
@@ -22450,36 +23355,12 @@ public:
         bool copy = (keyState & MK_CONTROL) != 0 ||
                     ((incomingEffect & DROPEFFECT_COPY) != 0 &&
                      (incomingEffect & DROPEFFECT_MOVE) == 0);
-        ComPtr<IFileOperation> operation;
-        ComPtr<IShellItem> destination;
-        if (FAILED(CoCreateInstance(CLSID_FileOperation, nullptr, CLSCTX_ALL,
-                                    IID_PPV_ARGS(&operation))) ||
-            FAILED(SHCreateItemFromParsingName(m_folderPath.c_str(), nullptr,
-                                               IID_PPV_ARGS(&destination)))) {
-            return S_OK;
-        }
-        operation->SetOperationFlags(FOF_ALLOWUNDO | FOF_NOCONFIRMMKDIR);
-        for (const std::wstring& path : paths) {
-            ComPtr<IShellItem> source;
-            if (SUCCEEDED(SHCreateItemFromParsingName(path.c_str(), nullptr,
-                                                      IID_PPV_ARGS(&source)))) {
-                if (copy) {
-                    operation->CopyItem(source.Get(), destination.Get(), nullptr, nullptr);
-                } else {
-                    operation->MoveItem(source.Get(), destination.Get(), nullptr, nullptr);
-                }
-            }
-        }
-        HRESULT result = operation->PerformOperations();
-        BOOL aborted = FALSE;
-        operation->GetAnyOperationsAborted(&aborted);
-        if (SUCCEEDED(result) && !aborted) {
+        int moved = DropPathsToGroup(m_folderPath, paths, copy);
+        if (moved > 0) {
             SHChangeNotify(0, SHCNF_FLUSHNOWAIT, nullptr, nullptr);
             if (effect) {
                 *effect = copy ? DROPEFFECT_COPY : DROPEFFECT_MOVE;
             }
-            RequestGroupCheck(m_folderPath);
-            RequestTilesSync();
             if (HWND popup = g_popupWindow) {
                 if (g_popup.folderPath == m_folderPath) {
                     PostMessageW(popup, WM_CLOSE, 0, 0);
@@ -22577,6 +23458,8 @@ enum TileMenuCommand : UINT {
     kTileMenuTemplates = 20,
     kTileMenuTour = 21,
     kTileMenuCheckUpdates = 22,
+    kTileMenuAllRules = 23,
+    kTileMenuDiagnostics = 24,
 };
 
 constexpr UINT kMsgTileMenuCommand = WM_APP + 20;  // wParam = tile menu command.
@@ -23383,6 +24266,11 @@ struct OnboardingDialogState {
 };
 
 INT_PTR CALLBACK OnboardingDialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam) {
+    INT_PTR darkResult = 0;
+    if (HandleDarkDialogMessage(dialog, message, wParam, lParam, &darkResult)) {
+        return darkResult;
+    }
+
     OnboardingDialogState* state =
         (OnboardingDialogState*)GetWindowLongPtrW(dialog, DWLP_USER);
     auto refresh = [&]() {
@@ -23402,6 +24290,7 @@ INT_PTR CALLBACK OnboardingDialogProc(HWND dialog, UINT message, WPARAM wParam, 
         SetFocus(GetDlgItem(dialog, 1304));
     };
     if (message == WM_INITDIALOG) {
+            EnableDarkDialogTheme(dialog);
         state = (OnboardingDialogState*)lParam;
         SetWindowLongPtrW(dialog, DWLP_USER, (LONG_PTR)state);
         SetWindowTextW(dialog, Tr(Text::OnboardingTitle));
@@ -23663,9 +24552,15 @@ void AutoSortHistoryFillList(HWND dialog, AutoSortHistoryDialogState* state) {
 
 INT_PTR CALLBACK AutoSortHistoryDialogProc(HWND dialog, UINT message, WPARAM wParam,
                                            LPARAM lParam) {
+    INT_PTR darkResult = 0;
+    if (HandleDarkDialogMessage(dialog, message, wParam, lParam, &darkResult)) {
+        return darkResult;
+    }
+
     auto* state = (AutoSortHistoryDialogState*)GetWindowLongPtrW(dialog, DWLP_USER);
     switch (message) {
         case WM_INITDIALOG: {
+            EnableDarkDialogTheme(dialog);
             state = (AutoSortHistoryDialogState*)lParam;
             SetWindowLongPtrW(dialog, DWLP_USER, (LONG_PTR)state);
             SetWindowTextW(dialog, Tr(Text::AutoSortJournalTitle));
@@ -23924,9 +24819,15 @@ void QuickBackupFillList(HWND dialog, QuickBackupDialogState* state, bool select
 }
 
 INT_PTR CALLBACK QuickBackupDialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam) {
+    INT_PTR darkResult = 0;
+    if (HandleDarkDialogMessage(dialog, message, wParam, lParam, &darkResult)) {
+        return darkResult;
+    }
+
     auto* state = (QuickBackupDialogState*)GetWindowLongPtrW(dialog, DWLP_USER);
     switch (message) {
         case WM_INITDIALOG: {
+            EnableDarkDialogTheme(dialog);
             state = (QuickBackupDialogState*)lParam;
             SetWindowLongPtrW(dialog, DWLP_USER, (LONG_PTR)state);
             SetWindowTextW(dialog, Tr(Text::AutoSortQuickBackups));
@@ -24062,6 +24963,407 @@ void OpenQuickBackupDialog(HWND owner) {
     if (g_panel.window && IsWindow(g_panel.window)) {
         PositionSettingsPanel();
         InvalidateRect(g_panel.window, nullptr, FALSE);
+    }
+}
+
+
+// ---- All groups' auto-sort rules (read-only overview + open rules) ---------
+
+struct RulesOverviewEntry {
+    std::wstring groupPath;
+    std::wstring groupName;
+    std::wstring summary;
+    std::wstring listLine;
+};
+
+struct RulesOverviewState {
+    std::vector<RulesOverviewEntry> entries;
+};
+
+constexpr int kRulesOverviewIdList = 1300;
+constexpr int kRulesOverviewIdDetails = 1301;
+constexpr int kRulesOverviewIdOpen = 1302;
+
+std::wstring AutoSortRuleSummaryText(const std::wstring& groupName, const AutoSortRule& rule) {
+    std::wstring text = groupName + L"\r\n";
+    text += Tr(rule.enabled ? Text::AutoSortStateOn : Text::AutoSortStateOff);
+    text += L"\r\n";
+    text += std::wstring(Tr(Text::AutoSortPriority)) + L" " + std::to_wstring(rule.priority) + L"\r\n";
+    text += std::wstring(Tr(Text::AutoSortTypes)) + L" ";
+    if (rule.patterns.empty()) {
+        text += Tr(rule.catchAll ? Text::AutoSortCatchAll : Text::AutoSortNone);
+    } else {
+        text += AutoSortJoinNames(rule.patterns, 24);
+    }
+    text += L"\r\n";
+    if (!rule.exclusions.empty()) {
+        text += std::wstring(Tr(Text::AutoSortExclusions)) + L" " + AutoSortJoinNames(rule.exclusions, 12) + L"\r\n";
+    }
+    if (!rule.folders.empty()) {
+        text += std::wstring(Tr(Text::AutoSortWatchFolders)) + L" " + AutoSortJoinNames(rule.folders, 6) + L"\r\n";
+    }
+    if (rule.copyMode) text += std::wstring(Tr(Text::AutoSortCopy)) + L"\r\n";
+    if (rule.catchAll) text += std::wstring(Tr(Text::AutoSortCatchAll)) + L"\r\n";
+    if (rule.delaySec > 0) text += std::wstring(Tr(Text::AutoSortDelay)) + L" " + std::to_wstring(rule.delaySec) + L"\r\n";
+    if (rule.minSizeMb > 0) text += std::wstring(Tr(Text::AutoSortMinSize)) + L" " + std::to_wstring(rule.minSizeMb) + L"\r\n";
+    if (rule.maxSizeMb > 0) text += std::wstring(Tr(Text::AutoSortMaxSize)) + L" " + std::to_wstring(rule.maxSizeMb) + L"\r\n";
+    if (rule.minAgeDays > 0) text += std::wstring(Tr(Text::AutoSortMinAge)) + L" " + std::to_wstring(rule.minAgeDays) + L"\r\n";
+    if (rule.maxAgeDays > 0) text += std::wstring(Tr(Text::AutoSortMaxAge)) + L" " + std::to_wstring(rule.maxAgeDays) + L"\r\n";
+    return text;
+}
+
+void RulesOverviewUpdateDetails(HWND dialog, RulesOverviewState* state) {
+    int selected = StdDialogSelected(dialog, kRulesOverviewIdList);
+    if (!state || selected < 0 || selected >= (int)state->entries.size()) {
+        SetDlgItemTextW(dialog, kRulesOverviewIdDetails, Tr(Text::AutoSortAllRulesHint));
+        return;
+    }
+    SetDlgItemTextW(dialog, kRulesOverviewIdDetails, state->entries[(size_t)selected].summary.c_str());
+}
+
+void RulesOverviewFillList(HWND dialog, RulesOverviewState* state, const std::wstring& selectPath) {
+    if (!state) return;
+    SendDlgItemMessageW(dialog, kRulesOverviewIdList, LB_RESETCONTENT, 0, 0);
+    state->entries.clear();
+    std::wstring groupsRoot = GetGroupsRootPath();
+    if (!groupsRoot.empty()) {
+        std::vector<std::wstring> names = FindAllGroups(groupsRoot);
+        std::sort(names.begin(), names.end(), [](const std::wstring& a, const std::wstring& b) {
+            return _wcsicmp(a.c_str(), b.c_str()) < 0;
+        });
+        for (const std::wstring& name : names) {
+            std::wstring groupPath = groupsRoot + L"\\" + name;
+            if (!IsGroupFolder(groupPath)) continue;
+            AutoSortRule rule = ReadAutoSortConfig(groupPath);
+            RulesOverviewEntry entry;
+            entry.groupPath = groupPath;
+            entry.groupName = name;
+            entry.summary = AutoSortRuleSummaryText(name, rule);
+            entry.listLine = name + L"  —  " + Tr(rule.enabled ? Text::AutoSortStateOn : Text::AutoSortStateOff);
+            state->entries.push_back(std::move(entry));
+        }
+    }
+    for (const RulesOverviewEntry& entry : state->entries) {
+        StdDialogAddString(dialog, kRulesOverviewIdList, entry.listLine);
+    }
+    if (!state->entries.empty()) {
+        int selected = 0;
+        for (size_t i = 0; i < state->entries.size(); i++) {
+            if (!selectPath.empty() && state->entries[i].groupPath == selectPath) {
+                selected = (int)i;
+                break;
+            }
+        }
+        SendDlgItemMessageW(dialog, kRulesOverviewIdList, LB_SETCURSEL, selected, 0);
+    }
+    RulesOverviewUpdateDetails(dialog, state);
+}
+
+INT_PTR CALLBACK RulesOverviewDialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam) {
+    INT_PTR darkResult = 0;
+    if (HandleDarkDialogMessage(dialog, message, wParam, lParam, &darkResult)) {
+        return darkResult;
+    }
+    auto* state = (RulesOverviewState*)GetWindowLongPtrW(dialog, DWLP_USER);
+    switch (message) {
+        case WM_INITDIALOG: {
+            EnableDarkDialogTheme(dialog);
+            state = (RulesOverviewState*)lParam;
+            SetWindowLongPtrW(dialog, DWLP_USER, (LONG_PTR)state);
+            SetWindowTextW(dialog, Tr(Text::AutoSortAllRules));
+            RulesOverviewFillList(dialog, state, L"");
+            CenterAutoSortDialog(dialog);
+            SetFocus(GetDlgItem(dialog, kRulesOverviewIdList));
+            return FALSE;
+        }
+        case WM_COMMAND: {
+            WORD id = LOWORD(wParam);
+            WORD code = HIWORD(wParam);
+            if (id == kRulesOverviewIdList && code == LBN_SELCHANGE) {
+                RulesOverviewUpdateDetails(dialog, state);
+                return TRUE;
+            }
+            if (id == kRulesOverviewIdOpen && code == BN_CLICKED) {
+                int selected = StdDialogSelected(dialog, kRulesOverviewIdList);
+                if (state && selected >= 0 && selected < (int)state->entries.size()) {
+                    std::wstring groupPath = state->entries[(size_t)selected].groupPath;
+                    std::wstring groupName = state->entries[(size_t)selected].groupName;
+                    OpenAutoSortDialog(dialog, groupPath, groupName);
+                    RulesOverviewFillList(dialog, state, groupPath);
+                }
+                return TRUE;
+            }
+            if (id == IDCANCEL || (id == IDOK && code == BN_CLICKED)) {
+                EndDialog(dialog, IDCANCEL);
+                return TRUE;
+            }
+            break;
+        }
+        case WM_CLOSE:
+            EndDialog(dialog, IDCANCEL);
+            return TRUE;
+        case WM_NCDESTROY:
+            SetWindowLongPtrW(dialog, DWLP_USER, 0);
+            break;
+    }
+    return FALSE;
+}
+
+std::vector<BYTE> BuildRulesOverviewTemplate() {
+    constexpr WORD kButton = 0x0080;
+    constexpr WORD kEdit = 0x0081;
+    constexpr WORD kListBox = 0x0083;
+    constexpr WORD kStatic = 0x0082;
+    constexpr DWORD kButtonStyle = BS_PUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP;
+    std::vector<AutoSortDialogItem> items;
+    items.push_back({LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | WS_CHILD | WS_VISIBLE | WS_BORDER |
+                         WS_VSCROLL | WS_TABSTOP,
+                     0, 8, 8, 514, 104, kRulesOverviewIdList, kListBox, L""});
+    items.push_back({ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_CHILD | WS_VISIBLE |
+                         WS_BORDER | WS_VSCROLL | WS_TABSTOP,
+                     WS_EX_CLIENTEDGE, 8, 118, 514, 150, kRulesOverviewIdDetails, kEdit, L""});
+    items.push_back({kButtonStyle, 0, 8, 276, 118, 15, kRulesOverviewIdOpen, kButton,
+                     Tr(Text::AutoSortAllRulesOpen)});
+    items.push_back({BS_DEFPUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 456, 276, 66, 15,
+                     IDCANCEL, kButton, Tr(Text::AutoSortJournalClose)});
+    return BuildSimpleDialogTemplate(items, 530, 300);
+}
+
+void OpenAutoSortRulesDialog(HWND owner) {
+    if (!g_module || g_stopping) return;
+    if (!owner) owner = g_desktopDefView.load();
+    if (!owner) owner = GetShellWindow();
+    if (!owner) return;
+    RulesOverviewState state;
+    std::vector<BYTE> dialogTemplate = BuildRulesOverviewTemplate();
+    HWND popup = g_popupWindow;
+    bool wasMenuOpen = g_popup.menuOpen;
+    if (popup) g_popup.menuOpen = true;
+    bool panelDisabled = false;
+    if (g_panel.window && g_panel.window != owner) {
+        EnableWindow(g_panel.window, FALSE);
+        panelDisabled = true;
+    }
+    DialogBoxIndirectParamW(g_module, (LPCDLGTEMPLATEW)dialogTemplate.data(), owner,
+                            RulesOverviewDialogProc, (LPARAM)&state);
+    if (panelDisabled && g_panel.window && IsWindow(g_panel.window)) {
+        EnableWindow(g_panel.window, TRUE);
+    }
+    if (popup) {
+        g_popup.menuOpen = wasMenuOpen;
+        if (IsWindow(popup)) SetForegroundWindow(popup);
+    }
+    if (g_panel.window && IsWindow(g_panel.window)) {
+        PositionSettingsPanel();
+        InvalidateRect(g_panel.window, nullptr, FALSE);
+    }
+}
+
+// ---- Diagnostics -----------------------------------------------------------
+
+constexpr int kDiagnosticsIdEdit = 1310;
+constexpr int kDiagnosticsIdCopy = 1311;
+constexpr int kDiagnosticsIdRepair = 1312;
+constexpr int kDiagnosticsIdStatus = 1313;
+
+struct DiagnosticsState {
+    std::wstring report;
+};
+
+bool CopyTextToClipboard(HWND owner, const std::wstring& text) {
+    if (!OpenClipboard(owner)) return false;
+    EmptyClipboard();
+    SIZE_T bytes = (text.size() + 1) * sizeof(wchar_t);
+    HGLOBAL memory = GlobalAlloc(GMEM_MOVEABLE, bytes);
+    if (!memory) {
+        CloseClipboard();
+        return false;
+    }
+    void* target = GlobalLock(memory);
+    if (target) {
+        memcpy(target, text.c_str(), bytes);
+        GlobalUnlock(memory);
+        if (!SetClipboardData(CF_UNICODETEXT, memory)) {
+            GlobalFree(memory);
+            CloseClipboard();
+            return false;
+        }
+    } else {
+        GlobalFree(memory);
+        CloseClipboard();
+        return false;
+    }
+    CloseClipboard();
+    return true;
+}
+
+std::wstring BuildDiagnosticsReport() {
+    std::wstring text = L"Desktop App Groups Plus ";
+    text += kCurrentAppVersion;
+    text += L"\r\n";
+    ULONG major = 0, minor = 0, build = 0;
+    typedef LONG(WINAPI * RtlGetVersionFn)(PRTL_OSVERSIONINFOW);
+    HMODULE ntdll = GetModuleHandleW(L"ntdll.dll");
+    RtlGetVersionFn rtlGetVersion =
+        ntdll ? (RtlGetVersionFn)(void*)GetProcAddress(ntdll, "RtlGetVersion") : nullptr;
+    if (rtlGetVersion) {
+        RTL_OSVERSIONINFOW info = {};
+        info.dwOSVersionInfoSize = sizeof(info);
+        if (rtlGetVersion(&info) == 0) {
+            major = info.dwMajorVersion;
+            minor = info.dwMinorVersion;
+            build = info.dwBuildNumber;
+        }
+    }
+    wchar_t line[512];
+    swprintf_s(line, L"Windows %lu.%lu.%lu (%s)\r\n", major, minor, build,
+               sizeof(void*) == 8 ? L"x64" : L"x86");
+    text += line;
+    text += L"Language: ";
+    text += kTranslations[g_languageIndex].language;
+    text += L"\r\n";
+    text += L"Data in group folders: ";
+    text += g_dataInFolder.load() ? L"on\r\n" : L"off\r\n";
+    text += L"File dialogs integration: ";
+    text += g_fileDialogsIntegration.load() ? L"on\r\n" : L"off\r\n";
+    text += L"Search hotkey: ";
+    text += g_searchHotkeyRegistered ? L"registered\r\n"
+                                     : (g_settings.searchHotkeyValid ? L"not registered\r\n" : L"off\r\n");
+    text += L"Send-to-group hotkey: ";
+    text += g_sendToGroupHotkeyRegistered
+                ? L"registered\r\n"
+                : (g_settings.sendToGroupHotkeyValid ? L"not registered\r\n" : L"off\r\n");
+    text += L"Auto-sort watcher: ";
+    text += g_autoSortThread ? L"running\r\n" : L"stopped\r\n";
+    std::wstring groupsRoot = GetGroupsRootPath();
+    std::vector<std::wstring> groups = FindAllGroups(groupsRoot);
+    int groupCount = 0;
+    int enabledRules = 0;
+    int failureCount = 0;
+    std::wstring failures;
+    for (const std::wstring& name : groups) {
+        std::wstring groupPath = groupsRoot + L"\\" + name;
+        if (!IsGroupFolder(groupPath)) continue;
+        groupCount++;
+        AutoSortRule rule = ReadAutoSortConfig(groupPath);
+        if (rule.enabled) enabledRules++;
+        for (const AutoSortFailedEntry& entry : ReadAutoSortFailed(groupPath)) {
+            failureCount++;
+            if (failureCount <= 12) {
+                failures += L"  " + name + L": " + entry.name;
+                if (!entry.sourceFolder.empty()) failures += L" (" + entry.sourceFolder + L")";
+                failures += L"\r\n";
+            }
+        }
+    }
+    text += L"Groups: " + std::to_wstring(groupCount) + L"\r\n";
+    text += L"Auto-sort rules enabled: " + std::to_wstring(enabledRules) + L"\r\n";
+    text += L"Auto-sort failures: " + std::to_wstring(failureCount) + L"\r\n";
+    if (!failures.empty()) text += failures;
+    if (!groupsRoot.empty()) text += L"Groups folder: " + groupsRoot + L"\r\n";
+    SYSTEMTIME now;
+    GetLocalTime(&now);
+    swprintf_s(line, L"Generated: %04u-%02u-%02u %02u:%02u:%02u\r\n", now.wYear, now.wMonth,
+               now.wDay, now.wHour, now.wMinute, now.wSecond);
+    text += line;
+    return text;
+}
+
+INT_PTR CALLBACK DiagnosticsDialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam) {
+    INT_PTR darkResult = 0;
+    if (HandleDarkDialogMessage(dialog, message, wParam, lParam, &darkResult)) {
+        return darkResult;
+    }
+    auto* state = (DiagnosticsState*)GetWindowLongPtrW(dialog, DWLP_USER);
+    switch (message) {
+        case WM_INITDIALOG: {
+            EnableDarkDialogTheme(dialog);
+            state = (DiagnosticsState*)lParam;
+            SetWindowLongPtrW(dialog, DWLP_USER, (LONG_PTR)state);
+            SetWindowTextW(dialog, Tr(Text::DiagnosticsTitle));
+            if (state) {
+                state->report = BuildDiagnosticsReport();
+                SetDlgItemTextW(dialog, kDiagnosticsIdEdit, state->report.c_str());
+            }
+            CenterAutoSortDialog(dialog);
+            return FALSE;
+        }
+        case WM_COMMAND: {
+            WORD id = LOWORD(wParam);
+            WORD code = HIWORD(wParam);
+            if (id == kDiagnosticsIdCopy && code == BN_CLICKED) {
+                if (state && CopyTextToClipboard(dialog, state->report)) {
+                    SetDlgItemTextW(dialog, kDiagnosticsIdStatus, Tr(Text::DiagnosticsCopied));
+                }
+                return TRUE;
+            }
+            if (id == kDiagnosticsIdRepair && code == BN_CLICKED) {
+                // Reconcile the shell namespace entries and tiles with the
+                // current groups.
+                RequestTilesSync();
+                SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
+                SetDlgItemTextW(dialog, kDiagnosticsIdStatus, Tr(Text::DiagnosticsRepairDone));
+                return TRUE;
+            }
+            if (id == IDCANCEL || (id == IDOK && code == BN_CLICKED)) {
+                EndDialog(dialog, IDCANCEL);
+                return TRUE;
+            }
+            break;
+        }
+        case WM_CLOSE:
+            EndDialog(dialog, IDCANCEL);
+            return TRUE;
+        case WM_NCDESTROY:
+            SetWindowLongPtrW(dialog, DWLP_USER, 0);
+            break;
+    }
+    return FALSE;
+}
+
+std::vector<BYTE> BuildDiagnosticsTemplate() {
+    constexpr WORD kButton = 0x0080;
+    constexpr WORD kEdit = 0x0081;
+    constexpr WORD kStatic = 0x0082;
+    constexpr DWORD kButtonStyle = BS_PUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP;
+    std::vector<AutoSortDialogItem> items;
+    items.push_back({ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | ES_AUTOHSCROLL | WS_CHILD |
+                         WS_VISIBLE | WS_BORDER | WS_VSCROLL | WS_HSCROLL | WS_TABSTOP,
+                     WS_EX_CLIENTEDGE, 8, 8, 584, 300, kDiagnosticsIdEdit, kEdit, L""});
+    items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, 322, 300, 10, kDiagnosticsIdStatus,
+                     kStatic, L""});
+    items.push_back({kButtonStyle, 0, 310, 340, 88, 15, kDiagnosticsIdCopy, kButton,
+                     Tr(Text::DiagnosticsCopy)});
+    items.push_back({kButtonStyle, 0, 404, 340, 108, 15, kDiagnosticsIdRepair, kButton,
+                     Tr(Text::DiagnosticsRepair)});
+    items.push_back({BS_DEFPUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 530, 340, 62, 15,
+                     IDCANCEL, kButton, Tr(Text::AutoSortJournalClose)});
+    return BuildSimpleDialogTemplate(items, 600, 362);
+}
+
+void OpenDiagnosticsDialog(HWND owner) {
+    if (!g_module || g_stopping) return;
+    if (!owner) owner = g_desktopDefView.load();
+    if (!owner) owner = GetShellWindow();
+    if (!owner) return;
+    DiagnosticsState state;
+    std::vector<BYTE> dialogTemplate = BuildDiagnosticsTemplate();
+    HWND popup = g_popupWindow;
+    bool wasMenuOpen = g_popup.menuOpen;
+    if (popup) g_popup.menuOpen = true;
+    bool panelDisabled = false;
+    if (g_panel.window && g_panel.window != owner) {
+        EnableWindow(g_panel.window, FALSE);
+        panelDisabled = true;
+    }
+    DialogBoxIndirectParamW(g_module, (LPCDLGTEMPLATEW)dialogTemplate.data(), owner,
+                            DiagnosticsDialogProc, (LPARAM)&state);
+    if (panelDisabled && g_panel.window && IsWindow(g_panel.window)) {
+        EnableWindow(g_panel.window, TRUE);
+    }
+    if (popup) {
+        g_popup.menuOpen = wasMenuOpen;
+        if (IsWindow(popup)) SetForegroundWindow(popup);
     }
 }
 
@@ -24213,9 +25515,15 @@ bool CreateGroupFromTemplate(const GroupTemplateDef& def, std::wstring* pathOut)
 }
 
 INT_PTR CALLBACK TemplateDialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam) {
+    INT_PTR darkResult = 0;
+    if (HandleDarkDialogMessage(dialog, message, wParam, lParam, &darkResult)) {
+        return darkResult;
+    }
+
     auto* state = (GroupTemplateDialogState*)GetWindowLongPtrW(dialog, DWLP_USER);
     switch (message) {
         case WM_INITDIALOG: {
+            EnableDarkDialogTheme(dialog);
             state = (GroupTemplateDialogState*)lParam;
             SetWindowLongPtrW(dialog, DWLP_USER, (LONG_PTR)state);
             SetWindowTextW(dialog, Tr(Text::AutoSortTemplates));
@@ -24374,8 +25682,14 @@ struct MoveFilesDialogState {
 };
 
 INT_PTR CALLBACK MoveFilesDialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam) {
+    INT_PTR darkResult = 0;
+    if (HandleDarkDialogMessage(dialog, message, wParam, lParam, &darkResult)) {
+        return darkResult;
+    }
+
     MoveFilesDialogState* state = (MoveFilesDialogState*)GetWindowLongPtrW(dialog, DWLP_USER);
     if (message == WM_INITDIALOG) {
+            EnableDarkDialogTheme(dialog);
         state = (MoveFilesDialogState*)lParam;
         SetWindowLongPtrW(dialog, DWLP_USER, (LONG_PTR)state);
         SetWindowTextW(dialog, Tr(Text::SearchCommandMoveFiles));
@@ -24415,12 +25729,8 @@ INT_PTR CALLBACK MoveFilesDialogProc(HWND dialog, UINT message, WPARAM wParam, L
     return FALSE;
 }
 
-void MoveFilesToGroupDialog(HWND owner) {
-    if (!owner || g_stopping) {
-        return;
-    }
-    std::vector<std::wstring> files;
-    if (!PickFilesDialog(owner, Tr(Text::SearchCommandMoveFiles), &files) || g_stopping) {
+void MoveFilesToGroupDialogWithFiles(HWND owner, std::vector<std::wstring> files) {
+    if (!owner || g_stopping || files.empty()) {
         return;
     }
     std::vector<std::wstring> groups = FindAllGroups(GetGroupsRootPath());
@@ -24529,6 +25839,17 @@ void MoveFilesToGroupDialog(HWND owner) {
     }
 }
 
+void MoveFilesToGroupDialog(HWND owner) {
+    if (!owner || g_stopping) {
+        return;
+    }
+    std::vector<std::wstring> files;
+    if (!PickFilesDialog(owner, Tr(Text::SearchCommandMoveFiles), &files) || g_stopping) {
+        return;
+    }
+    MoveFilesToGroupDialogWithFiles(owner, std::move(files));
+}
+
 // "Add files to group...": copies the chosen files (or shortcuts) into the
 // group folder, keeping the originals where they are. Existing files are kept;
 // a copy gets a " (2)" suffix like in Explorer.
@@ -24609,6 +25930,7 @@ UINT ShowTileContextMenu(HWND window, POINT screenPoint, bool hasCustomIcon) {
     AppendMenuW(menu, MF_STRING, kTileMenuAddFiles, Tr(Text::TileMenuAddFiles));
     AppendMenuW(menu, MF_STRING, kTileMenuAutoSort, Tr(Text::AutoSortButton));
     AppendMenuW(menu, MF_STRING, kTileMenuSortDesktop, Tr(Text::TileMenuSortDesktop));
+    AppendMenuW(menu, MF_STRING, kTileMenuAllRules, Tr(Text::AutoSortAllRules));
     AppendMenuW(menu, MF_STRING, kTileMenuHistory, Tr(Text::AutoSortHistory));
     AppendMenuW(menu, MF_STRING, kTileMenuQuickBackups, Tr(Text::AutoSortQuickBackups));
     AppendMenuW(menu, MF_STRING, kTileMenuTemplates, Tr(Text::AutoSortTemplates));
@@ -24630,6 +25952,7 @@ UINT ShowTileContextMenu(HWND window, POINT screenPoint, bool hasCustomIcon) {
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(menu, MF_STRING, kTileMenuTour, Tr(Text::TileMenuTour));
     AppendMenuW(menu, MF_STRING, kTileMenuCheckUpdates, Tr(Text::CheckUpdates));
+    AppendMenuW(menu, MF_STRING, kTileMenuDiagnostics, Tr(Text::DiagnosticsTitle));
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(menu, MF_STRING, kTileMenuDelete, Tr(Text::TileMenuDelete));
     SetMenuDefaultItem(menu, kTileMenuOpen, FALSE);
@@ -24911,7 +26234,13 @@ void RunTileMenuCommand(std::wstring folderPath, UINT command) {
             ShowOnboardingTour(owner);
             break;
         case kTileMenuCheckUpdates:
-            OpenProjectReleasesPage(owner);
+            CheckForUpdates(owner);
+            break;
+        case kTileMenuAllRules:
+            OpenAutoSortRulesDialog(owner);
+            break;
+        case kTileMenuDiagnostics:
+            OpenDiagnosticsDialog(owner);
             break;
         case kTileMenuDuplicate:
             DuplicateGroup(owner, tile);
@@ -25849,6 +27178,7 @@ void SyncGroupTiles() {
         return;
     }
     UpdateSearchHotkey(defView);
+    UpdateSendToGroupHotkey(defView);
     // Keyboard navigation of the tiles: a GetMessage hook on this (the
     // desktop's) thread sees Tab and the other keys before IsDialogMessage
     // turns them into focus changes. It has to be installed from this thread.
@@ -26272,6 +27602,7 @@ LRESULT CALLBACK DefViewSubclassProc(HWND window, UINT message, WPARAM wParam,
     }
     if (message == g_msgStopTiles && message) {
         UnregisterSearchHotkey();
+        UnregisterSendToGroupHotkey();
         // Unhook the message queue hook from the thread that installed it.
         if (g_desktopGetMessageHook) {
             UnhookWindowsHookEx(g_desktopGetMessageHook);
@@ -26283,6 +27614,41 @@ LRESULT CALLBACK DefViewSubclassProc(HWND window, UINT message, WPARAM wParam,
     if (message == g_msgCreateGroup && message) {
         CreateEmptyDesktopGroup();
         return 0;
+    }
+    if (message == WM_COPYDATA && lParam) {
+        const COPYDATASTRUCT* data = (const COPYDATASTRUCT*)lParam;
+        // The Explorer helper asks the running mod to show its own dark
+        // multi-file "Move to group" dialog, so the move is journaled and can
+        // be undone, and the UI follows the app language.
+        if (data->dwData == 0x44474D31 && data->lpData && data->cbData >= 24 &&
+            data->cbData < 1024 * 1024) {
+            std::wstring text((const wchar_t*)data->lpData,
+                              data->cbData / sizeof(wchar_t));
+            static const std::wstring kHeader = L"DAGP_MOVE_V1\n";
+            if (text.compare(0, kHeader.size(), kHeader) == 0) {
+                std::vector<std::wstring> files;
+                std::wstring rest = text.substr(kHeader.size());
+                size_t start = 0;
+                while (start <= rest.size()) {
+                    size_t end = rest.find(L'\n', start);
+                    if (end == std::wstring::npos) {
+                        end = rest.size();
+                    }
+                    std::wstring item = rest.substr(start, end - start);
+                    if (!item.empty()) {
+                        files.push_back(std::move(item));
+                    }
+                    if (end == rest.size()) {
+                        break;
+                    }
+                    start = end + 1;
+                }
+                if (!files.empty()) {
+                    MoveFilesToGroupDialogWithFiles(window, std::move(files));
+                    return 1;
+                }
+            }
+        }
     }
     if (message == g_msgShowTour && message) {
         ShowOnboardingTour(window);
@@ -26306,6 +27672,10 @@ LRESULT CALLBACK DefViewSubclassProc(HWND window, UINT message, WPARAM wParam,
         } else {
             OpenGlobalSearch();
         }
+        return 0;
+    }
+    if (message == WM_HOTKEY && (int)wParam == kSendToGroupHotkeyId) {
+        OpenSendToGroupHotkey();
         return 0;
     }
 

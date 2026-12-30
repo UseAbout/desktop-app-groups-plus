@@ -13,6 +13,14 @@
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.6.0 — 2026-12-31
+
+- **Polish:** native dialogs (rules, move history, quick backups, templates, move files and diagnostics) now follow the dark Quiet Dark palette; the Explorer "Move to group..." helper forwards selections to the mod for a dark, localized dialog with multi-file support and undo; Explorer menu captions follow the app language.
+- **Smart Auto-Sort 3.0:** test the current rule against the Desktop before saving, and review the rules of all groups in one screen; combined size, age, regex, copy and catch-all filters stay in one rule.
+- **Reliability and diagnostics:** new Diagnostics screen with version, integration and watcher status, auto-sort failures and a copyable report; "Check for updates" now checks GitHub releases and says whether a newer version exists.
+- **Quick capture 2.0:** new global "Send to group" hotkey (Ctrl+Alt+G by default) moves files selected in Explorer or copied to the clipboard into a chosen group; dropping files on tiles or open popups is now journaled for undo and shows a summary toast.
+- **Installer:** rebuilt as DesktopAppGroupsPlus-Setup-1.6.0.exe with the same bundled official Windhawk 2.0.0-beta.1.
+
 ### v1.5.3 — 2026-12-29
 
 - **Performance:** search results and group tiles now reuse their drawing buffers and layered-window bitmaps, so typing in global search and hovering or dragging tiles allocate and copy less on every frame.
@@ -172,6 +180,14 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 
 История выпусков Desktop App Groups Plus. Полные описания и установщики — на [странице релизов](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.6.0 — 2026-12-31
+
+- **Полировка:** системные диалоги (правила, история, быстрые копии, шаблоны, выбор файлов и диагностика) теперь тёмные в стиле Quiet Dark; помощник «Переместить в группу…» из Проводника передаёт выбор приложению — тёмный локализованный диалог, несколько файлов и отмена; подпись в меню Проводника следует языку приложения.
+- **Умная автосортировка 3.0:** проверка текущего правила на рабочем столе до сохранения и общий экран правил всех групп; размер, дата, регулярные выражения, копирование и «забирать остальные» по-прежнему работают в одном правиле.
+- **Надёжность и диагностика:** новый экран диагностики с версией, статусом интеграции и наблюдателя, ошибками автосортировки и копируемым отчётом; «Проверить обновления» теперь сравнивает версию с GitHub Releases и сообщает о новой версии.
+- **Быстрый захват 2.0:** глобальная горячая клавиша «Отправить в группу» (по умолчанию Ctrl+Alt+G) переносит выбранные в Проводнике файлы или файлы из буфера обмена в выбранную группу; перетаскивание на плитки и в открытые окна групп теперь пишется в журнал для отмены и показывает итоговый тост.
+- **Установщик:** пересобран как DesktopAppGroupsPlus-Setup-1.6.0.exe с тем же официальным Windhawk 2.0.0-beta.1.
 
 ### v1.5.3 — 2026-12-29
 
@@ -333,6 +349,14 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Installer stehen auf der [Releases-Seite](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.6.0 — 2026-12-31
+
+- **Feinschliff:** native Dialoge (Regeln, Verschiebungsverlauf, schnelle Backups, Vorlagen, Dateiauswahl und Diagnose) folgen jetzt der dunklen Quiet-Dark-Palette; der Explorer-Helfer „In Gruppe verschieben…“ übergibt die Auswahl an das Mod für einen dunklen, lokalisierten Dialog mit Mehrfachauswahl und Rückgängig-Funktion; die Menübeschriftung im Explorer folgt der App-Sprache.
+- **Intelligente Auto-Sortierung 3.0:** die aktuelle Regel vor dem Speichern am Desktop testen und die Regeln aller Gruppen auf einem Bildschirm ansehen; Größe, Alter, Regex, Kopieren und Auffangregel bleiben in einer Regel kombiniert.
+- **Zuverlässigkeit und Diagnose:** neuer Diagnosebildschirm mit Version, Integrations- und Watcher-Status, Auto-Sortierungsfehlern und kopierbarem Bericht; „Nach Updates suchen“ prüft jetzt GitHub-Releases und meldet, ob eine neuere Version verfügbar ist.
+- **Schneller Zugriff 2.0:** neuer globaler Hotkey „In Gruppe verschieben“ (standardmäßig Ctrl+Alt+G) verschiebt im Explorer ausgewählte oder in der Zwischenablage kopierte Dateien in eine gewählte Gruppe; das Ablegen auf Kacheln oder offenen Popups wird jetzt für Rückgängig protokolliert und zeigt einen Zusammenfassungs-Toast.
+- **Installer:** neu gebaut als DesktopAppGroupsPlus-Setup-1.6.0.exe mit demselben offiziellen Windhawk 2.0.0-beta.1.
+
 ### v1.5.3 — 2026-12-29
 
 - **Leistung:** Suchergebnisse und Gruppenkacheln verwenden jetzt ihre Zeichenpuffer und Bitmaps geschichteter Fenster wieder, sodass Tippen in der globalen Suche sowie Hover und Ziehen von Kacheln pro Frame weniger Speicher anfordern und kopieren.
@@ -492,6 +516,14 @@ Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Insta
 
 Historique des versions de Desktop App Groups Plus. Les notes complètes et les installateurs sont sur la [page des releases](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.6.0 — 2026-12-31
+
+- **Finition :** les boîtes de dialogue natives (règles, historique, sauvegardes rapides, modèles, choix de fichiers et diagnostic) suivent désormais la palette sombre Quiet Dark ; l’assistant « Déplacer vers un groupe… » de l’Explorateur transmet la sélection au mod pour une boîte sombre, localisée, multi-fichiers et annulable ; les libellés du menu de l’Explorateur suivent la langue de l’application.
+- **Tri automatique intelligent 3.0 :** testez la règle en cours sur le Bureau avant d’enregistrer et consultez les règles de tous les groupes sur un seul écran ; taille, âge, regex, copie et règle de secours restent combinés dans une règle.
+- **Fiabilité et diagnostic :** nouvel écran de diagnostic avec version, état de l’intégration et du surveillant, échecs de tri automatique et rapport copiable ; « Rechercher des mises à jour » interroge désormais les versions GitHub et indique si une version plus récente existe.
+- **Capture rapide 2.0 :** nouveau raccourci global « Envoyer vers un groupe » (Ctrl+Alt+G par défaut) qui déplace les fichiers sélectionnés dans l’Explorateur ou copiés dans le presse-papiers vers un groupe choisi ; le glisser-déposer sur les tuiles ou les fenêtres de groupe est désormais journalisé pour être annulé et affiche un résumé.
+- **Programme d’installation :** reconstruit sous DesktopAppGroupsPlus-Setup-1.6.0.exe avec le même Windhawk 2.0.0-beta.1 officiel.
 
 ### v1.5.3 — 2026-12-29
 
@@ -653,6 +685,14 @@ Historique des versions de Desktop App Groups Plus. Les notes complètes et les 
 Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releases 页面](https://github.com/UseAbout/desktop-app-groups-plus/releases)。
 
 
+### v1.6.0 — 2026-12-31
+
+- **细节打磨：** 原生对话框（规则、移动历史、快速备份、模板、选择文件和诊断）现在采用 Quiet Dark 深色配色；资源管理器的“移到分组…”助手将所选项目交给模组，显示深色本地化对话框，支持多文件和撤销；资源管理器菜单文字跟随应用语言。
+- **智能自动整理 3.0：** 保存前可先在工作台上测试当前规则，并可在一个界面查看所有分组的规则；大小、日期、正则、复制和兜底规则仍可组合在同一规则中。
+- **可靠性与诊断：** 新的诊断界面显示版本、集成与监视器状态、自动整理失败记录，并可复制报告；“检查更新”现在会查询 GitHub Releases 并提示是否有新版本。
+- **快速收纳 2.0：** 新的全局“发送到分组”快捷键（默认 Ctrl+Alt+G）可将资源管理器中选中的文件或剪贴板中的文件移动到所选分组；拖放到磁贴或已打开的分组窗口现在会写入历史以支持撤销，并显示汇总提示。
+- **安装程序：** 重新构建为 DesktopAppGroupsPlus-Setup-1.6.0.exe，仍内置官方 Windhawk 2.0.0-beta.1。
+
 ### v1.5.3 — 2026-12-29
 
 - **性能：** 全局搜索结果和分组磁贴现在复用绘制缓冲区与分层窗口位图，在搜索框中输入、悬停或拖动磁贴时，每一帧的内存分配和复制更少。
@@ -813,6 +853,14 @@ Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releas
 Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 설치 프로그램은 [Releases 페이지](https://github.com/UseAbout/desktop-app-groups-plus/releases)에서 확인할 수 있습니다.
 
 
+### v1.6.0 — 2026-12-31
+
+- **다듬기:** 기본 대화 상자(규칙, 이동 기록, 빠른 백업, 템플릿, 파일 선택, 진단)가 Quiet Dark 다크 팔레트를 따릅니다. 탐색기의 '그룹으로 이동…' 도우미가 선택 항목을 모드로 전달해 다크·현지화된 다중 파일 대화 상자와 실행 취소를 제공하며, 탐색기 메뉴 문구도 앱 언어를 따릅니다.
+- **스마트 자동 정렬 3.0:** 저장하기 전에 현재 규칙을 바탕 화면에서 테스트하고 모든 그룹의 규칙을 한 화면에서 확인합니다. 크기, 날짜, 정규식, 복사, 포괄 규칙은 한 규칙 안에서 그대로 결합됩니다.
+- **안정성 및 진단:** 버전, 통합 및 감시 상태, 자동 정렬 실패, 복사 가능한 보고서를 보여 주는 새 진단 화면; '업데이트 확인'이 이제 GitHub 릴리스를 확인해 새 버전이 있는지 알려 줍니다.
+- **빠른 파일 정리 2.0:** 새 전역 '그룹으로 보내기' 단축키(기본 Ctrl+Alt+G)로 탐색기에서 선택했거나 클립보드에 복사한 파일을 선택한 그룹으로 이동합니다. 타일이나 열린 팝업에 끌어다 놓은 작업은 실행 취소를 위해 기록되고 요약 토스트를 표시합니다.
+- **설치 관리자:** 공식 Windhawk 2.0.0-beta.1을 그대로 포함하여 DesktopAppGroupsPlus-Setup-1.6.0.exe로 다시 빌드했습니다.
+
 ### v1.5.3 — 2026-12-29
 
 - **성능:** 전역 검색 결과와 그룹 타일이 그리기 버퍼와 레이어드 창 비트맵을 재사용하므로 검색 입력, 타일 위에 마우스를 올리거나 끌 때 프레임마다 할당과 복사가 줄어듭니다.
@@ -972,6 +1020,14 @@ Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 �
 
 Desktop App Groups Plus のリリース履歴です。詳細なリリース ノートとインストーラーは [Releases ページ](https://github.com/UseAbout/desktop-app-groups-plus/releases)にあります。
 
+
+### v1.6.0 — 2026-12-31
+
+- **仕上げ:** ネイティブ ダイアログ（ルール、移動履歴、クイック バックアップ、テンプレート、ファイル選択、診断）が Quiet Dark のダーク配色に統一されました。エクスプローラーの「グループへ移動…」ヘルパーは選択項目を MOD に渡し、多言語対応のダークな複数ファイル ダイアログと元に戻す機能を提供します。エクスプローラーのメニュー表記もアプリの言語に従います。
+- **スマート自動並べ替え 3.0:** 保存前に現在のルールをデスクトップでテストし、すべてのグループのルールを 1 つの画面で確認できます。サイズ、日数、正規表現、コピー、その他取り込みルールは引き続き 1 つのルールにまとめられます。
+- **信頼性と診断:** バージョン、統合と監視の状態、自動並べ替えの失敗、コピー可能なレポートを表示する診断画面を追加。「更新を確認」は GitHub のリリースを確認し、新しいバージョンがあるか知らせます。
+- **クイック取り込み 2.0:** 既定で Ctrl+Alt+G のグローバル ホットキー「グループへ送る」で、エクスプローラーで選択したファイルやクリップボードのファイルを選んだグループへ移動できます。タイルや開いているポップアップへのドロップは履歴に記録されて元に戻せ、概要トーストが表示されます。
+- **インストーラー:** 公式 Windhawk 2.0.0-beta.1 を同梱した DesktopAppGroupsPlus-Setup-1.6.0.exe として再ビルドしました。
 
 ### v1.5.3 — 2026-12-29
 

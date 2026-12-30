@@ -125,7 +125,8 @@ class SiteTests(unittest.TestCase):
                 self.assertIn(f'"softwareVersion": "{VERSION}"', html)
                 self.assertIn(INSTALLER_SHA, html)
                 self.assertIn("screenshots/demo.gif\" width=\"800\" height=\"500\"", html)
-                self.assertIn("screenshots/demo-poster.png", html)
+                poster_name = "demo-poster-ru.png" if code == "ru" else "demo-poster.png"
+                self.assertIn(f"screenshots/{poster_name}", html)
                 self.assertIn("group-data-backup.reg", html)
                 self.assertIn(CHANGELOG_URL, html)
                 self.assertIn('<html lang="', html)
@@ -160,6 +161,56 @@ class SiteTests(unittest.TestCase):
             for name in SHOTS:
                 with self.subTest(locale=code, shot=name):
                     self.assertIn(f"screenshots/{prefix}{name}.png", html)
+
+    def test_demo_assets_are_localized_for_russian(self):
+        shots = ROOT / "docs" / "screenshots"
+        gif_paths = {"en": shots / "demo.gif", "ru": shots / "demo-ru.gif"}
+        gif_bytes = {}
+        for lang, path in gif_paths.items():
+            with self.subTest(lang=lang, asset="gif"):
+                self.assertTrue(path.exists(), f"missing {path}")
+                data = path.read_bytes()
+                gif_bytes[lang] = data
+                self.assertIn(data[:6], (b"GIF87a", b"GIF89a"))
+                self.assertEqual(
+                    (int.from_bytes(data[6:8], "little"), int.from_bytes(data[8:10], "little")),
+                    (800, 500),
+                    "demo GIFs must stay 800x500",
+                )
+                self.assertGreater(len(data), 800_000)
+        self.assertNotEqual(gif_bytes["en"], gif_bytes["ru"], "Russian demo must differ")
+
+        png_paths = {
+            "en": shots / "demo-poster.png",
+            "ru": shots / "demo-poster-ru.png",
+        }
+        png_bytes = {}
+        for lang, path in png_paths.items():
+            with self.subTest(lang=lang, asset="poster"):
+                self.assertTrue(path.exists(), f"missing {path}")
+                data = path.read_bytes()
+                png_bytes[lang] = data
+                self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+                self.assertEqual(
+                    (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")),
+                    (800, 500),
+                    "demo posters must stay 800x500",
+                )
+        self.assertNotEqual(png_bytes["en"], png_bytes["ru"], "Russian poster must differ")
+
+        for code in self.bs.LOCALES:
+            html = self.rendered(code)
+            prefix = "" if code == "en" else "../"
+            with self.subTest(locale=code):
+                gif_name = "demo-ru.gif" if code == "ru" else "demo.gif"
+                poster_name = "demo-poster-ru.png" if code == "ru" else "demo-poster.png"
+                self.assertIn(f'data-gif="{prefix}screenshots/{gif_name}"', html)
+                self.assertIn(f'data-poster="{prefix}screenshots/{poster_name}"', html)
+                # The literal fallback keeps release checks and no-JS previews on the English demo.
+                self.assertIn("screenshots/demo.gif\" width=\"800\" height=\"500\"", html)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("docs/screenshots/demo.gif", readme)
+        self.assertIn("docs/screenshots/demo-ru.gif", readme)
 
     def test_relative_asset_and_language_urls(self):
         for code in self.bs.LOCALES:

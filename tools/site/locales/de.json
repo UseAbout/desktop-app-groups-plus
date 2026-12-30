@@ -101,8 +101,8 @@
     "eyebrow": "Sortierung",
     "title": "Der Desktop bleibt von selbst aufgeräumt",
     "lead": "Regeln sortieren neue Dateien vom Desktop und aus zusätzlichen überwachten Ordnern nach Typ, Größe oder Alter in die passende Gruppe; der Verschiebungsverlauf hilft beim Rückgängigmachen einzelner Stapel und beim erneuten Versuch blockierter Dateien.",
-    "demo_alt": "Animierte Demo: Gruppe öffnen, Kachel umgestalten, Kachelmenü öffnen, gruppenübergreifend suchen und eine Kachel ziehen.",
-    "demo_caption": "Kurze Demo des Mods unter Windows 10/11.",
+    "demo_alt": "Animierte Demo: eine Gruppe mit Bildvorschauen öffnen, eine Datei auf eine Kachel ziehen, Ctrl+F-Suche und -Befehle nutzen und die Regeln der intelligenten Auto-Sortierung ansehen.",
+    "demo_caption": "Ein kurzer Rundgang durch die wichtigsten Funktionen unter Windows 10/11.",
     "points": [
       {
         "title": "Intelligente Auto-Sortierung 2.0",

@@ -6,7 +6,9 @@
 
 **Languages / Языки:** [English](#english) · [Русский](#русский) · [Deutsch](#deutsch) · [Français](#français) · [中文](#中文) · [한국어](#한국어) · [日本語](#日本語)
 
-![Demo: group tiles, styling, search, auto-sort, sorting existing files, move journal and undo](docs/screenshots/demo.gif)
+![Demo: group tiles, image previews, drag to group, Ctrl+F commands and Smart Auto-Sort](docs/screenshots/demo.gif)
+
+[English demo](docs/screenshots/demo.gif) · [Русское демо](docs/screenshots/demo-ru.gif)
 
 ## English
 
@@ -46,7 +48,7 @@ The mod turns desktop shortcuts and files into **groups** that behave like Start
 
 ### Interface language
 
-The mod supports **15 languages** plus **Same as Windows** (16 choices in the Windhawk mod settings: **Desktop App Groups Plus → Language**). The default is `Same as Windows`, so the UI follows the Windows display language. The new Plus settings are fully translated into Russian, English, German, French, Chinese (Simplified and Traditional), Korean and Japanese; the remaining original languages cover the basic settings. Group names and shortcut names are shown as-is. The demo above and the screenshots below are in English; other languages have their own sections below.
+The mod supports **15 languages** plus **Same as Windows** (16 choices in the Windhawk mod settings: **Desktop App Groups Plus → Language**). The default is `Same as Windows`, so the UI follows the Windows display language. The new Plus settings are fully translated into Russian, English, German, French, Chinese (Simplified and Traditional), Korean and Japanese; the remaining original languages cover the basic settings. Group names and shortcut names are shown as-is. The demo above is in English (a [Russian version](docs/screenshots/demo-ru.gif) is also available); the screenshots below are in English, and other languages have their own sections below.
 
 Explorer menu captions also follow the Windows display language: on non-Russian Windows they are **New → App Group** and **Create group**; on Russian Windows they are **«Создать → Группа приложений»** and **«Создать группу»**.
 

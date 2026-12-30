@@ -101,8 +101,8 @@
     "eyebrow": "Sorting",
     "title": "Keep the desktop tidy automatically",
     "lead": "Rules sort new files from the Desktop and extra watched folders by type, size or age into the right group; the Move history window lets you undo any batch and retry locked files.",
-    "demo_alt": "Animated demo: open a group, restyle a tile, open the tile menu, search across groups and drag a tile.",
-    "demo_caption": "A short demo of the mod running on Windows 10/11.",
+    "demo_alt": "Animated demo: open a group with image previews, drag a file onto a tile, use Ctrl+F search and commands, and inspect Smart Auto-Sort rules.",
+    "demo_caption": "A short tour of the main features on Windows 10/11.",
     "points": [
       {
         "title": "Smart Auto-Sort 2.0",

@@ -101,8 +101,8 @@
     "eyebrow": "Tri",
     "title": "Un bureau rangé tout seul",
     "lead": "Des règles classent les nouveaux fichiers du bureau et des dossiers surveillés supplémentaires selon leur type, leur taille ou leur âge dans le bon groupe ; l’historique des déplacements permet d’annuler un lot et de réessayer les fichiers verrouillés.",
-    "demo_alt": "Démo animée : ouvrir un groupe, modifier le style d’une tuile, ouvrir le menu de la tuile, chercher dans tous les groupes et faire glisser une tuile.",
-    "demo_caption": "Courte démonstration du mod sous Windows 10/11.",
+    "demo_alt": "Démo animée : ouvrir un groupe avec des aperçus d’images, glisser un fichier sur une tuile, utiliser la recherche et les commandes Ctrl+F et découvrir les règles du tri automatique intelligent.",
+    "demo_caption": "Un court aperçu des fonctionnalités principales sous Windows 10/11.",
     "points": [
       {
         "title": "Tri auto intelligent 2.0",

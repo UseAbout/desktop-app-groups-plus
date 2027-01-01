@@ -1,0 +1,24 @@
+PackageIdentifier: UseAbout.DesktopAppGroupsPlus
+PackageVersion: 1.7.0
+PackageLocale: en-US
+Publisher: UseAbout
+PublisherUrl: https://github.com/UseAbout
+PublisherSupportUrl: https://github.com/UseAbout/desktop-app-groups-plus/issues
+Author: UseAbout
+PackageName: Desktop App Groups Plus
+PackageUrl: https://useabout.github.io/desktop-app-groups-plus/
+License: MIT
+LicenseUrl: https://github.com/UseAbout/desktop-app-groups-plus/blob/main/LICENSE
+Copyright: Copyright (c) UseAbout
+ShortDescription: Desktop app groups as customizable tiles, with smart auto-sort and global search.
+Description: A Windhawk mod that turns desktop files and shortcuts into customizable group tiles with popups, thumbnails, Smart Auto-Sort, quick capture, move history, backups and group templates. Works on Windows 10 and Windows 11 x64.
+Moniker: desktopappgroupsplus
+Tags:
+- desktop
+- groups
+- organizer
+- productivity
+- windhawk
+ReleaseNotesUrl: https://github.com/UseAbout/desktop-app-groups-plus/releases/tag/v1.7.0
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

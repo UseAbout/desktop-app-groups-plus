@@ -13,6 +13,14 @@
 Release history of Desktop App Groups Plus. Release notes and installers are on the [Releases page](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.7.0 — 2027-01-01
+
+- **Smart Auto-Sort 3.1:** rules can also move whole folders (optional, off by default) and send auto-sorted items into a subfolder inside the group; duplicate names inside a subfolder are numbered safely.
+- **Background updates and languages:** the app checks GitHub Releases once a day in the background and shows a toast when a newer version exists; all new 1.6/1.7 strings are now translated in all 15 UI languages.
+- **Quick capture 2.0:** the global Send-to-group hotkey falls back to the selection of an open Explorer window when another app has focus, and the Explorer helper batches multiple selected items faster.
+- **Site and packaging:** demonstration MP4 files are linked on the website, and winget manifest files for the installer are included in the repository.
+- **Installer:** rebuilt as DesktopAppGroupsPlus-Setup-1.7.0.exe with the same bundled official Windhawk 2.0.0-beta.1.
+
 ### v1.6.0 — 2026-12-31
 
 - **Polish:** native dialogs (rules, move history, quick backups, templates, move files and diagnostics) now follow the dark Quiet Dark palette; the Explorer "Move to group..." helper forwards selections to the mod for a dark, localized dialog with multi-file support and undo; Explorer menu captions follow the app language.
@@ -180,6 +188,14 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 
 История выпусков Desktop App Groups Plus. Полные описания и установщики — на [странице релизов](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.7.0 — 2027-01-01
+
+- **Умная автосортировка 3.1:** правила могут переносить и целые папки (опция, по умолчанию выключена) и отправлять автосортированные объекты в подпапку внутри группы; одинаковые имена в подпапке аккуратно нумеруются.
+- **Фоновые обновления и языки:** приложение раз в сутки проверяет GitHub Releases в фоне и показывает тост, если есть новая версия; все новые строки 1.6/1.7 переведены на все 15 языков интерфейса.
+- **Быстрый захват 2.0:** глобальная горячая клавиша «Отправить в группу» использует выделение в открытом окне Проводника, даже если фокус в другом приложении; помощник Проводника быстрее объединяет несколько выбранных файлов.
+- **Сайт и упаковка:** на сайте появились ссылки на MP4-демо, а в репозиторий добавлены файлы манифеста winget для установщика.
+- **Установщик:** пересобран как DesktopAppGroupsPlus-Setup-1.7.0.exe с тем же официальным Windhawk 2.0.0-beta.1.
 
 ### v1.6.0 — 2026-12-31
 
@@ -349,6 +365,14 @@ Release history of Desktop App Groups Plus. Release notes and installers are on 
 Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Installer stehen auf der [Releases-Seite](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
 
+### v1.7.0 — 2027-01-01
+
+- **Intelligente Auto-Sortierung 3.1:** Regeln können jetzt auch ganze Ordner verschieben (optional, standardmäßig aus) und automatisch sortierte Elemente in einen Unterordner der Gruppe legen; gleiche Namen werden sicher nummeriert.
+- **Hintergrund-Updates und Sprachen:** die App prüft einmal täglich im Hintergrund GitHub Releases und zeigt einen Toast, wenn eine neue Version verfügbar ist; alle neuen 1.6/1.7-Strings sind in allen 15 Oberflächensprachen übersetzt.
+- **Schneller Zugriff 2.0:** der globale Hotkey „In Gruppe verschieben“ nutzt die Auswahl eines offenen Explorer-Fensters, wenn eine andere App den Fokus hat; der Explorer-Helfer sammelt mehrere ausgewählte Elemente schneller.
+- **Website und Paketierung:** auf der Website sind MP4-Demos verlinkt, und die winget-Manifestdateien für den Installer liegen im Repository.
+- **Installer:** neu gebaut als DesktopAppGroupsPlus-Setup-1.7.0.exe mit demselben offiziellen Windhawk 2.0.0-beta.1.
+
 ### v1.6.0 — 2026-12-31
 
 - **Feinschliff:** native Dialoge (Regeln, Verschiebungsverlauf, schnelle Backups, Vorlagen, Dateiauswahl und Diagnose) folgen jetzt der dunklen Quiet-Dark-Palette; der Explorer-Helfer „In Gruppe verschieben…“ übergibt die Auswahl an das Mod für einen dunklen, lokalisierten Dialog mit Mehrfachauswahl und Rückgängig-Funktion; die Menübeschriftung im Explorer folgt der App-Sprache.
@@ -516,6 +540,14 @@ Versionsgeschichte von Desktop App Groups Plus. Vollständige Hinweise und Insta
 
 Historique des versions de Desktop App Groups Plus. Les notes complètes et les installateurs sont sur la [page des releases](https://github.com/UseAbout/desktop-app-groups-plus/releases).
 
+
+### v1.7.0 — 2027-01-01
+
+- **Tri automatique intelligent 3.1 :** les règles peuvent aussi déplacer des dossiers entiers (option désactivée par défaut) et envoyer les éléments triés dans un sous-dossier du groupe ; les doublons dans un sous-dossier sont numérotés proprement.
+- **Mises à jour en arrière-plan et langues :** l’application interroge GitHub Releases une fois par jour en arrière-plan et affiche un toast quand une nouvelle version existe ; toutes les nouvelles chaînes 1.6/1.7 sont traduites dans les 15 langues de l’interface.
+- **Capture rapide 2.0 :** le raccourci global « Envoyer vers un groupe » utilise la sélection d’une fenêtre de l’Explorateur ouverte même si une autre application a le focus ; l’assistant de l’Explorateur regroupe plus vite plusieurs éléments sélectionnés.
+- **Site et paquet :** les démos MP4 sont liées sur le site, et les fichiers de manifeste winget de l’installateur sont inclus dans le dépôt.
+- **Programme d’installation :** reconstruit sous DesktopAppGroupsPlus-Setup-1.7.0.exe avec le même Windhawk 2.0.0-beta.1 officiel.
 
 ### v1.6.0 — 2026-12-31
 
@@ -685,6 +717,14 @@ Historique des versions de Desktop App Groups Plus. Les notes complètes et les 
 Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releases 页面](https://github.com/UseAbout/desktop-app-groups-plus/releases)。
 
 
+### v1.7.0 — 2027-01-01
+
+- **智能自动整理 3.1：** 规则现在可以移动整个文件夹（可选，默认关闭），并可把自动整理的项目放入分组内的子文件夹；子文件夹中的重名文件会安全编号。
+- **后台更新与语言：** 应用每天在后台检查一次 GitHub Releases，有新版本时显示提示；所有新的 1.6/1.7 字符串已翻译成全部 15 种界面语言。
+- **快速收纳 2.0：** 当其他应用获得焦点时，全局“发送到分组”快捷键会使用已打开的资源管理器窗口中的选择；资源管理器助手能更快地批量处理多个选中项目。
+- **网站与打包：** 网站已添加 MP4 演示链接，仓库中加入了安装程序的 winget 清单文件。
+- **安装程序：** 重新构建为 DesktopAppGroupsPlus-Setup-1.7.0.exe，仍内置官方 Windhawk 2.0.0-beta.1。
+
 ### v1.6.0 — 2026-12-31
 
 - **细节打磨：** 原生对话框（规则、移动历史、快速备份、模板、选择文件和诊断）现在采用 Quiet Dark 深色配色；资源管理器的“移到分组…”助手将所选项目交给模组，显示深色本地化对话框，支持多文件和撤销；资源管理器菜单文字跟随应用语言。
@@ -853,6 +893,14 @@ Desktop App Groups Plus 版本更新记录。完整说明和安装包见 [Releas
 Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 설치 프로그램은 [Releases 페이지](https://github.com/UseAbout/desktop-app-groups-plus/releases)에서 확인할 수 있습니다.
 
 
+### v1.7.0 — 2027-01-01
+
+- **스마트 자동 정렬 3.1:** 규칙이 이제 전체 폴더도 이동할 수 있으며(선택 사항, 기본 꺼짐), 자동 정렬된 항목을 그룹 내 하위 폴더로 보낼 수 있습니다. 하위 폴더의 중복 이름은 안전하게 번호가 붙습니다.
+- **백그라운드 업데이트 및 언어:** 앱이 하루에 한 번 백그라운드에서 GitHub Releases를 확인하고 새 버전이 있으면 토스트를 표시합니다. 새로운 1.6/1.7 문자열이 15개 UI 언어로 모두 번역되었습니다.
+- **빠른 파일 정리 2.0:** 다른 앱에 포커스가 있을 때 전역 '그룹으로 보내기' 단축키가 열려 있는 탐색기 창의 선택 항목을 사용합니다. 탐색기 도우미가 여러 선택 항목을 더 빠르게 모읍니다.
+- **사이트 및 패키징:** 사이트에 MP4 데모 링크가 추가되었고, 설치 관리자용 winget 매니페스트 파일이 저장소에 포함되었습니다.
+- **설치 관리자:** 공식 Windhawk 2.0.0-beta.1을 그대로 포함하여 DesktopAppGroupsPlus-Setup-1.7.0.exe로 다시 빌드했습니다.
+
 ### v1.6.0 — 2026-12-31
 
 - **다듬기:** 기본 대화 상자(규칙, 이동 기록, 빠른 백업, 템플릿, 파일 선택, 진단)가 Quiet Dark 다크 팔레트를 따릅니다. 탐색기의 '그룹으로 이동…' 도우미가 선택 항목을 모드로 전달해 다크·현지화된 다중 파일 대화 상자와 실행 취소를 제공하며, 탐색기 메뉴 문구도 앱 언어를 따릅니다.
@@ -1020,6 +1068,14 @@ Desktop App Groups Plus 릴리스 기록입니다. 전체 릴리스 노트와 �
 
 Desktop App Groups Plus のリリース履歴です。詳細なリリース ノートとインストーラーは [Releases ページ](https://github.com/UseAbout/desktop-app-groups-plus/releases)にあります。
 
+
+### v1.7.0 — 2027-01-01
+
+- **スマート自動並べ替え 3.1:** ルールでフォルダー全体も移動できるようになり（オプション、既定はオフ）、自動並べ替えした項目をグループ内のサブフォルダーへ送れます。サブフォルダー内の重複名は安全に番号付けされます。
+- **バックグラウンド更新と言語:** アプリは 1 日 1 回バックグラウンドで GitHub Releases を確認し、新しいバージョンがあればトーストを表示します。1.6/1.7 の新しい文字列は 15 言語すべてに翻訳されました。
+- **クイック取り込み 2.0:** ほかのアプリにフォーカスがある場合、グローバル ホットキー「グループへ送る」は開いているエクスプローラー ウィンドウの選択項目を使います。エクスプローラー ヘルパーは複数の選択項目をより速くまとめます。
+- **サイトとパッケージ:** サイトに MP4 デモのリンクを追加し、インストーラーの winget マニフェスト ファイルをリポジトリに追加しました。
+- **インストーラー:** 公式 Windhawk 2.0.0-beta.1 を同梱した DesktopAppGroupsPlus-Setup-1.7.0.exe として再ビルドしました。
 
 ### v1.6.0 — 2026-12-31
 

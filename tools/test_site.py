@@ -18,9 +18,9 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools" / "site"))
 
-VERSION = "1.6.0"
+VERSION = "1.7.0"
 EXE_NAME = f"DesktopAppGroupsPlus-Setup-{VERSION}.exe"
-INSTALLER_SHA = "23632e83492e7d094bbfb142d7426a3284426f9fa7882516c4d983a12409264b"
+INSTALLER_SHA = "501eb2334a82a03944f02c12aefafc4d698e08793865f38007df85cb72140ad8"
 CHANGELOG_URL = "https://github.com/UseAbout/desktop-app-groups-plus/blob/main/CHANGELOG.md"
 SHOTS = ["tiles", "popup", "settings-basic", "settings-advanced", "menu", "search"]
 SECTION_IDS = ["overview", "features", "sorting", "screenshots", "install", "faq"]
@@ -136,7 +136,7 @@ class SiteTests(unittest.TestCase):
                     self.assertIn(f'hreflang="{lang}"', html)
                 self.assertIn('hreflang="x-default"', html)
                 # nine-digit installer size must remain on the page for check_release
-                self.assertRegex(html, r"20[ ,.]?955[ ,.]?502")
+                self.assertRegex(html, r"20[ ,.]?958[ ,.]?513")
 
     def test_hreflang_alternates_map_every_locale(self):
         for code in self.bs.LOCALES:

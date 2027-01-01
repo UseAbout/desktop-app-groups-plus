@@ -1636,3 +1636,6 @@ kbd {
     scroll-behavior: auto !important;
   }
 }
+
+.demo-mp4 { color: var(--accent); font-weight: 600; text-decoration: none; margin-left: 6px; }
+.demo-mp4:hover, .demo-mp4:focus-visible { text-decoration: underline; }

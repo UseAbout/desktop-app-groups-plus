@@ -321,7 +321,7 @@ static class Program
             EnqueuePaths(args);
             // Explorer starts one helper process per selected item. Give the
             // other processes a moment to drop their paths into the queue.
-            Thread.Sleep(320);
+            Thread.Sleep(220);
             try
             {
                 DateTime cutoff = DateTime.UtcNow.AddSeconds(-20);

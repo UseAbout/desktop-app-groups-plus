@@ -16,7 +16,7 @@
 // @description:uk-UA  Об'єднуйте значки робочого столу в папки, як у меню «Пуск», перетягуючи один значок на інший
 // @description:zh-CN  将一个桌面图标拖到另一个上，即可像“开始”菜单那样把它们归入文件夹
 // @description:zh-TW  將一個桌面圖示拖曳到另一個上，即可像「開始」功能表一樣將它們歸入資料夾
-// @version         1.6.0
+// @version         1.7.0
 // @author          UseAbout
 // @github          https://github.com/UseAbout
 // @homepage        https://github.com/UseAbout/desktop-app-groups-plus
@@ -1991,6 +1991,9 @@ SearchCommandMoveFiles,
     UpdateAvailable,
     UpdateFailed,
     SendToGroupNoFiles,
+AutoSortIncludeFolders,
+AutoSortSubfolder,
+UpdateAvailableToast,
 Count,
 };
 constexpr int kTextCount = (int)Text::Count;
@@ -2284,6 +2287,9 @@ const Translation kTranslations[] = {
          L"A new version is available: %s\n\nYou have %s installed. Open the download page?",
          L"Couldn't check for updates. Open the releases page?",
          L"Select files in Explorer or copy them to the clipboard first.",
+         L"Also sort folders",
+         L"Subfolder in group",
+         L"New version available: %s",
      }},
     {L"de",
      {
@@ -2568,6 +2574,9 @@ const Translation kTranslations[] = {
          L"Neue Version verfügbar: %s\n\nInstalliert ist %s. Downloadseite öffnen?",
          L"Updates konnten nicht geprüft werden. Release-Seite öffnen?",
          L"Zuerst Dateien im Explorer auswählen oder in die Zwischenablage kopieren.",
+         L"Ordner mitsortieren",
+         L"Unterordner in der Gruppe",
+         L"Neue Version verfügbar: %s",
      }},
     {L"es",
      {
@@ -2833,25 +2842,28 @@ const Translation kTranslations[] = {
          L"Mostrar recorrido de bienvenida",
          L"Buscar actualizaciones",
          L"Mover archivos al grupo…",
-         L"Test rules",
-         L"Rules test",
-         L"Files on the Desktop matching these rules: %d",
-         L"No Desktop files match these rules right now.",
-         L"...and %d more",
-         L"All groups' rules...",
-         L"Select a group to see its rule.",
-         L"Open rules...",
-         L"Auto-sort: on",
-         L"Auto-sort: off",
-         L"Diagnostics",
-         L"Copy report",
-         L"Diagnostics report copied to the clipboard.",
-         L"Re-register integration",
-         L"Explorer integration re-registered.",
-         L"You have the latest version (%s).",
-         L"A new version is available: %s\n\nYou have %s installed. Open the download page?",
-         L"Couldn't check for updates. Open the releases page?",
-         L"Select files in Explorer or copy them to the clipboard first.",
+         L"Probar reglas",
+         L"Prueba de reglas",
+         L"Archivos del escritorio que coinciden con estas reglas: %d",
+         L"Ahora mismo ningún archivo del escritorio coincide con estas reglas.",
+         L"…y %d más",
+         L"Reglas de todos los grupos…",
+         L"Selecciona un grupo para ver su regla.",
+         L"Abrir reglas…",
+         L"Ordenación automática: activada",
+         L"Ordenación automática: desactivada",
+         L"Diagnóstico",
+         L"Copiar informe",
+         L"Informe de diagnóstico copiado al portapapeles.",
+         L"Volver a registrar la integración",
+         L"Integración con el Explorador registrada de nuevo.",
+         L"Tienes la última versión (%s).",
+         L"Hay una nueva versión: %s\n\nTienes %s instalada. ¿Abrir la página de descarga?",
+         L"No se pudieron comprobar las actualizaciones. ¿Abrir la página de versiones?",
+         L"Selecciona primero archivos en el Explorador o cópialos al portapapeles.",
+         L"Ordenar también carpetas",
+         L"Subcarpeta dentro del grupo",
+         L"Nueva versión disponible: %s",
      }},
     {L"fr",
      {
@@ -3136,6 +3148,9 @@ const Translation kTranslations[] = {
          L"Une nouvelle version est disponible : %s\n\nVous avez %s installé. Ouvrir la page de téléchargement ?",
          L"Impossible de vérifier les mises à jour. Ouvrir la page des versions ?",
          L"Sélectionnez d’abord des fichiers dans l’Explorateur ou copiez-les dans le presse-papiers.",
+         L"Trier aussi les dossiers",
+         L"Sous-dossier dans le groupe",
+         L"Nouvelle version disponible : %s",
      }},
     {L"it",
      {
@@ -3401,25 +3416,28 @@ const Translation kTranslations[] = {
          L"Mostra il tour di benvenuto",
          L"Controlla aggiornamenti",
          L"Sposta file nel gruppo…",
-         L"Test rules",
-         L"Rules test",
-         L"Files on the Desktop matching these rules: %d",
-         L"No Desktop files match these rules right now.",
-         L"...and %d more",
-         L"All groups' rules...",
-         L"Select a group to see its rule.",
-         L"Open rules...",
-         L"Auto-sort: on",
-         L"Auto-sort: off",
-         L"Diagnostics",
-         L"Copy report",
-         L"Diagnostics report copied to the clipboard.",
-         L"Re-register integration",
-         L"Explorer integration re-registered.",
-         L"You have the latest version (%s).",
-         L"A new version is available: %s\n\nYou have %s installed. Open the download page?",
-         L"Couldn't check for updates. Open the releases page?",
-         L"Select files in Explorer or copy them to the clipboard first.",
+         L"Prova regole",
+         L"Test delle regole",
+         L"File del desktop che corrispondono a queste regole: %d",
+         L"Al momento nessun file del desktop corrisponde a queste regole.",
+         L"…e altri %d",
+         L"Regole di tutti i gruppi…",
+         L"Seleziona un gruppo per vedere la sua regola.",
+         L"Apri regole…",
+         L"Ordinamento automatico: attivo",
+         L"Ordinamento automatico: disattivo",
+         L"Diagnostica",
+         L"Copia rapporto",
+         L"Rapporto di diagnostica copiato negli appunti.",
+         L"Registra di nuovo l'integrazione",
+         L"Integrazione con Esplora file registrata di nuovo.",
+         L"Hai l'ultima versione (%s).",
+         L"Nuova versione disponibile: %s\n\nHai la versione %s installata. Aprire la pagina di download?",
+         L"Impossibile controllare gli aggiornamenti. Aprire la pagina delle versioni?",
+         L"Seleziona prima i file in Esplora file o copiali negli appunti.",
+         L"Ordina anche le cartelle",
+         L"Sottocartella nel gruppo",
+         L"Nuova versione disponibile: %s",
      }},
     {L"ja",
      {
@@ -3704,6 +3722,9 @@ const Translation kTranslations[] = {
          L"新しいバージョンがあります: %s\n\nインストール済み: %s。ダウンロードページを開きますか？",
          L"更新を確認できませんでした。リリースページを開きますか？",
          L"先にエクスプローラーでファイルを選択するか、クリップボードにコピーしてください。",
+         L"フォルダーも並べ替え",
+         L"グループ内のサブフォルダー",
+         L"新しいバージョンがあります: %s",
      }},
     {L"ko",
      {
@@ -3988,6 +4009,9 @@ const Translation kTranslations[] = {
          L"새 버전이 있습니다: %s\n\n현재 설치된 버전: %s. 다운로드 페이지를 여시겠습니까?",
          L"업데이트를 확인하지 못했습니다. 릴리스 페이지를 여시겠습니까?",
          L"먼저 탐색기에서 파일을 선택하거나 클립보드에 복사하세요.",
+         L"폴더도 정렬",
+         L"그룹 내 하위 폴더",
+         L"새 버전이 있습니다: %s",
      }},
     {L"nl",
      {
@@ -4253,25 +4277,28 @@ const Translation kTranslations[] = {
          L"Welkomsttour tonen",
          L"Controleren op updates",
          L"Bestanden naar groep verplaatsen…",
-         L"Test rules",
-         L"Rules test",
-         L"Files on the Desktop matching these rules: %d",
-         L"No Desktop files match these rules right now.",
-         L"...and %d more",
-         L"All groups' rules...",
-         L"Select a group to see its rule.",
-         L"Open rules...",
-         L"Auto-sort: on",
-         L"Auto-sort: off",
-         L"Diagnostics",
-         L"Copy report",
-         L"Diagnostics report copied to the clipboard.",
-         L"Re-register integration",
-         L"Explorer integration re-registered.",
-         L"You have the latest version (%s).",
-         L"A new version is available: %s\n\nYou have %s installed. Open the download page?",
-         L"Couldn't check for updates. Open the releases page?",
-         L"Select files in Explorer or copy them to the clipboard first.",
+         L"Regels testen",
+         L"Regeltest",
+         L"Bestanden op het bureaublad die aan deze regels voldoen: %d",
+         L"Er zijn nu geen bestanden op het bureaublad die aan deze regels voldoen.",
+         L"…en nog %d",
+         L"Regels van alle groepen…",
+         L"Selecteer een groep om de regel te zien.",
+         L"Regels openen…",
+         L"Automatisch sorteren: aan",
+         L"Automatisch sorteren: uit",
+         L"Diagnose",
+         L"Rapport kopiëren",
+         L"Diagnoserapport gekopieerd naar het klembord.",
+         L"Integratie opnieuw registreren",
+         L"Verkenner-integratie opnieuw geregistreerd.",
+         L"Je hebt de nieuwste versie (%s).",
+         L"Nieuwe versie beschikbaar: %s\n\nJe hebt %s geïnstalleerd. Downloadpagina openen?",
+         L"Kan niet controleren op updates. Releasepagina openen?",
+         L"Selecteer eerst bestanden in Verkenner of kopieer ze naar het klembord.",
+         L"Ook mappen sorteren",
+         L"Submap in groep",
+         L"Nieuwe versie beschikbaar: %s",
      }},
     {L"pl",
      {
@@ -4537,25 +4564,28 @@ const Translation kTranslations[] = {
          L"Pokaż samouczek powitalny",
          L"Sprawdź aktualizacje",
          L"Przenieś pliki do grupy…",
-         L"Test rules",
-         L"Rules test",
-         L"Files on the Desktop matching these rules: %d",
-         L"No Desktop files match these rules right now.",
-         L"...and %d more",
-         L"All groups' rules...",
-         L"Select a group to see its rule.",
-         L"Open rules...",
-         L"Auto-sort: on",
-         L"Auto-sort: off",
-         L"Diagnostics",
-         L"Copy report",
-         L"Diagnostics report copied to the clipboard.",
-         L"Re-register integration",
-         L"Explorer integration re-registered.",
-         L"You have the latest version (%s).",
-         L"A new version is available: %s\n\nYou have %s installed. Open the download page?",
-         L"Couldn't check for updates. Open the releases page?",
-         L"Select files in Explorer or copy them to the clipboard first.",
+         L"Testuj reguły",
+         L"Test reguł",
+         L"Pliki na pulpicie pasujące do tych reguł: %d",
+         L"Obecnie żadne pliki na pulpicie nie pasują do tych reguł.",
+         L"…i jeszcze %d",
+         L"Reguły wszystkich grup…",
+         L"Wybierz grupę, aby zobaczyć jej regułę.",
+         L"Otwórz reguły…",
+         L"Automatyczne sortowanie: włączone",
+         L"Automatyczne sortowanie: wyłączone",
+         L"Diagnostyka",
+         L"Kopiuj raport",
+         L"Raport diagnostyczny skopiowano do schowka.",
+         L"Zarejestruj integrację ponownie",
+         L"Integracja z Eksploratorem została ponownie zarejestrowana.",
+         L"Masz najnowszą wersję (%s).",
+         L"Dostępna jest nowa wersja: %s\n\nMasz zainstalowaną wersję %s. Otworzyć stronę pobierania?",
+         L"Nie udało się sprawdzić aktualizacji. Otworzyć stronę wydań?",
+         L"Najpierw wybierz pliki w Eksploratorze lub skopiuj je do schowka.",
+         L"Sortuj także foldery",
+         L"Podfolder w grupie",
+         L"Dostępna jest nowa wersja: %s",
      }},
     {L"pt",
      {
@@ -4821,25 +4851,28 @@ const Translation kTranslations[] = {
          L"Mostrar visita de boas-vindas",
          L"Procurar atualizações",
          L"Mover ficheiros para o grupo…",
-         L"Test rules",
-         L"Rules test",
-         L"Files on the Desktop matching these rules: %d",
-         L"No Desktop files match these rules right now.",
-         L"...and %d more",
-         L"All groups' rules...",
-         L"Select a group to see its rule.",
-         L"Open rules...",
-         L"Auto-sort: on",
-         L"Auto-sort: off",
-         L"Diagnostics",
-         L"Copy report",
-         L"Diagnostics report copied to the clipboard.",
-         L"Re-register integration",
-         L"Explorer integration re-registered.",
-         L"You have the latest version (%s).",
-         L"A new version is available: %s\n\nYou have %s installed. Open the download page?",
-         L"Couldn't check for updates. Open the releases page?",
-         L"Select files in Explorer or copy them to the clipboard first.",
+         L"Testar regras",
+         L"Teste de regras",
+         L"Arquivos na área de trabalho que correspondem a estas regras: %d",
+         L"Nenhum arquivo na área de trabalho corresponde a estas regras agora.",
+         L"…e mais %d",
+         L"Regras de todos os grupos…",
+         L"Selecione um grupo para ver a regra.",
+         L"Abrir regras…",
+         L"Ordenação automática: ligada",
+         L"Ordenação automática: desligada",
+         L"Diagnóstico",
+         L"Copiar relatório",
+         L"Relatório de diagnóstico copiado para a área de transferência.",
+         L"Registrar a integração novamente",
+         L"Integração com o Explorador registrada novamente.",
+         L"Você tem a versão mais recente (%s).",
+         L"Nova versão disponível: %s\n\nVocê tem a versão %s instalada. Abrir a página de download?",
+         L"Não foi possível verificar atualizações. Abrir a página de versões?",
+         L"Selecione primeiro arquivos no Explorador ou copie-os para a área de transferência.",
+         L"Ordenar também pastas",
+         L"Subpasta no grupo",
+         L"Nova versão disponível: %s",
      }},
     {L"ru",
      {
@@ -5124,6 +5157,9 @@ const Translation kTranslations[] = {
          L"Доступна новая версия: %s\n\nУстановлена версия %s. Открыть страницу загрузки?",
          L"Не удалось проверить обновления. Открыть страницу релизов?",
          L"Сначала выберите файлы в Проводнике или скопируйте их в буфер обмена.",
+         L"Сортировать и папки",
+         L"Подпапка в группе",
+         L"Доступна новая версия: %s",
      }},
     {L"tr",
      {
@@ -5389,25 +5425,28 @@ const Translation kTranslations[] = {
          L"Hoş geldin turunu göster",
          L"Güncellemeleri denetle",
          L"Dosyaları gruba taşı…",
-         L"Test rules",
-         L"Rules test",
-         L"Files on the Desktop matching these rules: %d",
-         L"No Desktop files match these rules right now.",
-         L"...and %d more",
-         L"All groups' rules...",
-         L"Select a group to see its rule.",
-         L"Open rules...",
-         L"Auto-sort: on",
-         L"Auto-sort: off",
-         L"Diagnostics",
-         L"Copy report",
-         L"Diagnostics report copied to the clipboard.",
-         L"Re-register integration",
-         L"Explorer integration re-registered.",
-         L"You have the latest version (%s).",
-         L"A new version is available: %s\n\nYou have %s installed. Open the download page?",
-         L"Couldn't check for updates. Open the releases page?",
-         L"Select files in Explorer or copy them to the clipboard first.",
+         L"Kuralları test et",
+         L"Kural testi",
+         L"Masaüstünde bu kurallarla eşleşen dosyalar: %d",
+         L"Şu anda masaüstünde bu kurallarla eşleşen dosya yok.",
+         L"…ve %d tane daha",
+         L"Tüm grupların kuralları…",
+         L"Kuralını görmek için bir grup seçin.",
+         L"Kuralları aç…",
+         L"Otomatik sıralama: açık",
+         L"Otomatik sıralama: kapalı",
+         L"Tanılama",
+         L"Raporu kopyala",
+         L"Tanılama raporu panoya kopyalandı.",
+         L"Tümleşimi yeniden kaydet",
+         L"Gezgin tümleşimi yeniden kaydedildi.",
+         L"En son sürüme sahipsiniz (%s).",
+         L"Yeni sürüm mevcut: %s\n\nYüklü sürümünüz: %s. İndirme sayfası açılsın mı?",
+         L"Güncellemeler denetlenemedi. Sürümler sayfası açılsın mı?",
+         L"Önce Gezgin'de dosya seçin veya panoya kopyalayın.",
+         L"Klasörleri de sırala",
+         L"Grup içindeki alt klasör",
+         L"Yeni sürüm mevcut: %s",
      }},
     {L"uk",
      {
@@ -5673,25 +5712,28 @@ const Translation kTranslations[] = {
          L"Показати вітальний тур",
          L"Перевірити оновлення",
          L"Перемістити файли в групу…",
-         L"Test rules",
-         L"Rules test",
-         L"Files on the Desktop matching these rules: %d",
-         L"No Desktop files match these rules right now.",
-         L"...and %d more",
-         L"All groups' rules...",
-         L"Select a group to see its rule.",
-         L"Open rules...",
-         L"Auto-sort: on",
-         L"Auto-sort: off",
-         L"Diagnostics",
-         L"Copy report",
-         L"Diagnostics report copied to the clipboard.",
-         L"Re-register integration",
-         L"Explorer integration re-registered.",
-         L"You have the latest version (%s).",
-         L"A new version is available: %s\n\nYou have %s installed. Open the download page?",
-         L"Couldn't check for updates. Open the releases page?",
-         L"Select files in Explorer or copy them to the clipboard first.",
+         L"Перевірити правила",
+         L"Перевірка правил",
+         L"Файлів на робочому столі за цими правилами: %d",
+         L"Зараз жоден файл на робочому столі не відповідає цим правилам.",
+         L"…і ще %d",
+         L"Правила всіх груп…",
+         L"Виберіть групу, щоб побачити її правило.",
+         L"Відкрити правила…",
+         L"Автосортування: увімк.",
+         L"Автосортування: вимк.",
+         L"Діагностика",
+         L"Копіювати звіт",
+         L"Звіт діагностики скопійовано до буфера обміну.",
+         L"Перереєструвати інтеграцію",
+         L"Інтеграцію з Провідником перереєстровано.",
+         L"У вас остання версія (%s).",
+         L"Доступна нова версія: %s\n\nВстановлено версію %s. Відкрити сторінку завантаження?",
+         L"Не вдалося перевірити оновлення. Відкрити сторінку релізів?",
+         L"Спершу виберіть файли у Провіднику або скопіюйте їх до буфера обміну.",
+         L"Сортувати й папки",
+         L"Підпапка в групі",
+         L"Доступна нова версія: %s",
      }},
     {L"zh-CN",
      {
@@ -5976,6 +6018,9 @@ const Translation kTranslations[] = {
          L"有新版本可用：%s\n\n您当前安装的是 %s。要打开下载页面吗？",
          L"无法检查更新。要打开版本发布页面吗？",
          L"请先在资源管理器中选择文件，或将其复制到剪贴板。",
+         L"同时整理文件夹",
+         L"分组内子文件夹",
+         L"有新版本可用：%s",
      }},
     {L"zh-TW",
      {
@@ -6260,6 +6305,9 @@ const Translation kTranslations[] = {
          L"有新版本可用：%s\n\n您目前安裝的是 %s。要開啟下載頁面嗎？",
          L"無法檢查更新。要開啟版本發佈頁面嗎？",
          L"請先在檔案總管中選取檔案，或將其複製到剪貼簿。",
+         L"同時整理資料夾",
+         L"群組內子資料夾",
+         L"有新版本可用：%s",
      }},
 };
 
@@ -11463,6 +11511,8 @@ constexpr PCWSTR kAutoSortMaxSizeMbKey = L"AutoSortMaxSizeMb";
 constexpr PCWSTR kAutoSortDelaySecKey = L"AutoSortDelaySec";
 constexpr PCWSTR kAutoSortExclusionsKey = L"AutoSortExclusions";
 constexpr PCWSTR kAutoSortFoldersKey = L"AutoSortFolders";
+constexpr PCWSTR kAutoSortIncludeFoldersKey = L"AutoSortIncludeFolders";
+constexpr PCWSTR kAutoSortSubfolderKey = L"AutoSortSubfolder";
 constexpr PCWSTR kAutoSortCopyKey = L"AutoSortCopy";
 constexpr PCWSTR kAutoSortCatchAllKey = L"AutoSortCatchAll";
 constexpr PCWSTR kAutoSortMinSizeMbKey = L"AutoSortMinSizeMb";
@@ -11494,6 +11544,8 @@ struct AutoSortRule {
     std::vector<std::wstring> patterns;
     std::vector<std::wstring> exclusions;
     std::vector<std::wstring> folders;  // Extra watched folders besides the Desktop.
+    bool includeFolders = false;         // Also move whole folders matching the patterns.
+    std::wstring subfolder;              // Move into this subfolder inside the group.
 };
 
 std::wstring AutoSortNormalizeFolder(const std::wstring& folder) {
@@ -11553,6 +11605,53 @@ std::vector<std::wstring> AutoSortDecodeFolders(const std::wstring& stored) {
     return folders;
 }
 
+std::wstring AutoSortNormalizeSubfolder(const std::wstring& raw) {
+    std::wstring text = AutoSortTrim(raw);
+    for (wchar_t& ch : text) {
+        if (ch == L'/') ch = L'\\';
+    }
+    while (!text.empty() && text.front() == L'\\') text.erase(text.begin());
+    while (!text.empty() && text.back() == L'\\') text.pop_back();
+    if (text.empty()) return L"";
+    std::wstring out;
+    size_t start = 0;
+    while (start <= text.size()) {
+        size_t end = text.find(L'\\', start);
+        if (end == std::wstring::npos) end = text.size();
+        std::wstring segment = text.substr(start, end - start);
+        if (segment.empty() || segment == L"." || segment == L"..") return L"";
+        for (wchar_t ch : segment) {
+            if (ch < 32 || ch == L'<' || ch == L'>' || ch == L':' || ch == L'"' ||
+                ch == L'|' || ch == L'?' || ch == L'*') {
+                return L"";
+            }
+        }
+        if (!out.empty()) out.push_back(L'\\');
+        out += segment;
+        if (end == text.size()) break;
+        start = end + 1;
+    }
+    return out;
+}
+
+bool AutoSortEnsureSubfolder(const std::wstring& groupPath, const std::wstring& subfolder) {
+    if (subfolder.empty()) return true;
+    std::wstring current = groupPath;
+    size_t start = 0;
+    while (start <= subfolder.size()) {
+        size_t end = subfolder.find(L'\\', start);
+        if (end == std::wstring::npos) end = subfolder.size();
+        current += L"\\" + subfolder.substr(start, end - start);
+        if (!CreateDirectoryW(current.c_str(), nullptr) &&
+            GetLastError() != ERROR_ALREADY_EXISTS) {
+            return false;
+        }
+        if (end == subfolder.size()) break;
+        start = end + 1;
+    }
+    return true;
+}
+
 int AutoSortStoredInt(const std::wstring& text, int defaultValue, int minValue,
                       int maxValue) {
     if (text.empty()) {
@@ -11594,6 +11693,8 @@ AutoSortRule ReadAutoSortConfig(const std::wstring& folderPath) {
     rule.exclusions =
         AutoSortDecodePatterns(ReadGroupValue(folderPath, kAutoSortExclusionsKey), true);
     rule.folders = AutoSortDecodeFolders(ReadGroupValue(folderPath, kAutoSortFoldersKey));
+    rule.includeFolders = ReadGroupValue(folderPath, kAutoSortIncludeFoldersKey) == L"1";
+    rule.subfolder = AutoSortNormalizeSubfolder(ReadGroupValue(folderPath, kAutoSortSubfolderKey));
     return rule;
 }
 
@@ -11623,6 +11724,11 @@ void WriteAutoSortConfig(const std::wstring& folderPath, const AutoSortRule& rul
     std::wstring folders = AutoSortEncodeFolders(rule.folders);
     WriteGroupValue(folderPath, kAutoSortFoldersKey,
                     folders.empty() ? nullptr : folders.c_str());
+    WriteGroupValue(folderPath, kAutoSortIncludeFoldersKey,
+                    rule.includeFolders ? L"1" : nullptr);
+    std::wstring subfolder = AutoSortNormalizeSubfolder(rule.subfolder);
+    WriteGroupValue(folderPath, kAutoSortSubfolderKey,
+                    subfolder.empty() ? nullptr : subfolder.c_str());
     Wh_Log(L"Auto-sort for \"%s\": %s, %d pattern(s), priority %d, max size %d MB, "
            L"delay %d s, %d exclusion(s), %d extra folder(s)",
            folderPath.c_str(), rule.enabled ? L"on" : L"off", (int)rule.patterns.size(),
@@ -11812,7 +11918,8 @@ void UpdateAutoSortJournalAfterUndo(const std::wstring& folderPath,
 // another matching group can still take the file.
 std::wstring FindAutoSortTargetInFolder(const std::wstring& fileName, ULONGLONG fileSize,
                                         bool hasFileSize, const std::wstring& sourceFolder,
-                                        ULONGLONG ageSeconds = 0, bool hasAge = false) {
+                                        ULONGLONG ageSeconds = 0, bool hasAge = false,
+                                        bool isDirectory = false) {
     if (AutoSortIsHardExcludedName(fileName)) {
         return L"";
     }
@@ -11862,6 +11969,9 @@ std::wstring FindAutoSortTargetInFolder(const std::wstring& fileName, ULONGLONG 
                 return false;
             }
         }
+        if (isDirectory) {
+            return true;  // Folders ignore size and age filters; exclusions still apply.
+        }
         if (hasFileSize && rule.maxSizeMb > 0 &&
             fileSize > (ULONGLONG)rule.maxSizeMb * 1024ULL * 1024ULL) {
             return false;
@@ -11882,7 +11992,11 @@ std::wstring FindAutoSortTargetInFolder(const std::wstring& fileName, ULONGLONG 
         return true;
     };
     for (const AutoSortCandidate& candidate : candidates) {
-        if (candidate.rule.patterns.empty() || !passesFilters(candidate.rule)) {
+        if (isDirectory && !candidate.rule.includeFolders) {
+            continue;
+        }
+        if (candidate.rule.patterns.empty() ||
+            !passesFilters(candidate.rule)) {
             continue;
         }
         for (const std::wstring& pattern : candidate.rule.patterns) {
@@ -11893,6 +12007,9 @@ std::wstring FindAutoSortTargetInFolder(const std::wstring& fileName, ULONGLONG 
     }
     // Catch-all rules only get files that no normal pattern rule claimed.
     for (const AutoSortCandidate& candidate : candidates) {
+        if (isDirectory && !candidate.rule.includeFolders) {
+            continue;
+        }
         if (candidate.rule.catchAll && passesFilters(candidate.rule)) {
             return candidate.folderPath;
         }
@@ -12267,6 +12384,27 @@ bool AutoSortRuleAcceptsCatchAll(const AutoSortRule& rule, const std::wstring& f
            AutoSortRuleFiltersPass(rule, fileName, size, ageSeconds, hasAge, hasSize);
 }
 
+bool AutoSortRuleAcceptsFolder(const AutoSortRule& rule, const std::wstring& folderName) {
+    if (!rule.includeFolders || rule.patterns.empty()) {
+        return false;
+    }
+    if (!AutoSortRuleFiltersPass(rule, folderName, 0, 0, false, false)) {
+        return false;
+    }
+    for (const std::wstring& pattern : rule.patterns) {
+        if (AutoSortPatternMatchOne(pattern, folderName)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool AutoSortRuleAcceptsFolderCatchAll(const AutoSortRule& rule,
+                                       const std::wstring& folderName) {
+    return rule.includeFolders && rule.catchAll &&
+           AutoSortRuleFiltersPass(rule, folderName, 0, 0, false, false);
+}
+
 struct AutoSortExistingItem {
     std::wstring name;
     std::wstring path;
@@ -12284,26 +12422,33 @@ AutoSortExistingPlan AutoSortScanExisting(const std::wstring& desktopPath,
                                           const AutoSortRule& rule) {
     AutoSortExistingPlan plan;
     for (const AutoSortDesktopEntry& entry : AutoSortListDesktopEntries(desktopPath)) {
-        if ((entry.attributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT |
-                                 FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM |
-                                 FILE_ATTRIBUTE_TEMPORARY)) != 0 ||
+        bool isDirectory = (entry.attributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
+        if ((entry.attributes & (FILE_ATTRIBUTE_REPARSE_POINT | FILE_ATTRIBUTE_HIDDEN |
+                                 FILE_ATTRIBUTE_SYSTEM | FILE_ATTRIBUTE_TEMPORARY)) != 0 ||
             AutoSortIsHardExcludedName(entry.name)) {
             continue;
         }
-        if (!AutoSortRuleAcceptsFile(rule, entry.name, entry.size,
-                                     AutoSortAgeSeconds(entry.writeTime), true) &&
-            !AutoSortRuleAcceptsCatchAll(rule, entry.name, entry.size,
-                                         AutoSortAgeSeconds(entry.writeTime), true)) {
+        if (isDirectory) {
+            if (!AutoSortRuleAcceptsFolder(rule, entry.name) &&
+                !AutoSortRuleAcceptsFolderCatchAll(rule, entry.name)) {
+                continue;
+            }
+        } else if (!AutoSortRuleAcceptsFile(rule, entry.name, entry.size,
+                                            AutoSortAgeSeconds(entry.writeTime), true) &&
+                   !AutoSortRuleAcceptsCatchAll(rule, entry.name, entry.size,
+                                                AutoSortAgeSeconds(entry.writeTime), true)) {
             continue;
         }
         std::wstring path = desktopPath + L"\\" + entry.name;
-        HANDLE handle = CreateFileW(path.c_str(), DELETE | FILE_READ_ATTRIBUTES, 0, nullptr,
-                                    OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
-        if (handle == INVALID_HANDLE_VALUE) {
-            plan.locked.push_back(entry.name);
-            continue;
+        if (!isDirectory) {
+            HANDLE handle = CreateFileW(path.c_str(), DELETE | FILE_READ_ATTRIBUTES, 0, nullptr,
+                                        OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+            if (handle == INVALID_HANDLE_VALUE) {
+                plan.locked.push_back(entry.name);
+                continue;
+            }
+            CloseHandle(handle);
         }
-        CloseHandle(handle);
         AutoSortExistingItem item;
         item.name = entry.name;
         item.path = std::move(path);
@@ -12370,24 +12515,31 @@ AutoSortGlobalPlan AutoSortScanGlobalExisting(const std::wstring& desktopPath) {
         return plan;
     }
     for (const AutoSortDesktopEntry& entry : AutoSortListDesktopEntries(desktopPath)) {
-        if ((entry.attributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT |
-                                 FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM |
-                                 FILE_ATTRIBUTE_TEMPORARY)) != 0 ||
+        bool isDirectory = (entry.attributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
+        if ((entry.attributes & (FILE_ATTRIBUTE_REPARSE_POINT | FILE_ATTRIBUTE_HIDDEN |
+                                 FILE_ATTRIBUTE_SYSTEM | FILE_ATTRIBUTE_TEMPORARY)) != 0 ||
             AutoSortIsHardExcludedName(entry.name)) {
             continue;
         }
         const AutoSortGlobalCandidate* target = nullptr;
         ULONGLONG ageSeconds = AutoSortAgeSeconds(entry.writeTime);
         for (const AutoSortGlobalCandidate& candidate : candidates) {
-            if (AutoSortRuleAcceptsFile(candidate.rule, entry.name, entry.size, ageSeconds, true)) {
+            bool accepts = isDirectory
+                               ? AutoSortRuleAcceptsFolder(candidate.rule, entry.name)
+                               : AutoSortRuleAcceptsFile(candidate.rule, entry.name, entry.size,
+                                                         ageSeconds, true);
+            if (accepts) {
                 target = &candidate;
                 break;
             }
         }
         if (!target) {
             for (const AutoSortGlobalCandidate& candidate : candidates) {
-                if (AutoSortRuleAcceptsCatchAll(candidate.rule, entry.name, entry.size, ageSeconds,
-                                                true)) {
+                bool accepts = isDirectory
+                                   ? AutoSortRuleAcceptsFolderCatchAll(candidate.rule, entry.name)
+                                   : AutoSortRuleAcceptsCatchAll(candidate.rule, entry.name,
+                                                                 entry.size, ageSeconds, true);
+                if (accepts) {
                     target = &candidate;
                     break;
                 }
@@ -12397,13 +12549,15 @@ AutoSortGlobalPlan AutoSortScanGlobalExisting(const std::wstring& desktopPath) {
             continue;
         }
         std::wstring path = desktopPath + L"\\" + entry.name;
-        HANDLE handle = CreateFileW(path.c_str(), DELETE | FILE_READ_ATTRIBUTES, 0, nullptr,
-                                    OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
-        if (handle == INVALID_HANDLE_VALUE) {
-            plan.locked.push_back(entry.name);
-            continue;
+        if (!isDirectory) {
+            HANDLE handle = CreateFileW(path.c_str(), DELETE | FILE_READ_ATTRIBUTES, 0, nullptr,
+                                        OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+            if (handle == INVALID_HANDLE_VALUE) {
+                plan.locked.push_back(entry.name);
+                continue;
+            }
+            CloseHandle(handle);
         }
-        CloseHandle(handle);
         AutoSortGlobalPlanItem item;
         item.item.name = entry.name;
         item.item.path = std::move(path);
@@ -12469,11 +12623,19 @@ std::wstring AutoSortFindFreeName(const std::wstring& folderPath,
 HRESULT AutoSortMoveToGroup(const std::wstring& sourcePath,
                             const std::wstring& destinationFolder,
                             const std::wstring& desiredName, std::wstring* movedNameOut,
-                            bool copyMode = false) {
+                            bool copyMode = false, const std::wstring& subfolder = {}) {
     if (movedNameOut) {
         movedNameOut->clear();
     }
-    std::wstring chosenName = AutoSortFindFreeName(destinationFolder, desiredName);
+    std::wstring moveFolder = destinationFolder;
+    std::wstring cleanSubfolder = AutoSortNormalizeSubfolder(subfolder);
+    if (!cleanSubfolder.empty()) {
+        if (!AutoSortEnsureSubfolder(destinationFolder, cleanSubfolder)) {
+            return HRESULT_FROM_WIN32(GetLastError() ? GetLastError() : ERROR_PATH_NOT_FOUND);
+        }
+        moveFolder = destinationFolder + L"\\" + cleanSubfolder;
+    }
+    std::wstring chosenName = AutoSortFindFreeName(moveFolder, desiredName);
     if (chosenName.empty()) {
         return HRESULT_FROM_WIN32(ERROR_ALREADY_EXISTS);
     }
@@ -12489,7 +12651,7 @@ HRESULT AutoSortMoveToGroup(const std::wstring& sourcePath,
     if (FAILED(result)) {
         return result;
     }
-    result = SHCreateItemFromParsingName(destinationFolder.c_str(), nullptr,
+    result = SHCreateItemFromParsingName(moveFolder.c_str(), nullptr,
                                          IID_PPV_ARGS(&destination));
     if (FAILED(result)) {
         return result;
@@ -12512,7 +12674,7 @@ HRESULT AutoSortMoveToGroup(const std::wstring& sourcePath,
         return HRESULT_FROM_WIN32(ERROR_CANCELLED);
     }
     if (movedNameOut) {
-        *movedNameOut = chosenName;
+        *movedNameOut = cleanSubfolder.empty() ? chosenName : cleanSubfolder + L"\\" + chosenName;
     }
     return S_OK;
 }
@@ -12533,15 +12695,16 @@ bool ProcessAutoSortPending(AutoSortWatcherState& state, const std::wstring& key
         return true;  // Deleted or gone.
     }
     DWORD attributes = data.dwFileAttributes;
-    if ((attributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT |
-                       FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM |
-                       FILE_ATTRIBUTE_TEMPORARY)) != 0 ||
+    bool isDirectory = (attributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
+    if ((attributes & (FILE_ATTRIBUTE_REPARSE_POINT | FILE_ATTRIBUTE_HIDDEN |
+                       FILE_ATTRIBUTE_SYSTEM | FILE_ATTRIBUTE_TEMPORARY)) != 0 ||
         AutoSortIsHardExcludedName(pending.name)) {
         return true;
     }
-    ULONGLONG size = ((ULONGLONG)data.nFileSizeHigh << 32) | data.nFileSizeLow;
+    ULONGLONG size = isDirectory ? 0 : (((ULONGLONG)data.nFileSizeHigh << 32) | data.nFileSizeLow);
     std::wstring target = FindAutoSortTargetInFolder(
-        pending.name, size, true, sourceFolder, AutoSortAgeSeconds(data.ftLastWriteTime), true);
+        pending.name, size, !isDirectory, sourceFolder,
+        isDirectory ? 0 : AutoSortAgeSeconds(data.ftLastWriteTime), !isDirectory, isDirectory);
     if (target.empty()) {
         return true;  // Rule was disabled/removed (or no rule accepts it); leave it alone.
     }
@@ -12571,8 +12734,12 @@ bool ProcessAutoSortPending(AutoSortWatcherState& state, const std::wstring& key
 
     // Try to open it exclusively with DELETE access: this fails with a sharing
     // violation while another app is still writing or has the file open.
-    HANDLE handle = CreateFileW(path.c_str(), DELETE | FILE_READ_ATTRIBUTES, 0, nullptr,
-                                OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    // Folders are moved as a whole and skip the file lock / file id checks.
+    HANDLE handle = INVALID_HANDLE_VALUE;
+    if (!isDirectory) {
+        handle = CreateFileW(path.c_str(), DELETE | FILE_READ_ATTRIBUTES, 0, nullptr,
+                             OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    }
     if (handle == INVALID_HANDLE_VALUE) {
         DWORD error = GetLastError();
         if (error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND) {
@@ -12597,31 +12764,42 @@ bool ProcessAutoSortPending(AutoSortWatcherState& state, const std::wstring& key
         return true;
     }
 
-    BY_HANDLE_FILE_INFORMATION info = {};
-    bool haveInfo = GetFileInformationByHandle(handle, &info) != FALSE;
-    std::wstring fileId = haveInfo ? FileIdText(handle) : L"";
-    CloseHandle(handle);
-    if (!haveInfo) {
-        return true;
-    }
-    DWORD handleAttributes = info.dwFileAttributes;
-    if ((handleAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT |
-                             FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM |
-                             FILE_ATTRIBUTE_TEMPORARY)) != 0) {
-        return true;
-    }
-    ULONGLONG handleSize = ((ULONGLONG)info.nFileSizeHigh << 32) | info.nFileSizeLow;
-    if (handleSize != pending.size ||
-        CompareFileTime(&info.ftLastWriteTime, &pending.writeTime) != 0) {
-        pending.seen = false;
-        pending.stableSince = now;
-        pending.lockedSince = 0;
-        pending.nextCheck = now + 300;
-        return false;
+    std::wstring fileId;
+    ULONGLONG handleSize = 0;
+    FILETIME handleWriteTime = data.ftLastWriteTime;
+    if (isDirectory) {
+        handleSize = 0;
+    } else {
+        BY_HANDLE_FILE_INFORMATION info = {};
+        bool haveInfo = handle != INVALID_HANDLE_VALUE &&
+                        GetFileInformationByHandle(handle, &info) != FALSE;
+        fileId = haveInfo ? FileIdText(handle) : L"";
+        if (handle != INVALID_HANDLE_VALUE) {
+            CloseHandle(handle);
+        }
+        if (!haveInfo) {
+            return true;
+        }
+        DWORD handleAttributes = info.dwFileAttributes;
+        if ((handleAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT |
+                                 FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM |
+                                 FILE_ATTRIBUTE_TEMPORARY)) != 0) {
+            return true;
+        }
+        handleSize = ((ULONGLONG)info.nFileSizeHigh << 32) | info.nFileSizeLow;
+        handleWriteTime = info.ftLastWriteTime;
+        if (handleSize != pending.size ||
+            CompareFileTime(&info.ftLastWriteTime, &pending.writeTime) != 0) {
+            pending.seen = false;
+            pending.stableSince = now;
+            pending.lockedSince = 0;
+            pending.nextCheck = now + 300;
+            return false;
+        }
     }
 
-    std::wstring idKey = AutoSortRecentIdKey(fileId, handleSize, info.ftLastWriteTime);
-    std::wstring nameKey = AutoSortRecentNameKey(pending.name, handleSize, info.ftLastWriteTime);
+    std::wstring idKey = isDirectory ? L"" : AutoSortRecentIdKey(fileId, handleSize, handleWriteTime);
+    std::wstring nameKey = AutoSortRecentNameKey(pending.name, handleSize, handleWriteTime);
     if (IsAutoSortRecent(state, idKey, nameKey, now)) {
         Wh_Log(L"Auto-sort: left \"%s\" on the Desktop (it was just moved out of a group)",
                pending.name.c_str());
@@ -12629,7 +12807,8 @@ bool ProcessAutoSortPending(AutoSortWatcherState& state, const std::wstring& key
     }
 
     std::wstring movedName;
-    HRESULT result = AutoSortMoveToGroup(path, target, pending.name, &movedName, copyMode);
+    HRESULT result = AutoSortMoveToGroup(path, target, pending.name, &movedName, copyMode,
+                                         targetRule.subfolder);
     if (SUCCEEDED(result)) {
         AutoSortRecent recent;
         recent.idKey = idKey;
@@ -17622,6 +17801,8 @@ constexpr WORD kAutoSortIdMinSize = 1127;
 constexpr WORD kAutoSortIdMinAge = 1128;
 constexpr WORD kAutoSortIdMaxAge = 1129;
 constexpr WORD kAutoSortIdTest = 1130;
+constexpr WORD kAutoSortIdIncludeFolders = 1131;
+constexpr WORD kAutoSortIdSubfolder = 1132;
 
 bool PickFolderDialog(HWND owner, const std::wstring& title, std::wstring* folderOut);
 
@@ -17776,7 +17957,9 @@ std::vector<BYTE> BuildAutoSortDialogTemplate() {
     items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 288, 181, 268, 30, 0, kStatic,
                      Tr(Text::AutoSortRegexHint)});
 
-    constexpr short kExtraY = 218;
+    constexpr short kExtraY = 236;
+    items.push_back({BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 8, 214, 548, 11,
+                     kAutoSortIdIncludeFolders, kButton, Tr(Text::AutoSortIncludeFolders)});
     items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, kExtraY, 548, 9, 0,
                      kStatic, Tr(Text::AutoSortExtra)});
     items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, (short)(kExtraY + 13), 174, 10, 0,
@@ -17791,18 +17974,22 @@ std::vector<BYTE> BuildAutoSortDialogTemplate() {
                      kStatic, Tr(Text::AutoSortDelay)});
     items.push_back({kEditStyle, WS_EX_CLIENTEDGE, 380, (short)(kExtraY + 24), 100, 13,
                      kAutoSortIdDelay, kEdit, L""});
-    items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, (short)(kExtraY + 43), 548, 10, 0,
+    items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, (short)(kExtraY + 43), 268, 10, 0,
                      kStatic, Tr(Text::AutoSortExclusions)});
-    items.push_back({kEditStyle, WS_EX_CLIENTEDGE, 8, (short)(kExtraY + 54), 548, 13,
+    items.push_back({kEditStyle, WS_EX_CLIENTEDGE, 8, (short)(kExtraY + 54), 268, 13,
                      kAutoSortIdExclusions, kEdit, L""});
+    items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 288, (short)(kExtraY + 43), 268, 10, 0,
+                     kStatic, Tr(Text::AutoSortSubfolder)});
+    items.push_back({kEditStyle, WS_EX_CLIENTEDGE, 288, (short)(kExtraY + 54), 268, 13,
+                     kAutoSortIdSubfolder, kEdit, L""});
     items.push_back({SS_LEFT | WS_CHILD | WS_VISIBLE, 0, 8, (short)(kExtraY + 68), 548, 20, 0,
                      kStatic, Tr(Text::AutoSortExclusionsHint)});
 
-    items.push_back({BS_PUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 8, 311,
+    items.push_back({BS_PUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 8, 329,
                      112, 15, kAutoSortIdTest, kButton, Tr(Text::AutoSortTestRules)});
-    items.push_back({BS_DEFPUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 426, 311,
+    items.push_back({BS_DEFPUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 426, 329,
                      58, 15, IDOK, kButton, Tr(Text::AutoSortOk)});
-    items.push_back({BS_PUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 494, 311,
+    items.push_back({BS_PUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 0, 494, 329,
                      62, 15, IDCANCEL, kButton, Tr(Text::AutoSortCancel)});
 
     std::vector<BYTE> bytes;
@@ -17813,7 +18000,7 @@ std::vector<BYTE> BuildAutoSortDialogTemplate() {
     AutoSortPutShort(bytes, 0);
     AutoSortPutShort(bytes, 0);
     AutoSortPutShort(bytes, 564);
-    AutoSortPutShort(bytes, 334);
+    AutoSortPutShort(bytes, 352);
     AutoSortPutWord(bytes, 0);  // No menu.
     AutoSortPutWord(bytes, 0);  // Default dialog window class (#32770).
     AutoSortPutString(bytes, L"");  // Title is set in WM_INITDIALOG.
@@ -18032,6 +18219,10 @@ INT_PTR CALLBACK AutoSortDialogProc(HWND dialog, UINT message, WPARAM wParam, LP
             for (int id : {kAutoSortIdPriority, kAutoSortIdMaxSize, kAutoSortIdDelay}) {
                 SendDlgItemMessageW(dialog, id, EM_SETLIMITTEXT, 12, 0);
             }
+            CheckDlgButton(dialog, kAutoSortIdIncludeFolders,
+                           rule.includeFolders ? BST_CHECKED : BST_UNCHECKED);
+            SetDlgItemTextW(dialog, kAutoSortIdSubfolder, rule.subfolder.c_str());
+            SendDlgItemMessageW(dialog, kAutoSortIdSubfolder, EM_SETLIMITTEXT, 260, 0);
             std::wstring exclusions;
             for (const std::wstring& exclusion : rule.exclusions) {
                 if (!exclusions.empty()) {
@@ -18104,6 +18295,8 @@ INT_PTR CALLBACK AutoSortDialogProc(HWND dialog, UINT message, WPARAM wParam, LP
                 rule.enabled = IsDlgButtonChecked(dialog, kAutoSortIdEnable) == BST_CHECKED;
                 rule.copyMode = IsDlgButtonChecked(dialog, kAutoSortIdCopy) == BST_CHECKED;
                 rule.catchAll = IsDlgButtonChecked(dialog, kAutoSortIdCatchAll) == BST_CHECKED;
+                rule.includeFolders =
+                    IsDlgButtonChecked(dialog, kAutoSortIdIncludeFolders) == BST_CHECKED;
                 for (int category = 0; category < kAutoSortCategoryCount; category++) {
                     if (IsDlgButtonChecked(dialog, (int)(kAutoSortIdCategoryBase + category)) ==
                         BST_CHECKED) {
@@ -18184,6 +18377,11 @@ INT_PTR CALLBACK AutoSortDialogProc(HWND dialog, UINT message, WPARAM wParam, LP
                          exclusionsBuffer.data(), &invalidExclusions, true)) {
                     AutoSortAddUnique(rule.exclusions, exclusion);
                 }
+                int subfolderLength = GetWindowTextLengthW(GetDlgItem(dialog, kAutoSortIdSubfolder));
+                std::vector<WCHAR> subfolderBuffer((size_t)std::max(subfolderLength, 64) + 1, L'\0');
+                GetDlgItemTextW(dialog, kAutoSortIdSubfolder, subfolderBuffer.data(),
+                                (int)subfolderBuffer.size());
+                rule.subfolder = AutoSortNormalizeSubfolder(subfolderBuffer.data());
 
                 if (!invalidPatterns.empty() || !invalidExclusions.empty()) {
                     std::wstring text = Tr(Text::AutoSortBadPattern);
@@ -19246,7 +19444,7 @@ void ExecuteGlobalAutoSort(const std::vector<AutoSortGlobalPlanItem>& items,
         bool copyMode = groupRule.copyMode;
         std::wstring movedName;
         HRESULT result = AutoSortMoveToGroup(sourcePath, item.groupPath, item.item.name,
-                                             &movedName, copyMode);
+                                             &movedName, copyMode, groupRule.subfolder);
         if (FAILED(result)) {
             failed++;
             continue;
@@ -19341,7 +19539,8 @@ void ExecuteAutoSortModalAction() {
         }
         std::wstring movedName;
         HRESULT result =
-            AutoSortMoveToGroup(item.path, groupPath, item.name, &movedName, rule.copyMode);
+            AutoSortMoveToGroup(item.path, groupPath, item.name, &movedName, rule.copyMode,
+                                rule.subfolder);
         if (SUCCEEDED(result)) {
             AutoSortJournalEntry entry;
             entry.sourceName = item.name;
@@ -20976,7 +21175,7 @@ void OpenProjectReleasesPage(HWND owner) {
     }
 }
 
-constexpr PCWSTR kCurrentAppVersion = L"1.6.0";
+constexpr PCWSTR kCurrentAppVersion = L"1.7.0";
 
 bool FetchLatestReleaseTag(std::wstring* tagOut) {
     tagOut->clear();
@@ -21124,6 +21323,53 @@ void CheckForUpdates(HWND owner) {
         return;
     }
     CloseHandle(thread);
+}
+
+bool ShouldRunBackgroundUpdateCheck() {
+    HKEY key = nullptr;
+    DWORD today = 0;
+    SYSTEMTIME now;
+    GetLocalTime(&now);
+    today = (DWORD)now.wYear * 10000 + (DWORD)now.wMonth * 100 + now.wDay;
+    if (RegCreateKeyExW(HKEY_CURRENT_USER, L"Software\\DesktopAppGroupsPlus", 0, nullptr, 0,
+                        KEY_READ | KEY_WRITE, nullptr, &key, nullptr) != ERROR_SUCCESS) {
+        return true;
+    }
+    DWORD last = 0, size = sizeof(last), type = 0;
+    if (RegQueryValueExW(key, L"LastUpdateCheck", nullptr, &type, (LPBYTE)&last, &size) ==
+            ERROR_SUCCESS &&
+        type == REG_DWORD && last == today) {
+        RegCloseKey(key);
+        return false;
+    }
+    RegSetValueExW(key, L"LastUpdateCheck", 0, REG_DWORD, (const BYTE*)&today, sizeof(today));
+    RegCloseKey(key);
+    return true;
+}
+
+DWORD WINAPI UpdateBackgroundThread(LPVOID) {
+    std::wstring latest;
+    if (FetchLatestReleaseTag(&latest) && CompareVersionStrings(latest, kCurrentAppVersion) > 0) {
+        if (g_desktopDefView.load()) {
+            RequestAutoSortToast(std::wstring(Tr(Text::UpdateAvailableToast)) + latest);
+        }
+    }
+    return 0;
+}
+
+void MaybeCheckUpdatesInBackground() {
+    static std::atomic<bool> started{false};
+    bool expected = false;
+    if (!started.compare_exchange_strong(expected, true)) {
+        return;
+    }
+    if (!ShouldRunBackgroundUpdateCheck()) {
+        return;
+    }
+    HANDLE thread = CreateThread(nullptr, 0, UpdateBackgroundThread, nullptr, 0, nullptr);
+    if (thread) {
+        CloseHandle(thread);
+    }
 }
 
 void RunSearchCommand(int command, HWND owner) {
@@ -21747,17 +21993,13 @@ void UnregisterSendToGroupHotkey() {
 
 bool GetForegroundExplorerSelectionFiles(std::vector<std::wstring>* out) {
     HWND foreground = GetForegroundWindow();
-    if (!foreground) {
-        return false;
-    }
-    HWND root = GetAncestor(foreground, GA_ROOT);
-    if (!root) {
-        return false;
-    }
-    wchar_t cls[64] = {};
-    GetClassNameW(root, cls, 64);
-    if (_wcsicmp(cls, L"CabinetWClass") != 0 && _wcsicmp(cls, L"ExploreWClass") != 0) {
-        return false;
+    HWND root = foreground ? GetAncestor(foreground, GA_ROOT) : nullptr;
+    bool foregroundIsExplorer = false;
+    if (root) {
+        wchar_t cls[64] = {};
+        GetClassNameW(root, cls, 64);
+        foregroundIsExplorer =
+            _wcsicmp(cls, L"CabinetWClass") == 0 || _wcsicmp(cls, L"ExploreWClass") == 0;
     }
     ComPtr<IShellWindows> windows;
     if (FAILED(CoCreateInstance(CLSID_ShellWindows, nullptr, CLSCTX_ALL,
@@ -21787,20 +22029,23 @@ bool GetForegroundExplorerSelectionFiles(std::vector<std::wstring>* out) {
         }
         HWND browserWindow = nullptr;
         browser->GetWindow(&browserWindow);
-        if (!browserWindow || GetAncestor(browserWindow, GA_ROOT) != root) {
+        if (!browserWindow) {
+            continue;
+        }
+        if (foregroundIsExplorer && GetAncestor(browserWindow, GA_ROOT) != root) {
             continue;
         }
         ComPtr<IShellView> view;
         if (FAILED(browser->QueryActiveShellView(&view)) || !view) {
-            return false;
+            continue;
         }
         ComPtr<IFolderView2> folderView;
         if (FAILED(view.As(&folderView)) || !folderView) {
-            return false;
+            continue;
         }
         ComPtr<IShellItemArray> selection;
         if (FAILED(folderView->GetSelection(FALSE, &selection)) || !selection) {
-            return false;
+            continue;
         }
         DWORD itemCount = 0;
         selection->GetCount(&itemCount);
@@ -21815,9 +22060,11 @@ bool GetForegroundExplorerSelectionFiles(std::vector<std::wstring>* out) {
                 CoTaskMemFree(path);
             }
         }
-        return !out->empty();
+        if (!out->empty() || foregroundIsExplorer) {
+            return !out->empty();
+        }
     }
-    return false;
+    return !out->empty();
 }
 
 bool GetClipboardFiles(std::vector<std::wstring>* out) {
@@ -23878,7 +24125,7 @@ bool CreateBackupInParent(HWND owner, const std::wstring& parent, PCWSTR namePre
                                kAutoSortEnabledKey, kAutoSortPatternsKey,
                                kAutoSortPriorityKey, kAutoSortMaxSizeMbKey,
                                kAutoSortDelaySecKey, kAutoSortExclusionsKey,
-                               kAutoSortFoldersKey, kAutoSortCopyKey, kAutoSortCatchAllKey,
+                               kAutoSortFoldersKey, kAutoSortIncludeFoldersKey, kAutoSortSubfolderKey, kAutoSortCopyKey, kAutoSortCatchAllKey,
                                kAutoSortMinSizeMbKey, kAutoSortMinAgeDaysKey,
                                kAutoSortMaxAgeDaysKey}) {
                 std::wstring value = ReadGroupValue(folderPath, key);
@@ -24128,7 +24375,7 @@ int RestoreBackupFolder(HWND owner, const std::wstring& source, bool* anyFailedO
         // watched folders active on the restored group.
         for (PCWSTR key : {kAutoSortEnabledKey, kAutoSortPatternsKey, kAutoSortPriorityKey,
                            kAutoSortMaxSizeMbKey, kAutoSortDelaySecKey, kAutoSortExclusionsKey,
-                           kAutoSortFoldersKey, kAutoSortCopyKey, kAutoSortCatchAllKey,
+                           kAutoSortFoldersKey, kAutoSortIncludeFoldersKey, kAutoSortSubfolderKey, kAutoSortCopyKey, kAutoSortCatchAllKey,
                            kAutoSortMinSizeMbKey, kAutoSortMinAgeDaysKey, kAutoSortMaxAgeDaysKey}) {
             std::wstring value = ReadBackupIniValue(iniPath, sectionName.c_str(), key);
             if (!value.empty() && IsValidBackupStringValue(key, value)) {
@@ -24405,14 +24652,16 @@ AutoSortRetryStats RetryAutoSortFailures() {
             std::wstring path = sourceFolder + L"\\" + entry.name;
             WIN32_FILE_ATTRIBUTE_DATA data = {};
             if (!GetFileAttributesExW(path.c_str(), GetFileExInfoStandard, &data) ||
-                (data.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY |
-                                          FILE_ATTRIBUTE_REPARSE_POINT))) {
+                (data.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT)) {
                 changed = true;  // Gone already: forget it.
                 continue;
             }
-            ULONGLONG size = ((ULONGLONG)data.nFileSizeHigh << 32) | data.nFileSizeLow;
+            bool isDirectory = (data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
+            ULONGLONG size = isDirectory ? 0 : (((ULONGLONG)data.nFileSizeHigh << 32) | data.nFileSizeLow);
             std::wstring target = FindAutoSortTargetInFolder(
-                entry.name, size, true, sourceFolder, AutoSortAgeSeconds(data.ftLastWriteTime), true);
+                entry.name, size, !isDirectory, sourceFolder,
+                isDirectory ? 0 : AutoSortAgeSeconds(data.ftLastWriteTime), !isDirectory,
+                isDirectory);
             if (target.empty() || !IsGroupFolder(target)) {
                 changed = true;  // Rule disabled or changed: nothing to retry into.
                 continue;
@@ -24421,7 +24670,8 @@ AutoSortRetryStats RetryAutoSortFailures() {
             bool copyMode = targetRule.copyMode;
             stats.total++;
             std::wstring movedName;
-            HRESULT result = AutoSortMoveToGroup(path, target, entry.name, &movedName, copyMode);
+            HRESULT result = AutoSortMoveToGroup(path, target, entry.name, &movedName, copyMode,
+                                                 targetRule.subfolder);
             if (FAILED(result)) {
                 remaining.push_back(entry);
                 continue;
@@ -27179,6 +27429,7 @@ void SyncGroupTiles() {
     }
     UpdateSearchHotkey(defView);
     UpdateSendToGroupHotkey(defView);
+    MaybeCheckUpdatesInBackground();
     // Keyboard navigation of the tiles: a GetMessage hook on this (the
     // desktop's) thread sees Tab and the other keys before IsDialogMessage
     // turns them into focus changes. It has to be installed from this thread.

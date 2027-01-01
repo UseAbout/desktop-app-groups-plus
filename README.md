@@ -21,7 +21,7 @@ A fork of [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) f
 ### What it is
 
 The mod turns desktop shortcuts and files into **groups** that behave like Start menu folders: each group is drawn on the desktop as its own tile, and clicking (or hovering over) it opens a neat popup. **Plus** adds flexible tile styling and drag behaviour, configurable per group or for all groups at once. It is based on [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) by Markc719 (MIT); all original features are kept.
-- **New in 1.6.0:** “Move to group…” in Explorer’s context menu, dropping files into an open group popup and a search command to move files; smarter auto-sort with size/age filters, `re:` regular expressions, copy mode and a catch-all rule; a bounded thumbnail cache; a first-run welcome tour and Check for updates. Smoother cached rendering and a flicker-free fade for the popup and settings. Search results and group tiles now reuse their drawing buffers and layered-window bitmaps, cutting allocations and copies while typing or hovering. The 1.6 update adds dark native dialogs, a localized multi-file Move to group dialog with undo, Smart Auto-Sort rule testing and an all-groups rules screen, a Diagnostics report, real GitHub update checks, a global Send-to-group hotkey (Ctrl+Alt+G) and undoable drag-and-drop with a summary toast.
+- **New in 1.7.0:** “Move to group…” in Explorer’s context menu, dropping files into an open group popup and a search command to move files; smarter auto-sort with size/age filters, `re:` regular expressions, copy mode and a catch-all rule; a bounded thumbnail cache; a first-run welcome tour and Check for updates. Smoother cached rendering and a flicker-free fade for the popup and settings. Search results and group tiles now reuse their drawing buffers and layered-window bitmaps, cutting allocations and copies while typing or hovering. The 1.6 update adds dark native dialogs, a localized multi-file Move to group dialog with undo, Smart Auto-Sort rule testing and an all-groups rules screen, a Diagnostics report, real GitHub update checks, a global Send-to-group hotkey (Ctrl+Alt+G) and undoable drag-and-drop with a summary toast. Version 1.7 can sort whole folders by rules, move auto-sorted items into a subfolder inside the group, checks GitHub for updates once a day in the background, completes the new 1.6/1.7 translations in all 15 languages, lets the Send-to-group hotkey use the selection of an open Explorer window and adds MP4 demo links to the site.
 
 
 ### Features
@@ -66,7 +66,7 @@ Explorer menu captions also follow the Windows display language: on non-Russian 
 
 ### Installation
 
-1. Download **`DesktopAppGroupsPlus-Setup-1.6.0.exe`** from the [Releases](../../releases/latest) page.
+1. Download **`DesktopAppGroupsPlus-Setup-1.7.0.exe`** from the [Releases](../../releases/latest) page.
 2. Run the installer (administrator rights required) and follow the wizard. The installer UI is available in English and Russian.
 3. What the installer does:
    - checks for **Windhawk**; if it is missing, silently installs the bundled official Windhawk 2.0.0-beta.1 setup (this may take a few minutes and needs internet on the first Windhawk run);
@@ -142,7 +142,7 @@ Build (Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.php) an
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "/r:System.Windows.Forms.dll" "/r:System.Drawing.dll" "helper\DesktopAppGroupsCreate.cs"
 # 3. Build the installer (ISCC.exe from Inno Setup 6):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Output: build\dist\DesktopAppGroupsPlus-Setup-1.6.0.exe
+# Output: build\dist\DesktopAppGroupsPlus-Setup-1.7.0.exe
 ```
 
 You can also install the mod manually: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` and enable it in Windhawk (local mod ID: `local@desktop-app-groups-plus`). The "New → App Group" integration needs `DesktopAppGroupsCreate.exe` and the registry entries from the `[Registry]` section of the `.iss` script.
@@ -168,7 +168,7 @@ You can also install the mod manually: `windhawk-cli.exe mod install --file src\
 Мод объединяет ярлыки и файлы в **группы**, похожие на папки меню «Пуск»: каждая группа рисуется на рабочем столе собственной плиткой, а по клику (или наведению) открывается аккуратным всплывающим окном. В отличие от оригинала, плитку можно гибко оформить и настроить её поведение — отдельно для каждой группы или сразу для всех.
 
 Основа — [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) от Markc719 (MIT). Все возможности оригинала сохранены.
-- **Новое в 1.6.0:** «Переместить в группу…» в контекстном меню Проводника, перетаскивание файлов в открытое окно группы и команда поиска для перемещения файлов; умная автосортировка с фильтрами размера и возраста, регулярными выражениями `re:`, режимом копирования и захватом остатка; ограниченный кэш миниатюр; приветственный тур при первом запуске и «Проверить обновления». Более плавная отрисовка благодаря кэшированию и появление без мерцания у всплывающего окна и панели настроек. Результаты поиска и плитки групп теперь переиспользуют буферы отрисовки и битмапы слоёных окон, уменьшая выделения и копирования при вводе и наведении. В 1.6 добавлены тёмные системные диалоги, локализованный многфайловый диалог «Переместить в группу» с отменой, проверка правил и общий экран правил всех групп, отчёт диагностики, настоящая проверка обновлений на GitHub, глобальная горячая клавиша «Отправить в группу» (Ctrl+Alt+G) и отменяемое перетаскивание с итоговым тостом.
+- **Новое в 1.7.0:** «Переместить в группу…» в контекстном меню Проводника, перетаскивание файлов в открытое окно группы и команда поиска для перемещения файлов; умная автосортировка с фильтрами размера и возраста, регулярными выражениями `re:`, режимом копирования и захватом остатка; ограниченный кэш миниатюр; приветственный тур при первом запуске и «Проверить обновления». Более плавная отрисовка благодаря кэшированию и появление без мерцания у всплывающего окна и панели настроек. Результаты поиска и плитки групп теперь переиспользуют буферы отрисовки и битмапы слоёных окон, уменьшая выделения и копирования при вводе и наведении. В 1.6 добавлены тёмные системные диалоги, локализованный многфайловый диалог «Переместить в группу» с отменой, проверка правил и общий экран правил всех групп, отчёт диагностики, настоящая проверка обновлений на GitHub, глобальная горячая клавиша «Отправить в группу» (Ctrl+Alt+G) и отменяемое перетаскивание с итоговым тостом. В 1.7 можно сортировать целые папки по правилам, переносить автосортированные объекты в подпапку внутри группы, раз в сутки проверять обновления на GitHub в фоне, завершены переводы новых строк 1.6/1.7 на все 15 языков, горячая клавиша «Отправить в группу» использует выделение в открытом окне Проводника, а на сайте появились ссылки на MP4-демо.
 
 
 ### Возможности
@@ -213,7 +213,7 @@ You can also install the mod manually: `windhawk-cli.exe mod install --file src\
 
 ### Установка
 
-1. Скачайте **`DesktopAppGroupsPlus-Setup-1.6.0.exe`** со страницы [Releases](../../releases/latest).
+1. Скачайте **`DesktopAppGroupsPlus-Setup-1.7.0.exe`** со страницы [Releases](../../releases/latest).
 2. Запустите установщик (потребуются права администратора) и следуйте шагам мастера. Язык установщика — русский или английский.
 3. Что делает установщик:
    - проверяет наличие **Windhawk**; если его нет, тихо устанавливает приложенный официальный установщик Windhawk 2.0.0-beta.1 (может занять несколько минут и требует интернет на первом запуске Windhawk);
@@ -291,7 +291,7 @@ docs/screenshots/                    скриншоты для README
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "/r:System.Windows.Forms.dll" "/r:System.Drawing.dll" "helper\DesktopAppGroupsCreate.cs"
 # 3. Собрать установщик (ISCC.exe из папки Inno Setup 6):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Результат: build\dist\DesktopAppGroupsPlus-Setup-1.6.0.exe
+# Результат: build\dist\DesktopAppGroupsPlus-Setup-1.7.0.exe
 ```
 
 Мод также можно установить вручную в Windhawk: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled`, затем включить в Windhawk (ID локального мода — `local@desktop-app-groups-plus`). Для пункта «Создать → Группа приложений» потребуется вручную зарегистрировать `DesktopAppGroupsCreate.exe` (см. секцию `[Registry]` в `.iss`).
@@ -315,7 +315,7 @@ Ein Fork von [Desktop App Groups](https://github.com/Markc719/desktop-app-groups
 ### Was ist das?
 
 Der Mod verwandelt Desktop-Verknüpfungen und Dateien in **Gruppen**, die sich wie Ordner im Startmenü verhalten: Jede Gruppe erscheint als eigene Kachel auf dem Desktop, und per Klick (oder Daraufzeigen) öffnet sich ein aufgeräumtes Popup. **Plus** ergänzt flexible Kachelgestaltung und Zieh-Verhalten – pro Gruppe oder für alle Gruppen gleichzeitig. Grundlage ist [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) von Markc719 (MIT); alle Funktionen des Originals bleiben erhalten.
-- **Neu in 1.6.0:** „In Gruppe verschieben…“ im Explorer-Kontextmenü, Dateien in ein geöffnetes Gruppenfenster ziehen und ein Suchbefehl zum Verschieben von Dateien; klügere Auto-Sortierung mit Größen-/Altersfiltern, `re:`-Ausdrücken, Kopiermodus und Auffangregel; begrenzter Miniaturbild-Cache; Begrüßungstour beim ersten Start und „Nach Updates suchen“. Flüssigeres, gecachtes Zeichnen und ein flimmerfreies Einblenden für Popup und Einstellungen. Suchergebnisse und Gruppenkacheln verwenden jetzt ihre Zeichenpuffer und Bitmaps geschichteter Fenster wieder, was Allokationen und Kopien beim Tippen und Überfahren reduziert. Das Update 1.6 bringt dunkle native Dialoge, einen lokalisierten Mehrfach-Dialog „In Gruppe verschieben“ mit Rückgängig-Funktion, Regel-Tests und eine Übersicht aller Gruppenregeln, einen Diagnosebericht, echte GitHub-Updateprüfung, einen globalen Hotkey „In Gruppe verschieben“ (Ctrl+Alt+G) sowie rückgängig machbares Drag-and-drop mit Zusammenfassung.
+- **Neu in 1.7.0:** „In Gruppe verschieben…“ im Explorer-Kontextmenü, Dateien in ein geöffnetes Gruppenfenster ziehen und ein Suchbefehl zum Verschieben von Dateien; klügere Auto-Sortierung mit Größen-/Altersfiltern, `re:`-Ausdrücken, Kopiermodus und Auffangregel; begrenzter Miniaturbild-Cache; Begrüßungstour beim ersten Start und „Nach Updates suchen“. Flüssigeres, gecachtes Zeichnen und ein flimmerfreies Einblenden für Popup und Einstellungen. Suchergebnisse und Gruppenkacheln verwenden jetzt ihre Zeichenpuffer und Bitmaps geschichteter Fenster wieder, was Allokationen und Kopien beim Tippen und Überfahren reduziert. Das Update 1.6 bringt dunkle native Dialoge, einen lokalisierten Mehrfach-Dialog „In Gruppe verschieben“ mit Rückgängig-Funktion, Regel-Tests und eine Übersicht aller Gruppenregeln, einen Diagnosebericht, echte GitHub-Updateprüfung, einen globalen Hotkey „In Gruppe verschieben“ (Ctrl+Alt+G) sowie rückgängig machbares Drag-and-drop mit Zusammenfassung. Version 1.7 kann ganze Ordner nach Regeln sortieren, automatisch sortierte Elemente in einen Unterordner der Gruppe verschieben, prüft einmal täglich im Hintergrund auf GitHub nach Updates, vervollständigt die neuen 1.6/1.7-Übersetzungen in allen 15 Sprachen, nutzt für den Hotkey „In Gruppe verschieben“ die Auswahl eines offenen Explorer-Fensters und ergänzt MP4-Demolinks auf der Website.
 
 
 ### Funktionen
@@ -360,7 +360,7 @@ Die Beschriftungen der Explorer-Menüs folgen ebenfalls der Windows-Anzeigesprac
 
 ### Installation
 
-1. Lade **`DesktopAppGroupsPlus-Setup-1.6.0.exe`** von der Seite [Releases](../../releases/latest) herunter.
+1. Lade **`DesktopAppGroupsPlus-Setup-1.7.0.exe`** von der Seite [Releases](../../releases/latest) herunter.
 2. Starte den Installer (Administratorrechte erforderlich) und folge dem Assistenten. Die Installer-Oberfläche ist auf Englisch und Russisch verfügbar.
 3. Was der Installer macht:
    - prüft, ob **Windhawk** vorhanden ist; falls nicht, installiert er still das mitgelieferte offizielle Windhawk-2.0.0-beta.1-Setup (kann einige Minuten dauern und benötigt beim ersten Windhawk-Start Internet);
@@ -436,7 +436,7 @@ Build (Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.php) un
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "/r:System.Windows.Forms.dll" "/r:System.Drawing.dll" "helper\DesktopAppGroupsCreate.cs"
 # 3. Installer bauen (ISCC.exe aus dem Inno-Setup-6-Ordner):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Ergebnis: build\dist\DesktopAppGroupsPlus-Setup-1.6.0.exe
+# Ergebnis: build\dist\DesktopAppGroupsPlus-Setup-1.7.0.exe
 ```
 
 Du kannst den Mod auch manuell installieren: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` und ihn anschließend in Windhawk aktivieren (lokale Mod-ID: `local@desktop-app-groups-plus`). Für die Integration „New → App Group“ werden `DesktopAppGroupsCreate.exe` und die Registry-Einträge aus dem Abschnitt `[Registry]` der `.iss`-Datei benötigt.
@@ -460,7 +460,7 @@ Un fork de [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) 
 ### Ce que c’est
 
 Le mod transforme les raccourcis et fichiers du bureau en **groupes** qui se comportent comme des dossiers du menu Démarrer : chaque groupe s’affiche sur le bureau sous forme de tuile et s’ouvre au clic (ou au survol) dans une fenêtre contextuelle soignée. **Plus** ajoute une personnalisation souple des tuiles et un comportement de glisser-déposer configurable par groupe ou pour tous les groupes à la fois. Il repose sur [Desktop App Groups](https://github.com/Markc719/desktop-app-groups) de Markc719 (MIT) ; toutes les fonctions d’origine sont conservées.
-- **Nouveau dans la 1.6.0 :** « Déplacer vers le groupe… » dans le menu contextuel de l’Explorateur, glisser-déposer dans une fenêtre de groupe ouverte et commande de recherche pour déplacer des fichiers ; tri automatique plus intelligent avec filtres taille/âge, expressions `re:`, mode copie et règle de rattrapage ; cache de miniatures borné ; visite de bienvenue au premier lancement et « Rechercher des mises à jour ». Rendu plus fluide grâce au cache et apparition sans scintillement pour la popup et les paramètres. Les résultats de recherche et les vignettes de groupe réutilisent désormais leurs tampons de dessin et bitmaps superposés, réduisant allocations et copies pendant la saisie et le survol. La mise à jour 1.6 ajoute des boîtes de dialogue natives sombres, une boîte localisée « Déplacer vers un groupe » multi-fichiers avec annulation, le test des règles et un écran des règles de tous les groupes, un rapport de diagnostic, une vraie vérification des mises à jour GitHub, un raccourci global « Envoyer vers un groupe » (Ctrl+Alt+G) et le glisser-déposer annulable avec résumé.
+- **Nouveau dans la 1.7.0 :** « Déplacer vers le groupe… » dans le menu contextuel de l’Explorateur, glisser-déposer dans une fenêtre de groupe ouverte et commande de recherche pour déplacer des fichiers ; tri automatique plus intelligent avec filtres taille/âge, expressions `re:`, mode copie et règle de rattrapage ; cache de miniatures borné ; visite de bienvenue au premier lancement et « Rechercher des mises à jour ». Rendu plus fluide grâce au cache et apparition sans scintillement pour la popup et les paramètres. Les résultats de recherche et les vignettes de groupe réutilisent désormais leurs tampons de dessin et bitmaps superposés, réduisant allocations et copies pendant la saisie et le survol. La mise à jour 1.6 ajoute des boîtes de dialogue natives sombres, une boîte localisée « Déplacer vers un groupe » multi-fichiers avec annulation, le test des règles et un écran des règles de tous les groupes, un rapport de diagnostic, une vraie vérification des mises à jour GitHub, un raccourci global « Envoyer vers un groupe » (Ctrl+Alt+G) et le glisser-déposer annulable avec résumé. La version 1.7 peut trier des dossiers entiers selon les règles, déplacer les éléments triés automatiquement dans un sous-dossier du groupe, vérifier une fois par jour les mises à jour GitHub en arrière-plan, complète les traductions 1.6/1.7 dans les 15 langues, utilise la sélection d’une fenêtre de l’Explorateur pour le raccourci « Envoyer vers un groupe » et ajoute des liens MP4 de démonstration sur le site.
 
 
 ### Fonctionnalités
@@ -505,7 +505,7 @@ Les libellés des menus de l’Explorateur suivent aussi la langue d’affichage
 
 ### Installation
 
-1. Téléchargez **`DesktopAppGroupsPlus-Setup-1.6.0.exe`** depuis la page [Releases](../../releases/latest).
+1. Téléchargez **`DesktopAppGroupsPlus-Setup-1.7.0.exe`** depuis la page [Releases](../../releases/latest).
 2. Lancez l’installateur (droits administrateur requis) et suivez l’assistant. L’interface de l’installateur est disponible en anglais et en russe.
 3. Ce que fait l’installateur :
    - vérifie la présence de **Windhawk** ; s’il est absent, installe silencieusement l’installateur officiel Windhawk 2.0.0-beta.1 fourni (cela peut prendre quelques minutes et nécessite Internet au premier lancement de Windhawk) ;
@@ -581,7 +581,7 @@ Compilation (Windows, PowerShell, [Inno Setup 6](https://jrsoftware.org/isinfo.p
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "/r:System.Windows.Forms.dll" "/r:System.Drawing.dll" "helper\DesktopAppGroupsCreate.cs"
 # 3. Générer l’installateur (ISCC.exe du dossier Inno Setup 6) :
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# Résultat : build\dist\DesktopAppGroupsPlus-Setup-1.6.0.exe
+# Résultat : build\dist\DesktopAppGroupsPlus-Setup-1.7.0.exe
 ```
 
 Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled`, puis l’activer dans Windhawk (ID du mod local : `local@desktop-app-groups-plus`). L’intégration « New → App Group » nécessite `DesktopAppGroupsCreate.exe` et les entrées de registre de la section `[Registry]` du fichier `.iss`.
@@ -605,7 +605,7 @@ Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install 
 ### 这是什么
 
 该模组把桌面快捷方式和文件整理成类似「开始」菜单文件夹的**组**：每个组在桌面上显示为独立的磁贴，单击（或悬停）即可打开整洁的弹出窗口。**Plus** 增加了灵活的磁贴外观和拖拽行为，可按单个组或所有组统一设置。它基于 Markc719 的 [Desktop App Groups](https://github.com/Markc719/desktop-app-groups)（MIT 许可证）；原版的所有功能均保留。
-- **1.6.0 新增：** 资源管理器右键菜单中的“移到分组…”，将文件拖入已打开的分组弹窗，以及用于移动文件的搜索命令；更智能的自动整理，支持大小/年龄筛选、`re:` 正则表达式、复制模式和兜底规则；有上限的缩略图缓存；首次启动欢迎导览和“检查更新”。 更流畅的缓存绘制，弹窗和设置面板淡入时不会闪烁。 搜索结果和分组磁贴现在复用绘制缓冲区与分层窗口位图，在输入和悬停时减少内存分配与复制。 1.6 更新带来深色原生对话框、支持多文件并能撤销的本地化“移到分组”对话框、智能自动整理规则测试和所有分组规则总览、诊断报告、真正的 GitHub 更新检查、全局“发送到分组”快捷键（Ctrl+Alt+G），以及带汇总提示且可撤销的拖放。
+- **1.7.0 新增：** 资源管理器右键菜单中的“移到分组…”，将文件拖入已打开的分组弹窗，以及用于移动文件的搜索命令；更智能的自动整理，支持大小/年龄筛选、`re:` 正则表达式、复制模式和兜底规则；有上限的缩略图缓存；首次启动欢迎导览和“检查更新”。 更流畅的缓存绘制，弹窗和设置面板淡入时不会闪烁。 搜索结果和分组磁贴现在复用绘制缓冲区与分层窗口位图，在输入和悬停时减少内存分配与复制。 1.6 更新带来深色原生对话框、支持多文件并能撤销的本地化“移到分组”对话框、智能自动整理规则测试和所有分组规则总览、诊断报告、真正的 GitHub 更新检查、全局“发送到分组”快捷键（Ctrl+Alt+G），以及带汇总提示且可撤销的拖放。 1.7 版可按规则整理整个文件夹，将自动整理的项目移入分组内的子文件夹，每天在后台检查一次 GitHub 更新，补全 15 种语言的新版 1.6/1.7 翻译，“发送到分组”快捷键可使用已打开的资源管理器窗口中的选择，并在网站上添加 MP4 演示链接。
 
 
 ### 功能
@@ -650,7 +650,7 @@ Vous pouvez aussi installer le mod manuellement : `windhawk-cli.exe mod install 
 
 ### 安装
 
-1. 从 [Releases](../../releases/latest) 页面下载 **`DesktopAppGroupsPlus-Setup-1.6.0.exe`**。
+1. 从 [Releases](../../releases/latest) 页面下载 **`DesktopAppGroupsPlus-Setup-1.7.0.exe`**。
 2. 运行安装程序（需要管理员权限）并按向导操作。安装程序界面提供英语和俄语。
 3. 安装程序会：
    - 检查是否已安装 **Windhawk**；若没有，则静默安装随附的官方 Windhawk 2.0.0-beta.1 安装包（可能需要几分钟，首次启动 Windhawk 需要联网）；
@@ -726,7 +726,7 @@ docs/screenshots/                       README 截图
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "/r:System.Windows.Forms.dll" "/r:System.Drawing.dll" "helper\DesktopAppGroupsCreate.cs"
 # 3. 构建安装程序（Inno Setup 6 目录中的 ISCC.exe）：
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# 输出：build\dist\DesktopAppGroupsPlus-Setup-1.6.0.exe
+# 输出：build\dist\DesktopAppGroupsPlus-Setup-1.7.0.exe
 ```
 
 也可以手动安装模组：`windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled`，然后在 Windhawk 中启用（本地模组 ID：`local@desktop-app-groups-plus`）。“New → App Group”集成需要 `DesktopAppGroupsCreate.exe` 以及 `.iss` 脚本 `[Registry]` 部分中的注册表项。
@@ -750,7 +750,7 @@ Windows 10/11 및 [Windhawk](https://windhawk.net)용 [Desktop App Groups](https
 ### 소개
 
 이 모드는 바탕 화면의 바로 가기와 파일을 시작 메뉴 폴더처럼 동작하는 **그룹**으로 묶습니다. 각 그룹은 바탕 화면에 자체 타일로 표시되며, 클릭(또는 마우스 올리기)하면 깔끔한 팝업이 열립니다. **Plus**는 유연한 타일 스타일과 드래그 동작을 추가하며, 그룹별 또는 모든 그룹에 한 번에 설정할 수 있습니다. Markc719의 [Desktop App Groups](https://github.com/Markc719/desktop-app-groups)(MIT) 기반이며 원본의 모든 기능이 유지됩니다.
-- **1.6.0의 새로운 기능:** 탐색기 상황에 맞는 메뉴의 '그룹으로 이동…', 열린 그룹 팝업으로 파일 끌어 놓기, 파일 이동 검색 명령; 크기/나이 필터, `re:` 정규식, 복사 모드, 마지막 처리 규칙을 갖춘 스마트 자동 정렬; 크기 제한 썸네일 캐시; 첫 실행 환영 둘러보기와 업데이트 확인. 캐시된 렌더링으로 더 부드러워지고 팝업과 설정 패널이 깜빡임 없이 페이드 인됩니다. 검색 결과와 그룹 타일이 그리기 버퍼와 레이어드 창 비트맵을 재사용하여 입력과 호버 시 할당과 복사를 줄입니다. 1.6 업데이트에는 어두운 네이티브 대화 상자, 실행 취소가 가능한 다중 파일 '그룹으로 이동' 대화 상자, 스마트 자동 정렬 규칙 테스트와 모든 그룹 규칙 화면, 진단 보고서, 실제 GitHub 업데이트 확인, 전역 '그룹으로 보내기' 단축키(Ctrl+Alt+G), 요약 토스트가 있는 실행 취소 가능한 끌어다 놓기가 추가되었습니다.
+- **1.7.0의 새로운 기능:** 탐색기 상황에 맞는 메뉴의 '그룹으로 이동…', 열린 그룹 팝업으로 파일 끌어 놓기, 파일 이동 검색 명령; 크기/나이 필터, `re:` 정규식, 복사 모드, 마지막 처리 규칙을 갖춘 스마트 자동 정렬; 크기 제한 썸네일 캐시; 첫 실행 환영 둘러보기와 업데이트 확인. 캐시된 렌더링으로 더 부드러워지고 팝업과 설정 패널이 깜빡임 없이 페이드 인됩니다. 검색 결과와 그룹 타일이 그리기 버퍼와 레이어드 창 비트맵을 재사용하여 입력과 호버 시 할당과 복사를 줄입니다. 1.6 업데이트에는 어두운 네이티브 대화 상자, 실행 취소가 가능한 다중 파일 '그룹으로 이동' 대화 상자, 스마트 자동 정렬 규칙 테스트와 모든 그룹 규칙 화면, 진단 보고서, 실제 GitHub 업데이트 확인, 전역 '그룹으로 보내기' 단축키(Ctrl+Alt+G), 요약 토스트가 있는 실행 취소 가능한 끌어다 놓기가 추가되었습니다. 1.7에서는 규칙에 따라 폴더 전체를 정렬하고, 자동 정렬된 항목을 그룹 내 하위 폴더로 옮기고, 하루에 한 번 백그라운드에서 GitHub 업데이트를 확인하며, 15개 언어의 1.6/1.7 번역을 완성하고, '그룹으로 보내기' 단축키가 열린 탐색기 창의 선택 항목을 사용하며, 사이트에 MP4 데모 링크가 추가됩니다.
 
 
 ### 기능
@@ -795,7 +795,7 @@ Windows 10/11 및 [Windhawk](https://windhawk.net)용 [Desktop App Groups](https
 
 ### 설치
 
-1. [Releases](../../releases/latest) 페이지에서 **`DesktopAppGroupsPlus-Setup-1.6.0.exe`**를 다운로드합니다.
+1. [Releases](../../releases/latest) 페이지에서 **`DesktopAppGroupsPlus-Setup-1.7.0.exe`**를 다운로드합니다.
 2. 설치 관리자를 실행하고(관리자 권한 필요) 마법사를 따릅니다. 설치 관리자 UI는 영어와 러시아어로 제공됩니다.
 3. 설치 관리자가 하는 일:
    - **Windhawk** 설치 여부를 확인하고, 없으면 함께 제공되는 공식 Windhawk 2.0.0-beta.1 설치 프로그램을 자동으로 설치합니다(몇 분 정도 걸릴 수 있으며 첫 Windhawk 실행 시 인터넷이 필요합니다).
@@ -871,7 +871,7 @@ docs/screenshots/                       README 스크린샷
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "/r:System.Windows.Forms.dll" "/r:System.Drawing.dll" "helper\DesktopAppGroupsCreate.cs"
 # 3. 설치 관리자 빌드(Inno Setup 6 폴더의 ISCC.exe):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# 결과: build\dist\DesktopAppGroupsPlus-Setup-1.6.0.exe
+# 결과: build\dist\DesktopAppGroupsPlus-Setup-1.7.0.exe
 ```
 
 모드를 수동으로 설치할 수도 있습니다: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` 후 Windhawk에서 활성화(로컬 모드 ID: `local@desktop-app-groups-plus`). "New → App Group" 통합에는 `DesktopAppGroupsCreate.exe`와 `.iss` 스크립트의 `[Registry]` 섹션에 있는 레지스트리 항목이 필요합니다.
@@ -895,7 +895,7 @@ Windows 10/11 と [Windhawk](https://windhawk.net) 向けの [Desktop App Groups
 ### 概要
 
 この MOD は、デスクトップのショートカットやファイルをスタート メニューのフォルダーのような**グループ**にまとめます。各グループはデスクトップ上に専用のタイルとして表示され、クリック（またはマウス オーバー）で洗練されたポップアップが開きます。**Plus** ではタイルの外観とドラッグ動作を柔軟に設定でき、グループごとまたは全グループ一括で適用できます。Markc719 氏の [Desktop App Groups](https://github.com/Markc719/desktop-app-groups)（MIT ライセンス）をベースにしており、オリジナルのすべての機能を備えています。
-- **1.6.0 の新機能:** エクスプローラーの右クリック メニューの [グループへ移動…]、開いたグループ ポップアップへのドラッグ＆ドロップ、ファイル移動の検索コマンド。サイズ/経過日数フィルター、`re:` 正規表現、コピー モード、受け取りルールを備えたスマート自動仕分け。上限付きサムネイル キャッシュ、初回ウェルカム ツアー、更新の確認。 キャッシュ描画でより滑らかになり、ポップアップと設定パネルはちらつきなくフェードインします。 検索結果とグループ タイルが描画バッファーとレイヤード ウィンドウのビットマップを再利用し、入力やホバー時の割り当てとコピーを減らします。 1.6 更新では、ダークなネイティブ ダイアログ、元に戻せる多言語対応の複数ファイル「グループへ移動」ダイアログ、スマート自動並べ替えのルール テストと全グループのルール画面、診断レポート、実際の GitHub 更新確認、グローバル「グループへ送る」ホットキー (Ctrl+Alt+G)、元に戻せるドラッグ＆ドロップと概要トーストが追加されました。
+- **1.7.0 の新機能:** エクスプローラーの右クリック メニューの [グループへ移動…]、開いたグループ ポップアップへのドラッグ＆ドロップ、ファイル移動の検索コマンド。サイズ/経過日数フィルター、`re:` 正規表現、コピー モード、受け取りルールを備えたスマート自動仕分け。上限付きサムネイル キャッシュ、初回ウェルカム ツアー、更新の確認。 キャッシュ描画でより滑らかになり、ポップアップと設定パネルはちらつきなくフェードインします。 検索結果とグループ タイルが描画バッファーとレイヤード ウィンドウのビットマップを再利用し、入力やホバー時の割り当てとコピーを減らします。 1.6 更新では、ダークなネイティブ ダイアログ、元に戻せる多言語対応の複数ファイル「グループへ移動」ダイアログ、スマート自動並べ替えのルール テストと全グループのルール画面、診断レポート、実際の GitHub 更新確認、グローバル「グループへ送る」ホットキー (Ctrl+Alt+G)、元に戻せるドラッグ＆ドロップと概要トーストが追加されました。 1.7 では、ルールでフォルダー全体を並べ替え、自動並べ替えした項目をグループ内のサブフォルダーへ移動でき、1 日 1 回バックグラウンドで GitHub の更新を確認し、15 言語の 1.6/1.7 の翻訳を完成させ、「グループへ送る」ホットキーが開いているエクスプローラー ウィンドウの選択項目を使えるようになり、サイトに MP4 デモのリンクが追加されました。
 
 
 ### 機能
@@ -940,7 +940,7 @@ Windows 10/11 と [Windhawk](https://windhawk.net) 向けの [Desktop App Groups
 
 ### インストール
 
-1. [Releases](../../releases/latest) ページから **`DesktopAppGroupsPlus-Setup-1.6.0.exe`** をダウンロードします。
+1. [Releases](../../releases/latest) ページから **`DesktopAppGroupsPlus-Setup-1.7.0.exe`** をダウンロードします。
 2. インストーラーを実行し（管理者権限が必要）、ウィザードに従います。インストーラーの UI は英語とロシア語に対応しています。
 3. インストーラーの動作:
    - **Windhawk** がインストールされているか確認し、ない場合は同梱の公式 Windhawk 2.0.0-beta.1 セットアップをサイレント インストールします（数分かかることがあり、初回の Windhawk 起動にはインターネット接続が必要です）。
@@ -1016,7 +1016,7 @@ docs/screenshots/                       README 用スクリーンショット
   "/out:build\staging\DesktopAppGroupsCreate.exe" "/win32icon:installer\app.ico" "/r:System.Windows.Forms.dll" "/r:System.Drawing.dll" "helper\DesktopAppGroupsCreate.cs"
 # 3. インストーラーをビルド（Inno Setup 6 フォルダーの ISCC.exe）:
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\desktop-app-groups-plus.iss
-# 出力: build\dist\DesktopAppGroupsPlus-Setup-1.6.0.exe
+# 出力: build\dist\DesktopAppGroupsPlus-Setup-1.7.0.exe
 ```
 
 MOD を手動でインストールすることもできます: `windhawk-cli.exe mod install --file src\desktop-app-groups-plus.wh.cpp --disabled` を実行し、Windhawk で有効にします（ローカル MOD ID: `local@desktop-app-groups-plus`）。「New → App Group」の統合には `DesktopAppGroupsCreate.exe` と `.iss` スクリプトの `[Registry]` セクションのレジストリ エントリが必要です。

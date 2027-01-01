@@ -7,7 +7,7 @@
   "og_locale": "en_US",
   "og_tagline": "Turn scattered desktop icons into tidy, customizable tiles. Free, open source, 15 UI languages, MIT license, no telemetry.",
   "hero": {
-    "eyebrow": "Windhawk mod · Open source · v1.6.0",
+    "eyebrow": "Windhawk mod · Open source · v1.7.0",
     "title": "Free Fences alternative for Windows 10/11",
     "lead": "Desktop App Groups Plus turns shortcuts and files into groups on your Windows 10/11 desktop and styles them as tiles. Groups are ordinary folders, so they also appear in File Explorer and Open/Save dialogs while the mod runs.",
     "primary": "Download for Windows 10/11",
@@ -56,11 +56,11 @@
     },
     {
       "title": "Auto-sort & undo",
-      "text": "Each group can collect new files from the Desktop and extra folders — Downloads, Pictures\\Screenshots or a custom folder — by type or custom masks. Set priorities, size limits and delays; filter all moves in the Move history window, undo any batch, retry locked files and return files to their original folder. Quick backups and ready-made group templates are one click away. Rules can also filter by size and age, use regular expressions (re: prefix), copy files instead of moving them and catch files unmatched by other rules. Test the current rule against the Desktop before saving, and open the rules of all groups from one screen."
+      "text": "Each group can collect new files from the Desktop and extra folders — Downloads, Pictures\\Screenshots or a custom folder — by type or custom masks. Set priorities, size limits and delays; filter all moves in the Move history window, undo any batch, retry locked files and return files to their original folder. Quick backups and ready-made group templates are one click away. Rules can also filter by size and age, use regular expressions (re: prefix), copy files instead of moving them and catch files unmatched by other rules. Test the current rule against the Desktop before saving, and open the rules of all groups from one screen. Rules can also sort whole folders and move items into a subfolder inside the group."
     },
     {
       "title": "Search, Explorer & dialogs",
-      "text": "Press Ctrl+F to search every group from the desktop or set an optional global hotkey (Ctrl+Alt+Space by default). Results accept words in any order, remember recent apps, and run commands such as Sort Desktop, Create backup or Move history (type > to list commands). Groups also appear in File Explorer and Open/Save dialogs. “Move to group…” in Explorer’s context menu, dropping files into an open group popup and the search command “Move files to group…” speed up capture; a short first-run tour and “Check for updates” help you get started. Native dialogs follow the dark palette; Diagnostics and a real GitHub update check are built in. A global hotkey (Ctrl+Alt+G by default) sends files selected in Explorer or on the clipboard to a group."
+      "text": "Press Ctrl+F to search every group from the desktop or set an optional global hotkey (Ctrl+Alt+Space by default). Results accept words in any order, remember recent apps, and run commands such as Sort Desktop, Create backup or Move history (type > to list commands). Groups also appear in File Explorer and Open/Save dialogs. “Move to group…” in Explorer’s context menu, dropping files into an open group popup and the search command “Move files to group…” speed up capture; a short first-run tour and “Check for updates” help you get started. Native dialogs follow the dark palette; Diagnostics and a real GitHub update check are built in. A global hotkey (Ctrl+Alt+G by default) sends files selected in Explorer or on the clipboard to a group. Updates are checked once a day in the background; the Send-to-group hotkey can use an open Explorer window's selection."
     }
   ],
   "shortcuts": [
@@ -157,7 +157,7 @@
     "steps": [
       {
         "title": "Download the installer",
-        "text": "Get DesktopAppGroupsPlus-Setup-1.6.0.exe (21.0 MB). Version 1.6.0 adds Move to group in Explorer, drag-and-drop into group popups, Smart Auto-Sort 2.0 with size/age filters, regex, copy mode and catch-all rules, a bounded thumbnail cache, a first-run tour and Check for updates, and bundles official Windhawk 2.0.0-beta.1. Now supports Windows 10 and Windows 11 x64; if Windhawk’s mod compiler is missing, the installer adds it automatically."
+        "text": "Get DesktopAppGroupsPlus-Setup-1.7.0.exe (21.0 MB). Version 1.7.0 adds Move to group in Explorer, drag-and-drop into group popups, Smart Auto-Sort 2.0 with size/age filters, regex, copy mode and catch-all rules, a bounded thumbnail cache, a first-run tour and Check for updates, and bundles official Windhawk 2.0.0-beta.1. Now supports Windows 10 and Windows 11 x64; if Windhawk’s mod compiler is missing, the installer adds it automatically."
       },
       {
         "title": "Run the wizard",
@@ -168,9 +168,9 @@
         "text": "Right-click the desktop → New → App Group (or Shift+F10 → Create group), then drag shortcuts and files onto the tile."
       }
     ],
-    "card_eyebrow": "Release · v1.6.0",
+    "card_eyebrow": "Release · v1.7.0",
     "meta": "Windows 10/11 x64 · 21.0 MB · Free and open source (MIT)",
-    "bytes": "20,955,502 bytes",
+    "bytes": "20,958,513 bytes",
     "sha_label": "SHA-256:",
     "cta": "Download installer",
     "release_link": "Open the release page",
@@ -209,7 +209,7 @@
   "footer": {
     "copyright": "© 2026 UseAbout · Desktop App Groups Plus",
     "disclaimer": "Desktop App Groups Plus is an independent open-source fork of Desktop App Groups by Markc719 (MIT License). Not affiliated with Markc719, Ramen Software (Windhawk), GitHub or Stardock Systems, Inc. Stardock Fences is a trademark of Stardock Systems, Inc. Code is available under the MIT License.",
-    "version_line": "v1.6.0 · MIT · Windows 10/11 x64"
+    "version_line": "v1.7.0 · MIT · Windows 10/11 x64"
   },
   "ui": {
     "skip": "Skip to content",

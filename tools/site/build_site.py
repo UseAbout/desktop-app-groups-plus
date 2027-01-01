@@ -53,9 +53,9 @@ OG_LOCALES = {
 BASE_URL = "https://useabout.github.io/desktop-app-groups-plus/"
 REPO_URL = "https://github.com/UseAbout/desktop-app-groups-plus"
 CHANGELOG_URL = REPO_URL + "/blob/main/CHANGELOG.md"
-VERSION = "1.6.0"
+VERSION = "1.7.0"
 EXE_NAME = f"DesktopAppGroupsPlus-Setup-{VERSION}.exe"
-INSTALLER_SHA = "23632e83492e7d094bbfb142d7426a3284426f9fa7882516c4d983a12409264b"
+INSTALLER_SHA = "501eb2334a82a03944f02c12aefafc4d698e08793865f38007df85cb72140ad8"
 RELEASE_URL = f"{REPO_URL}/releases/tag/v{VERSION}"
 DOWNLOAD_URL = f"{REPO_URL}/releases/download/v{VERSION}/{EXE_NAME}"
 SECTION_IDS = ["overview", "features", "sorting", "screenshots", "install", "faq"]
@@ -380,6 +380,7 @@ def build_context(code: str, data: dict) -> dict[str, str]:
         "demo_gif_src": prefix + "demo.gif",
         "demo_play_src": prefix + ("demo-ru.gif" if code == "ru" else "demo.gif"),
         "demo_poster_src": prefix + ("demo-poster-ru.png" if code == "ru" else "demo-poster.png"),
+        "demo_mp4_src": prefix + ("demo-ru.mp4" if code == "ru" else "demo-en.mp4"),
         "demo_alt": esc(sorting["demo_alt"]),
         "pause_demo": esc(ui["pause_demo"]),
         "play_demo": esc(ui["play_demo"]),
